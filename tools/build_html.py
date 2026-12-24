@@ -19,6 +19,7 @@ OUT = SRC / "interactive"
 
 GROUPS = [
     ("Start here", ["00", "34", "18"]),
+    ("Champion deep dives (roadmap order)", ["35", "36", "37", "38", "39", "40", "41", "42", "43", "44", "45", "46", "47", "48", "49", "50", "51", "52"]),
     ("Beginner", ["01", "02", "03"]),
     ("Intermediate", ["04", "05", "06"]),
     ("Advanced", ["07", "08", "09", "26", "32"]),
@@ -37,7 +38,7 @@ LABELS = {
     "08": "Modernisation, data, technology", "09": "AI in the London market", "26": "AI use cases and live examples",
     "21": "Lloyd's end to end", "23": "Process catalogue (L0–L3)", "24": "Systems, documents and data", "25": "IT landscape swimlanes", "20": "Outlook 2027–2030", "22": "New strategies",
     "11": "Consulting playbook", "10": "Case studies", "19": "Practice toolkit",
-    "27": "Benchmark and value model", "28": "Diagnostic toolkits", "29": "Account profiles (top 25)", "30": "Flagship POV fact base", "12": "Glossary", "13": "Self-assessment and sources", "31": "Master Guide integration map", "32": "Transformation failures and lessons", "33": "Practitioner voices (LinkedIn)", "34": "Champion syllabus 2026",
+    "27": "Benchmark and value model", "28": "Diagnostic toolkits", "29": "Account profiles (top 25)", "30": "Flagship POV fact base", "12": "Glossary", "13": "Self-assessment and sources", "31": "Master Guide integration map", "32": "Transformation failures and lessons", "33": "Practitioner voices (LinkedIn)", "34": "Champion syllabus 2026", "35": "1.1 London market vs Lloyd's", "36": "1.2a Lloyd's core entities", "37": "1.2b Distribution and intermediaries", "38": "1.2c Infrastructure and bodies", "39": "1.3 Subscription principles", "40": "2.1 Open market placement", "41": "2.2 Accounting and settlement", "42": "2.3 Endorsements and GUA", "43": "2.4 Claims lifecycle", "44": "2.5 Delegated authority", "45": "3.1 Specialty classes", "46": "3.2 Reinsurance and RITC", "47": "3.3 Capital and financials", "48": "3.4 Regulation", "49": "3.5 Post-Blueprint Two", "50": "4.1 AI across the lifecycle", "51": "4.2 AI risk and governance", "52": "Playbook: five CXO scenarios",
     "14": "CII LM1–LM3 overview", "15": "LM1 notes", "16": "LM2 notes", "17": "LM3 notes",
 }
 
@@ -294,8 +295,9 @@ def flashcards(mid, text):
 
 def main():
     files = {p.name[:2]: p for p in SRC.glob("[0-9][0-9]-*.md")}
+    groups = [(g, [m for m in ids if m in files]) for g, ids in GROUPS]
     modules, cards = [], []
-    for _, ids in GROUPS:
+    for _, ids in groups:
         for mid in ids:
             text = files[mid].read_text(encoding="utf-8")
             title, body = convert(mid, text)
@@ -303,7 +305,7 @@ def main():
             cards.extend(flashcards(mid, text))
 
     nav = []
-    for g, ids in GROUPS:
+    for g, ids in groups:
         items = "".join(
             f'<li><a href="#m{mid}" data-mid="{mid}"><span class="num">{mid}</span>'
             f'<span class="lbl">{html.escape(LABELS[mid])}</span><span class="done" aria-hidden="true">✓</span></a></li>'
