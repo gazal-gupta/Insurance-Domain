@@ -214,7 +214,6 @@ A profit commission (for example 20% of profit above a loss-ratio level) can add
 - [Lloyd's – Post-approval changes and ongoing oversight](https://www.lloyds.com/conducting-business/delegated-authorities/post-approval-changes-and-ongoing-oversight)
 - [Lloyd's – Annual compliance](https://www.lloyds.com/market-resources/delegated-authorities/market-knowledge/annual-compliance)
 - [Lloyd's – Code of practice for delegated underwriting](https://assets.lloyds.com/media/db0c59e8-453e-4553-a4c1-54571de9f4d3/pdf-code-of-practice-delegated-underwriting-v2.pdf)
-- [Lloyd's – Consolidated guidance on LMA3113, LMA3114 and LMA3115](https://assets.lloyds.com/assets/pdf-consolidated-guidance-applying-to-lma3113-lma3114-lma3115-july-2013/1/pdf-consolidated-guidance-applying-to-lma3113-lma3114-lma3115-july-2013.pdf)
 - [Lloyd's – Specialist guidance: co-lead binders](https://assets.lloyds.com/media/b58df0d2-7ae7-46e2-b3ab-103e54f6e053/Specialist-Guidance-CoLead-Binders-010623.pdf)
 - [Lloyd's – Delegated authority systems and tools](https://www.lloyds.com/market-resources/delegated-authorities/systems-and-tools)
 - [Lloyd's – ATLAS user guide](https://assets.lloyds.com/assets/pdf-atlas-and-bar-user-guide/1/pdf-atlas-and-bar-user-guide.pdf)

@@ -170,4 +170,5 @@ sequenceDiagram
 - [FCA – Critical Third Parties](https://www.fca.org.uk/firms/critical-third-parties-strengthening-uk-financial-services)
 - [FCA – Consumer Duty](https://www.fca.org.uk/firms/consumer-duty)
 - [FCA – AI in financial services: good practice](https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services)
-- [Bank of England – Operational resilience](https://www.bankofengland.co.uk/prudential-regulation/key-initiatives/operational-resilience)
+- [Bank of England – Operational resilience of the financial sector](https://www.bankofengland.co.uk/financial-stability/operational-resilience-of-the-financial-sector)
+- [PRA – PS6/21 Operational resilience (31 March 2025 deadline)](https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/policy-statement/2021/march/ps621)

@@ -251,7 +251,7 @@ See Deep Dive 4.1.
 
 - [Lloyd's – Contract certainty](https://www.lloyds.com/market-resources/requirements-and-standards/lloyds-requirements-of-the-council/operating-at-lloyds/performance-management/mr-contracts-certainty)
 - [Lloyd's – Half year results 2026 (rate change)](https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-half-year-results-2026)
-- [Lloyd's – New API with PPL and LIMOSS](https://www.lloyds.com/insights/media-centre/press-releases/lloyds-new-api-enhances-and-simplifies-electronic-placement)
+- [Reinsurance News – Lloyd's launches new API to enhance electronic placement](https://www.reinsurancene.ws/lloyds-launches-new-api-to-enhance-electronic-placement/)
 - [LMG – CDR v3.3](https://lmg.london/news/data-council-launches-core-data-record-v3-3-supporting-treaty-reinsurance/)
 - [Guidewire – London Market Tech Barometer 2026](https://www.guidewire.com/about/press-center/london-market-tech-barometer-2026)
 - [Hiscox – GenAI lead underwriting model goes live](https://hiscoxgroup.com/node/50821)

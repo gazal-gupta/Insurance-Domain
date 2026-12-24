@@ -272,7 +272,7 @@ Use this case to build trust early. A first meeting that opens with "here is wha
 - [Insurance Business – Blueprint Two delay a "credibility issue"?](https://www.insurancebusinessmag.com/uk/news/technology/lloyds-blueprint-two-delay-becoming-a-credibility-issue-507606.aspx)
 - [Insurance Times – new Blueprint Two boss appointed after delays](https://www.insurancetimes.co.uk/news/new-blueprint-two-boss-appointed-after-delays/1452794.article)
 - [Clyde & Co – new Velonetic central services agreement](https://www.clydeco.com/en/insights/2026/09/new-velonetic-central-services-agreement)
-- [LMA – Operations update Q1 2026](https://lmalloyds.com/wp-content/uploads/2026/04/Operations-Q1-2026-Update.pdf)
+- [Velonetic – Market modernisation updates](https://www.velonetic.co.uk/market-modernisation)
 - [Insurance Journal – Lloyd's disconnects troubled Kinnect technology](https://www.insurancejournal.com/magazines/mag-features/2006/02/06/67888.htm)
 - [Business Insurance – Lloyd's to pull plug on Kinnect](https://www.businessinsurance.com/lloyds-to-pull-plug-on-kinnect-data-platform/)
 - [Insurance Times – technology that went dot-wrong (Kinnect)](https://insurancetimes.co.uk/technology-that-went-dotwrong/1330070.article)

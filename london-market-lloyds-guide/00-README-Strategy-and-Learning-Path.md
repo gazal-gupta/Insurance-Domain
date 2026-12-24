@@ -75,6 +75,24 @@ The knowledge levels (Beginner → Advanced) take about 12 weeks. Becoming a wor
 | **32** | **[Lloyd's digital transformation: what failed, why, and what fixed it](32-Lloyds-Digital-Transformation-Failures-and-Lessons.md)** | **Advanced – consulting case study** | 2 hrs |
 | **33** | **[Practitioner voices: what people inside Lloyd's say on LinkedIn](33-Practitioner-Voices-LinkedIn.md)** | **Reality check, graded by evidence** | 1 hr |
 | **34** | **[Champion syllabus 2026: zero to the Lime Street C-suite](34-Champion-Syllabus-2026.md)** | **Master 4-phase plan, Levels 1–4, five CXO scenarios, 11 corrections** | 16–24 wks |
+| 35 | [Deep Dive 1.1: London Market vs Lloyd's: Who Holds the Risk, the Capital and the Money](35-DD-London-Market-vs-Lloyds.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 36 | [Deep Dive 1.2a: Lloyd's Core Entities: Corporation, Managing Agents, Syndicates, Members](36-DD-Lloyds-Core-Entities.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 37 | [Deep Dive 1.2b: Distribution and Intermediaries: Retail Brokers, Lloyd's Brokers, Coverholders, MGAs, TPAs and DCAs](37-DD-Distribution-and-Intermediaries.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 38 | [Deep Dive 1.2c: Market Infrastructure and Trade Bodies: Velonetic, LMA, IUA, LIIBA, LMG, LIMOSS, PPL](38-DD-Market-Infrastructure-and-Bodies.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 39 | [Deep Dive 1.3: Subscription Market Principles and Core Terminology](39-DD-Subscription-Principles-and-Terminology.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 40 | [Deep Dive 2.1: Open Market Placement and Binding: The Full Lloyd's Workflow by Actor](40-DD-Open-Market-Placement-and-Binding.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 41 | [Deep Dive 2.2: Accounting, Settlement and Bureau Processing](41-DD-Accounting-Settlement-and-Bureau.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 42 | [Deep Dive 2.3: Post-Bind Changes: Mid-Term Adjustments, Endorsements and the GUA](42-DD-Endorsements-MTAs-and-GUA.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 43 | [Deep Dive 2.4: The End-to-End Claims Lifecycle at Lloyd's](43-DD-Claims-Lifecycle.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 44 | [Deep Dive 2.5: Delegated Authority: Coverholders, Binders, Lineslips and Bordereaux](44-DD-Delegated-Authority.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 45 | [Deep Dive 3.1: Specialty Classes: What London Insures, How, and What Drives Losses](45-DD-Specialty-Classes.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 46 | [Deep Dive 3.2: Reinsurance, Retrocession and RITC at Lloyd's](46-DD-Reinsurance-and-RITC.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 47 | [Deep Dive 3.3: Capital, Solvency and Financial Mechanics at Lloyd's](47-DD-Capital-Solvency-and-Financials.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 48 | [Deep Dive 3.4: Regulation and Oversight: PRA, FCA and Lloyd's](48-DD-Regulation-and-Oversight.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 49 | [Deep Dive 3.5: Modernisation After Blueprint Two: What Changed in 2026 and What to Do Now](49-DD-Modernisation-Post-Blueprint-Two.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 50 | [Deep Dive 4.1: AI and Agentic AI Across the London Market Lifecycle](50-DD-AI-Across-the-Lifecycle.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 51 | [Deep Dive 4.2: AI Risks, Bottlenecks and Governance at a Managing Agent](51-DD-AI-Risk-and-Governance.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
+| 52 | [Deep Dive: Consulting Playbook: Five C-Suite Scenarios in Depth](52-DD-Consulting-Playbook-Five-Scenarios.md) | Deep dive with actor workflows and worked examples | 3–6 hrs |
 | **26** | **[AI use-case library, capabilities and live examples](26-AI-Use-Cases-Capabilities-Live-Examples.md)** | **Advanced – AI spike** | 4 hrs |
 | **23** | **[Lloyd's process catalogue: 20 processes, stages, steps, parties, RACI](23-Lloyds-Process-Catalogue.md)** | **Working reference** | 3 hrs |
 | **24** | **[Lloyd's systems, documents and data: interlinked end to end](24-Lloyds-Systems-Documents-Data-Flow.md)** | **Technical reference** | 2 hrs |

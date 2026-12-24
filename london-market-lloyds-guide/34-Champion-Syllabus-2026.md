@@ -10,6 +10,33 @@
 
 ---
 
+## Deep dive map: one module per roadmap topic
+
+This module is the overview. Each topic below has its own deep dive, from basic to expert. Every deep dive has an actor table, a Lloyd's workflow diagram with a step table (actor, control, failure point), worked examples, KPIs, mistakes, a consultant's toolkit and a self-test.
+
+| Roadmap | Deep dive | What it covers |
+|---|---|---|
+| 1.1 | [35 – London market vs Lloyd's](35-DD-London-Market-vs-Lloyds.md) | Legal nature, capital, licences, a £100m split risk, who agrees the claim |
+| 1.2a | [36 – Lloyd's core entities](36-DD-Lloyds-Core-Entities.md) | Corporation, managing agents, syndicates (SIAB, SPA), members, planning and capital cycle |
+| 1.2b | [37 – Distribution and intermediaries](37-DD-Distribution-and-Intermediaries.md) | Retail and Lloyd's brokers, coverholders and MGAs, TPAs and DCAs, remuneration stack |
+| 1.2c | [38 – Market infrastructure and bodies](38-DD-Market-Infrastructure-and-Bodies.md) | Velonetic, LMA, IUA, LIIBA, LMG, LIMOSS, PPL, ACORD, how a standard reaches your system |
+| 1.3 | [39 – Subscription principles and terms](39-DD-Subscription-Principles-and-Terminology.md) | Leader and followers, signing down maths, stamp capacity, UMR, fair presentation remedies |
+| 2.1 | [40 – Open market placement and binding](40-DD-Open-Market-Placement-and-Binding.md) | Six steps by actor, MRC v3 sections, Crystal+, controls inside the managing agent, £250m energy case |
+| 2.2 | [41 – Accounting, settlement and bureau](41-DD-Accounting-Settlement-and-Bureau.md) | CDR, LPAN vs EBOT, signing, USM and BSM, netting, non-bureau, cost of signing lag |
+| 2.3 | [42 – Endorsements, MTAs and the GUA](42-DD-Endorsements-MTAs-and-GUA.md) | GUA Parts 1–3, endorsement workflow, AP and RP pricing, hard cases |
+| 2.4 | [43 – Claims lifecycle](43-DD-Claims-Lifecycle.md) | FNOL, CLA standard and complex, SCAP £250k, IUA practices, reserving, recoveries |
+| 2.5 | [44 – Delegated authority](44-DD-Delegated-Authority.md) | ATLAS approval, binder lifecycle, bordereaux v5.2, DCOM and DDM, binder economics |
+| 3.1 | [45 – Specialty classes](45-DD-Specialty-Classes.md) | Marine, aviation, energy, US E&S, D&O, cyber, political risk, parametric |
+| 3.2 | [46 – Reinsurance and RITC](46-DD-Reinsurance-and-RITC.md) | Quota share, surplus, XL, cat layers, reinstatements, RITC process and example |
+| 3.3 | [47 – Capital, solvency and financials](47-DD-Capital-Solvency-and-Financials.md) | Chain of Security, uSCR × 1.35, solvency ratios, year of account, expense ratio split, capital routes |
+| 3.4 | [48 – Regulation and oversight](48-DD-Regulation-and-Oversight.md) | PRA, FCA, Lloyd's Principles and categories, op resilience, CTPs, Consumer Duty |
+| 3.5 | [49 – Modernisation after Blueprint Two](49-DD-Modernisation-Post-Blueprint-Two.md) | Why big-bang failed, what survived, data-first plan, the CTO's dilemma |
+| 4.1 | [50 – AI across the lifecycle](50-DD-AI-Across-the-Lifecycle.md) | Use cases and workflows by stage, governed architecture, value case |
+| 4.2 | [51 – AI risk and governance](51-DD-AI-Risk-and-Governance.md) | Risks, regulatory position, framework, approval workflow, CRO objections |
+| Playbook | [52 – Five C-suite scenarios](52-DD-Consulting-Playbook-Five-Scenarios.md) | Expense ratio, post-Blueprint Two, AI vs CRO, DA leakage, new entrant capital |
+
+**Suggested order**: follow the 4-phase plan below. Weeks 1–3: deep dives 35–39. Weeks 4–9: 40–44. Weeks 10–16: 45–49. Weeks 17–24: 50–52.
+
 ## 0. Read this first: what the syllabus gets right and what it gets wrong
 
 This syllabus is well structured, and its central claim is right [certain]. The March 2026 reset is the single most important context for any client conversation in 2026–2027. Lloyd's Council sunset the Blueprint Two name and original vision. Lloyd's moved Velonetic towards incremental modernisation and operational resilience, and the Core Data Record survived.
@@ -614,7 +641,7 @@ Your goal is consulting impact, not exams. Use qualifications only as credibilit
 - [Reinsurance News – Lloyd's unveils new strategy after Blueprint Two sunset](https://www.reinsurancene.ws/lloyds-unveils-new-strategy-as-market-adapts-to-blue-print-two-sunset)
 - [Skadden – Lloyd's new five-year strategy](https://www.skadden.com/insights/publications/2026/04/lloyds-of-london-new-five-year-strategy)
 - [Lloyd's – Placing Platform Limited](https://www.lloyds.com/market-resources/regulatory-communications/news-articles/placing-platform-limited)
-- [Lloyd's – New API with PPL and LIMOSS](https://www.lloyds.com/insights/media-centre/press-releases/lloyds-new-api-enhances-and-simplifies-electronic-placement)
+- [Reinsurance News – Lloyd's launches new API to enhance electronic placement](https://www.reinsurancene.ws/lloyds-launches-new-api-to-enhance-electronic-placement/)
 - [Insurance Insider – PPL Next Gen goes live after delays](https://www.insuranceinsider.com/article/2bd65d4pn7amg8t7mmadc/london-market-section/ppl-next-gen-platform-goes-live-after-delays)
 - [Hiscox – GenAI lead underwriting model with Google Cloud goes live](https://hiscoxgroup.com/node/50821)
 - [Insurance Journal – Hiscox launches GenAI lead underwriting platform](https://www.insurancejournal.com/news/international/2024/08/13/788125.htm)

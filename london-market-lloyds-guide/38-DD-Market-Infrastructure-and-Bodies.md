@@ -186,9 +186,10 @@ See Module 32 for the full story.
 
 - [Lloyd's – Urgent Settlement Framework process flow](https://www.lloyds.com/USF-process-flow.pdf)
 - [Clyde & Co – New Velonetic Central Services Agreement](https://www.clydeco.com/en/insights/2026/09/new-velonetic-central-services-agreement)
-- [LMA – Operations update Q1 2026](https://lmalloyds.com/wp-content/uploads/2026/04/Operations-Q1-2026-Update.pdf)
+- [Velonetic – Market modernisation updates](https://www.velonetic.co.uk/market-modernisation)
+- [Reinsurance News – LMA expects 2026 to be a year of significant transition for market operations](https://www.reinsurancene.ws/lma-expects-2026-to-be-a-year-of-significant-transition-for-market-operations/)
 - [Lloyd's – Placing Platform Limited](https://www.lloyds.com/market-resources/regulatory-communications/news-articles/placing-platform-limited)
-- [Lloyd's – New API with PPL and LIMOSS](https://www.lloyds.com/insights/media-centre/press-releases/lloyds-new-api-enhances-and-simplifies-electronic-placement)
+- [Reinsurance News – Lloyd's launches new API to enhance electronic placement](https://www.reinsurancene.ws/lloyds-launches-new-api-to-enhance-electronic-placement/)
 - [Insurance Insider – PPL Next Gen goes live after delays](https://www.insuranceinsider.com/article/2bd65d4pn7amg8t7mmadc/london-market-section/ppl-next-gen-platform-goes-live-after-delays)
 - [Microsoft – PPL trading hub built on Microsoft technology](https://ukstories.microsoft.com/features/ppl-to-advance-london-market-digital-placing-with-new-trading-hub-built-on-microsoft-tech)
 - [LMG – CDR v3.3 for treaty reinsurance](https://lmg.london/news/data-council-launches-core-data-record-v3-3-supporting-treaty-reinsurance/)

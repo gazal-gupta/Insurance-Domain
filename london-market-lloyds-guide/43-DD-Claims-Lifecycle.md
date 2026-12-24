@@ -82,9 +82,9 @@ Parallel rules for company-market followers. The latest version is 2025.
 
 ```mermaid
 flowchart TD
- A[Claim notified with UMR] --> B{Slip adopted SCAP and claim is non-complex at or below 250k GBP?}
+ A[Claim notified with UMR] --> B{SCAP slip and non-complex claim up to 250k GBP?}
  B -->|Yes| C[Single agreement party agrees for all London followers]
- B -->|No| D{Risk code and amount make it complex under CLA?}
+ B -->|No| D{Complex under the CLA risk code table?}
  D -->|No| E[Lloyd's lead decides for Lloyd's followers]
  D -->|Yes| F[Lloyd's lead and second lead decide together]
  E --> G[Company followers act under IUA practices]

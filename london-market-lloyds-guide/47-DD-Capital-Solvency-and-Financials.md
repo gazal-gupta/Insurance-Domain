@@ -140,7 +140,7 @@ The pro forma results present the market as if it were a single insurer. They ex
 |---|---|---|
 | **New syndicate with a new managing agent** | Full build | Slowest. Highest fixed cost |
 | **Turnkey managing agent** | The new syndicate is run by an existing third-party managing agent | Faster. The agent's infrastructure is used |
-| **Syndicate in a Box (SIAB)** | A simplified route for new syndicates under about £100m GWP in year one, incidental catastrophe exposure only, with a three-year plan [certain] | Faster approval and lower fees. In practice, very few have been approved since 2020 [likely] |
+| **Syndicate in a Box (SIAB)** | A simplified route for new syndicates under about £100m GWP in year one, incidental catastrophe exposure only, with a three-year plan. The 2023 guide also expected a net operating expense ratio below 35% by year three [certain] | Faster approval and lower fees. In practice, very few have been approved since 2020 [likely] |
 | **Special Purpose Arrangement (SPA)** | A syndicate that writes a quota share of a host syndicate [certain] | Quick capacity for investors who rely on the host's expertise |
 | **London Bridge (PCCs)** | London Bridge Risk PCC (2019) and London Bridge 2 (2023) let investors back Lloyd's through cells, outside the traditional FAL structure [certain] | **$2.9bn** across both platforms by 2025 [certain] |
 | **Buying capacity** | Members buy capacity in syndicates through auctions or by agreement | Investor route, not underwriting |
@@ -208,4 +208,5 @@ The pro forma results present the market as if it were a single insurer. They ex
 - [Lloyd's – Capital structure](https://www.lloyds.com/about-lloyds/investor-relations/capital-structure/)
 - [Artemis – London Bridge reached $2.9bn in 2025](https://www.artemis.bm/news/lloyds-targets-more-flexibility-for-capital-entering-investing-london-bridge-hit-2-9bn-in-2025)
 - [Freshfields – Lloyd's and the evolving UK insurance-linked securities landscape](https://www.freshfields.com/en/our-thinking/blogs/risk-and-compliance/connecting-capital-and-insurance-risk-lloyds-and-the-uks-evolving-insurance-la-102o4x4)
-- [Lloyd's – Syndicate in a Box](https://www.lloyds.com/join-lloyds/syndicate-in-a-box)
+- [Lloyd's – Syndicate in a box](https://www.lloyds.com/about-lloyds/join-lloyds-market/underwriter/syndicate-in-a-box)
+- [Lloyd's – Establishing a Syndicate in a Box guide (v6, Nov 2024)](https://assets.lloyds.com/media/52d1281a-62a3-4739-bf72-d8f9bf0adc8f/20241119%20-%20V6%20-%20Establishing%20a%20Syndicate%20in%20a%20Box%20Guide.pdf)

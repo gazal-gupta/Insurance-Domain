@@ -251,6 +251,9 @@ flowchart TD
 ## 11. Sources
 
 - [LMG – CDR v3.3 for treaty reinsurance](https://lmg.london/news/data-council-launches-core-data-record-v3-3-supporting-treaty-reinsurance/)
-- [Lloyd's – Reinsurance to close (RITC)](https://www.lloyds.com/market-resources/finance-and-tax/capital-and-reserving/reinsurance-to-close)
-- [Equitas – History](https://www.equitas.co.uk/about-us/history)
+- [Lloyd's – Reinsurance to close report](https://www.lloyds.com/market-resources/insights-hub/reinsurance-to-close-report)
+- [Lloyd's – Guidelines for split RITC (March 2023)](https://assets.lloyds.com/media-651c0e64-c1d0-4f97-90f7-883c69fe2ef2/b8050028-2607-493f-bb50-d7149c84cacb/Guidelines%20for%20Split%20RITC%20-%20March%202023%20(updated)%20(1).pdf)
+- [Lloyd's – Legacy reinsurance (third-party RITC)](https://www.lloyds.com/conducting-business/underwriting/legacy-reinsurance)
+- [Berkshire Hathaway – Equitas reinsurance from National Indemnity (2006)](https://www.berkshirehathaway.com/news/oct2006.html)
+- [CMS – Names relieved of 1992 and prior liabilities](https://cms.law/en/gbr/legal-updates/insurance-names-relieved-of-further-liabilities-for-1992-and-prior-non-life-business)
 - [CII – Reinsurance (M97)](https://www.cii.co.uk/qualifications/reinsurance-m97/)
