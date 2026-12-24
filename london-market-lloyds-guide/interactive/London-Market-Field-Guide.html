@@ -953,7 +953,7 @@ flowchart LR
 </tr>
 <tr>
 <td>Lloyd's H1 2026 results</td>
-<td>GWP <strong>£34.7bn</strong>, combined ratio <strong>90.8%</strong>, profit before tax <strong>£3.5bn</strong>, risk-adjusted rates <strong>down 6.7%</strong></td>
+<td>GWP <strong>£34.7bn</strong>, combined ratio <strong>90.8%</strong>, profit before tax <strong>£3.5bn</strong>, market-wide price change <strong>−6.7%</strong></td>
 <td><span class="tag tag-certain">certain</span> – Lloyd's HY2026 release</td>
 </tr>
 <tr>
@@ -988,7 +988,7 @@ flowchart LR
 </tr>
 <tr>
 <td>Delegated authority</td>
-<td>About 45% of Lloyd's premium comes through delegated authority</td>
+<td>About 40% of Lloyd's premium comes through delegated authority (estimates range from about 35% to 45%)</td>
 <td><span class="tag tag-likely">likely</span></td>
 </tr>
 </tbody>
@@ -1527,7 +1527,7 @@ flowchart LR
 <tbody>
 <tr>
 <td><strong>Velonetic</strong></td>
-<td>Formerly Xchanging. A joint venture of DXC, the IUA and Lloyd's. Runs central policy, accounting, settlement and claims processing <span class="tag tag-certain">certain</span></td>
+<td>Formerly Xchanging. The trading name of two joint ventures: XIS (DXC, the IUA and Lloyd's) processes policies and premiums for Lloyd's and the company market; XCS (DXC and Lloyd's) processes Lloyd's claims <span class="tag tag-certain">certain</span></td>
 <td>Lloyd's is a minority owner <span class="tag tag-likely">likely</span>. Since March 2026 its focus is incremental modernisation and resilience <span class="tag tag-certain">certain</span></td>
 </tr>
 <tr>
@@ -1686,12 +1686,12 @@ flowchart LR
 <tbody>
 <tr>
 <td>Open market</td>
-<td>About 55% <span class="tag tag-likely">likely</span></td>
+<td>About 60% <span class="tag tag-likely">likely</span></td>
 <td>Lead and follow underwriters, risk by risk</td>
 </tr>
 <tr>
 <td>Delegated authority (binders, lineslips, consortia)</td>
-<td>About 45% <span class="tag tag-likely">likely</span></td>
+<td>About 40% <span class="tag tag-likely">likely</span>; estimates range from 35% to 45%</td>
 <td>Coverholder or facility rules</td>
 </tr>
 <tr>
@@ -2109,9 +2109,9 @@ flowchart TD
 <td>84.0%</td>
 </tr>
 <tr>
-<td>Major claims</td>
-<td>5.9 points (10-year average 10.4)</td>
-<td>–</td>
+<td>Major claims ratio</td>
+<td>5.8%</td>
+<td>6.8%</td>
 </tr>
 <tr>
 <td>Profit before tax</td>
@@ -3955,7 +3955,7 @@ flowchart TD
 </table></div>
 <p><strong>What if something fails?</strong></p>
 <ul>
-<li>If a <strong>member</strong> of Syndicate C cannot pay its share, the claim is met from that member's FAL. After that, the Central Fund can step in. The policyholder is protected <span class="tag tag-certain">certain</span>.</li>
+<li>If Syndicate C's premium trust funds are not enough to pay a <strong>member's</strong> share, that member's FAL is used next. After that, the Central Fund can be used, at the discretion of the Council of Lloyd's <span class="tag tag-certain">certain</span>.</li>
 <li>If <strong>Company Y</strong> fails, there is no mutual backstop. The insured claims as a creditor in Company Y's insolvency <span class="tag tag-likely">likely</span>. This is exactly what broker security committees try to prevent.</li>
 </ul>
 <h3 id="m35-6-2-who-agrees-the-claim">6.2 Who agrees the claim?</h3>
@@ -3983,6 +3983,7 @@ sequenceDiagram
   LB-&gt;&gt;SY: Claim agreed by Lloyd's lead under CLA
   SY-&gt;&gt;VN: Claim funds released
   VN-&gt;&gt;LB: Claim money netted to broker
+  CO-&gt;&gt;LB: Company shares of the claim paid by bureau or direct
   LB-&gt;&gt;IN: Claim paid to insured
 </pre></div></div>
 <p><strong>Expert point</strong> <span class="tag tag-likely">likely</span>: the broker holds client money between the steps above. Long delays from bind to signing, or from claim agreement to cash, create credit risk and annoy clients. Measure both.</p>
@@ -4014,7 +4015,7 @@ sequenceDiagram
 </tr>
 <tr>
 <td>Cost</td>
-<td>Lloyd's central charges and subscriptions, oversight and reporting load. Lloyd's 2026 strategy targets a 1% incremental cost of operating at Lloyd's <span class="tag tag-certain">certain</span></td>
+<td>Lloyd's central charges and subscriptions, oversight and reporting load. Lloyd's 2026 strategy sets an ambition to bring the incremental cost of operating at Lloyd's down to 1% <span class="tag tag-certain">certain</span></td>
 <td>Own operating cost, no Lloyd's charges</td>
 </tr>
 <tr>
@@ -4288,7 +4289,7 @@ sequenceDiagram
 </tr>
 <tr>
 <td><strong>Oversight</strong></td>
-<td>Business plan and capital approval, oversight against the Principles for Doing Business, and conduct and claims oversight. In November 2026 these teams merged into one <strong>Oversight and Performance</strong> function <span class="tag tag-certain">certain</span></td>
+<td>Business plan and capital approval, oversight against the Principles for Doing Business, and conduct and claims oversight. On 4 November 2026 Lloyd's announced that these teams will merge into one <strong>Oversight and Performance</strong> function <span class="tag tag-certain">certain</span></td>
 <td>Your client's syndicate category drives how much oversight it gets</td>
 </tr>
 <tr>
@@ -4568,7 +4569,7 @@ sequenceDiagram
   ENT-&gt;&gt;LLY: Funds at Lloyd's lodged
   MA-&gt;&gt;LLY: Syndicate number issued, underwriting starts
 </pre></div></div>
-<p><strong>Expert nuance</strong> <span class="tag tag-likely">likely</span>: a traditional new syndicate takes about 12–24 months to build. Lloyd's markets the SIAB as faster. In practice, most entrants now choose a <strong>turnkey managing agent</strong> with a standard syndicate, because the SIAB route has rarely been used.</p>
+<p><strong>Expert nuance</strong> <span class="tag tag-likely">likely</span>: a traditional new syndicate takes about 12–24 months to build. Lloyd's markets the SIAB as faster. In practice, many entrants choose a <strong>turnkey managing agent</strong> with a standard syndicate. At 31 December 2025 there were 103 syndicates, 7 SPAs and only 6 SIABs <span class="tag tag-certain">certain</span>, so the SIAB is a niche route.</p>
 <hr />
 <h2 id="m36-6-members-in-depth">6. Members in depth</h2>
 <div class="table-wrap"><table>
@@ -4606,7 +4607,7 @@ sequenceDiagram
 <p><strong>Capacity auctions</strong> <span class="tag tag-likely">likely</span>: Names can buy and sell rights to participate on certain syndicates in annual Lloyd's capacity auctions. The price of capacity shows what the market thinks of a syndicate's future profit.</p>
 <hr />
 <h2 id="m36-7-worked-example-who-earns-what-on-one-syndicate-year">7. Worked example: who earns what on one syndicate year</h2>
-<p>Syndicate 9999 has £200m stamp capacity. It is backed by an aligned corporate member (70%) and third-party Names (30%). The year closes with a 10% profit on capacity, which is £20m [illustrative].</p>
+<p>Syndicate 9999 has £200m stamp capacity. It is backed by an aligned corporate member (70%) and third-party Names (30%). The year closes with a 10% profit on capacity, which is £20m before the agency fee and profit commission [illustrative].</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -4678,7 +4679,7 @@ sequenceDiagram
 <li>Calling a syndicate a company. It has no legal personality.</li>
 <li>Forgetting that <strong>Lloyd's approves the plan</strong>. A managing agent cannot simply decide to double a class.</li>
 <li>Mixing the <strong>managing agent's</strong> P&amp;L with the <strong>syndicate's</strong> results. They are different entities.</li>
-<li>Treating the SIAB as the normal entry route. It has rarely been used since 2020.</li>
+<li>Treating the SIAB as the normal entry route. Only 6 existed at 31 December 2025, against 103 syndicates <span class="tag tag-certain">certain</span>.</li>
 <li>Quoting syndicate categories as public. They are not published.</li>
 </ol>
 <hr />
@@ -4762,6 +4763,7 @@ sequenceDiagram
 <li><a target="_blank" rel="noopener" href="https://www.artemis.bm/news/lloyds-targets-more-flexibility-for-capital-entering-investing-london-bridge-hit-2-9bn-in-2025">Artemis – London Bridge hit $2.9bn in 2025</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.lloyds.com/about-lloyds/investor-relations/capital-structure/">Lloyd's – Capital structure</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.lloyds.com/insights/media-centre/press-releases/lloyds-simplifies-structure-as-part-of-strategy-to-increase-competitiveness">Lloyd's – Simplifies structure (Oversight and Performance function)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.lloyds.com/about-lloyds/our-market/lloyds-market">Lloyd's – How the market works (market counts at 31 December 2025)</a></li>
 </ul></div><div class="notes"><label for="note-36">My notes for module 36</label><textarea id="note-36" class="persist" rows="4" placeholder="Key points, client questions, things to verify…"></textarea></div></section><section class="module" id="m37" data-mid="37"><header class="modhead"><span class="modnum">Module 37</span><h1>Deep Dive 1.2b – Distribution and Intermediaries: Retail Brokers, Lloyd&#x27;s Brokers, Coverholders, MGAs, TPAs and DCAs</h1><label class="complete"><input type="checkbox" class="persist modcheck" id="done-37" data-mid="37"> Mark as complete</label></header><div class="prose"><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -4815,7 +4817,7 @@ flowchart LR
 <li><strong>Open market</strong>: the retail broker passes the risk to a London placing broker, who places it with syndicates and insurers one risk at a time.</li>
 <li><strong>Delegated authority</strong>: a coverholder or MGA binds risks locally, under authority given by syndicates or insurers. Claims are often handled by a TPA or DCA.</li>
 </ol>
-<p>About 55% of Lloyd's premium comes through the open market and about 45% through delegated authority <span class="tag tag-likely">likely</span>.</p>
+<p>About 60% of Lloyd's premium comes through the open market and about 40% through delegated authority. Published estimates of the delegated share range from about 35% to 45% <span class="tag tag-likely">likely</span>.</p>
 <hr />
 <h2 id="m37-2-the-actors-in-depth">2. The actors in depth</h2>
 <h3 id="m37-2-1-retail-or-producing-broker">2.1 Retail or producing broker</h3>
@@ -4907,7 +4909,7 @@ flowchart LR
 </tr>
 <tr>
 <td><strong>Number</strong></td>
-<td>About 4,000 Lloyd's coverholders worldwide <span class="tag tag-likely">likely</span></td>
+<td>3,015 approved coverholders and 409 service companies at 31 December 2025 <span class="tag tag-certain">certain</span></td>
 </tr>
 <tr>
 <td><strong>Approval</strong></td>
@@ -4915,7 +4917,7 @@ flowchart LR
 </tr>
 <tr>
 <td><strong>Key condition</strong></td>
-<td>Approval lapses unless a binding authority agreement with a Lloyd's managing agent is signed <strong>within six months</strong> <span class="tag tag-certain">certain</span></td>
+<td>A newly approved coverholder is <strong>deregistered 12 months after approval</strong> if no contract of delegation (such as a binder) has been registered in DCOM <span class="tag tag-certain">certain</span>. An existing coverholder with no active contract for 12 months goes into postponed deregistration, and is deregistered at 18 months <span class="tag tag-certain">certain</span></td>
 </tr>
 <tr>
 <td><strong>Branches</strong></td>
@@ -5095,7 +5097,7 @@ sequenceDiagram
 </tr>
 </tbody>
 </table></div>
-<p><strong>Expert point</strong>: total acquisition cost here is 20% before any coverholder commission. In delegated authority, a coverholder may take 20–30% on top, depending on the class <span class="tag tag-guessing">guessing</span>. This is why <strong>acquisition cost is the largest part of the expense ratio</strong>, and why cutting admin cost alone cannot fix a high expense ratio.</p>
+<p><strong>Expert point</strong>: on the MRC this often appears as one brokerage figure (here 20%), which the London broker shares with the retail broker <span class="tag tag-likely">likely</span>. Total acquisition cost here is 20% before any coverholder commission. In delegated authority, a coverholder may take 20–30% on top, depending on the class <span class="tag tag-guessing">guessing</span>. This is why <strong>acquisition cost is the largest part of the expense ratio</strong>, and why cutting admin cost alone cannot fix a high expense ratio.</p>
 <h3 id="m37-4-2-conflicts-of-interest-likely">4.2 Conflicts of interest <span class="tag tag-likely">likely</span></h3>
 <ul>
 <li>A broker that holds a binder (as coverholder) works for the insurer when it binds, and for the client when it advises. FCA rules require it to identify and manage this conflict.</li>
@@ -5136,7 +5138,7 @@ sequenceDiagram
 </tr>
 <tr>
 <td><strong>Consumer Duty</strong></td>
-<td>The FCA expects firms in a distribution chain that reaches UK retail or SME customers to show fair value <span class="tag tag-certain">certain</span></td>
+<td>The FCA expects firms in a distribution chain that reaches UK retail customers to deliver fair value <span class="tag tag-certain">certain</span>. For insurance, "retail customer" can include some small businesses, so check the FCA definition for each product <span class="tag tag-likely">likely</span></td>
 <td>Fair value reviews of commission levels in UK delegated business</td>
 </tr>
 <tr>
@@ -5232,7 +5234,7 @@ sequenceDiagram
 <ol>
 <li>Who usually employs the broker in law: the insured or the insurer?</li>
 <li>What system does Lloyd's use to approve coverholders?</li>
-<li>Within how many months must a newly approved coverholder sign a binding authority?</li>
+<li>Within how many months must a newly approved coverholder have a contract of delegation registered, or be deregistered?</li>
 <li>What is the Lloyd's bordereau data standard version that new coverholders must meet?</li>
 <li>Why can a strong cut in admin cost still leave a high expense ratio?</li>
 <li>Give one conflict of interest a Lloyd's broker must manage.</li>
@@ -5241,7 +5243,7 @@ sequenceDiagram
 <ol>
 <li>The insured, in most tasks.</li>
 <li>ATLAS.</li>
-<li>Six months.</li>
+<li>12 months after approval.</li>
 <li>Lloyd's v5.2 data standards.</li>
 <li>Acquisition cost (brokerage, coverholder commission and fees) is the larger part, and admin cuts do not change it.</li>
 <li>Holding a binder as a coverholder (acting for the insurer) while advising the client. Another: receiving profit commission from insurers.</li>
@@ -5257,6 +5259,8 @@ sequenceDiagram
 <li><a target="_blank" rel="noopener" href="https://assets.lloyds.com/media/db0c59e8-453e-4553-a4c1-54571de9f4d3/pdf-code-of-practice-delegated-underwriting-v2.pdf">Lloyd's – Code of practice for delegated underwriting</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.guidewire.com/about/press-center/london-market-tech-barometer-2026">Guidewire – London Market Tech Barometer 2026</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.lloyds.com/market-resources/delegated-authorities/systems-and-tools">Lloyd's – Delegated authority systems and tools</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.lloyds.com/about-lloyds/our-market/lloyds-market">Lloyd's – How the market works (market counts at 31 December 2025)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.lloyds.com/market-resources/delegated-authorities/market-knowledge/lapsing">Lloyd's – Lapsing and coverholder deregistration (last updated 26 November 2026)</a></li>
 </ul></div><div class="notes"><label for="note-37">My notes for module 37</label><textarea id="note-37" class="persist" rows="4" placeholder="Key points, client questions, things to verify…"></textarea></div></section><section class="module" id="m38" data-mid="38"><header class="modhead"><span class="modnum">Module 38</span><h1>Deep Dive 1.2c – Market Infrastructure and Trade Bodies: Velonetic, LMA, IUA, LIIBA, LMG, LIMOSS, PPL</h1><label class="complete"><input type="checkbox" class="persist modcheck" id="done-38" data-mid="38"> Mark as complete</label></header><div class="prose"><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -5362,20 +5366,20 @@ sequenceDiagram
 <td>Formerly Xchanging, and before that the London Market joint ventures <span class="tag tag-certain">certain</span></td>
 </tr>
 <tr>
-<td><strong>Owners</strong></td>
-<td>A joint venture of DXC Technology, the IUA and Lloyd's. Lloyd's is a minority owner <span class="tag tag-likely">likely</span></td>
+<td><strong>Legal structure</strong></td>
+<td>Velonetic is the trading name of two joint ventures <span class="tag tag-certain">certain</span>: <strong>Ins-sure Holdings Limited (XIS)</strong>, owned by DXC Technology, the IUA and Lloyd's, and <strong>Xchanging Claims Services Limited (XCS)</strong>, owned by DXC Technology and Lloyd's. DXC is the largest owner; Lloyd's holds a minority stake <span class="tag tag-likely">likely</span></td>
 </tr>
 <tr>
 <td><strong>Services</strong></td>
-<td>Premium and policy processing, claims processing and settlement for Lloyd's and the company market <span class="tag tag-certain">certain</span></td>
+<td><strong>XIS</strong> processes policies and premiums for both Lloyd's and the company market. <strong>XCS</strong> processes claims for the <strong>Lloyd's market</strong> <span class="tag tag-certain">certain</span>. Company-market claims are handled under the IUA's arrangements, not by XCS <span class="tag tag-likely">likely</span></td>
 </tr>
 <tr>
 <td><strong>Settlement identity</strong></td>
 <td>Gives each firm a Central Settlement Number (CSN) and sets up its bank mandates <span class="tag tag-certain">certain</span></td>
 </tr>
 <tr>
-<td><strong>Central accounting</strong></td>
-<td>Lloyd's central accounting and settlement system (STFO) has a mainframe settlement part run by Velonetic and a PC settlement part run by Lloyd's <span class="tag tag-certain">certain</span></td>
+<td><strong>Central settlement</strong></td>
+<td>Lloyd's Central Settlement system is called <strong>STFO</strong>. Lloyd's urgent settlement guidance treats a disruption to STFO and a disruption to the DXC (Velonetic) premium and claims services as separate events, which shows they are separate services <span class="tag tag-certain">certain</span></td>
 </tr>
 <tr>
 <td><strong>2026 position</strong></td>
@@ -5611,7 +5615,7 @@ sequenceDiagram
 </ol>
 <p><strong>Answers</strong></p>
 <ol>
-<li>DXC Technology, the IUA and Lloyd's (Lloyd's as a minority owner).</li>
+<li>It is two joint ventures: XIS (DXC, the IUA and Lloyd's) for policies and premiums, and XCS (DXC and Lloyd's) for Lloyd's claims.</li>
 <li>The LMG Data Council.</li>
 <li>Manual handling of urgent settlements during a disruption of up to 10 working days.</li>
 <li>The LMA, IUA and LIIBA, in 2016.</li>
@@ -5621,6 +5625,9 @@ sequenceDiagram
 <h2 id="m38-9-sources">9. Sources</h2>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://www.lloyds.com/USF-process-flow.pdf">Lloyd's – Urgent Settlement Framework process flow</a></li>
+<li><a target="_blank" rel="noopener" href="https://assets.lloyds.com/media/8f3c6ad5-c91b-470f-a9fe-ec29ea1fc056/USG%20v2.1.pdf">Lloyd's – Urgent Settlement Guidance v2.1</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.lloyds.com/about-lloyds/our-market/lloyds-market">Lloyd's – How the market works (market counts at 31 December 2025)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.velonetic.co.uk/company">Velonetic – Company overview (XIS and XCS)</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.clydeco.com/en/insights/2026/09/new-velonetic-central-services-agreement">Clyde &amp; Co – New Velonetic Central Services Agreement</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.velonetic.co.uk/market-modernisation">Velonetic – Market modernisation updates</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.reinsurancene.ws/lma-expects-2026-to-be-a-year-of-significant-transition-for-market-operations/">Reinsurance News – LMA expects 2026 to be a year of significant transition for market operations</a></li>
@@ -6118,7 +6125,7 @@ flowchart LR
   class B,C,D,E stepc
   class F endc
 </pre></div></div>
-<p><strong>Open market</strong> means each risk is placed one by one, with the underwriter deciding on that specific risk. About 55% of Lloyd's premium is open market <span class="tag tag-likely">likely</span>.</p>
+<p><strong>Open market</strong> means each risk is placed one by one, with the underwriter deciding on that specific risk. About 60% of Lloyd's premium is open market, and about 40% comes through delegated authority <span class="tag tag-likely">likely</span>.</p>
 <hr />
 <h2 id="m40-2-actors-and-what-each-one-owns">2. Actors and what each one owns</h2>
 <div class="table-wrap"><table>
@@ -7590,8 +7597,8 @@ flowchart LR
 <td>Their own systems, reports into ECF</td>
 </tr>
 <tr>
-<td><strong>Velonetic claims processing</strong></td>
-<td>Processes claims transactions and central claims settlement <span class="tag tag-likely">likely</span></td>
+<td><strong>Velonetic claims processing (XCS)</strong></td>
+<td>Processes Lloyd's claims transactions and central claims settlement <span class="tag tag-certain">certain</span>. Company-market claims follow IUA arrangements <span class="tag tag-likely">likely</span></td>
 <td>Central claims systems</td>
 </tr>
 <tr>
@@ -7988,7 +7995,7 @@ sequenceDiagram
 <hr />
 <h2 id="m44-1-basic-underwriting-at-a-distance">1. Basic: underwriting at a distance</h2>
 <p>In delegated authority (DA), a syndicate lets a third party, the <strong>coverholder</strong>, bind risks for it. The coverholder must stay within agreed rules: classes, territories, limits, rates and aggregate caps. The syndicate does not see each risk before it is bound. It sees it afterwards, in <strong>bordereaux</strong> (reports listing the risks and claims) <span class="tag tag-certain">certain</span>.</p>
-<p>About 45% of Lloyd's premium is written this way <span class="tag tag-likely">likely</span>. DA suits high-volume, smaller risks in local markets, such as US small commercial property, Canadian homeowners or Australian professional indemnity.</p>
+<p>About 40% of Lloyd's premium is written this way. Published estimates range from about 35% to 45% <span class="tag tag-likely">likely</span>. At 31 December 2025 there were 3,015 approved coverholders and 409 service companies <span class="tag tag-certain">certain</span>. DA suits high-volume, smaller risks in local markets, such as US small commercial property, Canadian homeowners or Australian professional indemnity.</p>
 <div class="table-wrap"><table>
 <thead>
 <tr>
@@ -8091,7 +8098,7 @@ sequenceDiagram
   CH-&gt;&gt;BR: Wants Lloyd's capacity
   BR-&gt;&gt;LL: Coverholder application on ATLAS
   LL-&gt;&gt;LL: Checks fitness, finance, systems, compliance
-  LL--&gt;&gt;BR: Approval, binder needed within 6 months
+  LL--&gt;&gt;BR: Approval, binder must be registered within 12 months
   BR-&gt;&gt;MA: Proposes the binder
   MA-&gt;&gt;MA: Due diligence: people, controls, data, finance
   UW-&gt;&gt;MA: Appetite, rates, limits, guidelines
@@ -8114,7 +8121,7 @@ sequenceDiagram
 <tbody>
 <tr>
 <td><strong>1. Approval</strong></td>
-<td>Application on ATLAS with a sponsoring broker or Direct Deal Managing Agent. A separate approval for each branch. A binder must be signed within six months <span class="tag tag-certain">certain</span></td>
+<td>Application on ATLAS with a sponsoring broker or Direct Deal Managing Agent. A separate approval for each branch. If no contract of delegation is registered within 12 months of approval, the coverholder is deregistered <span class="tag tag-certain">certain</span></td>
 <td>Fitness, finance, systems, compliance</td>
 <td>Out-of-date ATLAS records block new binders <span class="tag tag-certain">certain</span></td>
 </tr>
@@ -8428,6 +8435,8 @@ flowchart LR
 <li><a target="_blank" rel="noopener" href="https://assets.lloyds.com/media/b58df0d2-7ae7-46e2-b3ab-103e54f6e053/Specialist-Guidance-CoLead-Binders-010623.pdf">Lloyd's – Specialist guidance: co-lead binders</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.lloyds.com/market-resources/delegated-authorities/systems-and-tools">Lloyd's – Delegated authority systems and tools</a></li>
 <li><a target="_blank" rel="noopener" href="https://assets.lloyds.com/assets/pdf-atlas-and-bar-user-guide/1/pdf-atlas-and-bar-user-guide.pdf">Lloyd's – ATLAS user guide</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.lloyds.com/about-lloyds/our-market/lloyds-market">Lloyd's – How the market works (market counts at 31 December 2025)</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.lloyds.com/market-resources/delegated-authorities/market-knowledge/lapsing">Lloyd's – Lapsing and coverholder deregistration (last updated 26 November 2026)</a></li>
 </ul></div><div class="notes"><label for="note-44">My notes for module 44</label><textarea id="note-44" class="persist" rows="4" placeholder="Key points, client questions, things to verify…"></textarea></div></section><section class="module" id="m45" data-mid="45"><header class="modhead"><span class="modnum">Module 45</span><h1>Deep Dive 3.1 – Specialty Classes: What London Insures, How, and What Drives Losses</h1><label class="complete"><input type="checkbox" class="persist modcheck" id="done-45" data-mid="45"> Mark as complete</label></header><div class="prose"><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -8645,7 +8654,7 @@ sequenceDiagram
 <tr>
 <td><strong>Cyber</strong></td>
 <td>First-party loss (business interruption, data restoration, ransomware) and third-party liability</td>
-<td><strong>Lloyd's required clear wording on all policies</strong>, either covering or excluding cyber, since 2020–2021 <span class="tag tag-likely">likely</span>. Since <strong>31 March 2023</strong>, Lloyd's has required standalone cyber policies to exclude state-backed cyber attacks, using clauses such as LMA5400–5403 or similar <span class="tag tag-certain">certain</span></td>
+<td><strong>Lloyd's required all policies to state clearly whether they cover or exclude cyber</strong>, phased in from 1 January 2020 under bulletin Y5258 <span class="tag tag-likely">likely</span>. Since <strong>31 March 2023</strong> (bulletin Y5381), Lloyd's has required standalone cyber-attack policies to exclude state-backed cyber attacks, at the inception or renewal of each policy <span class="tag tag-certain">certain</span>. The LMA model clauses for this were issued in LMA21-043-PD <span class="tag tag-certain">certain</span>. Do not confuse them with <strong>LMA5400</strong>, which is the property cyber and data exclusion used for "silent cyber" on property policies <span class="tag tag-likely">likely</span></td>
 <td>Ransomware, systemic events (one cloud provider or software failure hitting many insureds)</td>
 </tr>
 </tbody>
@@ -8745,7 +8754,7 @@ flowchart LR
 </tr>
 <tr>
 <td><strong>Market cycle</strong></td>
-<td>Where is the rate cycle? In H1 2026, risk-adjusted rates fell 6.7% across the market <span class="tag tag-certain">certain</span></td>
+<td>Where is the rate cycle? In H1 2026, the market-wide price change was −6.7% <span class="tag tag-certain">certain</span></td>
 </tr>
 <tr>
 <td><strong>Data</strong></td>
@@ -8843,7 +8852,7 @@ flowchart LR
 <li>Standard cargo wordings. A is the widest (all risks with exclusions). B and C are narrower, named-peril covers.</li>
 <li>The Joint War Committee.</li>
 <li>Cyber loss that a non-cyber policy may cover because the wording does not address cyber.</li>
-<li>Standalone cyber policies must exclude state-backed cyber attacks, using a suitable clause such as LMA5400–5403.</li>
+<li>Standalone cyber-attack policies must exclude state-backed cyber attacks (bulletin Y5381, from 31 March 2023), for example using the LMA model clauses in LMA21-043-PD. LMA5400 is a different clause: the property cyber and data exclusion.</li>
 <li>The fixed payout may differ from the insured's real loss.</li>
 </ol>
 <hr />
@@ -8853,6 +8862,8 @@ flowchart LR
 <li><a target="_blank" rel="noopener" href="https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/3/lloyd-s-profits-premiums-rise-but-keeping-weather-eye-on-underwriting-99874821">S&amp;P Global – Lloyd's 2025 results by class</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-half-year-results-2026">Lloyd's – Half year results 2026</a></li>
 <li><a target="_blank" rel="noopener" href="https://hiscoxgroup.com/node/50821">Hiscox – GenAI lead underwriting model goes live</a></li>
+<li><a target="_blank" rel="noopener" href="https://assets.lloyds.com/media/6335bcb0-e2a2-4378-8328-1ddf54828f2f/Y5433.pdf">Lloyd's – Market Bulletin Y5433: state-backed cyber-attack wordings (clause types)</a></li>
+<li><a target="_blank" rel="noopener" href="https://lmalloyds.com/specialist-areas/underwriting/wordings/cyber-war-clauses/">LMA – Cyber war clauses</a></li>
 <li><a target="_blank" rel="noopener" href="https://assets.lloyds.com/media/35926dc8-c885-497b-aed8-6d2f87c1415d/Y5381%20Market%20Bulletin%20-%20Cyber-attack%20exclusions.pdf">Lloyd's – State-backed cyber attack exclusions, market bulletin Y5381</a></li>
 </ul></div><div class="notes"><label for="note-45">My notes for module 45</label><textarea id="note-45" class="persist" rows="4" placeholder="Key points, client questions, things to verify…"></textarea></div></section><section class="module" id="m46" data-mid="46"><header class="modhead"><span class="modnum">Module 46</span><h1>Deep Dive 3.2 – Reinsurance, Retrocession and RITC at Lloyd&#x27;s</h1><label class="complete"><input type="checkbox" class="persist modcheck" id="done-46" data-mid="46"> Mark as complete</label></header><div class="prose"><div class="table-wrap"><table>
 <thead>
@@ -9524,13 +9535,33 @@ sequenceDiagram
 </tr>
 <tr>
 <td><strong>Underlying combined ratio</strong></td>
-<td>Combined ratio excluding major losses and prior-year releases</td>
-<td>81.8%</td>
+<td>Combined ratio excluding major claims (Lloyd's definition)</td>
+<td>81.8% (FY 2024: 79.1%)</td>
 </tr>
 <tr>
-<td><strong>Major claims impact</strong></td>
+<td><strong>Major claims ratio</strong></td>
 <td>Points of combined ratio from major events</td>
-<td>5.9 points (10-year average 10.4)</td>
+<td>5.8% (FY 2024: 7.8%)</td>
+</tr>
+<tr>
+<td><strong>Prior-year reserve releases</strong></td>
+<td>Benefit to the combined ratio from releasing old reserves</td>
+<td>1.7 points (FY 2024: 2.4)</td>
+</tr>
+<tr>
+<td><strong>Attritional loss ratio</strong></td>
+<td>Ordinary claims, excluding major claims</td>
+<td>47.9%</td>
+</tr>
+<tr>
+<td><strong>Expense ratio</strong></td>
+<td>Acquisition plus operating costs</td>
+<td>35.6% (FY 2024: 34.4%)</td>
+</tr>
+<tr>
+<td><strong>Return on capital</strong></td>
+<td>Profit before tax ÷ average capital</td>
+<td>22%</td>
 </tr>
 <tr>
 <td><strong>Investment return</strong></td>
@@ -9539,7 +9570,7 @@ sequenceDiagram
 </tr>
 </tbody>
 </table></div>
-<p><strong>HY 2026</strong> <span class="tag tag-certain">certain</span>: GWP £34.7bn, combined ratio 90.8%, underlying 84.0%, profit before tax £3.5bn, risk-adjusted rates −6.7%. FY 2026 guidance: GWP £64bn ± 5%, combined ratio 90–95%.</p>
+<p><strong>HY 2026</strong> <span class="tag tag-certain">certain</span>: GWP £34.7bn, combined ratio 90.8%, underlying 84.0%, major claims 6.8%, prior-year releases 3.5 points, expense ratio 36.4%, profit before tax £3.5bn, market-wide price change −6.7%. FY 2026 guidance: GWP £64bn ± 5%, combined ratio 90–95%.</p>
 <h3 id="m47-5-1-breaking-down-the-expense-ratio-likely">5.1 Breaking down the expense ratio <span class="tag tag-likely">likely</span></h3>
 <div class="table-wrap"><table>
 <thead>
@@ -9707,7 +9738,7 @@ sequenceDiagram
 <hr />
 <h2 id="m47-11-sources">11. Sources</h2>
 <ul>
-<li><a target="_blank" rel="noopener" href="https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-full-year-results-2025">Lloyd's – Full year results 2025</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-full-year-results-2025">Lloyd's – Full year results 2025 (press release with ratio definitions)</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-half-year-results-2026">Lloyd's – Half year results 2026</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.lloyds.com/about-lloyds/investor-relations/capital-structure/">Lloyd's – Capital structure</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.artemis.bm/news/lloyds-targets-more-flexibility-for-capital-entering-investing-london-bridge-hit-2-9bn-in-2025">Artemis – London Bridge reached $2.9bn in 2025</a></li>
@@ -9928,7 +9959,7 @@ sequenceDiagram
 </tr>
 <tr>
 <td><strong>US</strong></td>
-<td>Mostly surplus lines (non-admitted). Illinois and Kentucky admitted. Also reinsurance with trust funds <span class="tag tag-likely">likely</span></td>
+<td>Lloyd's writes US direct business as an eligible <strong>surplus lines</strong> (non-admitted) insurer in every state, plus reinsurance backed by US trust funds <span class="tag tag-certain">certain</span>. It gave up its admitted licences in Illinois, Kentucky and the US Virgin Islands: announced in July 2020 (bulletin Y5299), with no new admitted business in Illinois or Kentucky after 1 July 2021 (bulletin Y5324) <span class="tag tag-certain">certain</span></td>
 </tr>
 </tbody>
 </table></div>
@@ -10037,6 +10068,8 @@ sequenceDiagram
 <li><a target="_blank" rel="noopener" href="https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services">FCA – AI in financial services: good practice</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.bankofengland.co.uk/financial-stability/operational-resilience-of-the-financial-sector">Bank of England – Operational resilience of the financial sector</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/policy-statement/2021/march/ps621">PRA – PS6/21 Operational resilience (31 March 2025 deadline)</a></li>
+<li><a target="_blank" rel="noopener" href="https://assets.lloyds.com/media/32d360b2-0f8d-4e52-a183-c6158b1fcf7e/Y5324%20-%20Relinquishment%20of%20US%20Admitted%20Licences%20%E2%80%93%20Key%20Dates.pdf">Lloyd's – Market Bulletin Y5324: relinquishment of US admitted licences, key dates</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.jdsupra.com/legalnews/ll-surplus-lines-series-entry-25-lloyd-65738/">JD Supra – Lloyd's to relinquish US licences (Y5299, July 2020)</a></li>
 </ul></div><div class="notes"><label for="note-48">My notes for module 48</label><textarea id="note-48" class="persist" rows="4" placeholder="Key points, client questions, things to verify…"></textarea></div></section><section class="module" id="m49" data-mid="49"><header class="modhead"><span class="modnum">Module 49</span><h1>Deep Dive 3.5 – Modernisation After Blueprint Two: What Changed in 2026 and What to Do Now</h1><label class="complete"><input type="checkbox" class="persist modcheck" id="done-49" data-mid="49"> Mark as complete</label></header><div class="prose"><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -11096,7 +11129,7 @@ sequenceDiagram
 <p>The numbers are illustrative unless tagged.</p>
 <hr />
 <h2 id="m52-scenario-1-the-expense-ratio-squeeze-coo-cfo">Scenario 1 – The expense ratio squeeze (COO / CFO)</h2>
-<p><strong>Situation</strong>: a mid-sized managing agent has a 37% expense ratio. Rates are falling (−6.7% risk-adjusted in H1 2026 <span class="tag tag-certain">certain</span>), so its combined ratio is rising.</p>
+<p><strong>Situation</strong>: a mid-sized managing agent has a 37% expense ratio. The market average was 35.6% in FY 2025 and 36.4% in H1 2026 <span class="tag tag-certain">certain</span>. Prices are falling (market-wide price change −6.7% in H1 2026 <span class="tag tag-certain">certain</span>), so its combined ratio is rising.</p>
 <h3 id="m52-first-meeting-questions">First meeting questions</h3>
 <div class="table-wrap"><table>
 <thead>
@@ -11388,7 +11421,7 @@ sequenceDiagram
 <h3 id="m52-defence-2">Defence</h3>
 <p>"Why not just front through a company?" Lloyd's gives the licence network, the rating and the brand. Compare the full cost, including Lloyd's charges and capital, against company-market options.</p>
 <h3 id="m52-risk-2">Risk</h3>
-<p>Lloyd's approval of the business plan is not guaranteed, and few SIABs have been approved recently <span class="tag tag-likely">likely</span>. Plan for a fall-back.</p>
+<p>Lloyd's approval of the business plan is not guaranteed, and only 6 SIABs existed at 31 December 2025, against 103 syndicates <span class="tag tag-certain">certain</span>. Plan for a fall-back.</p>
 <hr />
 <h2 id="m52-how-to-practise">How to practise</h2>
 <ol>
@@ -13357,7 +13390,7 @@ flowchart TB
 </tr>
 <tr>
 <td><strong>Service company</strong></td>
-<td>Coverholder owned by a managing agent's group; Lloyd's lists about 412 <span class="tag tag-likely">likely</span></td>
+<td>Coverholder owned by a managing agent's group; Lloyd's had 409 at 31 December 2025 <span class="tag tag-certain">certain</span></td>
 </tr>
 <tr>
 <td><strong>DCA / TPA</strong></td>
@@ -13369,7 +13402,7 @@ flowchart TB
 </tr>
 </tbody>
 </table></div>
-<p>About 45% of Lloyd's premium comes through delegated authority <span class="tag tag-likely">likely</span>. Full detail in <a href="#m05">Module 05</a>.</p>
+<p>About 40% of Lloyd's premium comes through delegated authority <span class="tag tag-likely">likely</span> (estimates range from about 35% to 45%). Full detail in <a href="#m05">Module 05</a>.</p>
 <hr />
 <h2 id="m02-7-market-bodies-and-infrastructure-when-you-will-meet-them">7. Market bodies and infrastructure – when you will meet them</h2>
 <div class="table-wrap"><table>
@@ -16357,7 +16390,7 @@ relationship, portfolio strategy, terms, cycle and underwriting judgement.
 </table></div>
 <hr />
 <h2 id="m05-1-why-this-chapter-matters">1. Why this chapter matters</h2>
-<p>About <strong>45%</strong> of Lloyd's premium comes through delegated authority <span class="tag tag-likely">likely</span>. Lloyd's own DA pages cite around $26bn of annual premium and about 412 service companies <span class="tag tag-likely">likely</span>. DA is where London reaches small and medium risks worldwide – and where most of the market's operational, data and conduct problems sit. If you want one area where a consultant can deliver measurable value quickly, this is it.</p>
+<p>About <strong>40%</strong> of Lloyd's premium comes through delegated authority <span class="tag tag-likely">likely</span> (published estimates range from about 35% to 45%). At 31 December 2025 Lloyd's had 3,015 approved coverholders and 409 service companies <span class="tag tag-certain">certain</span>. Lloyd's own DA pages cite around $26bn of annual premium and about 412 service companies <span class="tag tag-likely">likely</span>. DA is where London reaches small and medium risks worldwide – and where most of the market's operational, data and conduct problems sit. If you want one area where a consultant can deliver measurable value quickly, this is it.</p>
 <hr />
 <h2 id="m05-2-what-delegated-authority-is">2. What delegated authority is</h2>
 <p>An insurer (a managing agent for its syndicates, or a company) gives a third party the authority to <strong>underwrite and bind</strong> risks – and sometimes to <strong>handle claims</strong> – on its behalf, within agreed limits.</p>
@@ -17283,7 +17316,7 @@ flowchart LR
 <hr />
 <h2 id="m05-16-key-takeaways">16. Key takeaways</h2>
 <ol>
-<li>DA is about 45% of Lloyd's premium and carries most of the market's operational, data and conduct risk.</li>
+<li>DA is about 40% of Lloyd's premium and carries most of the market's operational, data and conduct risk.</li>
 <li>The BAA defines authority; it must be registered before inception and should be held in structured form.</li>
 <li>Bordereaux are late, inconsistent and duplicated – validation at ingestion against the BAA is the core fix.</li>
 <li>Oversight should be risk-based: tier coverholders and focus effort.</li>
@@ -25057,7 +25090,7 @@ sequenceDiagram
 </tr>
 </tbody>
 </table></div>
-<p>Scale: about 45% of Lloyd's premium; about 412 service companies <span class="tag tag-likely">likely</span>.</p>
+<p>Scale: about 40% of Lloyd's premium <span class="tag tag-likely">likely</span> (estimates range from about 35% to 45%); 3,015 approved coverholders and 409 service companies at 31 December 2025 <span class="tag tag-certain">certain</span>.</p>
 <h3 id="m21-9-2-becoming-a-lloyd-s-coverholder">9.2 Becoming a Lloyd's coverholder</h3>
 <div class="diagram" data-kind="flow-numbered"><div class="dbar"><span class="dleg"><i class="sw s-start"></i>Start <i class="sw s-step"></i>Step <i class="sw s-dec"></i>Decision <i class="sw s-end"></i>End · numbers show the step sequence</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFF4DA", "primaryTextColor": "#14243A", "primaryBorderColor": "#9C7218", "secondaryColor": "#DDEFF1", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#1C6A73", "signalTextColor": "#14243A", "labelBoxBkgColor": "#DDEFF1", "noteBkgColor": "#FFF4DA", "noteTextColor": "#14243A", "noteBorderColor": "#9C7218", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart LR
@@ -25069,7 +25102,7 @@ flowchart LR
   E --&gt; G["7. Coverholder Undertaking signed"]
   F --&gt; G
   G --&gt; H["8. Lloyd's approval"]
-  H --&gt; I["9. Binding authority placed&lt;br/&gt;within 6 months of approval"]
+  H --&gt; I["9. Contract of delegation registered&lt;br/&gt;within 12 months of approval"]
   I --&gt; J["10. BAA registered before inception"]
   J --&gt; K["11. Binding begins"]
   classDef startc fill:#2B7A4B,stroke:#1E5A37,color:#FFFFFF,stroke-width:2px
@@ -25103,7 +25136,7 @@ flowchart LR
 </tr>
 <tr>
 <td><strong>Conditional approval</strong></td>
-<td>Approval lapses unless a binding authority with a managing agent is entered within six months</td>
+<td>A newly approved coverholder with no registered contract of delegation (for example a binder) is deregistered 12 months after approval <span class="tag tag-certain">certain</span></td>
 </tr>
 <tr>
 <td><strong>Locations</strong></td>
@@ -25680,7 +25713,7 @@ flowchart LR
 <tr>
 <td>2</td>
 <td>Within what period must an approved coverholder enter a binding authority?</td>
-<td>Six months (approval otherwise lapses) <span class="tag tag-likely">likely</span>.</td>
+<td>12 months: a new coverholder with no registered contract of delegation is deregistered 12 months after approval <span class="tag tag-certain">certain</span>.</td>
 </tr>
 <tr>
 <td>3</td>
@@ -25779,6 +25812,7 @@ flowchart LR
 <li><a target="_blank" rel="noopener" href="https://www.businesswire.com/news/home/20260806853276/en/AM-Best-Affirms-Credit-Ratings-of-Lloyds-Its-Rated-Subsidiaries-and-Society-of-Lloyds">Business Wire – AM Best affirms Lloyd's ratings (2026)</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.lloyds.com/tools-and-systems/business-timetable">Lloyd's business timetable</a></li>
 <li><a target="_blank" rel="noopener" href="https://cms.law/en/gbr/legal-updates/lloyd-s-publishes-5-year-strategy.-aims-to-reduce-operating-costs-and-generate-at-least-12-capital-returns">CMS – Lloyd's 5-year strategy summary</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.lloyds.com/market-resources/delegated-authorities/market-knowledge/lapsing">Lloyd's – Lapsing and coverholder deregistration (last updated 26 November 2026)</a></li>
 </ul></div><div class="notes"><label for="note-21">My notes for module 21</label><textarea id="note-21" class="persist" rows="4" placeholder="Key points, client questions, things to verify…"></textarea></div></section><section class="module" id="m23" data-mid="23"><header class="modhead"><span class="modnum">Module 23</span><h1>Lloyd&#x27;s Process Catalogue: Every Process, Stage, Step, Party and Entity</h1><label class="complete"><input type="checkbox" class="persist modcheck" id="done-23" data-mid="23"> Mark as complete</label></header><div class="prose"><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -27314,7 +27348,7 @@ flowchart LR
 <td>CoL-DA</td>
 <td>MA-DA</td>
 <td>Approval record</td>
-<td>Lapses if no binder within 6 months <span class="tag tag-likely">likely</span></td>
+<td>Deregistered if no contract of delegation is registered within 12 months of approval <span class="tag tag-certain">certain</span></td>
 </tr>
 <tr>
 <td>09.7</td>
@@ -28827,6 +28861,7 @@ flowchart LR
 <li><a target="_blank" rel="noopener" href="https://www.lloyds.com/tools-and-systems/business-timetable">Lloyd's business timetable</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.lloyds.com/insights/media-centre/press-releases/lloyds-simplifies-structure-as-part-of-strategy-to-increase-competitiveness">Lloyd's – simplifies structure (Nov 2026)</a></li>
 <li><a target="_blank" rel="noopener" href="https://www.bankofengland.co.uk/prudential-regulation/publication/2025/december/enhancing-banks-and-insurers-approaches-to-managing-climate-related-risks-ss">Bank of England – SS5/25</a></li>
+<li><a target="_blank" rel="noopener" href="https://www.lloyds.com/market-resources/delegated-authorities/market-knowledge/lapsing">Lloyd's – Lapsing and coverholder deregistration (last updated 26 November 2026)</a></li>
 </ul></div><div class="notes"><label for="note-23">My notes for module 23</label><textarea id="note-23" class="persist" rows="4" placeholder="Key points, client questions, things to verify…"></textarea></div></section><section class="module" id="m24" data-mid="24"><header class="modhead"><span class="modnum">Module 24</span><h1>Lloyd&#x27;s Systems, Documents and Data: The Interlinked End-to-End View</h1><label class="complete"><input type="checkbox" class="persist modcheck" id="done-24" data-mid="24"> Mark as complete</label></header><div class="prose"><div class="table-wrap"><table>
 <thead>
 <tr>
@@ -30348,7 +30383,7 @@ flowchart LR
 </tr>
 <tr>
 <td>Velonetic</td>
-<td>Shared processing for Lloyd's and company market</td>
+<td>XIS: policy and premium processing for Lloyd's and company market. XCS: Lloyd's claims processing</td>
 <td>Not a carrier core system</td>
 </tr>
 <tr>
@@ -31014,7 +31049,7 @@ sequenceDiagram
   DA-&gt;&gt;ATL: Coverholder application
   Note over ATL: Referral criteria review where required
   CH-&gt;&gt;ATL: Coverholder Undertaking
-  ATL--&gt;&gt;DA: Approval - each location, conditional on binder within six months
+  ATL--&gt;&gt;DA: Approval - each location, deregistered if no binder within 12 months
   LB-&gt;&gt;PLT: Binding authority on MRC format
   LUW-&gt;&gt;PLT: Lead and follow lines on binder
   DA-&gt;&gt;ATL: Register binder before inception
@@ -34657,7 +34692,7 @@ flowchart TB
 </tr>
 <tr>
 <td>3</td>
-<td>Lloyd's risk-adjusted rate change</td>
+<td>Lloyd's market-wide price change</td>
 <td>−6.7% H1 2026 <span class="tag tag-certain">certain</span></td>
 </tr>
 <tr>
@@ -36135,7 +36170,7 @@ CLIENT QUESTION THIS CREATES: ____
 DOES THIS CHANGE ANY POSITION IN MY POVs? Yes/No – how: ____
 </code></pre>
 <p>Example (completed):</p>
-<pre><code>Headline: Lloyd's H1 2026 – risk-adjusted rates down 6.7%     Source: Lloyd's HY2026 release
+<pre><code>Headline: Lloyd's H1 2026 – market-wide price change −6.7%     Source: Lloyd's HY2026 release
 FACT: CR 90.8%; underlying CR rose to ~84% from ~82%; major claims ratio 6.8%.
 CONFIDENCE: &lt;span class=&quot;tag tag-certain&quot;&gt;certain&lt;/span&gt; headline; &lt;span class=&quot;tag tag-likely&quot;&gt;likely&lt;/span&gt; underlying split
 SO WHAT:
@@ -38009,7 +38044,7 @@ Next quarter's 3 actions: ____ / ____ / ____
 <tbody>
 <tr>
 <td>F1</td>
-<td>Lloyd's 2025: GWP £57.9bn; combined ratio 87.6%; H1 2026 combined ratio 90.8%; risk-adjusted rates −6.7%</td>
+<td>Lloyd's 2025: GWP £57.9bn; combined ratio 87.6%; H1 2026 combined ratio 90.8%; market-wide price change −6.7%</td>
 <td>Lloyd's results</td>
 <td><span class="tag tag-certain">certain</span></td>
 </tr>
@@ -41058,7 +41093,7 @@ flowchart LR
   classDef endc fill:#1C6A73,stroke:#124A50,color:#FFFFFF,stroke-width:2px
   class A,B,C,D,E stepc
 </pre></div></div>
-<p>Drivers: capital supply, catastrophe events, investment returns, competition, reserve releases or deteriorations. The London market in 2026 is in a <strong>softening</strong> phase (Lloyd's risk-adjusted rates −6.7% in H1 2026) <span class="tag tag-certain">certain</span>.</p>
+<p>Drivers: capital supply, catastrophe events, investment returns, competition, reserve releases or deteriorations. The London market in 2026 is in a <strong>softening</strong> phase (Lloyd's market-wide price change −6.7% in H1 2026) <span class="tag tag-certain">certain</span>.</p>
 <hr />
 <h2 id="m15-lo5-reinsurance-3-questions">LO5 – Reinsurance (≈3 questions)</h2>
 <p><strong>Purposes of reinsurance:</strong> capacity (write larger risks), stability (smooth results), catastrophe protection, financial support (capital and solvency relief), expertise and confidence (new classes), withdrawal from a class (run-off).</p>
@@ -42744,7 +42779,7 @@ flowchart LR
 <script>
 (function () {
   "use strict";
-  var CARDS = [{"m": "35", "q": "\"Which business goes on Lloyd's paper, and which on company paper, and why?\"", "a": "Whether platform choice is deliberate or historical"}, {"m": "35", "q": "\"Do you run two processing routes for the same type of risk?\"", "a": "Duplicated cost"}, {"m": "35", "q": "\"Where are you lead on one paper and follow on the other?\"", "a": "Claims and change friction"}, {"m": "35", "q": "\"How many claims need agreement from both Lloyd's and company leads?\"", "a": "Multi-market claims cost"}, {"m": "35", "q": "\"How do you show broker security committees that your company paper is safe?\"", "a": "Rating and capital pressure"}, {"m": "01", "q": "Is the core business profitable?", "a": "Look at the underlying ratio: excluding cat losses and reserve releases → 48 + 7 + 25 + 9 = 89%. Yes, but with limited margin."}, {"m": "01", "q": "How much did luck help?", "a": "Reserve releases gave 3 points. A heavier cat year (say 12 points instead of 6) would push the combined ratio to 98%."}, {"m": "01", "q": "Where can a consultant help?", "a": "Expense ratio (34%) – acquisition costs of 25% are high and typical of delegated business; operating expenses of 9% can often be reduced through automation and simplification."}, {"m": "01", "q": "Why do few, large, correlated risks need a different insurance model from UK motor?", "a": "Pooling cannot make their losses predictable, so they need large capital and risk sharing among insurers (subscription, reinsurance)."}, {"m": "01", "q": "A £240,000 annual policy starts 1 April. What is earned at 30 June?", "a": "3/12 × £240,000 = £60,000."}, {"m": "01", "q": "Claims ratio 62%, acquisition 24%, operating expenses 11%. Combined ratio?", "a": "97%."}, {"m": "01", "q": "In Q3, cat losses were 9 points and reserve releases 4 points. Underlying combined ratio?", "a": "97 − 9 + 4 = 92%."}, {"m": "01", "q": "A $40m loss hits a tower with a $2m deductible, $18m xs $2m primary and $30m xs $20m excess. Who pays what?", "a": "Insured $2m; primary $18m; excess layer $20m."}, {"m": "01", "q": "What is the difference between losses occurring and claims made?", "a": "Occurrence: loss happens in the period. Claims made: claim first made and notified in the period."}, {"m": "01", "q": "Why does Lloyd's need Lloyd's Europe?", "a": "UK firms lost EU passporting after Brexit; Lloyd's Europe is an EU-authorised insurer."}, {"m": "01", "q": "Name the seven distinctive features of London.", "a": "Subscription, broker-centred, specialty, global reach, delegated authority, unique capital structure, shared infrastructure."}, {"m": "02", "q": "What are the three meanings of \"Lloyd's\"?", "a": "The Society (members), the Corporation (organisation running the market), the market (all participants)."}, {"m": "02", "q": "Why is a syndicate not liable for another member's share?", "a": "Liability is several, not joint; each member is liable for its own share."}, {"m": "02", "q": "Name two ways managing agents earn income.", "a": "Managing agency fees and profit commission."}, {"m": "02", "q": "What is the difference between aligned and non-aligned capital?", "a": "Aligned comes from the managing agent's own group; non-aligned from third parties (Names, investors)."}, {"m": "02", "q": "Give two reasons a group might write a class at Lloyd's rather than on its company platform.", "a": "Lloyd's licences/US surplus lines access; shared Lloyd's rating; capital efficiency; brand."}, {"m": "02", "q": "Whose agent is a coverholder when it binds a risk?", "a": "The insurer's."}, {"m": "02", "q": "What does LIMOSS do?", "a": "Manages market service contracts (including bureau services) for its owners, the LMA, IUA and Lloyd's, and publishes the Market Business Glossary."}, {"m": "02", "q": "In a soft market, which participants' margins are usually under most pressure?", "a": "Follow underwriters and capital providers."}, {"m": "03", "q": "What does COPE stand for?", "a": "Construction, occupancy, protection, exposure."}, {"m": "03", "q": "Which Institute Cargo Clause gives all-risks cover?", "a": "Institute Cargo Clauses (A)."}, {"m": "03", "q": "Which trigger is typical for D&O and PI?", "a": "Claims made."}, {"m": "03", "q": "What is social inflation?", "a": "Rising US liability claims costs from litigation trends and large jury awards."}, {"m": "03", "q": "Why do aviation war and all-risks panels matter?", "a": "Different insurers pay depending on whether the loss is war or non-war – central to the Russia litigation."}, {"m": "03", "q": "A cat XoL has a 10% rate on line. What is the payback?", "a": "10 years."}, {"m": "04", "q": "Name the six MRC sections.", "a": "Risk Details; Information; Security Details; Subscription Agreement; Fiscal and Regulatory; Broker Remuneration and Deductions."}, {"m": "04", "q": "Written lines total 125%. A 30% written line signs to?", "a": "24%."}, {"m": "04", "q": "When is an insurer bound on an open market placement?", "a": "When it writes its line (subject to any conditions) – each line is a separate contract."}, {"m": "04", "q": "Expected loss £400k, capital charge £100k, acquisition 20%, expenses 10%. Technical price?", "a": "500 ÷ 0.70 ≈ £714k."}, {"m": "04", "q": "Premium up 4%, exposure up 10%, no cover change. RARC?", "a": "1.04 ÷ 1.10 − 1 ≈ −5.5%."}, {"m": "04", "q": "Why can facility business perform worse than led business at the same rate?", "a": "Adverse selection – followers take risks they did not select, sometimes without risk-level data."}, {"m": "04", "q": "What does the GUA do?", "a": "Sets which changes the leader can agree alone and which need other agreement parties."}, {"m": "05", "q": "Whose agent is the coverholder when binding?", "a": "The insurer's."}, {"m": "05", "q": "What must happen before a binder incepts at Lloyd's?", "a": "It must be registered on Lloyd's systems."}, {"m": "05", "q": "Name the three bordereaux types.", "a": "Risk, premium, claims."}, {"m": "05", "q": "Why is a GPI limit important?", "a": "It caps the premium volume the coverholder can write; breaches signal loss of control."}, {"m": "05", "q": "What is a loss fund?", "a": "Money advanced to a claims handler to pay claims locally."}, {"m": "05", "q": "After PS25/21, can an MGA be the lead co-manufacturer under PROD 4?", "a": "No."}, {"m": "05", "q": "Why can't many firms automate authority checks?", "a": "Binding authority terms are held only in PDF documents, not as structured data."}, {"m": "06", "q": "What does the OSND do?", "a": "Links later transactions (endorsements, claims) to the original premium entry."}, {"m": "06", "q": "Name three causes of aged premium debt.", "a": "Late documentation, bureau queries, DA remittance delays, unallocated cash, client non-payment."}, {"m": "06", "q": "Who agrees a complex claim on a Lloyd's subscription contract?", "a": "The Lloyd's lead and the second Lloyd's lead."}, {"m": "06", "q": "£100m xs £25m cat XoL, premium £10m, one reinstatement at 100%. Net loss £75m. Recovery and reinstatement premium?", "a": "Recovery £50m; reinstatement premium £10m × 50/100 = £5m."}, {"m": "06", "q": "Why is reconciliation hard in London?", "a": "Written vs signed lines, FX, timing, multiple insurers and systems, bureau and non-bureau processing."}, {"m": "06", "q": "Name four sources of claims leakage.", "a": "Coverage, quantum, process (duplicates, delays), missed recoveries, expenses, fraud."}, {"m": "07", "q": "Why does an RITC price create a fairness issue?", "a": "Members of the closing and receiving years may differ; a wrong price transfers value between them."}, {"m": "07", "q": "uSCR £400m. ECA?", "a": "£540m."}, {"m": "07", "q": "Name the three links of the chain of security.", "a": "Syndicate assets; Funds at Lloyd's; central assets."}, {"m": "07", "q": "What does IFRS 17 add to claims reserves compared with traditional accounting?", "a": "Discounting and an explicit risk adjustment."}, {"m": "07", "q": "What is the PRA's main GI concern for 2026?", "a": "Internal models overstating profitability and understating capital as markets soften."}, {"m": "07", "q": "A layer costs £5m and releases £50m of capital at 12% cost of capital, with £1m expected recoveries. Net benefit?", "a": "£6m + £1m − £5m = £2m a year."}, {"m": "08", "q": "Give three reasons market-wide modernisation is hard.", "a": "Collective action problem; uneven costs and benefits; shared legacy; unstructured data at source; spread decision rights; always-live market; long tail."}, {"m": "08", "q": "What survived the Blueprint Two decision?", "a": "Common data standards including the CDR; incremental modernisation of bureau services."}, {"m": "08", "q": "Which references link premium and claims records?", "a": "UMR, SND/OSND, UCR/TR."}, {"m": "08", "q": "What is a data product?", "a": "A dataset managed with an owner, users, quality targets, documentation and service levels."}, {"m": "08", "q": "Name three London scenarios to script in a vendor demo.", "a": "Signing down; mixed bureau/non-bureau; GUA endorsements; instalments and RP; binder bordereaux; complex claim; YOA reporting."}, {"m": "09", "q": "What is RAG and why use it?", "a": "Retrieval-augmented generation – answers grounded in an approved document library, reducing hallucination and enabling citations."}, {"m": "09", "q": "For sanctions screening, which matters more: precision or recall?", "a": "Recall – missing a true match is serious; manage the extra false alerts."}, {"m": "09", "q": "Name three items in a production readiness checklist.", "a": "Test-set accuracy by segment; human review and override logging; monitoring; security; fallback; named owner."}, {"m": "09", "q": "Which tier is automated follow-line decision-making?", "a": "High."}, {"m": "09", "q": "What is silent AI?", "a": "Unpriced AI-related exposure in existing policies not designed for it."}, {"m": "26", "q": "Which AI use case do brokers rate most valuable today (Guidewire 2026)?", "a": "Automating submission intake and data extraction (42%)."}, {"m": "26", "q": "What did Hiscox put live in August 2024, and in which class?", "a": "A generative AI-enhanced lead underwriting model with Google Cloud, for sabotage and terrorism."}, {"m": "26", "q": "What is Syndicate 2479 and what AI does it use?", "a": "An AIG-led SPV at Lloyd's managed by Talbot with Amwins and Blackstone, using Palantir Foundry and multiple LLM agents to evaluate programme portfolios."}, {"m": "26", "q": "What is the main risk of smart follow?", "a": "Adverse selection – following under-priced risks, especially in a soft market."}, {"m": "26", "q": "Name two approval gates in a submission-to-quote agent.", "a": "Stop on sanctions hits or low extraction confidence; underwriter approval of every quote."}, {"m": "26", "q": "What is the binding constraint for AI bordereaux tools?", "a": "Structured binder terms and agreed data standards, not the AI itself."}, {"m": "26", "q": "How should a consultant quote a vendor's speed claim?", "a": "Attribute it (\"Vendor X reports…\") and test it on the client's own data before relying on it."}, {"m": "21", "q": "Which system handles coverholder applications?", "a": "ATLAS."}, {"m": "21", "q": "Within what period must an approved coverholder enter a binding authority?", "a": "Six months (approval otherwise lapses) [likely]."}, {"m": "21", "q": "When must a binder be registered?", "a": "Before inception."}, {"m": "21", "q": "Who agrees a £3m first-party claim on a Lloyd's share?", "a": "Lead and second lead (complex; above £2m)."}, {"m": "21", "q": "Name two Lloyd's-specific reinsurance structures.", "a": "RITC; SPA; London Bridge; capital-backed reinsurance syndicates."}, {"m": "21", "q": "What happens at Coming into Line?", "a": "Members must have FAL in place for the next year."}, {"m": "21", "q": "What did Lloyd's change in November 2026?", "a": "Combined its oversight functions into one division to reduce complexity and cost [likely]."}, {"m": "20", "q": "Name three pieces of evidence that the market is softening.", "a": "Lloyd's −3.7% in 2025 and −6.7% H1 2026; Lloyd's warning on 2027 rate adequacy; Fitch expectation of further softening; excess reinsurance capital."}, {"m": "20", "q": "Why are follow-heavy syndicates under pressure?", "a": "Facility-led placement expands; followers lose pricing power and data; adverse selection risk."}, {"m": "20", "q": "Give two no-regret moves for any scenario.", "a": "Rate adequacy monitoring; expense reduction; exposure data quality; reserve reviews; governed AI; buy cheap reinsurance."}, {"m": "20", "q": "What event in October 2026 reshaped the London specialty landscape?", "a": "Zurich completed its £8.1bn acquisition of Beazley."}, {"m": "20", "q": "What is the key signpost for whether softening continues?", "a": "1 January 2027 reinsurance renewals."}, {"m": "22", "q": "What did Lloyd's change in November 2026 and why?", "a": "Combined its oversight functions into one division to reduce friction, complexity and cost."}, {"m": "22", "q": "What is the main risk of smart follow strategies in a soft market?", "a": "Adverse selection – following under-priced risks."}, {"m": "22", "q": "Name the transaction that completed in October 2026.", "a": "Zurich's £8.1bn acquisition of Beazley."}, {"m": "22", "q": "What is basis risk in parametric insurance?", "a": "The payout may not match the client's actual loss."}, {"m": "22", "q": "What two dimensions decide which strategy fits a client?", "a": "Attractiveness and ability to win."}, {"m": "11", "q": "What makes a key question good?", "a": "Specific, measurable, time-bound, with a clear decision-maker and success criteria."}, {"m": "11", "q": "Difference between diagnostic and solution trees?", "a": "Diagnostic asks why; solution asks how."}, {"m": "11", "q": "What is a ghost chart?", "a": "A sketch of the expected chart before data, to focus data collection."}, {"m": "11", "q": "What is SCQ?", "a": "Situation, Complication, Question – opening structure for a storyline."}, {"m": "11", "q": "What is the horizontal read?", "a": "Reading only slide titles should tell the whole story."}, {"m": "11", "q": "Value of 0.5 points of expense ratio on £800m NEP?", "a": "£4m a year."}, {"m": "11", "q": "Why pre-wire?", "a": "No senior stakeholder should be surprised in a steering committee; it builds support and surfaces objections early."}, {"m": "13", "q": "Why is Lloyd's not an insurance company?", "a": "It is a market where syndicates, run by managing agents and backed by members' capital, underwrite risk; the Corporation regulates and supports the market."}, {"m": "13", "q": "What are the four parts of the London market?", "a": "Lloyd's, company market, brokers, support services/infrastructure."}, {"m": "13", "q": "What is subscription?", "a": "One risk shared by many insurers; a lead sets terms, followers take shares."}, {"m": "13", "q": "Whose agent is the broker in the open market?", "a": "The insured's."}, {"m": "13", "q": "Name three lines where London is a global leader.", "a": "Marine, aviation, energy, cyber, political risk, reinsurance (any three)."}, {"m": "13", "q": "What is the difference between treaty and facultative?", "a": "Treaty covers a portfolio automatically; facultative covers one risk negotiated individually."}, {"m": "13", "q": "What does a combined ratio of 92% mean?", "a": "For every £100 of earned premium, £92 is spent on claims and expenses – an underwriting profit of £8."}, {"m": "13", "q": "Name the six sections of the MRC.", "a": "Risk Details; Information; Security Details; Subscription Agreement; Fiscal and Regulatory; Broker Remuneration and Deductions."}, {"m": "13", "q": "Written lines total 125%. A 25% written line signs to?", "a": "20%."}, {"m": "13", "q": "What does the GUA do?", "a": "Sets which contract changes the leader can agree alone and which need other agreement parties."}, {"m": "13", "q": "What are the three bordereaux types?", "a": "Risk, premium, claims."}, {"m": "13", "q": "What does SND stand for and why does it matter?", "a": "Signing Number and Date – the bureau reference that identifies each accounting entry and links premiums, endorsements and claims."}, {"m": "13", "q": "Who agrees a complex claim on a Lloyd's subscription contract?", "a": "The Lloyd's lead and second Lloyd's lead under the Lloyd's Claims Lead Arrangements (which replaced the Lloyd's Claims Scheme); followers are bound."}, {"m": "13", "q": "Give three causes of aged premium debt.", "a": "Late documentation, bureau rejections, DA remittance delays, client non-payment, disputes."}, {"m": "13", "q": "Explain RITC.", "a": "At closure (normally 36 months), the closing year's members pay a premium to a later year/syndicate to take over remaining liabilities."}, {"m": "13", "q": "ECA formula?", "a": "uSCR × 135%."}, {"m": "13", "q": "What did Lloyd's decide about Blueprint Two in March 2026?", "a": "Retired the name and original vision; shift to incremental modernisation, common data standards (CDR retained) and refocused Velonetic."}, {"m": "13", "q": "What does PS25/21 change?", "a": "Larger commercial customers excluded from ICOBS, PROD and Consumer Duty; co-manufacturers can nominate a lead for PROD 4; MGAs cannot be lead."}, {"m": "13", "q": "Name Lloyd's four strategic drivers (2026–2030).", "a": "Leading underwriting performance; efficient and flexible marketplace; maximised capital advantage; a Lloyd's to be proud of."}, {"m": "13", "q": "Where does AI deliver most value today in London?", "a": "Submission intake and triage, wording checks, bordereaux processing, claims summarisation and triage."}, {"m": "13", "q": "What is the PRA's main GI concern in 2026?", "a": "Softening market leading internal models to overstate profitability and understate capital."}, {"m": "13", "q": "What does \"order hereon\" mean?", "a": "The share of the whole risk placed on this slip; lines are read against it per the \"basis of written lines\"."}, {"m": "13", "q": "Who owns DCOM?", "a": "Lloyd's (Delegated Contract and Oversight Manager)."}, {"m": "13", "q": "Who owns LIMOSS?", "a": "The LMA, IUA and Lloyd's."}, {"m": "13", "q": "What is in the third link of the Chain of Security?", "a": "Central Fund plus callable layer, other Corporation assets and subordinated debt (about £6.9bn at end 2025)."}, {"m": "13", "q": "Which firms were first designated under the UK CTP regime and when?", "a": "Microsoft, Google Cloud, AWS and Oracle entities, effective 13 July 2026."}, {"m": "13", "q": "Can you quote BoE/FCA AI survey numbers as Lloyd's adoption?", "a": "No – they cover all UK financial services."}];
+  var CARDS = [{"m": "35", "q": "\"Which business goes on Lloyd's paper, and which on company paper, and why?\"", "a": "Whether platform choice is deliberate or historical"}, {"m": "35", "q": "\"Do you run two processing routes for the same type of risk?\"", "a": "Duplicated cost"}, {"m": "35", "q": "\"Where are you lead on one paper and follow on the other?\"", "a": "Claims and change friction"}, {"m": "35", "q": "\"How many claims need agreement from both Lloyd's and company leads?\"", "a": "Multi-market claims cost"}, {"m": "35", "q": "\"How do you show broker security committees that your company paper is safe?\"", "a": "Rating and capital pressure"}, {"m": "01", "q": "Is the core business profitable?", "a": "Look at the underlying ratio: excluding cat losses and reserve releases → 48 + 7 + 25 + 9 = 89%. Yes, but with limited margin."}, {"m": "01", "q": "How much did luck help?", "a": "Reserve releases gave 3 points. A heavier cat year (say 12 points instead of 6) would push the combined ratio to 98%."}, {"m": "01", "q": "Where can a consultant help?", "a": "Expense ratio (34%) – acquisition costs of 25% are high and typical of delegated business; operating expenses of 9% can often be reduced through automation and simplification."}, {"m": "01", "q": "Why do few, large, correlated risks need a different insurance model from UK motor?", "a": "Pooling cannot make their losses predictable, so they need large capital and risk sharing among insurers (subscription, reinsurance)."}, {"m": "01", "q": "A £240,000 annual policy starts 1 April. What is earned at 30 June?", "a": "3/12 × £240,000 = £60,000."}, {"m": "01", "q": "Claims ratio 62%, acquisition 24%, operating expenses 11%. Combined ratio?", "a": "97%."}, {"m": "01", "q": "In Q3, cat losses were 9 points and reserve releases 4 points. Underlying combined ratio?", "a": "97 − 9 + 4 = 92%."}, {"m": "01", "q": "A $40m loss hits a tower with a $2m deductible, $18m xs $2m primary and $30m xs $20m excess. Who pays what?", "a": "Insured $2m; primary $18m; excess layer $20m."}, {"m": "01", "q": "What is the difference between losses occurring and claims made?", "a": "Occurrence: loss happens in the period. Claims made: claim first made and notified in the period."}, {"m": "01", "q": "Why does Lloyd's need Lloyd's Europe?", "a": "UK firms lost EU passporting after Brexit; Lloyd's Europe is an EU-authorised insurer."}, {"m": "01", "q": "Name the seven distinctive features of London.", "a": "Subscription, broker-centred, specialty, global reach, delegated authority, unique capital structure, shared infrastructure."}, {"m": "02", "q": "What are the three meanings of \"Lloyd's\"?", "a": "The Society (members), the Corporation (organisation running the market), the market (all participants)."}, {"m": "02", "q": "Why is a syndicate not liable for another member's share?", "a": "Liability is several, not joint; each member is liable for its own share."}, {"m": "02", "q": "Name two ways managing agents earn income.", "a": "Managing agency fees and profit commission."}, {"m": "02", "q": "What is the difference between aligned and non-aligned capital?", "a": "Aligned comes from the managing agent's own group; non-aligned from third parties (Names, investors)."}, {"m": "02", "q": "Give two reasons a group might write a class at Lloyd's rather than on its company platform.", "a": "Lloyd's licences/US surplus lines access; shared Lloyd's rating; capital efficiency; brand."}, {"m": "02", "q": "Whose agent is a coverholder when it binds a risk?", "a": "The insurer's."}, {"m": "02", "q": "What does LIMOSS do?", "a": "Manages market service contracts (including bureau services) for its owners, the LMA, IUA and Lloyd's, and publishes the Market Business Glossary."}, {"m": "02", "q": "In a soft market, which participants' margins are usually under most pressure?", "a": "Follow underwriters and capital providers."}, {"m": "03", "q": "What does COPE stand for?", "a": "Construction, occupancy, protection, exposure."}, {"m": "03", "q": "Which Institute Cargo Clause gives all-risks cover?", "a": "Institute Cargo Clauses (A)."}, {"m": "03", "q": "Which trigger is typical for D&O and PI?", "a": "Claims made."}, {"m": "03", "q": "What is social inflation?", "a": "Rising US liability claims costs from litigation trends and large jury awards."}, {"m": "03", "q": "Why do aviation war and all-risks panels matter?", "a": "Different insurers pay depending on whether the loss is war or non-war – central to the Russia litigation."}, {"m": "03", "q": "A cat XoL has a 10% rate on line. What is the payback?", "a": "10 years."}, {"m": "04", "q": "Name the six MRC sections.", "a": "Risk Details; Information; Security Details; Subscription Agreement; Fiscal and Regulatory; Broker Remuneration and Deductions."}, {"m": "04", "q": "Written lines total 125%. A 30% written line signs to?", "a": "24%."}, {"m": "04", "q": "When is an insurer bound on an open market placement?", "a": "When it writes its line (subject to any conditions) – each line is a separate contract."}, {"m": "04", "q": "Expected loss £400k, capital charge £100k, acquisition 20%, expenses 10%. Technical price?", "a": "500 ÷ 0.70 ≈ £714k."}, {"m": "04", "q": "Premium up 4%, exposure up 10%, no cover change. RARC?", "a": "1.04 ÷ 1.10 − 1 ≈ −5.5%."}, {"m": "04", "q": "Why can facility business perform worse than led business at the same rate?", "a": "Adverse selection – followers take risks they did not select, sometimes without risk-level data."}, {"m": "04", "q": "What does the GUA do?", "a": "Sets which changes the leader can agree alone and which need other agreement parties."}, {"m": "05", "q": "Whose agent is the coverholder when binding?", "a": "The insurer's."}, {"m": "05", "q": "What must happen before a binder incepts at Lloyd's?", "a": "It must be registered on Lloyd's systems."}, {"m": "05", "q": "Name the three bordereaux types.", "a": "Risk, premium, claims."}, {"m": "05", "q": "Why is a GPI limit important?", "a": "It caps the premium volume the coverholder can write; breaches signal loss of control."}, {"m": "05", "q": "What is a loss fund?", "a": "Money advanced to a claims handler to pay claims locally."}, {"m": "05", "q": "After PS25/21, can an MGA be the lead co-manufacturer under PROD 4?", "a": "No."}, {"m": "05", "q": "Why can't many firms automate authority checks?", "a": "Binding authority terms are held only in PDF documents, not as structured data."}, {"m": "06", "q": "What does the OSND do?", "a": "Links later transactions (endorsements, claims) to the original premium entry."}, {"m": "06", "q": "Name three causes of aged premium debt.", "a": "Late documentation, bureau queries, DA remittance delays, unallocated cash, client non-payment."}, {"m": "06", "q": "Who agrees a complex claim on a Lloyd's subscription contract?", "a": "The Lloyd's lead and the second Lloyd's lead."}, {"m": "06", "q": "£100m xs £25m cat XoL, premium £10m, one reinstatement at 100%. Net loss £75m. Recovery and reinstatement premium?", "a": "Recovery £50m; reinstatement premium £10m × 50/100 = £5m."}, {"m": "06", "q": "Why is reconciliation hard in London?", "a": "Written vs signed lines, FX, timing, multiple insurers and systems, bureau and non-bureau processing."}, {"m": "06", "q": "Name four sources of claims leakage.", "a": "Coverage, quantum, process (duplicates, delays), missed recoveries, expenses, fraud."}, {"m": "07", "q": "Why does an RITC price create a fairness issue?", "a": "Members of the closing and receiving years may differ; a wrong price transfers value between them."}, {"m": "07", "q": "uSCR £400m. ECA?", "a": "£540m."}, {"m": "07", "q": "Name the three links of the chain of security.", "a": "Syndicate assets; Funds at Lloyd's; central assets."}, {"m": "07", "q": "What does IFRS 17 add to claims reserves compared with traditional accounting?", "a": "Discounting and an explicit risk adjustment."}, {"m": "07", "q": "What is the PRA's main GI concern for 2026?", "a": "Internal models overstating profitability and understating capital as markets soften."}, {"m": "07", "q": "A layer costs £5m and releases £50m of capital at 12% cost of capital, with £1m expected recoveries. Net benefit?", "a": "£6m + £1m − £5m = £2m a year."}, {"m": "08", "q": "Give three reasons market-wide modernisation is hard.", "a": "Collective action problem; uneven costs and benefits; shared legacy; unstructured data at source; spread decision rights; always-live market; long tail."}, {"m": "08", "q": "What survived the Blueprint Two decision?", "a": "Common data standards including the CDR; incremental modernisation of bureau services."}, {"m": "08", "q": "Which references link premium and claims records?", "a": "UMR, SND/OSND, UCR/TR."}, {"m": "08", "q": "What is a data product?", "a": "A dataset managed with an owner, users, quality targets, documentation and service levels."}, {"m": "08", "q": "Name three London scenarios to script in a vendor demo.", "a": "Signing down; mixed bureau/non-bureau; GUA endorsements; instalments and RP; binder bordereaux; complex claim; YOA reporting."}, {"m": "09", "q": "What is RAG and why use it?", "a": "Retrieval-augmented generation – answers grounded in an approved document library, reducing hallucination and enabling citations."}, {"m": "09", "q": "For sanctions screening, which matters more: precision or recall?", "a": "Recall – missing a true match is serious; manage the extra false alerts."}, {"m": "09", "q": "Name three items in a production readiness checklist.", "a": "Test-set accuracy by segment; human review and override logging; monitoring; security; fallback; named owner."}, {"m": "09", "q": "Which tier is automated follow-line decision-making?", "a": "High."}, {"m": "09", "q": "What is silent AI?", "a": "Unpriced AI-related exposure in existing policies not designed for it."}, {"m": "26", "q": "Which AI use case do brokers rate most valuable today (Guidewire 2026)?", "a": "Automating submission intake and data extraction (42%)."}, {"m": "26", "q": "What did Hiscox put live in August 2024, and in which class?", "a": "A generative AI-enhanced lead underwriting model with Google Cloud, for sabotage and terrorism."}, {"m": "26", "q": "What is Syndicate 2479 and what AI does it use?", "a": "An AIG-led SPV at Lloyd's managed by Talbot with Amwins and Blackstone, using Palantir Foundry and multiple LLM agents to evaluate programme portfolios."}, {"m": "26", "q": "What is the main risk of smart follow?", "a": "Adverse selection – following under-priced risks, especially in a soft market."}, {"m": "26", "q": "Name two approval gates in a submission-to-quote agent.", "a": "Stop on sanctions hits or low extraction confidence; underwriter approval of every quote."}, {"m": "26", "q": "What is the binding constraint for AI bordereaux tools?", "a": "Structured binder terms and agreed data standards, not the AI itself."}, {"m": "26", "q": "How should a consultant quote a vendor's speed claim?", "a": "Attribute it (\"Vendor X reports…\") and test it on the client's own data before relying on it."}, {"m": "21", "q": "Which system handles coverholder applications?", "a": "ATLAS."}, {"m": "21", "q": "Within what period must an approved coverholder enter a binding authority?", "a": "12 months: a new coverholder with no registered contract of delegation is deregistered 12 months after approval [certain]."}, {"m": "21", "q": "When must a binder be registered?", "a": "Before inception."}, {"m": "21", "q": "Who agrees a £3m first-party claim on a Lloyd's share?", "a": "Lead and second lead (complex; above £2m)."}, {"m": "21", "q": "Name two Lloyd's-specific reinsurance structures.", "a": "RITC; SPA; London Bridge; capital-backed reinsurance syndicates."}, {"m": "21", "q": "What happens at Coming into Line?", "a": "Members must have FAL in place for the next year."}, {"m": "21", "q": "What did Lloyd's change in November 2026?", "a": "Combined its oversight functions into one division to reduce complexity and cost [likely]."}, {"m": "20", "q": "Name three pieces of evidence that the market is softening.", "a": "Lloyd's −3.7% in 2025 and −6.7% H1 2026; Lloyd's warning on 2027 rate adequacy; Fitch expectation of further softening; excess reinsurance capital."}, {"m": "20", "q": "Why are follow-heavy syndicates under pressure?", "a": "Facility-led placement expands; followers lose pricing power and data; adverse selection risk."}, {"m": "20", "q": "Give two no-regret moves for any scenario.", "a": "Rate adequacy monitoring; expense reduction; exposure data quality; reserve reviews; governed AI; buy cheap reinsurance."}, {"m": "20", "q": "What event in October 2026 reshaped the London specialty landscape?", "a": "Zurich completed its £8.1bn acquisition of Beazley."}, {"m": "20", "q": "What is the key signpost for whether softening continues?", "a": "1 January 2027 reinsurance renewals."}, {"m": "22", "q": "What did Lloyd's change in November 2026 and why?", "a": "Combined its oversight functions into one division to reduce friction, complexity and cost."}, {"m": "22", "q": "What is the main risk of smart follow strategies in a soft market?", "a": "Adverse selection – following under-priced risks."}, {"m": "22", "q": "Name the transaction that completed in October 2026.", "a": "Zurich's £8.1bn acquisition of Beazley."}, {"m": "22", "q": "What is basis risk in parametric insurance?", "a": "The payout may not match the client's actual loss."}, {"m": "22", "q": "What two dimensions decide which strategy fits a client?", "a": "Attractiveness and ability to win."}, {"m": "11", "q": "What makes a key question good?", "a": "Specific, measurable, time-bound, with a clear decision-maker and success criteria."}, {"m": "11", "q": "Difference between diagnostic and solution trees?", "a": "Diagnostic asks why; solution asks how."}, {"m": "11", "q": "What is a ghost chart?", "a": "A sketch of the expected chart before data, to focus data collection."}, {"m": "11", "q": "What is SCQ?", "a": "Situation, Complication, Question – opening structure for a storyline."}, {"m": "11", "q": "What is the horizontal read?", "a": "Reading only slide titles should tell the whole story."}, {"m": "11", "q": "Value of 0.5 points of expense ratio on £800m NEP?", "a": "£4m a year."}, {"m": "11", "q": "Why pre-wire?", "a": "No senior stakeholder should be surprised in a steering committee; it builds support and surfaces objections early."}, {"m": "13", "q": "Why is Lloyd's not an insurance company?", "a": "It is a market where syndicates, run by managing agents and backed by members' capital, underwrite risk; the Corporation regulates and supports the market."}, {"m": "13", "q": "What are the four parts of the London market?", "a": "Lloyd's, company market, brokers, support services/infrastructure."}, {"m": "13", "q": "What is subscription?", "a": "One risk shared by many insurers; a lead sets terms, followers take shares."}, {"m": "13", "q": "Whose agent is the broker in the open market?", "a": "The insured's."}, {"m": "13", "q": "Name three lines where London is a global leader.", "a": "Marine, aviation, energy, cyber, political risk, reinsurance (any three)."}, {"m": "13", "q": "What is the difference between treaty and facultative?", "a": "Treaty covers a portfolio automatically; facultative covers one risk negotiated individually."}, {"m": "13", "q": "What does a combined ratio of 92% mean?", "a": "For every £100 of earned premium, £92 is spent on claims and expenses – an underwriting profit of £8."}, {"m": "13", "q": "Name the six sections of the MRC.", "a": "Risk Details; Information; Security Details; Subscription Agreement; Fiscal and Regulatory; Broker Remuneration and Deductions."}, {"m": "13", "q": "Written lines total 125%. A 25% written line signs to?", "a": "20%."}, {"m": "13", "q": "What does the GUA do?", "a": "Sets which contract changes the leader can agree alone and which need other agreement parties."}, {"m": "13", "q": "What are the three bordereaux types?", "a": "Risk, premium, claims."}, {"m": "13", "q": "What does SND stand for and why does it matter?", "a": "Signing Number and Date – the bureau reference that identifies each accounting entry and links premiums, endorsements and claims."}, {"m": "13", "q": "Who agrees a complex claim on a Lloyd's subscription contract?", "a": "The Lloyd's lead and second Lloyd's lead under the Lloyd's Claims Lead Arrangements (which replaced the Lloyd's Claims Scheme); followers are bound."}, {"m": "13", "q": "Give three causes of aged premium debt.", "a": "Late documentation, bureau rejections, DA remittance delays, client non-payment, disputes."}, {"m": "13", "q": "Explain RITC.", "a": "At closure (normally 36 months), the closing year's members pay a premium to a later year/syndicate to take over remaining liabilities."}, {"m": "13", "q": "ECA formula?", "a": "uSCR × 135%."}, {"m": "13", "q": "What did Lloyd's decide about Blueprint Two in March 2026?", "a": "Retired the name and original vision; shift to incremental modernisation, common data standards (CDR retained) and refocused Velonetic."}, {"m": "13", "q": "What does PS25/21 change?", "a": "Larger commercial customers excluded from ICOBS, PROD and Consumer Duty; co-manufacturers can nominate a lead for PROD 4; MGAs cannot be lead."}, {"m": "13", "q": "Name Lloyd's four strategic drivers (2026–2030).", "a": "Leading underwriting performance; efficient and flexible marketplace; maximised capital advantage; a Lloyd's to be proud of."}, {"m": "13", "q": "Where does AI deliver most value today in London?", "a": "Submission intake and triage, wording checks, bordereaux processing, claims summarisation and triage."}, {"m": "13", "q": "What is the PRA's main GI concern in 2026?", "a": "Softening market leading internal models to overstate profitability and understate capital."}, {"m": "13", "q": "What does \"order hereon\" mean?", "a": "The share of the whole risk placed on this slip; lines are read against it per the \"basis of written lines\"."}, {"m": "13", "q": "Who owns DCOM?", "a": "Lloyd's (Delegated Contract and Oversight Manager)."}, {"m": "13", "q": "Who owns LIMOSS?", "a": "The LMA, IUA and Lloyd's."}, {"m": "13", "q": "What is in the third link of the Chain of Security?", "a": "Central Fund plus callable layer, other Corporation assets and subordinated debt (about £6.9bn at end 2025)."}, {"m": "13", "q": "Which firms were first designated under the UK CTP regime and when?", "a": "Microsoft, Google Cloud, AWS and Oracle entities, effective 13 July 2026."}, {"m": "13", "q": "Can you quote BoE/FCA AI survey numbers as Lloyd's adoption?", "a": "No – they cover all UK financial services."}];
   var MINDMAP = [{"t": "Market and players", "m": "02", "hook": "Lloyd's is the exchange; syndicates are the traders.", "leaves": [["Lloyd's is not an insurer", "02"], ["Syndicates and year of account", "21"], ["Managing agents", "02"], ["Members and capital", "02"], ["Brokers act for the client", "02"], ["Company market", "02"]]}, {"t": "Risk lifecycle", "m": "21", "hook": "Submit, lead, follow, sign down, certain, settle, claim, recover.", "leaves": [["MRC and UMR", "04"], ["Lead, follow, signing down", "04"], ["GUA for changes", "04"], ["Underwriting controls", "04"], ["Claims – LCLA", "06"], ["Reinsurance", "03"]]}, {"t": "Delegated authority", "m": "05", "hook": "Approve, register, bind, report, remit, oversee.", "leaves": [["Coverholders and ATLAS", "21"], ["Binding authority terms", "05"], ["Bordereaux", "05"], ["Risk-based oversight", "05"], ["DCA and TPA claims", "05"], ["DA economics", "05"]]}, {"t": "Money and capital", "m": "07", "hook": "Premium in trust; capital in three links; years close by RITC.", "leaves": [["Bureau and SND", "06"], ["Premium trust funds", "06"], ["Chain of security", "07"], ["ECA = uSCR × 1.35", "07"], ["RITC and open years", "07"], ["Combined ratio", "01"]]}, {"t": "Regulation", "m": "07", "hook": "PRA for soundness, FCA for conduct, Lloyd's for the market.", "leaves": [["PRA priorities 2026", "07"], ["FCA PS25/21", "07"], ["Lloyd's oversight", "21"], ["Insurance Act 2015", "15"], ["Sanctions", "15"], ["Climate SS5/25", "07"]]}, {"t": "Data, tech and AI", "m": "08", "hook": "Standards first, workflow second, model last.", "leaves": [["Blueprint Two retired", "08"], ["CDR and standards", "08"], ["Target architecture", "08"], ["AI use cases and live examples", "26"], ["Evaluating AI", "09"], ["AI governance", "09"]]}, {"t": "Strategy and outlook", "m": "20", "hook": "Soft cycle, more capital, fewer bigger players.", "leaves": [["Soft market 2026", "20"], ["Consolidation", "20"], ["Facilities and follow", "22"], ["MGA partnerships", "22"], ["New risk classes", "22"], ["Scenarios 2027–2030", "20"]]}, {"t": "Consulting craft", "m": "11", "hook": "Answer first; one point on £1bn is £10m.", "leaves": [["Problem statement", "11"], ["Issue trees", "11"], ["Day-one hypothesis", "11"], ["Value sizing", "11"], ["Pyramid storyline", "11"], ["14 case studies", "10"]]}];
   var LABELS = {"00": "Strategy and learning path", "18": "Path to world-class consultant", "01": "Foundations", "02": "Actors and entities", "03": "Lines of business", "04": "Placement and underwriting", "05": "Delegated authority", "06": "Accounting, claims, reinsurance", "07": "Capital, finance, regulation", "08": "Modernisation, data, technology", "09": "AI in the London market", "26": "AI use cases and live examples", "21": "Lloyd's end to end", "23": "Process catalogue (L0–L3)", "24": "Systems, documents and data", "25": "IT landscape swimlanes", "20": "Outlook 2027–2030", "22": "New strategies", "11": "Consulting playbook", "10": "Case studies", "19": "Practice toolkit", "27": "Benchmark and value model", "28": "Diagnostic toolkits", "29": "Account profiles (top 25)", "30": "Flagship POV fact base", "12": "Glossary", "13": "Self-assessment and sources", "31": "Master Guide integration map", "32": "Transformation failures and lessons", "33": "Practitioner voices (LinkedIn)", "34": "Champion syllabus 2026", "35": "1.1 London market vs Lloyd's", "36": "1.2a Lloyd's core entities", "37": "1.2b Distribution and intermediaries", "38": "1.2c Infrastructure and bodies", "39": "1.3 Subscription principles", "40": "2.1 Open market placement", "41": "2.2 Accounting and settlement", "42": "2.3 Endorsements and GUA", "43": "2.4 Claims lifecycle", "44": "2.5 Delegated authority", "45": "3.1 Specialty classes", "46": "3.2 Reinsurance and RITC", "47": "3.3 Capital and financials", "48": "3.4 Regulation", "49": "3.5 Post-Blueprint Two", "50": "4.1 AI across the lifecycle", "51": "4.2 AI risk and governance", "52": "Playbook: five CXO scenarios", "14": "CII LM1–LM3 overview", "15": "LM1 notes", "16": "LM2 notes", "17": "LM3 notes"};
   var NS = "lmfg:";

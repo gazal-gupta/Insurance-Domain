@@ -14,7 +14,7 @@
 
 In delegated authority (DA), a syndicate lets a third party, the **coverholder**, bind risks for it. The coverholder must stay within agreed rules: classes, territories, limits, rates and aggregate caps. The syndicate does not see each risk before it is bound. It sees it afterwards, in **bordereaux** (reports listing the risks and claims) [certain].
 
-About 45% of Lloyd's premium is written this way [likely]. DA suits high-volume, smaller risks in local markets, such as US small commercial property, Canadian homeowners or Australian professional indemnity.
+About 40% of Lloyd's premium is written this way. Published estimates range from about 35% to 45% [likely]. At 31 December 2025 there were 3,015 approved coverholders and 409 service companies [certain]. DA suits high-volume, smaller risks in local markets, such as US small commercial property, Canadian homeowners or Australian professional indemnity.
 
 | Structure | Who decides each risk | Typical use |
 |---|---|---|
@@ -53,7 +53,7 @@ sequenceDiagram
   CH->>BR: Wants Lloyd's capacity
   BR->>LL: Coverholder application on ATLAS
   LL->>LL: Checks fitness, finance, systems, compliance
-  LL-->>BR: Approval, binder needed within 6 months
+  LL-->>BR: Approval, binder must be registered within 12 months
   BR->>MA: Proposes the binder
   MA->>MA: Due diligence: people, controls, data, finance
   UW->>MA: Appetite, rates, limits, guidelines
@@ -67,7 +67,7 @@ sequenceDiagram
 
 | Phase | Key steps | Key controls | Where it breaks |
 |---|---|---|---|
-| **1. Approval** | Application on ATLAS with a sponsoring broker or Direct Deal Managing Agent. A separate approval for each branch. A binder must be signed within six months [certain] | Fitness, finance, systems, compliance | Out-of-date ATLAS records block new binders [certain] |
+| **1. Approval** | Application on ATLAS with a sponsoring broker or Direct Deal Managing Agent. A separate approval for each branch. If no contract of delegation is registered within 12 months of approval, the coverholder is deregistered [certain] | Fitness, finance, systems, compliance | Out-of-date ATLAS records block new binders [certain] |
 | **2. Due diligence** | The managing agent reviews people, underwriting skill, claims set-up, systems, finance, sanctions and Consumer Duty where relevant | Due diligence checklist | Rushed reviews in a hard market |
 | **3. Contract** | Binding authority agreement on standard market wordings, with a schedule: classes, territories, limits, rates, aggregate caps, referral rules, claims authority, reporting [likely] | Lloyd's registration before inception, in DCOM [likely] | Unclear referral rules |
 | **4. Binding** | The coverholder binds within the guidelines and issues documents | The coverholder's own controls | Writing outside class or territory |
@@ -217,3 +217,5 @@ A profit commission (for example 20% of profit above a loss-ratio level) can add
 - [Lloyd's – Specialist guidance: co-lead binders](https://assets.lloyds.com/media/b58df0d2-7ae7-46e2-b3ab-103e54f6e053/Specialist-Guidance-CoLead-Binders-010623.pdf)
 - [Lloyd's – Delegated authority systems and tools](https://www.lloyds.com/market-resources/delegated-authorities/systems-and-tools)
 - [Lloyd's – ATLAS user guide](https://assets.lloyds.com/assets/pdf-atlas-and-bar-user-guide/1/pdf-atlas-and-bar-user-guide.pdf)
+- [Lloyd's – How the market works (market counts at 31 December 2025)](https://www.lloyds.com/about-lloyds/our-market/lloyds-market)
+- [Lloyd's – Lapsing and coverholder deregistration (last updated 26 November 2026)](https://www.lloyds.com/market-resources/delegated-authorities/market-knowledge/lapsing)

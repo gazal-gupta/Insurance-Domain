@@ -476,7 +476,7 @@ Top-tier partners rarely open with "how can we help?". They bring a **perspectiv
 |---|---|---|
 | 1 | Lloyd's GWP | £57.9bn FY2025; £34.7bn H1 2026 **[certain]** |
 | 2 | Lloyd's combined ratio | 87.6% FY2025; 90.8% H1 2026 **[certain]** |
-| 3 | Lloyd's risk-adjusted rate change | −6.7% H1 2026 **[certain]** |
+| 3 | Lloyd's market-wide price change | −6.7% H1 2026 **[certain]** |
 | 4 | Lloyd's 2026 forecast | GWP £64bn ±5%; CR 90–95% **[likely]** |
 | 5 | London market size | ~$187bn GWP 2024 **[likely]** |
 | 6 | Company market premium | £49.3bn 2024 **[likely]** |

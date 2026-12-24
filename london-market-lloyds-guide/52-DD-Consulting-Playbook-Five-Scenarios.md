@@ -23,7 +23,7 @@ The numbers are illustrative unless tagged.
 
 ## Scenario 1 – The expense ratio squeeze (COO / CFO)
 
-**Situation**: a mid-sized managing agent has a 37% expense ratio. Rates are falling (−6.7% risk-adjusted in H1 2026 [certain]), so its combined ratio is rising.
+**Situation**: a mid-sized managing agent has a 37% expense ratio. The market average was 35.6% in FY 2025 and 36.4% in H1 2026 [certain]. Prices are falling (market-wide price change −6.7% in H1 2026 [certain]), so its combined ratio is rising.
 
 ### First meeting questions
 
@@ -151,7 +151,7 @@ Savings that never reach the P&L because the people freed up are not redeployed.
 
 ### Risk
 
-Lloyd's approval of the business plan is not guaranteed, and few SIABs have been approved recently [likely]. Plan for a fall-back.
+Lloyd's approval of the business plan is not guaranteed, and only 6 SIABs existed at 31 December 2025, against 103 syndicates [certain]. Plan for a fall-back.
 
 ---
 

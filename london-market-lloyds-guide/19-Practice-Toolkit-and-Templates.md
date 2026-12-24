@@ -73,7 +73,7 @@ DOES THIS CHANGE ANY POSITION IN MY POVs? Yes/No – how: ____
 Example (completed):
 
 ```
-Headline: Lloyd's H1 2026 – risk-adjusted rates down 6.7%     Source: Lloyd's HY2026 release
+Headline: Lloyd's H1 2026 – market-wide price change −6.7%     Source: Lloyd's HY2026 release
 FACT: CR 90.8%; underlying CR rose to ~84% from ~82%; major claims ratio 6.8%.
 CONFIDENCE: [certain] headline; [likely] underlying split
 SO WHAT:

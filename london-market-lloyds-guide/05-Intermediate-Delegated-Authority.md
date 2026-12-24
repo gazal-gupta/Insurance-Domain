@@ -12,7 +12,7 @@
 
 ## 1. Why this chapter matters
 
-About **45%** of Lloyd's premium comes through delegated authority **[likely]**. Lloyd's own DA pages cite around $26bn of annual premium and about 412 service companies **[likely]**. DA is where London reaches small and medium risks worldwide – and where most of the market's operational, data and conduct problems sit. If you want one area where a consultant can deliver measurable value quickly, this is it.
+About **40%** of Lloyd's premium comes through delegated authority **[likely]** (published estimates range from about 35% to 45%). At 31 December 2025 Lloyd's had 3,015 approved coverholders and 409 service companies **[certain]**. Lloyd's own DA pages cite around $26bn of annual premium and about 412 service companies **[likely]**. DA is where London reaches small and medium risks worldwide – and where most of the market's operational, data and conduct problems sit. If you want one area where a consultant can deliver measurable value quickly, this is it.
 
 ---
 
@@ -367,7 +367,7 @@ A £50m gross premium US property binder:
 
 ## 16. Key takeaways
 
-1. DA is about 45% of Lloyd's premium and carries most of the market's operational, data and conduct risk.
+1. DA is about 40% of Lloyd's premium and carries most of the market's operational, data and conduct risk.
 2. The BAA defines authority; it must be registered before inception and should be held in structured form.
 3. Bordereaux are late, inconsistent and duplicated – validation at ingestion against the BAA is the core fix.
 4. Oversight should be risk-based: tier coverholders and focus effort.

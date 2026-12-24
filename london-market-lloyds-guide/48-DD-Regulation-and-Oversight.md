@@ -104,7 +104,7 @@ sequenceDiagram
 | **Lloyd's licences** | Lloyd's holds licences or trading permissions in over 200 countries and territories, shared by all syndicates [likely] |
 | **Lloyd's Insurance Company S.A. (Brussels)** | Writes EEA risks after Brexit. Syndicates reinsure it [certain] |
 | **Crystal+** | The Lloyd's tool for territory rules, tax and regulatory requirements [certain] |
-| **US** | Mostly surplus lines (non-admitted). Illinois and Kentucky admitted. Also reinsurance with trust funds [likely] |
+| **US** | Lloyd's writes US direct business as an eligible **surplus lines** (non-admitted) insurer in every state, plus reinsurance backed by US trust funds [certain]. It gave up its admitted licences in Illinois, Kentucky and the US Virgin Islands: announced in July 2020 (bulletin Y5299), with no new admitted business in Illinois or Kentucky after 1 July 2021 (bulletin Y5324) [certain] |
 
 ---
 
@@ -172,3 +172,5 @@ sequenceDiagram
 - [FCA – AI in financial services: good practice](https://www.fca.org.uk/publications/good-poor-practice/ai-financial-services)
 - [Bank of England – Operational resilience of the financial sector](https://www.bankofengland.co.uk/financial-stability/operational-resilience-of-the-financial-sector)
 - [PRA – PS6/21 Operational resilience (31 March 2025 deadline)](https://www.bankofengland.co.uk/-/media/boe/files/prudential-regulation/policy-statement/2021/march/ps621)
+- [Lloyd's – Market Bulletin Y5324: relinquishment of US admitted licences, key dates](https://assets.lloyds.com/media/32d360b2-0f8d-4e52-a183-c6158b1fcf7e/Y5324%20-%20Relinquishment%20of%20US%20Admitted%20Licences%20%E2%80%93%20Key%20Dates.pdf)
+- [JD Supra – Lloyd's to relinquish US licences (Y5299, July 2020)](https://www.jdsupra.com/legalnews/ll-surplus-lines-series-entry-25-lloyd-65738/)

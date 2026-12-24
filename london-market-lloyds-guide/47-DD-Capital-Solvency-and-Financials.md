@@ -113,11 +113,15 @@ The pro forma results present the market as if it were a single insurer. They ex
 | **Loss ratio** | Net claims incurred ÷ net earned premium | |
 | **Expense ratio** | (Acquisition costs + admin and operating costs) ÷ net earned premium | |
 | **Combined ratio** | Loss ratio + expense ratio | 87.6% |
-| **Underlying combined ratio** | Combined ratio excluding major losses and prior-year releases | 81.8% |
-| **Major claims impact** | Points of combined ratio from major events | 5.9 points (10-year average 10.4) |
+| **Underlying combined ratio** | Combined ratio excluding major claims (Lloyd's definition) | 81.8% (FY 2024: 79.1%) |
+| **Major claims ratio** | Points of combined ratio from major events | 5.8% (FY 2024: 7.8%) |
+| **Prior-year reserve releases** | Benefit to the combined ratio from releasing old reserves | 1.7 points (FY 2024: 2.4) |
+| **Attritional loss ratio** | Ordinary claims, excluding major claims | 47.9% |
+| **Expense ratio** | Acquisition plus operating costs | 35.6% (FY 2024: 34.4%) |
+| **Return on capital** | Profit before tax ÷ average capital | 22% |
 | **Investment return** | Investment income ÷ assets | £6.0bn of income |
 
-**HY 2026** [certain]: GWP £34.7bn, combined ratio 90.8%, underlying 84.0%, profit before tax £3.5bn, risk-adjusted rates −6.7%. FY 2026 guidance: GWP £64bn ± 5%, combined ratio 90–95%.
+**HY 2026** [certain]: GWP £34.7bn, combined ratio 90.8%, underlying 84.0%, major claims 6.8%, prior-year releases 3.5 points, expense ratio 36.4%, profit before tax £3.5bn, market-wide price change −6.7%. FY 2026 guidance: GWP £64bn ± 5%, combined ratio 90–95%.
 
 ### 5.1 Breaking down the expense ratio [likely]
 
@@ -203,7 +207,7 @@ The pro forma results present the market as if it were a single insurer. They ex
 
 ## 11. Sources
 
-- [Lloyd's – Full year results 2025](https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-full-year-results-2025)
+- [Lloyd's – Full year results 2025 (press release with ratio definitions)](https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-full-year-results-2025)
 - [Lloyd's – Half year results 2026](https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-half-year-results-2026)
 - [Lloyd's – Capital structure](https://www.lloyds.com/about-lloyds/investor-relations/capital-structure/)
 - [Artemis – London Bridge reached $2.9bn in 2025](https://www.artemis.bm/news/lloyds-targets-more-flexibility-for-capital-entering-investing-london-bridge-hit-2-9bn-in-2025)

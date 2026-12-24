@@ -406,7 +406,7 @@ There is no single end-to-end Lloyd's or London platform. Each managing agent, b
 | Tool | What it is | What it is not |
 |---|---|---|
 | PPL | Digital placing platform for brokers and underwriters | Not the policy, premium, claims or finance architecture |
-| Velonetic | Shared processing for Lloyd's and company market | Not a carrier core system |
+| Velonetic | XIS: policy and premium processing for Lloyd's and company market. XCS: Lloyd's claims processing | Not a carrier core system |
 | ATLAS | Lloyd's coverholder and service company registration and filing | Not a policy system |
 | **DCOM** | **Lloyd's** Delegated Contract and Oversight Manager: onboarding, facility placement, binder registration | **Correction:** not a Velonetic service (earlier versions of this module said so) |
 | **Crystal+** | Lloyd's market access, licensing, tax and territory reference | |

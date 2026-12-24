@@ -84,7 +84,7 @@ sequenceDiagram
 | **D&F (direct and facultative) property** | Large property risks and facultative reinsurance of single risks | Open market, layered towers | Catastrophe, large fires |
 | **D&O** | Directors' and officers' liability: Side A (directors not indemnified), Side B (company reimbursement), Side C (entity securities claims) [certain] | Large towers, many layers | Securities class actions, insolvency |
 | **Financial institutions** | Crime (bankers' blanket bonds), professional indemnity, D&O for banks and asset managers | Specialist wordings | Fraud, cyber crime, mis-selling |
-| **Cyber** | First-party loss (business interruption, data restoration, ransomware) and third-party liability | **Lloyd's required clear wording on all policies**, either covering or excluding cyber, since 2020–2021 [likely]. Since **31 March 2023**, Lloyd's has required standalone cyber policies to exclude state-backed cyber attacks, using clauses such as LMA5400–5403 or similar [certain] | Ransomware, systemic events (one cloud provider or software failure hitting many insureds) |
+| **Cyber** | First-party loss (business interruption, data restoration, ransomware) and third-party liability | **Lloyd's required all policies to state clearly whether they cover or exclude cyber**, phased in from 1 January 2020 under bulletin Y5258 [likely]. Since **31 March 2023** (bulletin Y5381), Lloyd's has required standalone cyber-attack policies to exclude state-backed cyber attacks, at the inception or renewal of each policy [certain]. The LMA model clauses for this were issued in LMA21-043-PD [certain]. Do not confuse them with **LMA5400**, which is the property cyber and data exclusion used for "silent cyber" on property policies [likely] | Ransomware, systemic events (one cloud provider or software failure hitting many insureds) |
 
 **Silent vs affirmative cyber** [certain on concept]:
 - **Affirmative**: cyber is clearly covered, in a cyber policy or by a clear grant in another policy.
@@ -128,7 +128,7 @@ flowchart LR
 | **Volatility vs capital** | How much capital does the class use per £ of expected profit? |
 | **Correlation** | Does it add catastrophe or cyber accumulation to what we already hold? |
 | **Distribution** | Open market, DA or facilities? |
-| **Market cycle** | Where is the rate cycle? In H1 2026, risk-adjusted rates fell 6.7% across the market [certain] |
+| **Market cycle** | Where is the rate cycle? In H1 2026, the market-wide price change was −6.7% [certain] |
 | **Data** | Can we price it with data we hold, or buy? |
 
 ---
@@ -179,7 +179,7 @@ flowchart LR
 2. Standard cargo wordings. A is the widest (all risks with exclusions). B and C are narrower, named-peril covers.
 3. The Joint War Committee.
 4. Cyber loss that a non-cyber policy may cover because the wording does not address cyber.
-5. Standalone cyber policies must exclude state-backed cyber attacks, using a suitable clause such as LMA5400–5403.
+5. Standalone cyber-attack policies must exclude state-backed cyber attacks (bulletin Y5381, from 31 March 2023), for example using the LMA model clauses in LMA21-043-PD. LMA5400 is a different clause: the property cyber and data exclusion.
 6. The fixed payout may differ from the insured's real loss.
 
 ---
@@ -190,4 +190,6 @@ flowchart LR
 - [S&P Global – Lloyd's 2025 results by class](https://www.spglobal.com/market-intelligence/en/news-insights/articles/2026/3/lloyd-s-profits-premiums-rise-but-keeping-weather-eye-on-underwriting-99874821)
 - [Lloyd's – Half year results 2026](https://www.lloyds.com/insights/media-centre/press-releases/lloyds-announces-half-year-results-2026)
 - [Hiscox – GenAI lead underwriting model goes live](https://hiscoxgroup.com/node/50821)
+- [Lloyd's – Market Bulletin Y5433: state-backed cyber-attack wordings (clause types)](https://assets.lloyds.com/media/6335bcb0-e2a2-4378-8328-1ddf54828f2f/Y5433.pdf)
+- [LMA – Cyber war clauses](https://lmalloyds.com/specialist-areas/underwriting/wordings/cyber-war-clauses/)
 - [Lloyd's – State-backed cyber attack exclusions, market bulletin Y5381](https://assets.lloyds.com/media/35926dc8-c885-497b-aed8-6d2f87c1415d/Y5381%20Market%20Bulletin%20-%20Cyber-attack%20exclusions.pdf)

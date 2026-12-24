@@ -323,11 +323,11 @@ The **IUA** (International Underwriting Association) represents the company mark
 |---|---|
 | **Coverholder** | Firm authorised to bind Lloyd's business under a **binding authority agreement** |
 | **MGA** | Managing general agent – similar role, broader term (company market, US) |
-| **Service company** | Coverholder owned by a managing agent's group; Lloyd's lists about 412 **[likely]** |
+| **Service company** | Coverholder owned by a managing agent's group; Lloyd's had 409 at 31 December 2025 **[certain]** |
 | **DCA / TPA** | Delegated claims administrator / third-party administrator handling claims |
 | **Lloyd's Europe coverholders** | Authorised to bind EEA business for Lloyd's Europe |
 
-About 45% of Lloyd's premium comes through delegated authority **[likely]**. Full detail in [Module 05](05-Intermediate-Delegated-Authority.md).
+About 40% of Lloyd's premium comes through delegated authority **[likely]** (estimates range from about 35% to 45%). Full detail in [Module 05](05-Intermediate-Delegated-Authority.md).
 
 ---
 

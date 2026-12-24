@@ -35,10 +35,10 @@ No firm in London can trade alone. Every subscription risk needs shared rules, s
 | Aspect | Detail |
 |---|---|
 | **History** | Formerly Xchanging, and before that the London Market joint ventures [certain] |
-| **Owners** | A joint venture of DXC Technology, the IUA and Lloyd's. Lloyd's is a minority owner [likely] |
-| **Services** | Premium and policy processing, claims processing and settlement for Lloyd's and the company market [certain] |
+| **Legal structure** | Velonetic is the trading name of two joint ventures [certain]: **Ins-sure Holdings Limited (XIS)**, owned by DXC Technology, the IUA and Lloyd's, and **Xchanging Claims Services Limited (XCS)**, owned by DXC Technology and Lloyd's. DXC is the largest owner; Lloyd's holds a minority stake [likely] |
+| **Services** | **XIS** processes policies and premiums for both Lloyd's and the company market. **XCS** processes claims for the **Lloyd's market** [certain]. Company-market claims are handled under the IUA's arrangements, not by XCS [likely] |
 | **Settlement identity** | Gives each firm a Central Settlement Number (CSN) and sets up its bank mandates [certain] |
-| **Central accounting** | Lloyd's central accounting and settlement system (STFO) has a mainframe settlement part run by Velonetic and a PC settlement part run by Lloyd's [certain] |
+| **Central settlement** | Lloyd's Central Settlement system is called **STFO**. Lloyd's urgent settlement guidance treats a disruption to STFO and a disruption to the DXC (Velonetic) premium and claims services as separate events, which shows they are separate services [certain] |
 | **2026 position** | After the March 2026 reset, its focus moved to **incremental technology modernisation and operational resilience** [certain]. A new central services agreement is being put in place to keep current services running while new technology is added step by step [likely: from 1 April 2027] |
 | **Why it matters** | It is a single point of failure for market processing, so it is an operational resilience concentration risk for every firm [likely] |
 
@@ -174,7 +174,7 @@ See Module 32 for the full story.
 
 **Answers**
 
-1. DXC Technology, the IUA and Lloyd's (Lloyd's as a minority owner).
+1. It is two joint ventures: XIS (DXC, the IUA and Lloyd's) for policies and premiums, and XCS (DXC and Lloyd's) for Lloyd's claims.
 2. The LMG Data Council.
 3. Manual handling of urgent settlements during a disruption of up to 10 working days.
 4. The LMA, IUA and LIIBA, in 2016.
@@ -185,6 +185,9 @@ See Module 32 for the full story.
 ## 9. Sources
 
 - [Lloyd's – Urgent Settlement Framework process flow](https://www.lloyds.com/USF-process-flow.pdf)
+- [Lloyd's – Urgent Settlement Guidance v2.1](https://assets.lloyds.com/media/8f3c6ad5-c91b-470f-a9fe-ec29ea1fc056/USG%20v2.1.pdf)
+- [Lloyd's – How the market works (market counts at 31 December 2025)](https://www.lloyds.com/about-lloyds/our-market/lloyds-market)
+- [Velonetic – Company overview (XIS and XCS)](https://www.velonetic.co.uk/company)
 - [Clyde & Co – New Velonetic Central Services Agreement](https://www.clydeco.com/en/insights/2026/09/new-velonetic-central-services-agreement)
 - [Velonetic – Market modernisation updates](https://www.velonetic.co.uk/market-modernisation)
 - [Reinsurance News – LMA expects 2026 to be a year of significant transition for market operations](https://www.reinsurancene.ws/lma-expects-2026-to-be-a-year-of-significant-transition-for-market-operations/)

@@ -34,4 +34,5 @@
 | [Deep Dive 4.1: AI and Agentic AI Across the London Market Lifecycle](london-market-lloyds-guide/50-DD-AI-Across-the-Lifecycle.md) | Roadmap deep dive, basic to expert, with actor workflows, worked examples and self-test. |
 | [Deep Dive 4.2: AI Risks, Bottlenecks and Governance at a Managing Agent](london-market-lloyds-guide/51-DD-AI-Risk-and-Governance.md) | Roadmap deep dive, basic to expert, with actor workflows, worked examples and self-test. |
 | [Deep Dive: Consulting Playbook: Five C-Suite Scenarios in Depth](london-market-lloyds-guide/52-DD-Consulting-Playbook-Five-Scenarios.md) | Roadmap deep dive, basic to expert, with actor workflows, worked examples and self-test. |
+| [Verification log, December 2026: errors found and corrected, with sources](london-market-lloyds-guide/VERIFICATION-LOG-2026-12.md) | Fact check |
 | [Lloyd's market structure infographic (HTML)](london-market-lloyds-guide/interactive/Lloyds-Market-Structure-Infographic.html) | One-page visual: clients, brokers and coverholders, managing agents and syndicates, members' capital, Chain of Security, oversight and shared services. Download and open in a browser. |

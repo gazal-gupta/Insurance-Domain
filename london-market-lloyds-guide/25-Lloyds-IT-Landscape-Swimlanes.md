@@ -233,7 +233,7 @@ sequenceDiagram
   DA->>ATL: Coverholder application
   Note over ATL: Referral criteria review where required
   CH->>ATL: Coverholder Undertaking
-  ATL-->>DA: Approval - each location, conditional on binder within six months
+  ATL-->>DA: Approval - each location, deregistered if no binder within 12 months
   LB->>PLT: Binding authority on MRC format
   LUW->>PLT: Lead and follow lines on binder
   DA->>ATL: Register binder before inception

@@ -144,14 +144,14 @@ Reading alone will not get you there. For each module:
 |---|---|---|
 | Size of London market | About **$187bn** gross written premium in 2024 (London Matters 2025, London Market Group); about 8.7% of global re/insurance premium | [likely] – press coverage of the report |
 | Lloyd's 2025 results | GWP **£57.9bn**, combined ratio **87.6%**, profit before tax **£10.6bn**, return on capital 22.0%, central solvency ratio 496% | [certain] – Lloyd's FY2025 release, 19 Mar 2026 |
-| Lloyd's H1 2026 results | GWP **£34.7bn**, combined ratio **90.8%**, profit before tax **£3.5bn**, risk-adjusted rates **down 6.7%** | [certain] – Lloyd's HY2026 release |
+| Lloyd's H1 2026 results | GWP **£34.7bn**, combined ratio **90.8%**, profit before tax **£3.5bn**, market-wide price change **−6.7%** | [certain] – Lloyd's HY2026 release |
 | Market cycle | Softening. PRA's 2026 priorities letter warns that softening in parts of the London market may lead internal models to overstate profit and understate capital | [likely] – law firm summaries of PRA letter |
 | Lloyd's leadership | CEO **Patrick Tiernan**; Chair **Sir Charles Roxburgh** | [likely] |
 | Lloyd's strategy | 2026–2030 strategy launched 19 Mar 2026. Four drivers: leading underwriting performance; efficient and flexible marketplace; maximised capital advantage; a Lloyd's to be proud of. 2031 ambition: most capital-efficient marketplace for complex risk; return on capital above 12% across the cycle | [certain] for drivers; [likely] for detailed targets |
 | Blueprint Two | Name and original vision retired in March 2026. Shift to incremental modernisation, common data standards (the Core Data Record survives), and refocusing Velonetic. Re-platforming not expected before 2028 | [likely] – trade press and law firm notes |
 | Conduct regulation | FCA PS25/21 (9 Dec 2025) removed larger commercial customers from ICOBS, PROD and Consumer Duty, and allows co-manufacturers to nominate a lead insurer for PROD 4 duties | [certain] |
 | AI | LMA AI Adoption Toolkit launched April 2026. LMA survey: 93% of responding firms have an AI governance framework in place or in development | [likely] |
-| Delegated authority | About 45% of Lloyd's premium comes through delegated authority | [likely] |
+| Delegated authority | About 40% of Lloyd's premium comes through delegated authority (estimates range from about 35% to 45%) | [likely] |
 
 ---
 

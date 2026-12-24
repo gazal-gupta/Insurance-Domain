@@ -133,7 +133,7 @@ For each actor, learn four things: what they do, how they are paid, what they ow
 
 | Body | What it is | Note |
 |---|---|---|
-| **Velonetic** | Formerly Xchanging. A joint venture of DXC, the IUA and Lloyd's. Runs central policy, accounting, settlement and claims processing [certain] | Lloyd's is a minority owner [likely]. Since March 2026 its focus is incremental modernisation and resilience [certain] |
+| **Velonetic** | Formerly Xchanging. The trading name of two joint ventures: XIS (DXC, the IUA and Lloyd's) processes policies and premiums for Lloyd's and the company market; XCS (DXC and Lloyd's) processes Lloyd's claims [certain] | Lloyd's is a minority owner [likely]. Since March 2026 its focus is incremental modernisation and resilience [certain] |
 | **LMA** | Trade body for Lloyd's managing agents. Publishes clauses, wordings and guidance [certain] | Also runs AI and data surveys |
 | **IUA** | Trade body for company-market insurers [certain] | Publishes the IUA Claims Agreement Practices [certain] |
 | **LIIBA** | Trade body for London and international brokers [certain] | Co-founder of PPL [certain] |
@@ -185,8 +185,8 @@ London has three channels. Learn the flow, the documents, the systems and the fa
 
 | Channel | Share of Lloyd's premium | Who decides on each risk |
 |---|---|---|
-| Open market | About 55% [likely] | Lead and follow underwriters, risk by risk |
-| Delegated authority (binders, lineslips, consortia) | About 45% [likely] | Coverholder or facility rules |
+| Open market | About 60% [likely] | Lead and follow underwriters, risk by risk |
+| Delegated authority (binders, lineslips, consortia) | About 40% [likely]; estimates range from 35% to 45% | Coverholder or facility rules |
 | Reinsurance (facultative and treaty) | Part of both channels | Reinsurance underwriters |
 
 ### 3.1 Open market placement and binding
@@ -367,7 +367,7 @@ The third link is **mutual**. It protects policyholders if a member cannot pay i
 | Gross written premium | £57.9bn (+4.2%) | £34.7bn (+6.9% on HY2025) |
 | Combined ratio | 87.6% | 90.8% |
 | Underlying combined ratio (excluding major claims) | 81.8% | 84.0% |
-| Major claims | 5.9 points (10-year average 10.4) | – |
+| Major claims ratio | 5.8% | 6.8% |
 | Profit before tax | £10.6bn | £3.5bn |
 | Investment return | £6.0bn | – |
 | Central solvency ratio | 496% | 503% |

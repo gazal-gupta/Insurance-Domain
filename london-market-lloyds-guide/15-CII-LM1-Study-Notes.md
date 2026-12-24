@@ -126,7 +126,7 @@ flowchart LR
   E --> A
 ```
 
-Drivers: capital supply, catastrophe events, investment returns, competition, reserve releases or deteriorations. The London market in 2026 is in a **softening** phase (Lloyd's risk-adjusted rates −6.7% in H1 2026) **[certain]**.
+Drivers: capital supply, catastrophe events, investment returns, competition, reserve releases or deteriorations. The London market in 2026 is in a **softening** phase (Lloyd's market-wide price change −6.7% in H1 2026) **[certain]**.
 
 ---
 

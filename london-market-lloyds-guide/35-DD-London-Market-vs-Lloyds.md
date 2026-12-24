@@ -153,7 +153,7 @@ A refinery is insured for £100m. The slip is signed at 60% Lloyd's and 40% comp
 | Company Y | £4.5m | Company Y's balance sheet |
 
 **What if something fails?**
-- If a **member** of Syndicate C cannot pay its share, the claim is met from that member's FAL. After that, the Central Fund can step in. The policyholder is protected [certain].
+- If Syndicate C's premium trust funds are not enough to pay a **member's** share, that member's FAL is used next. After that, the Central Fund can be used, at the discretion of the Council of Lloyd's [certain].
 - If **Company Y** fails, there is no mutual backstop. The insured claims as a creditor in Company Y's insolvency [likely]. This is exactly what broker security committees try to prevent.
 
 ### 6.2 Who agrees the claim?
@@ -181,6 +181,7 @@ sequenceDiagram
   LB->>SY: Claim agreed by Lloyd's lead under CLA
   SY->>VN: Claim funds released
   VN->>LB: Claim money netted to broker
+  CO->>LB: Company shares of the claim paid by bureau or direct
   LB->>IN: Claim paid to insured
 ```
 
@@ -195,7 +196,7 @@ sequenceDiagram
 | Licences | Shared global network from day one | Must build or rent them (fronting) |
 | Rating | Market rating from day one | Own rating, which takes time to earn |
 | Capital efficiency | Mutual chain and market diversification, but a 35% loading on uSCR | Own SCR, no market loading, but no mutual support |
-| Cost | Lloyd's central charges and subscriptions, oversight and reporting load. Lloyd's 2026 strategy targets a 1% incremental cost of operating at Lloyd's [certain] | Own operating cost, no Lloyd's charges |
+| Cost | Lloyd's central charges and subscriptions, oversight and reporting load. Lloyd's 2026 strategy sets an ambition to bring the incremental cost of operating at Lloyd's down to 1% [certain] | Own operating cost, no Lloyd's charges |
 | Control | Lloyd's approves the business plan and capital each year | Full control within PRA and FCA rules |
 | Distribution | Access to the Lloyd's broker network and the Lloyd's brand | Depends on its own brand and relationships |
 | Speed to market | New syndicate or Syndicate-in-a-Box (approval process, see 1.2) | A new insurer needs PRA authorisation, often slower |

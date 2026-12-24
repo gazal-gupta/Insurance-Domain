@@ -26,7 +26,7 @@ There are two routes to London:
 1. **Open market**: the retail broker passes the risk to a London placing broker, who places it with syndicates and insurers one risk at a time.
 2. **Delegated authority**: a coverholder or MGA binds risks locally, under authority given by syndicates or insurers. Claims are often handled by a TPA or DCA.
 
-About 55% of Lloyd's premium comes through the open market and about 45% through delegated authority [likely].
+About 60% of Lloyd's premium comes through the open market and about 40% through delegated authority. Published estimates of the delegated share range from about 35% to 45% [likely].
 
 ---
 
@@ -60,9 +60,9 @@ About 55% of Lloyd's premium comes through the open market and about 45% through
 | Aspect | Detail |
 |---|---|
 | **Definitions** | **Coverholder** is the Lloyd's term: a firm approved by Lloyd's to bind insurance or issue documents for a Lloyd's syndicate under a binding authority [certain]. **MGA** (managing general agent) is the general market term. Many MGAs are Lloyd's coverholders for Lloyd's capacity and MGAs for company capacity |
-| **Number** | About 4,000 Lloyd's coverholders worldwide [likely] |
+| **Number** | 3,015 approved coverholders and 409 service companies at 31 December 2025 [certain] |
 | **Approval** | Through **ATLAS**, with a sponsoring Lloyd's broker or a managing agent dealing direct (a "Direct Deal Managing Agent") [certain] |
-| **Key condition** | Approval lapses unless a binding authority agreement with a Lloyd's managing agent is signed **within six months** [certain] |
+| **Key condition** | A newly approved coverholder is **deregistered 12 months after approval** if no contract of delegation (such as a binder) has been registered in DCOM [certain]. An existing coverholder with no active contract for 12 months goes into postponed deregistration, and is deregistered at 18 months [certain] |
 | **Branches** | Each extra trading location needs separate Lloyd's approval [certain] |
 | **Reporting** | Bordereaux that meet the managing agent's needs and the **Lloyd's v5.2 data standards**, which are mandatory for new coverholders [certain] |
 | **Ongoing** | Annual attestation that ATLAS details are current. An out-of-date record can block new binders. Lloyd's can deregister inactive or unsuitable coverholders [certain] |
@@ -149,7 +149,7 @@ Gross premium of $1,000,000 for a US property risk placed through a US retail br
 | London brokerage | 10% | $100,000 | Kept by the Lloyd's broker |
 | Net premium to carriers | | $800,000 | Before tax and Lloyd's charges |
 
-**Expert point**: total acquisition cost here is 20% before any coverholder commission. In delegated authority, a coverholder may take 20–30% on top, depending on the class [guessing]. This is why **acquisition cost is the largest part of the expense ratio**, and why cutting admin cost alone cannot fix a high expense ratio.
+**Expert point**: on the MRC this often appears as one brokerage figure (here 20%), which the London broker shares with the retail broker [likely]. Total acquisition cost here is 20% before any coverholder commission. In delegated authority, a coverholder may take 20–30% on top, depending on the class [guessing]. This is why **acquisition cost is the largest part of the expense ratio**, and why cutting admin cost alone cannot fix a high expense ratio.
 
 ### 4.2 Conflicts of interest [likely]
 
@@ -172,7 +172,7 @@ Gross premium of $1,000,000 for a US property risk placed through a US retail br
 | **Broker consolidation** | Large brokers have grown by acquisition, and build their own follow facilities [likely] | Carriers depend on a few brokers. Facility terms decide much of the follow market |
 | **Broker facilities and smart follow** | Pre-agreed capacity, sometimes with algorithmic follow, for many small risks [likely] | Lower admin per risk, but facility fees can add to acquisition cost |
 | **MGA growth** | More capacity flows through MGAs, often backed by private equity [likely] | More oversight and bordereaux work. Data quality becomes a competitive edge |
-| **Consumer Duty** | The FCA expects firms in a distribution chain that reaches UK retail or SME customers to show fair value [certain] | Fair value reviews of commission levels in UK delegated business |
+| **Consumer Duty** | The FCA expects firms in a distribution chain that reaches UK retail customers to deliver fair value [certain]. For insurance, "retail customer" can include some small businesses, so check the FCA definition for each product [likely] | Fair value reviews of commission levels in UK delegated business |
 | **Insurer technology** | 78% of brokers say insurer technology plays a decisive or highly significant role in where they place risk (Guidewire vendor survey) [certain that it says this] | Ease of trading is a sales tool |
 
 ---
@@ -216,7 +216,7 @@ Gross premium of $1,000,000 for a US property risk placed through a US retail br
 
 1. Who usually employs the broker in law: the insured or the insurer?
 2. What system does Lloyd's use to approve coverholders?
-3. Within how many months must a newly approved coverholder sign a binding authority?
+3. Within how many months must a newly approved coverholder have a contract of delegation registered, or be deregistered?
 4. What is the Lloyd's bordereau data standard version that new coverholders must meet?
 5. Why can a strong cut in admin cost still leave a high expense ratio?
 6. Give one conflict of interest a Lloyd's broker must manage.
@@ -225,7 +225,7 @@ Gross premium of $1,000,000 for a US property risk placed through a US retail br
 
 1. The insured, in most tasks.
 2. ATLAS.
-3. Six months.
+3. 12 months after approval.
 4. Lloyd's v5.2 data standards.
 5. Acquisition cost (brokerage, coverholder commission and fees) is the larger part, and admin cuts do not change it.
 6. Holding a binder as a coverholder (acting for the insurer) while advising the client. Another: receiving profit commission from insurers.
@@ -242,3 +242,5 @@ Gross premium of $1,000,000 for a US property risk placed through a US retail br
 - [Lloyd's – Code of practice for delegated underwriting](https://assets.lloyds.com/media/db0c59e8-453e-4553-a4c1-54571de9f4d3/pdf-code-of-practice-delegated-underwriting-v2.pdf)
 - [Guidewire – London Market Tech Barometer 2026](https://www.guidewire.com/about/press-center/london-market-tech-barometer-2026)
 - [Lloyd's – Delegated authority systems and tools](https://www.lloyds.com/market-resources/delegated-authorities/systems-and-tools)
+- [Lloyd's – How the market works (market counts at 31 December 2025)](https://www.lloyds.com/about-lloyds/our-market/lloyds-market)
+- [Lloyd's – Lapsing and coverholder deregistration (last updated 26 November 2026)](https://www.lloyds.com/market-resources/delegated-authorities/market-knowledge/lapsing)

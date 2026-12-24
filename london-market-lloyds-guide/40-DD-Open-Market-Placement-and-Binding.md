@@ -21,7 +21,7 @@ flowchart LR
  E --> F[6. Bind, sign down, contract certainty]
 ```
 
-**Open market** means each risk is placed one by one, with the underwriter deciding on that specific risk. About 55% of Lloyd's premium is open market [likely].
+**Open market** means each risk is placed one by one, with the underwriter deciding on that specific risk. About 60% of Lloyd's premium is open market, and about 40% comes through delegated authority [likely].
 
 ---
 

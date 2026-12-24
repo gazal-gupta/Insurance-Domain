@@ -40,7 +40,7 @@ Two supporting roles:
 | Function | What it does | Consultant relevance |
 |---|---|---|
 | **Council of Lloyd's** | Governs the market under the Lloyd's Acts and makes byelaws. It delegates many functions to the Board of Lloyd's and the executive [likely] | Sets the rules every managing agent works under |
-| **Oversight** | Business plan and capital approval, oversight against the Principles for Doing Business, and conduct and claims oversight. In November 2026 these teams merged into one **Oversight and Performance** function [certain] | Your client's syndicate category drives how much oversight it gets |
+| **Oversight** | Business plan and capital approval, oversight against the Principles for Doing Business, and conduct and claims oversight. On 4 November 2026 Lloyd's announced that these teams will merge into one **Oversight and Performance** function [certain] | Your client's syndicate category drives how much oversight it gets |
 | **Capital and Central Fund** | Sets the capital rules (uSCR × 1.35 = ECA), manages the central assets and the Central Fund, and holds the market rating [certain] | Capital efficiency conversations |
 | **Market services** | Licences and tax guidance (Crystal+), coverholder approval (ATLAS), the delegated authority systems, market data [likely] | Systems your client must connect to |
 | **Strategy and modernisation** | 2026 strategy with four drivers, one being "an efficient and flexible marketplace". Owns the response to the Blueprint Two sunset [certain] | Technology investment choices |
@@ -165,7 +165,7 @@ sequenceDiagram
   MA->>LLY: Syndicate number issued, underwriting starts
 ```
 
-**Expert nuance** [likely]: a traditional new syndicate takes about 12–24 months to build. Lloyd's markets the SIAB as faster. In practice, most entrants now choose a **turnkey managing agent** with a standard syndicate, because the SIAB route has rarely been used.
+**Expert nuance** [likely]: a traditional new syndicate takes about 12–24 months to build. Lloyd's markets the SIAB as faster. In practice, many entrants choose a **turnkey managing agent** with a standard syndicate. At 31 December 2025 there were 103 syndicates, 7 SPAs and only 6 SIABs [certain], so the SIAB is a niche route.
 
 ---
 
@@ -187,7 +187,7 @@ sequenceDiagram
 
 ## 7. Worked example: who earns what on one syndicate year
 
-Syndicate 9999 has £200m stamp capacity. It is backed by an aligned corporate member (70%) and third-party Names (30%). The year closes with a 10% profit on capacity, which is £20m [illustrative].
+Syndicate 9999 has £200m stamp capacity. It is backed by an aligned corporate member (70%) and third-party Names (30%). The year closes with a 10% profit on capacity, which is £20m before the agency fee and profit commission [illustrative].
 
 | Party | Calculation | Amount |
 |---|---|---|
@@ -216,7 +216,7 @@ Syndicate 9999 has £200m stamp capacity. It is backed by an aligned corporate m
 1. Calling a syndicate a company. It has no legal personality.
 2. Forgetting that **Lloyd's approves the plan**. A managing agent cannot simply decide to double a class.
 3. Mixing the **managing agent's** P&L with the **syndicate's** results. They are different entities.
-4. Treating the SIAB as the normal entry route. It has rarely been used since 2020.
+4. Treating the SIAB as the normal entry route. Only 6 existed at 31 December 2025, against 103 syndicates [certain].
 5. Quoting syndicate categories as public. They are not published.
 
 ---
@@ -276,3 +276,4 @@ Syndicate 9999 has £200m stamp capacity. It is backed by an aligned corporate m
 - [Artemis – London Bridge hit $2.9bn in 2025](https://www.artemis.bm/news/lloyds-targets-more-flexibility-for-capital-entering-investing-london-bridge-hit-2-9bn-in-2025)
 - [Lloyd's – Capital structure](https://www.lloyds.com/about-lloyds/investor-relations/capital-structure/)
 - [Lloyd's – Simplifies structure (Oversight and Performance function)](https://www.lloyds.com/insights/media-centre/press-releases/lloyds-simplifies-structure-as-part-of-strategy-to-increase-competitiveness)
+- [Lloyd's – How the market works (market counts at 31 December 2025)](https://www.lloyds.com/about-lloyds/our-market/lloyds-market)

@@ -37,7 +37,7 @@
 
 | # | Fact | Source | Tag |
 |---|---|---|---|
-| F1 | Lloyd's 2025: GWP £57.9bn; combined ratio 87.6%; H1 2026 combined ratio 90.8%; risk-adjusted rates −6.7% | Lloyd's results | [certain] |
+| F1 | Lloyd's 2025: GWP £57.9bn; combined ratio 87.6%; H1 2026 combined ratio 90.8%; market-wide price change −6.7% | Lloyd's results | [certain] |
 | F2 | Lloyd's 2026–2030 strategy: efficient and flexible marketplace; ambition of a 1% incremental cost of operating at Lloyd's | Lloyd's strategy; law firm summaries | [likely] |
 | F3 | Lloyd's combined its oversight functions in Nov 2026 to remove "unnecessary friction and complexity" | Lloyd's press release | [likely] |
 | F4 | Blueprint Two's name and original vision retired in March 2026 | Trade press | [likely] |

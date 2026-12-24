@@ -291,7 +291,7 @@ Event coding; initial loss estimates and major loss reporting to Lloyd's **[like
 | **DCA / TPA** | Delegated claims handling |
 | **Full binding vs prior submit** | Full authority within limits, or approval needed before binding |
 
-Scale: about 45% of Lloyd's premium; about 412 service companies **[likely]**.
+Scale: about 40% of Lloyd's premium **[likely]** (estimates range from about 35% to 45%); 3,015 approved coverholders and 409 service companies at 31 December 2025 **[certain]**.
 
 ### 9.2 Becoming a Lloyd's coverholder
 
@@ -305,7 +305,7 @@ flowchart LR
   E --> G[Coverholder Undertaking signed]
   F --> G
   G --> H[Lloyd's approval]
-  H --> I[Binding authority placed<br/>within 6 months of approval]
+  H --> I[Contract of delegation registered<br/>within 12 months of approval]
   I --> J[BAA registered before inception]
   J --> K[Binding begins]
 ```
@@ -315,7 +315,7 @@ flowchart LR
 | **ATLAS** | Lloyd's system for coverholder applications and records |
 | **Referral criteria** | Certain applications need internal Lloyd's review before submission – current version 16 (April 2026) |
 | **Coverholder Undertaking** | Coverholder commits to Lloyd's standards |
-| **Conditional approval** | Approval lapses unless a binding authority with a managing agent is entered within six months |
+| **Conditional approval** | A newly approved coverholder with no registered contract of delegation (for example a binder) is deregistered 12 months after approval **[certain]** |
 | **Locations** | Each additional trading location needs separate approval |
 | **Data standards** | Lloyd's data standards are mandatory for new coverholders; bordereaux to Lloyd's reporting standards (v5.2 cited) |
 | **Annual compliance** | Annual compliance returns; outdated ATLAS records can restrict new binding authorities |
@@ -544,7 +544,7 @@ Data standards: MRC, CDR, ACORD GRLC, Lloyd's reporting standards, risk codes, U
 | # | Question | Answer |
 |---|---|---|
 | 1 | Which system handles coverholder applications? | ATLAS. |
-| 2 | Within what period must an approved coverholder enter a binding authority? | Six months (approval otherwise lapses) **[likely]**. |
+| 2 | Within what period must an approved coverholder enter a binding authority? | 12 months: a new coverholder with no registered contract of delegation is deregistered 12 months after approval **[certain]**. |
 | 3 | When must a binder be registered? | Before inception. |
 | 4 | Who agrees a £3m first-party claim on a Lloyd's share? | Lead and second lead (complex; above £2m). |
 | 5 | Name two Lloyd's-specific reinsurance structures. | RITC; SPA; London Bridge; capital-backed reinsurance syndicates. |
@@ -612,3 +612,4 @@ See the full 31 December 2025 breakdown in [Module 07](07-Advanced-Capital-Finan
 - [Business Wire – AM Best affirms Lloyd's ratings (2026)](https://www.businesswire.com/news/home/20260806853276/en/AM-Best-Affirms-Credit-Ratings-of-Lloyds-Its-Rated-Subsidiaries-and-Society-of-Lloyds)
 - [Lloyd's business timetable](https://www.lloyds.com/tools-and-systems/business-timetable)
 - [CMS – Lloyd's 5-year strategy summary](https://cms.law/en/gbr/legal-updates/lloyd-s-publishes-5-year-strategy.-aims-to-reduce-operating-costs-and-generate-at-least-12-capital-returns)
+- [Lloyd's – Lapsing and coverholder deregistration (last updated 26 November 2026)](https://www.lloyds.com/market-resources/delegated-authorities/market-knowledge/lapsing)

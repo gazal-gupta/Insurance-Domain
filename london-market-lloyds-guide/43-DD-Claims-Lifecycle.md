@@ -38,7 +38,7 @@ A claim is the moment the insurance promise is tested. On a subscription slip, o
 | **Company-market lead or agreement party** | Leads the claim for the company followers under the IUA practices | Claims system |
 | **Followers' claims teams** | Book their share. Act on large or special claims if required | Claims systems, ECF |
 | **Loss adjuster, marine surveyor, defence counsel** | Investigate cause, quantum and coverage | Their own systems, reports into ECF |
-| **Velonetic claims processing** | Processes claims transactions and central claims settlement [likely] | Central claims systems |
+| **Velonetic claims processing (XCS)** | Processes Lloyd's claims transactions and central claims settlement [certain]. Company-market claims follow IUA arrangements [likely] | Central claims systems |
 | **Managing agent outwards reinsurance team** | Notifies and collects reinsurance recoveries | Reinsurance system |
 | **Actuarial** | IBNR and reserve adequacy | Reserving tools |
 | **Lloyd's** | Sets the CLA, oversees claims management (a hurdle Principle) [certain] | Oversight |

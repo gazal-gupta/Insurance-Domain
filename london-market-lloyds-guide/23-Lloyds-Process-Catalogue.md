@@ -311,7 +311,7 @@ flowchart LR
 | 09.3 | Application | Prepare and submit application on ATLAS | MA-DA / LB | CH | ATLAS application | **[likely]** |
 | 09.4 | Referral | Lloyd's internal review where referral criteria apply (version 16, April 2026) | CoL-DA | MA-DA | Referral review | **[likely]** |
 | 09.5 | Undertaking | Coverholder signs Coverholder Undertaking | CH | CoL-DA | Undertaking | Commitment to Lloyd's standards |
-| 09.6 | Approval | Lloyd's approves coverholder (each trading location separately) | CoL-DA | MA-DA | Approval record | Lapses if no binder within 6 months **[likely]** |
+| 09.6 | Approval | Lloyd's approves coverholder (each trading location separately) | CoL-DA | MA-DA | Approval record | Deregistered if no contract of delegation is registered within 12 months of approval **[certain]** |
 | 09.7 | EEA | Lloyd's Europe approval for EEA business where needed | LEU | MA-DA | LEU approval | — |
 | 09.8 | Contract | Draft binding authority on MRC binding authority format with standard LMA wording | LB | MA-DA, LUW | BAA | Standard wording; structured terms |
 | 09.9 | Contract | Lead and followers agree and write lines on the binder | LUW | FUW, LB | Stamped BAA | Co-lead claims arrangement if co-led |
@@ -581,3 +581,4 @@ R = responsible, A = accountable, C = consulted, I = informed.
 - [Lloyd's business timetable](https://www.lloyds.com/tools-and-systems/business-timetable)
 - [Lloyd's – simplifies structure (Nov 2026)](https://www.lloyds.com/insights/media-centre/press-releases/lloyds-simplifies-structure-as-part-of-strategy-to-increase-competitiveness)
 - [Bank of England – SS5/25](https://www.bankofengland.co.uk/prudential-regulation/publication/2025/december/enhancing-banks-and-insurers-approaches-to-managing-climate-related-risks-ss)
+- [Lloyd's – Lapsing and coverholder deregistration (last updated 26 November 2026)](https://www.lloyds.com/market-resources/delegated-authorities/market-knowledge/lapsing)
