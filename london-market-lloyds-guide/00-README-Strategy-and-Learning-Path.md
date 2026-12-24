@@ -74,6 +74,7 @@ The knowledge levels (Beginner → Advanced) take about 12 weeks. Becoming a wor
 | **31** | **[Master Guide integration map and correction log](31-Master-Guide-Integration-Map.md)** | **Reference: where every source section lives** | 30 min |
 | **32** | **[Lloyd's digital transformation: what failed, why, and what fixed it](32-Lloyds-Digital-Transformation-Failures-and-Lessons.md)** | **Advanced – consulting case study** | 2 hrs |
 | **33** | **[Practitioner voices: what people inside Lloyd's say on LinkedIn](33-Practitioner-Voices-LinkedIn.md)** | **Reality check, graded by evidence** | 1 hr |
+| **34** | **[Champion syllabus 2026: zero to the Lime Street C-suite](34-Champion-Syllabus-2026.md)** | **Master 4-phase plan, Levels 1–4, five CXO scenarios, 11 corrections** | 16–24 wks |
 | **26** | **[AI use-case library, capabilities and live examples](26-AI-Use-Cases-Capabilities-Live-Examples.md)** | **Advanced – AI spike** | 4 hrs |
 | **23** | **[Lloyd's process catalogue: 20 processes, stages, steps, parties, RACI](23-Lloyds-Process-Catalogue.md)** | **Working reference** | 3 hrs |
 | **24** | **[Lloyd's systems, documents and data: interlinked end to end](24-Lloyds-Systems-Documents-Data-Flow.md)** | **Technical reference** | 2 hrs |

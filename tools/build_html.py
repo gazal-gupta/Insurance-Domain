@@ -18,7 +18,7 @@ SRC = ROOT / "london-market-lloyds-guide"
 OUT = SRC / "interactive"
 
 GROUPS = [
-    ("Start here", ["00", "18"]),
+    ("Start here", ["00", "34", "18"]),
     ("Beginner", ["01", "02", "03"]),
     ("Intermediate", ["04", "05", "06"]),
     ("Advanced", ["07", "08", "09", "26", "32"]),
@@ -37,7 +37,7 @@ LABELS = {
     "08": "Modernisation, data, technology", "09": "AI in the London market", "26": "AI use cases and live examples",
     "21": "Lloyd's end to end", "23": "Process catalogue (L0–L3)", "24": "Systems, documents and data", "25": "IT landscape swimlanes", "20": "Outlook 2027–2030", "22": "New strategies",
     "11": "Consulting playbook", "10": "Case studies", "19": "Practice toolkit",
-    "27": "Benchmark and value model", "28": "Diagnostic toolkits", "29": "Account profiles (top 25)", "30": "Flagship POV fact base", "12": "Glossary", "13": "Self-assessment and sources", "31": "Master Guide integration map", "32": "Transformation failures and lessons", "33": "Practitioner voices (LinkedIn)",
+    "27": "Benchmark and value model", "28": "Diagnostic toolkits", "29": "Account profiles (top 25)", "30": "Flagship POV fact base", "12": "Glossary", "13": "Self-assessment and sources", "31": "Master Guide integration map", "32": "Transformation failures and lessons", "33": "Practitioner voices (LinkedIn)", "34": "Champion syllabus 2026",
     "14": "CII LM1–LM3 overview", "15": "LM1 notes", "16": "LM2 notes", "17": "LM3 notes",
 }
 
