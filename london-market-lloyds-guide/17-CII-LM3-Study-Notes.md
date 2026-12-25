@@ -3,6 +3,8 @@
 **Exam:** 75 MCQs, 2 hours | **Syllabus:** published October 2026, examined 1 Jan – 1 Dec 2027 **[certain]**
 **Weighting:** LO5 distribution (≈24), LO3 business planning and capital (≈18), LO2 policy wording (≈16), LO4 pricing (≈12), LO1 framework (≈5). The CII also publishes an **LM3 indicative content 2027** document listing the detailed topics per assessment criterion – use it as your checklist. Confirm detail against the CII LM3 study text.
 
+> **Full course:** this module is a summary. The full LM3 course, with every 2027 indicative content code labelled, is in [Part A](57-LM3-Course-A-Framework-and-Policy-Wording.md), [Part B](58-LM3-Course-B-Business-Planning-Capital-Pricing.md) and [Part C](59-LM3-Course-C-Methods-of-Writing-Business-and-Delegated-Authority.md).
+
 ---
 
 ## LO1 – Framework within which business is conducted (≈5 questions)

@@ -105,6 +105,12 @@ The knowledge levels (Beginner → Advanced) take about 12 weeks. Becoming a wor
 | 15 | [LM1 topic notes – principles, regulation, market basics](15-CII-LM1-Study-Notes.md) | Reference (Beginner) | 3–4 hrs |
 | 16 | [LM2 topic notes – placement law, intermediaries, reinsurance maths, claims](16-CII-LM2-Study-Notes.md) | Reference (Intermediate) | 4–5 hrs |
 | 17 | [LM3 topic notes – wordings, business planning, pricing, distribution](17-CII-LM3-Study-Notes.md) | Reference (Advanced) | 5–6 hrs |
+| 54 | [LM2 course A – LO1–5: market, classes, reinsurance, security, law](54-LM2-Course-A-Market-Classes-Reinsurance-Security-Regulation.md) | Full CII course, every code labelled | 5–6 hrs |
+| 55 | [LM2 course B – LO6–8: brokers, underwriting, how business is conducted](55-LM2-Course-B-Intermediation-Underwriting-Conduct-of-Business.md) | Full CII course, every code labelled | 6–8 hrs |
+| 56 | [LM2 course C – LO9–11: delegated authority, claims, complaints](56-LM2-Course-C-Delegated-Underwriting-Claims-Complaints.md) | Full CII course, every code labelled | 4–5 hrs |
+| 57 | [LM3 course A – LO1–2: framework and policy wording](57-LM3-Course-A-Framework-and-Policy-Wording.md) | Full CII course, every code labelled | 5–6 hrs |
+| 58 | [LM3 course B – LO3–4: business planning, capital, pricing](58-LM3-Course-B-Business-Planning-Capital-Pricing.md) | Full CII course, every code labelled | 6–8 hrs |
+| 59 | [LM3 course C – LO5: placement methods and delegated authority control](59-LM3-Course-C-Methods-of-Writing-Business-and-Delegated-Authority.md) | Full CII course, every code labelled | 6–8 hrs |
 
 **How the pieces fit:** Module 18 is the spine – a 24-month path built on practice, proof and exposure, not exams. Modules 01–13 are the knowledge it draws on. Module 19 holds the weekly drills and templates. Modules 14–17 follow the CII syllabus structure and are kept as a precise reference for law, rules and calculations – useful, but not the goal.
 

@@ -36,7 +36,7 @@ Scope: Deep Dives 35–52 line by line, plus key figures across all 53 modules. 
 
 ## C. Still [likely], not primary-verified
 
-- GUA Part 1–3 split (Module 42): check against the current GUA text before quoting to a client.
+- (Resolved December 2026) GUA Part 1–3 split in Module 42: now checked against the GUA and Schedules text and upgraded to [certain], with examples taken from the non-marine schedule.
 - The DA share of premium: Lloyd's does not publish one current figure; use the range.
 - The Kinnect start year (2000 or 2001).
 - Illustrative economics (agency fees, profit commission, coverholder commission rates) are tagged [guessing] or [illustrative] by design.

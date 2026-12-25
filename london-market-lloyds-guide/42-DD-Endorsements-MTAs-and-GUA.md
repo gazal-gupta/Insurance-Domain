@@ -27,15 +27,15 @@ The **General Underwriters Agreement (GUA)** solves this. It is a market agreeme
 
 ## 2. The GUA tiers
 
-Under the non-marine schedule there are three parts [likely]:
+Under the non-marine schedule there are three parts [certain, checked against the GUA and Schedules text]:
 
 | Part | Who agrees | Examples | When it takes effect |
 |---|---|---|---|
-| **Part 1** | **Slip leader alone**, binding all followers for their own shares | Administrative changes (for example a change of address); changes the slip expressly delegates to the leader | When the leader dates the endorsement |
+| **Part 1** | **Slip leader alone**, binding all followers for their own shares | Typographical errors; non-material changes to the insured's name; decreases in exposure and restrictions in cover; return premiums the slip provides for; premium adjustments at slip rates; extending the premium payment date by up to 5 working days | When the leader dates the endorsement |
 | **Part 2** | **Slip leader plus the named agreement parties**, acting together | Changes delegated to them, and anything not listed in Part 1 or Part 3 | When the last required party agrees |
-| **Part 3** | **All underwriters**, each for its own share | Material changes, for example waiving a warranty or widening the territory | When each underwriter dates it for its own share |
+| **Part 3** | **All underwriters**, each for its own share | Limit increases above 10% of the signed line (full value); waiving a warranty or condition precedent; extending the period by more than one month or 30 days; widening the territory; any backdating | When each underwriter dates it for its own share |
 
-**Important** [likely]:
+**Important** [certain]:
 - Part 1 gives no general power to waive warranties or extend the period.
 - The slip can change the allocation. Always read the Subscription Agreement section of the MRC.
 - Class schedules differ, for example marine vs non-marine. Check the current schedule for the class.
@@ -163,3 +163,4 @@ sequenceDiagram
 - [Open Exam Prep – Risk changes and the GUA](https://open-exam-prep.com/study-guides/cii-lm1/the-role-of-the-underwriter-in-the-london-market/risk-changes-and-gua)
 - [Law Insider – GUA background (LMP2001)](https://lawinsider.com/contracts/similar/bnERGar4kFs)
 - [PSC Insurance – General underwriting agreements and leading underwriter clauses](https://www.manula.com/manuals/paragon/psc-insurance-europe-ltd-v2/1/en/topic/4-9-general-underwriting-agreements-leading-underwriters-clauses)
+- [LMG – General Underwriters Agreement and schedules](https://lmg.london/wp-content/uploads/2023/12/GUA-and-Schedules-2012.pdf)

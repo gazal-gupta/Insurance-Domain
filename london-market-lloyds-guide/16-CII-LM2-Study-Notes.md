@@ -3,6 +3,8 @@
 **Exam:** 55 MCQs + 4 case studies (5 MCQs each), 2 hours | **Syllabus:** published October 2026, examined 1 Jan – 31 Dec 2027 **[certain]**
 **Focus:** LO8 (how business is conducted) carries about 14 questions, and the case studies test application across all outcomes. Confirm detail against the CII LM2 study text.
 
+> **Full course:** this module is a summary. The full LM2 course, with every 2027 indicative content code labelled, is in [Part A](54-LM2-Course-A-Market-Classes-Reinsurance-Security-Regulation.md), [Part B](55-LM2-Course-B-Intermediation-Underwriting-Conduct-of-Business.md) and [Part C](56-LM2-Course-C-Delegated-Underwriting-Claims-Complaints.md).
+
 ---
 
 ## LO1 – Business nature of the London Market (≈1 question)
