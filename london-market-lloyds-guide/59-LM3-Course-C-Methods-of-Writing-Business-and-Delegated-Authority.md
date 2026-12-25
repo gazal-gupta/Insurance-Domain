@@ -5,6 +5,7 @@
 > **This part covers:** Learning outcome 5 (24 of 75 questions, **the largest outcome in LM3**) [certain]
 > **Syllabus used:** official CII 2027 syllabus and indicative content [certain].
 > **Label key:** **[LM3 5.6.5]** = CII indicative content code. Part A: [Module 57](57-LM3-Course-A-Framework-and-Policy-Wording.md). Part B: [Module 58](58-LM3-Course-B-Business-Planning-Capital-Pricing.md).
+> **Videos and posts:** [Module 60](60-Learn-from-YouTube-and-LinkedIn.md) lists YouTube videos and LinkedIn posts for these codes, with what is out of date.
 > **Links to LM2:** LM2 LO9 ([Module 56](56-LM2-Course-C-Delegated-Underwriting-Claims-Complaints.md)) covers *what* delegated authority is. LM3 LO5 covers *why* insurers use each method, the *risks*, and the *controls*.
 
 ---

@@ -5,6 +5,7 @@
 > **This part covers:** Learning outcomes 6, 7 and 8 (27 of 55 standard questions). **LO8 is the most heavily tested outcome in LM2** (about 14 questions) [certain].
 > **Syllabus used:** official CII 2027 syllabus and indicative content [certain].
 > **Label key:** **[LM2 8.10.02]** = CII indicative content code. Part A: [Module 54](54-LM2-Course-A-Market-Classes-Reinsurance-Security-Regulation.md). Part C: [Module 56](56-LM2-Course-C-Delegated-Underwriting-Claims-Complaints.md).
+> **Videos and posts:** [Module 60](60-Learn-from-YouTube-and-LinkedIn.md) lists YouTube videos and LinkedIn posts for these codes, with what is out of date.
 
 ---
 

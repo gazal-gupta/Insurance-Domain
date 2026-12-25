@@ -5,6 +5,7 @@
 > **This part covers:** Learning outcomes 1 to 5 (16 of 55 standard questions, plus case-study questions)
 > **Syllabus used:** the official CII 2027 syllabus and indicative content, examined 1 January to 31 December 2027 [certain]. The 2027 content is the same as 2026, apart from small wording changes [certain].
 > **Label key:** every heading such as **[LM2 3.02.01]** is the CII indicative content code. Search the app for a code to find it.
+> **Videos and posts:** [Module 60](60-Learn-from-YouTube-and-LinkedIn.md) lists YouTube videos and LinkedIn posts for these codes, with what is out of date.
 
 ---
 

@@ -111,6 +111,7 @@ The knowledge levels (Beginner → Advanced) take about 12 weeks. Becoming a wor
 | 57 | [LM3 course A – LO1–2: framework and policy wording](57-LM3-Course-A-Framework-and-Policy-Wording.md) | Full CII course, every code labelled | 5–6 hrs |
 | 58 | [LM3 course B – LO3–4: business planning, capital, pricing](58-LM3-Course-B-Business-Planning-Capital-Pricing.md) | Full CII course, every code labelled | 6–8 hrs |
 | 59 | [LM3 course C – LO5: placement methods and delegated authority control](59-LM3-Course-C-Methods-of-Writing-Business-and-Delegated-Authority.md) | Full CII course, every code labelled | 6–8 hrs |
+| 60 | [Learn from YouTube and LinkedIn: videos and posts mapped to LM codes](60-Learn-from-YouTube-and-LinkedIn.md) | Graded A/B/C, with 2026 corrections and a 4-week watch plan | 9 hrs over 4 weeks |
 
 **How the pieces fit:** Module 18 is the spine – a 24-month path built on practice, proof and exposure, not exams. Modules 01–13 are the knowledge it draws on. Module 19 holds the weekly drills and templates. Modules 14–17 follow the CII syllabus structure and are kept as a precise reference for law, rules and calculations – useful, but not the goal.
 

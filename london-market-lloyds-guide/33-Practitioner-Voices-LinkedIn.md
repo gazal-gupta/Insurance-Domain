@@ -6,6 +6,7 @@
 | **Time** | 1 hour, then 20 minutes a week |
 | **Purpose** | Collect first-hand views from people who work in or around Lloyd's, test them against the evidence in this guide, and learn how to use LinkedIn as a consultant's listening tool |
 | **Search date** | 19 November 2026 |
+| **See also** | [Module 60](60-Learn-from-YouTube-and-LinkedIn.md): YouTube videos and newer LinkedIn posts, mapped to LM codes |
 
 ---
 

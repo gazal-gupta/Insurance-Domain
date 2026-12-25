@@ -5,6 +5,7 @@
 > **This part covers:** Learning outcomes 3 and 4 (30 of 75 questions)
 > **Syllabus used:** official CII 2027 syllabus and indicative content [certain].
 > **Label key:** **[LM3 4.2.7]** = CII indicative content code. Part A: [Module 57](57-LM3-Course-A-Framework-and-Policy-Wording.md). Part C: [Module 59](59-LM3-Course-C-Methods-of-Writing-Business-and-Delegated-Authority.md).
+> **Videos and posts:** [Module 60](60-Learn-from-YouTube-and-LinkedIn.md) lists YouTube videos and LinkedIn posts for these codes, with what is out of date.
 > **All worked numbers in this module are illustrative** unless they are tagged with a source.
 
 ---

@@ -5,6 +5,7 @@
 > **This part covers:** Learning outcomes 1 and 2 (21 of 75 questions)
 > **Syllabus used:** official CII 2027 syllabus and indicative content. The 2027 content is the same as 2026, apart from small wording changes [certain].
 > **Label key:** every heading such as **[LM3 2.4.3]** is the CII indicative content code. Part B: [Module 58](58-LM3-Course-B-Business-Planning-Capital-Pricing.md). Part C: [Module 59](59-LM3-Course-C-Methods-of-Writing-Business-and-Delegated-Authority.md).
+> **Videos and posts:** [Module 60](60-Learn-from-YouTube-and-LinkedIn.md) lists YouTube videos and LinkedIn posts for these codes, with what is out of date.
 
 ---
 
