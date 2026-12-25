@@ -1,6 +1,7 @@
 # LM2 Course, Part A: Market Parties, Classes, Reinsurance, Security and Regulation (LO1–LO5)
 
 > **Course:** CII LM2 – London Market Insurance Principles and Practices
+> **Qualification:** "LM" stands for **London Market**. LM1, LM2 and LM3 are the CII London Market units. LM1 alone gives the CII Award in London Market Insurance; LM2 and LM3 count towards the CII Certificate in Insurance [likely].
 > **This part covers:** Learning outcomes 1 to 5 (16 of 55 standard questions, plus case-study questions)
 > **Syllabus used:** the official CII 2027 syllabus and indicative content, examined 1 January to 31 December 2027 [certain]. The 2027 content is the same as 2026, apart from small wording changes [certain].
 > **Label key:** every heading such as **[LM2 3.02.01]** is the CII indicative content code. Search the app for a code to find it.

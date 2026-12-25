@@ -1,6 +1,7 @@
 # LM2 Course, Part B: Intermediation, the Underwriting Function and How Business Is Conducted (LO6–LO8)
 
 > **Course:** CII LM2 – London Market Insurance Principles and Practices
+> **Qualification:** "LM" stands for **London Market**. LM1, LM2 and LM3 are the CII London Market units. LM1 alone gives the CII Award in London Market Insurance; LM2 and LM3 count towards the CII Certificate in Insurance [likely].
 > **This part covers:** Learning outcomes 6, 7 and 8 (27 of 55 standard questions). **LO8 is the most heavily tested outcome in LM2** (about 14 questions) [certain].
 > **Syllabus used:** official CII 2027 syllabus and indicative content [certain].
 > **Label key:** **[LM2 8.10.02]** = CII indicative content code. Part A: [Module 54](54-LM2-Course-A-Market-Classes-Reinsurance-Security-Regulation.md). Part C: [Module 56](56-LM2-Course-C-Delegated-Underwriting-Claims-Complaints.md).

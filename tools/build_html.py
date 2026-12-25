@@ -28,7 +28,7 @@ GROUPS = [
     ("Consulting", ["11", "10", "19", "33"]),
     ("Owned consulting assets", ["27", "28", "29", "30"]),
     ("Reference", ["12", "13", "31"]),
-    ("CII LM courses (2027 syllabus, every code)", ["54", "55", "56", "57", "58", "59"]),
+    ("CII London Market (LM) certification: LM2 and LM3 courses", ["54", "55", "56", "57", "58", "59"]),
     ("CII syllabus notes (optional)", ["14", "15", "16", "17"]),
 ]
 LABELS = {

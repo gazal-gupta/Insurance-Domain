@@ -1,6 +1,7 @@
 # LM2 Course, Part C: Delegated Underwriting, Claims and Complaints (LO9–LO11)
 
 > **Course:** CII LM2 – London Market Insurance Principles and Practices
+> **Qualification:** "LM" stands for **London Market**. LM1, LM2 and LM3 are the CII London Market units. LM1 alone gives the CII Award in London Market Insurance; LM2 and LM3 count towards the CII Certificate in Insurance [likely].
 > **This part covers:** Learning outcomes 9, 10 and 11 (12 of 55 standard questions)
 > **Syllabus used:** official CII 2027 syllabus and indicative content [certain].
 > **Label key:** **[LM2 10.03.02]** = CII indicative content code. Part A: [Module 54](54-LM2-Course-A-Market-Classes-Reinsurance-Security-Regulation.md). Part B: [Module 55](55-LM2-Course-B-Intermediation-Underwriting-Conduct-of-Business.md).

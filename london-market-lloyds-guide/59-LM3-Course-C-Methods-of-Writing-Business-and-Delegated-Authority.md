@@ -1,6 +1,7 @@
 # LM3 Course, Part C: Methods of Writing Business, Distribution and Delegated Authority Control (LO5)
 
 > **Course:** CII LM3 – London Market Underwriting Principles
+> **Qualification:** "LM" stands for **London Market**. LM1, LM2 and LM3 are the CII London Market units. LM1 alone gives the CII Award in London Market Insurance; LM2 and LM3 count towards the CII Certificate in Insurance [likely].
 > **This part covers:** Learning outcome 5 (24 of 75 questions, **the largest outcome in LM3**) [certain]
 > **Syllabus used:** official CII 2027 syllabus and indicative content [certain].
 > **Label key:** **[LM3 5.6.5]** = CII indicative content code. Part A: [Module 57](57-LM3-Course-A-Framework-and-Policy-Wording.md). Part B: [Module 58](58-LM3-Course-B-Business-Planning-Capital-Pricing.md).
