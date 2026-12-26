@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Policy Q&A Workbench</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+<style>
+  body { font-family: ui-sans-serif, system-ui, -apple-system, "Inter", sans-serif; }
+  .chip { transition: opacity .15s ease; }
+  .chip:hover { opacity: .85; }
+  @keyframes pulse-dot { 0%, 80%, 100% { opacity: .25; } 40% { opacity: 1; } }
+  .thinking-dot { animation: pulse-dot 1.2s infinite ease-in-out; }
+  .thinking-dot:nth-child(2) { animation-delay: .15s; }
+  .thinking-dot:nth-child(3) { animation-delay: .3s; }
+</style>
+</head>
+<body class="bg-[#F8FAFC] text-slate-900 h-screen flex flex-col overflow-hidden">
+
+  <!-- Header -->
+  <header class="bg-[#0D2B54] text-white px-6 py-3 flex items-center justify-between shrink-0">
+    <div class="flex items-center gap-3">
+      <h1 class="text-lg font-semibold">Policy Q&amp;A Workbench</h1>
+      <span class="text-xs font-medium text-white bg-[#3B5BA5] px-2 py-0.5 rounded">UC2</span>
+    </div>
+    <div class="flex items-center gap-4">
+      <div class="flex items-center gap-1 text-sm">
+        <button id="tab-workbench" class="px-3 py-1 rounded-full font-medium transition">Workbench</button>
+        <button id="tab-batch" class="px-3 py-1 rounded-full font-medium transition">Batch QA</button>
+        <button id="tab-analytics" class="px-3 py-1 rounded-full font-medium transition">Analytics</button>
+      </div>
+      <div class="flex items-center gap-2 bg-white/10 rounded-full p-1 text-sm">
+        <button id="mode-agent" class="px-3 py-1 rounded-full font-medium transition">Agent</button>
+        <button id="mode-customer" class="px-3 py-1 rounded-full font-medium transition">Customer</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="workbench-view" class="flex flex-1 min-h-0">
+
+    <!-- Left panel -->
+    <aside class="w-80 shrink-0 border-r border-slate-200 bg-white flex flex-col overflow-y-auto">
+      <div class="p-4 border-b border-slate-200">
+        <label class="flex items-center gap-2 text-sm text-slate-700">
+          <input type="checkbox" id="hybrid-toggle" checked class="rounded" />
+          Hybrid search (semantic + keyword)
+        </label>
+        <p class="text-xs text-slate-400 mt-1">Off = semantic-only retrieval, for comparison.</p>
+      </div>
+
+      <div class="p-4 border-b border-slate-200">
+        <h2 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Lines of business</h2>
+        <div id="line-chips" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <div class="p-4 border-b border-slate-200">
+        <h2 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Demo questions</h2>
+        <div id="demo-questions" class="flex flex-col gap-1.5"></div>
+      </div>
+
+      <div class="p-4 border-b border-slate-200">
+        <h2 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Demo comparison</h2>
+        <button id="demo-compare" class="w-full text-left text-sm px-2.5 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700">
+          Compare Quota Share vs XL Treaty retention
+        </button>
+      </div>
+
+      <div class="p-4">
+        <h2 class="text-xs font-semibold text-slate-500 uppercase tracking-wide mb-2">Upload a document</h2>
+        <select id="upload-line" class="w-full text-sm border border-slate-300 rounded px-2 py-1.5 mb-2"></select>
+        <input type="file" id="upload-file" accept=".txt,.pdf" class="w-full text-xs mb-2" />
+        <button id="upload-btn" class="w-full text-sm bg-[#3B5BA5] text-white rounded px-2 py-1.5 hover:opacity-90">
+          Upload &amp; index
+        </button>
+        <p id="upload-status" class="text-xs text-slate-500 mt-2"></p>
+      </div>
+    </aside>
+
+    <!-- Center: conversation -->
+    <main class="flex-1 flex flex-col min-w-0">
+      <div id="thread" class="flex-1 overflow-y-auto p-6 flex flex-col gap-4"></div>
+
+      <form id="ask-form" class="border-t border-slate-200 bg-white p-4 flex gap-2 shrink-0">
+        <input id="question-input" type="text" placeholder="Ask a question about a policy wording..."
+               class="flex-1 border border-slate-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#3B5BA5]" />
+        <button type="submit" class="bg-[#0D2B54] text-white px-5 py-2 rounded-lg text-sm font-medium hover:opacity-90">
+          Ask
+        </button>
+      </form>
+    </main>
+  </div>
+
+  <!-- Batch QA view -->
+  <div id="batch-view" class="flex-1 min-h-0 overflow-y-auto p-6 hidden">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-base font-semibold text-slate-800 mb-1">Batch QA runner</h2>
+      <p class="text-sm text-slate-500 mb-4">
+        Upload a CSV with a <code class="bg-slate-100 px-1 rounded">question</code> column. Each
+        row runs through the same QA pipeline as the workbench (qa mode only, current Agent/Customer
+        mode applies). Local models answer sequentially, so a batch of N questions takes roughly N
+        times a single answer's latency.
+      </p>
+      <div class="flex items-center gap-2 mb-4">
+        <input type="file" id="batch-file" accept=".csv" class="text-sm" />
+        <button id="batch-run-btn" class="bg-[#0D2B54] text-white px-4 py-2 rounded-lg text-sm font-medium hover:opacity-90">
+          Run batch
+        </button>
+      </div>
+      <p id="batch-status" class="text-sm text-slate-500 mb-4"></p>
+      <div id="batch-results"></div>
+    </div>
+  </div>
+
+  <!-- Analytics view -->
+  <div id="analytics-view" class="flex-1 min-h-0 overflow-y-auto p-6 hidden">
+    <div class="max-w-5xl mx-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="text-base font-semibold text-slate-800">Analytics dashboard</h2>
+        <button id="analytics-refresh" class="text-sm text-[#3B5BA5] font-medium hover:underline">Refresh</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-4 mb-6">
+        <div class="bg-white border border-slate-200 rounded-lg p-4">
+          <p class="text-xs text-slate-500 uppercase tracking-wide">Total queries</p>
+          <p id="stat-total" class="text-2xl font-semibold text-[#0D2B54] mt-1">--</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-4">
+          <p class="text-xs text-slate-500 uppercase tracking-wide">Escalation rate</p>
+          <p id="stat-escalation" class="text-2xl font-semibold text-amber-600 mt-1">--</p>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-4">
+          <p class="text-xs text-slate-500 uppercase tracking-wide">Avg confidence (latest day)</p>
+          <p id="stat-confidence" class="text-2xl font-semibold text-green-700 mt-1">--</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 mb-6">
+        <div class="bg-white border border-slate-200 rounded-lg p-4">
+          <p class="text-sm font-medium text-slate-700 mb-2">Top 10 most-asked questions</p>
+          <canvas id="chart-top-questions" height="220"></canvas>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-4">
+          <p class="text-sm font-medium text-slate-700 mb-2">Most-cited documents</p>
+          <canvas id="chart-cited-docs" height="220"></canvas>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6">
+        <div class="bg-white border border-slate-200 rounded-lg p-4">
+          <p class="text-sm font-medium text-slate-700 mb-2">Query volume by line of business</p>
+          <canvas id="chart-by-line" height="220"></canvas>
+        </div>
+        <div class="bg-white border border-slate-200 rounded-lg p-4">
+          <p class="text-sm font-medium text-slate-700 mb-2">Average confidence over time</p>
+          <canvas id="chart-confidence-trend" height="220"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+const API_BASE = "http://localhost:8000";
+
+let state = {
+  mode: "agent",
+  hybrid: true,
+  conversationId: null,
+  lines: [],
+  isAsking: false,
+};
+
+function el(tag, className, html) {
+  const e = document.createElement(tag);
+  if (className) e.className = className;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+function escapeHtml(s) {
+  return (s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+
+// ---------- Tabs ----------
+function setTab(tab) {
+  document.getElementById("workbench-view").classList.toggle("hidden", tab !== "workbench");
+  document.getElementById("batch-view").classList.toggle("hidden", tab !== "batch");
+  document.getElementById("analytics-view").classList.toggle("hidden", tab !== "analytics");
+  for (const t of ["workbench", "batch", "analytics"]) {
+    document.getElementById(`tab-${t}`).className =
+      "px-3 py-1 rounded-full font-medium transition " + (tab === t ? "bg-white text-[#0D2B54]" : "text-white/70");
+  }
+  if (tab === "analytics") loadAnalytics();
+}
+document.getElementById("tab-workbench").addEventListener("click", () => setTab("workbench"));
+document.getElementById("tab-batch").addEventListener("click", () => setTab("batch"));
+document.getElementById("tab-analytics").addEventListener("click", () => setTab("analytics"));
+
+// ---------- Mode toggle ----------
+function setMode(mode) {
+  state.mode = mode;
+  state.conversationId = null;
+  document.getElementById("thread").innerHTML = "";
+  document.getElementById("mode-agent").className =
+    "px-3 py-1 rounded-full font-medium transition " + (mode === "agent" ? "bg-white text-[#0D2B54]" : "text-white/70");
+  document.getElementById("mode-customer").className =
+    "px-3 py-1 rounded-full font-medium transition " + (mode === "customer" ? "bg-white text-[#0D2B54]" : "text-white/70");
+  loadLines();
+}
+document.getElementById("mode-agent").addEventListener("click", () => setMode("agent"));
+document.getElementById("mode-customer").addEventListener("click", () => setMode("customer"));
+
+document.getElementById("hybrid-toggle").addEventListener("change", (e) => {
+  state.hybrid = e.target.checked;
+});
+
+// ---------- Lines panel ----------
+async function loadLines() {
+  const res = await fetch(`${API_BASE}/lines?mode=${state.mode}`);
+  const lines = await res.json();
+  state.lines = lines;
+
+  const chips = document.getElementById("line-chips");
+  chips.innerHTML = "";
+  lines.forEach((line) => {
+    const chip = el(
+      "span",
+      "chip text-xs font-medium px-2 py-1 rounded-full text-white",
+      escapeHtml(line.short_label)
+    );
+    chip.style.backgroundColor = line.accent_color;
+    chips.appendChild(chip);
+  });
+
+  const demoBox = document.getElementById("demo-questions");
+  demoBox.innerHTML = "";
+  lines.slice(0, 6).forEach((line) => {
+    if (!line.demo_questions.length) return;
+    const btn = el(
+      "button",
+      "text-left text-sm px-2.5 py-1.5 rounded bg-slate-100 hover:bg-slate-200 text-slate-700",
+      escapeHtml(line.demo_questions[0])
+    );
+    btn.addEventListener("click", () => askQuestion(line.demo_questions[0]));
+    demoBox.appendChild(btn);
+  });
+
+  const uploadSelect = document.getElementById("upload-line");
+  uploadSelect.innerHTML = "";
+  lines.forEach((line) => {
+    const opt = el("option", "", escapeHtml(line.label));
+    opt.value = line.id;
+    uploadSelect.appendChild(opt);
+  });
+}
+
+document.getElementById("demo-compare").addEventListener("click", () => {
+  askQuestion("Compare the retention terms between the Quota Share and XL treaties");
+});
+
+// ---------- Upload ----------
+document.getElementById("upload-btn").addEventListener("click", async () => {
+  const btn = document.getElementById("upload-btn");
+  const fileInput = document.getElementById("upload-file");
+  const status = document.getElementById("upload-status");
+  if (!fileInput.files.length) {
+    status.textContent = "Choose a file first.";
+    return;
+  }
+  const formData = new FormData();
+  formData.append("file", fileInput.files[0]);
+  formData.append("line_id", document.getElementById("upload-line").value);
+
+  btn.disabled = true;
+  btn.classList.add("opacity-60");
+  status.textContent = "Uploading & embedding...";
+  try {
+    const res = await fetch(`${API_BASE}/upload`, { method: "POST", body: formData });
+    if (!res.ok) throw new Error(await res.text());
+    const data = await res.json();
+    status.textContent = `Indexed "${data.document_name}" (${data.chunk_count} chunks) into ${data.product_line}.`;
+    fileInput.value = "";
+  } catch (err) {
+    status.textContent = "Upload failed: " + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove("opacity-60");
+  }
+});
+
+// ---------- Conversation ----------
+const thread = document.getElementById("thread");
+
+function appendUserBubble(text) {
+  const wrap = el("div", "flex justify-end");
+  wrap.appendChild(el("div", "bg-[#0D2B54] text-white rounded-2xl rounded-br-sm px-4 py-2 max-w-lg text-sm", escapeHtml(text)));
+  thread.appendChild(wrap);
+  thread.scrollTop = thread.scrollHeight;
+}
+
+function appendLoadingBubble() {
+  const wrap = el("div", "flex justify-start");
+  wrap.id = "loading-bubble";
+  wrap.appendChild(el(
+    "div",
+    "bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-4 py-3 text-sm text-slate-400 flex items-center gap-1",
+    '<span class="thinking-dot">●</span><span class="thinking-dot">●</span><span class="thinking-dot">●</span>'
+  ));
+  thread.appendChild(wrap);
+  thread.scrollTop = thread.scrollHeight;
+  return wrap;
+}
+
+function confidenceBadge(confidence, guardrailTriggered) {
+  const pct = Math.round(confidence * 100);
+  const color = guardrailTriggered ? "bg-red-100 text-red-700" : confidence >= 0.8 ? "bg-green-100 text-green-700" : "bg-amber-100 text-amber-700";
+  return `<span class="text-xs font-medium px-2 py-0.5 rounded ${color}">confidence ${pct}%</span>`;
+}
+
+function renderExplainPanel(r) {
+  const chunkRows = (r.retrieved_chunks || [])
+    .map((c) => {
+      const used = (r.sources || []).includes(`${c.product_line}/${c.document_name}`);
+      return `<tr class="${used ? "bg-green-50" : ""}">
+        <td class="px-2 py-1 text-xs">${escapeHtml(c.product_line)}/${escapeHtml(c.document_name)}</td>
+        <td class="px-2 py-1 text-xs text-right">${c.embed_score}</td>
+        <td class="px-2 py-1 text-xs text-right">${c.bm25_score}</td>
+        <td class="px-2 py-1 text-xs text-right font-medium">${c.combined_score}</td>
+        <td class="px-2 py-1 text-xs">${used ? "used" : "excluded"}</td>
+      </tr>`;
+    })
+    .join("");
+
+  return `
+    <details class="mt-2 text-xs">
+      <summary class="cursor-pointer text-slate-500 hover:text-slate-700">Explain panel</summary>
+      <div class="mt-2 border border-slate-200 rounded-lg p-3 bg-slate-50 space-y-2">
+        <div><span class="text-slate-400">Intent:</span> ${escapeHtml(r.intent)}</div>
+        <div><span class="text-slate-400">Standalone query:</span> ${escapeHtml(r.standalone_query)}</div>
+        <div><span class="text-slate-400">Latency:</span> ${r.latency_ms} ms</div>
+        <div><span class="text-slate-400">Guardrail triggered:</span> ${r.guardrail_triggered ? "yes" : "no"}</div>
+        <div><span class="text-slate-400">Sources:</span> ${(r.sources || []).map(escapeHtml).join(", ") || "none"}</div>
+        ${chunkRows ? `<table class="w-full mt-2 border-collapse">
+          <thead><tr class="text-slate-400 text-left">
+            <th class="px-2 py-1">passage</th><th class="px-2 py-1 text-right">embed</th>
+            <th class="px-2 py-1 text-right">bm25</th><th class="px-2 py-1 text-right">combined</th><th class="px-2 py-1">status</th>
+          </tr></thead>
+          <tbody>${chunkRows}</tbody>
+        </table>` : ""}
+      </div>
+    </details>`;
+}
+
+function renderComparisonTable(rows) {
+  const body = rows
+    .map(
+      (row) => `<tr class="border-t border-slate-200 align-top">
+        <td class="px-3 py-2 text-sm font-medium text-slate-700">${escapeHtml(row.dimension)}</td>
+        <td class="px-3 py-2 text-sm">${escapeHtml(row.doc_a_answer) || "<span class='text-slate-400'>not specified</span>"}
+          <div class="text-xs text-slate-400 mt-1">${row.doc_a_sources.map(escapeHtml).join(", ")}</div></td>
+        <td class="px-3 py-2 text-sm">${escapeHtml(row.doc_b_answer) || "<span class='text-slate-400'>not specified</span>"}
+          <div class="text-xs text-slate-400 mt-1">${row.doc_b_sources.map(escapeHtml).join(", ")}</div></td>
+        <td class="px-3 py-2 text-sm text-slate-600">${escapeHtml(row.difference)}</td>
+      </tr>`
+    )
+    .join("");
+  const headerA = rows.length ? escapeHtml(rows[0].doc_a_line) : "A";
+  const headerB = rows.length ? escapeHtml(rows[0].doc_b_line) : "B";
+
+  return `<div class="overflow-x-auto border border-slate-200 rounded-lg bg-white">
+    <table class="w-full border-collapse min-w-[600px]">
+      <thead class="bg-slate-100 text-left">
+        <tr>
+          <th class="px-3 py-2 text-xs font-semibold text-slate-500 uppercase">Dimension</th>
+          <th class="px-3 py-2 text-xs font-semibold text-slate-500 uppercase">${headerA}</th>
+          <th class="px-3 py-2 text-xs font-semibold text-slate-500 uppercase">${headerB}</th>
+          <th class="px-3 py-2 text-xs font-semibold text-slate-500 uppercase">Difference</th>
+        </tr>
+      </thead>
+      <tbody>${body}</tbody>
+    </table>
+  </div>`;
+}
+
+function appendAssistantResult(r) {
+  const wrap = el("div", "flex justify-start flex-col items-start max-w-2xl w-full");
+
+  if (r.intent === "compare" && r.comparison && r.comparison.length) {
+    wrap.appendChild(el("div", "text-sm text-slate-600 mb-2", escapeHtml(r.answer)));
+    const tableHolder = el("div", "w-full");
+    tableHolder.innerHTML = renderComparisonTable(r.comparison);
+    wrap.appendChild(tableHolder);
+  } else {
+    const bubbleClass = r.guardrail_triggered
+      ? "bg-amber-50 border border-amber-200 text-amber-900 rounded-2xl rounded-bl-sm px-4 py-2 text-sm"
+      : "bg-white border border-slate-200 rounded-2xl rounded-bl-sm px-4 py-2 text-sm";
+    wrap.appendChild(el("div", bubbleClass, escapeHtml(r.answer)));
+  }
+
+  const badgeRow = el("div", "mt-1");
+  badgeRow.innerHTML = confidenceBadge(r.confidence, r.guardrail_triggered);
+  wrap.appendChild(badgeRow);
+
+  const explain = el("div", "w-full");
+  explain.innerHTML = renderExplainPanel(r);
+  wrap.appendChild(explain);
+
+  thread.appendChild(wrap);
+  thread.scrollTop = thread.scrollHeight;
+}
+
+function setAskFormBusy(busy) {
+  const submitBtn = document.querySelector("#ask-form button[type=submit]");
+  document.getElementById("question-input").disabled = busy;
+  submitBtn.disabled = busy;
+  submitBtn.textContent = busy ? "Asking..." : "Ask";
+  submitBtn.classList.toggle("opacity-60", busy);
+  document.querySelectorAll("#demo-questions button, #demo-compare").forEach((b) => (b.disabled = busy));
+}
+
+async function askQuestion(question) {
+  if (!question || !question.trim() || state.isAsking) return;
+  state.isAsking = true;
+  setAskFormBusy(true);
+  appendUserBubble(question);
+  const loading = appendLoadingBubble();
+
+  try {
+    const res = await fetch(`${API_BASE}/ask`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        question,
+        conversation_id: state.conversationId,
+        mode: state.mode,
+        hybrid: state.hybrid,
+      }),
+    });
+    if (!res.ok) throw new Error(await res.text());
+    const data = await res.json();
+    state.conversationId = data.conversation_id;
+    loading.remove();
+    appendAssistantResult(data);
+  } catch (err) {
+    loading.remove();
+    const wrap = el("div", "flex justify-start");
+    wrap.appendChild(el("div", "bg-red-50 border border-red-200 text-red-700 rounded-2xl px-4 py-2 text-sm", "Error: " + escapeHtml(err.message)));
+    thread.appendChild(wrap);
+  } finally {
+    state.isAsking = false;
+    setAskFormBusy(false);
+  }
+}
+
+document.getElementById("ask-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const input = document.getElementById("question-input");
+  const q = input.value;
+  input.value = "";
+  askQuestion(q);
+});
+
+// ---------- Batch QA ----------
+function renderBatchResults(runId, results) {
+  const rows = results
+    .map(
+      (r) => `<tr class="border-t border-slate-200 align-top">
+        <td class="px-3 py-2 text-sm">${escapeHtml(r.question)}</td>
+        <td class="px-3 py-2 text-sm">${escapeHtml(r.answer)}</td>
+        <td class="px-3 py-2 text-xs text-slate-500">${escapeHtml(r.citation) || "none"}</td>
+        <td class="px-3 py-2 text-sm text-right">${Math.round(r.confidence * 100)}%</td>
+      </tr>`
+    )
+    .join("");
+
+  return `
+    <div class="flex items-center justify-between mb-2">
+      <p class="text-sm text-slate-600">${results.length} question(s) processed.</p>
+      <a href="${API_BASE}/batch/${runId}/csv" class="text-sm text-[#3B5BA5] font-medium hover:underline">Download CSV</a>
+    </div>
+    <div class="overflow-x-auto border border-slate-200 rounded-lg bg-white">
+      <table class="w-full border-collapse min-w-[700px]">
+        <thead class="bg-slate-100 text-left">
+          <tr>
+            <th class="px-3 py-2 text-xs font-semibold text-slate-500 uppercase">Question</th>
+            <th class="px-3 py-2 text-xs font-semibold text-slate-500 uppercase">Answer</th>
+            <th class="px-3 py-2 text-xs font-semibold text-slate-500 uppercase">Citation</th>
+            <th class="px-3 py-2 text-xs font-semibold text-slate-500 uppercase text-right">Confidence</th>
+          </tr>
+        </thead>
+        <tbody>${rows}</tbody>
+      </table>
+    </div>`;
+}
+
+document.getElementById("batch-run-btn").addEventListener("click", async () => {
+  const btn = document.getElementById("batch-run-btn");
+  const fileInput = document.getElementById("batch-file");
+  const status = document.getElementById("batch-status");
+  const resultsBox = document.getElementById("batch-results");
+  if (!fileInput.files.length) {
+    status.textContent = "Choose a CSV file first.";
+    return;
+  }
+  const formData = new FormData();
+  formData.append("file", fileInput.files[0]);
+
+  btn.disabled = true;
+  btn.classList.add("opacity-60");
+  status.textContent = "Running batch against " + state.mode + " mode -- this can take a while on a local model, please wait...";
+  resultsBox.innerHTML = "";
+  try {
+    const res = await fetch(`${API_BASE}/batch?mode=${state.mode}`, { method: "POST", body: formData });
+    if (!res.ok) throw new Error(await res.text());
+    const data = await res.json();
+    status.textContent = `Run #${data.run_id} complete.`;
+    resultsBox.innerHTML = renderBatchResults(data.run_id, data.results);
+  } catch (err) {
+    status.textContent = "Batch run failed: " + err.message;
+  } finally {
+    btn.disabled = false;
+    btn.classList.remove("opacity-60");
+  }
+});
+
+// ---------- Analytics ----------
+const chartInstances = {};
+
+function renderChart(canvasId, config) {
+  if (chartInstances[canvasId]) chartInstances[canvasId].destroy();
+  chartInstances[canvasId] = new Chart(document.getElementById(canvasId), config);
+}
+
+function truncate(s, n) {
+  return s.length > n ? s.slice(0, n - 1) + "…" : s;
+}
+
+async function loadAnalytics() {
+  const res = await fetch(`${API_BASE}/analytics`);
+  const data = await res.json();
+
+  document.getElementById("stat-total").textContent = data.total_queries;
+  document.getElementById("stat-escalation").textContent = Math.round(data.escalation_rate * 100) + "%";
+  const latest = data.confidence_trend[data.confidence_trend.length - 1];
+  document.getElementById("stat-confidence").textContent = latest ? Math.round(latest.avg_confidence * 100) + "%" : "n/a";
+
+  renderChart("chart-top-questions", {
+    type: "bar",
+    data: {
+      labels: data.top_questions.map((q) => truncate(q.question, 40)),
+      datasets: [{ label: "Times asked", data: data.top_questions.map((q) => q.count), backgroundColor: "#3B5BA5" }],
+    },
+    options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } },
+  });
+
+  renderChart("chart-cited-docs", {
+    type: "bar",
+    data: {
+      labels: data.most_cited_documents.map((d) => truncate(d.document, 30)),
+      datasets: [{ label: "Times cited", data: data.most_cited_documents.map((d) => d.count), backgroundColor: "#0A7A8C" }],
+    },
+    options: { indexAxis: "y", plugins: { legend: { display: false } }, scales: { x: { beginAtZero: true, ticks: { precision: 0 } } } },
+  });
+
+  renderChart("chart-by-line", {
+    type: "bar",
+    data: {
+      labels: data.most_asked_by_line.map((l) => l.line),
+      datasets: [{ label: "Queries", data: data.most_asked_by_line.map((l) => l.count), backgroundColor: "#16A34A" }],
+    },
+    options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } },
+  });
+
+  renderChart("chart-confidence-trend", {
+    type: "line",
+    data: {
+      labels: data.confidence_trend.map((t) => t.date),
+      datasets: [{ label: "Avg confidence", data: data.confidence_trend.map((t) => t.avg_confidence), borderColor: "#0D2B54", tension: 0.2 }],
+    },
+    options: { plugins: { legend: { display: false } }, scales: { y: { min: 0, max: 1 } } },
+  });
+}
+
+document.getElementById("analytics-refresh").addEventListener("click", loadAnalytics);
+
+// ---------- Init ----------
+setTab("workbench");
+setMode("agent");
+</script>
+</body>
+</html>

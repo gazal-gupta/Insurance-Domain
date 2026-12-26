@@ -1,0 +1,49 @@
+CLAIMS SEVERITY TRIAGE RULES — UK MOTOR & PROPERTY
+Version 3.2 — Claims Operations Manual, Section D
+
+PART 1 — FINANCIAL EXPOSURE (score 1-10)
+T-01: Estimated total exposure under £1,000 — score 1-2.
+T-02: Estimated total exposure £1,000 to £5,000 — score 3-4.
+T-03: Estimated total exposure £5,000 to £25,000 — score 5-6.
+T-04: Estimated total exposure £25,000 to £100,000 — score 7-8.
+T-05: Estimated total exposure over £100,000 — score 9-10. Notify Large Loss Unit.
+T-06: Where no reliable estimate exists, score using the vehicle pre-accident value (motor) or rebuild cost band (property) and note the assumption.
+T-07: Commercial property or business interruption element present — add 1 to the financial score (cap at 10).
+
+PART 2 — INJURY SEVERITY (score 1-10)
+T-10: No injuries reported — score 1.
+T-11: Minor injuries, no hospital attendance (bruising, whiplash symptoms resolved at scene) — score 2-4.
+T-12: Hospital attendance as outpatient, or whiplash with ongoing symptoms — score 5-6.
+T-13: Hospital admission, fractures, or injuries to more than two people — score 7-8.
+T-14: Life-changing injury, fatality, or injury to a minor — score 9-10. Immediate Large Loss and Injury Team notification.
+T-15: Any third-party injury claim intimated raises the injury score by at least 1 over the equivalent first-party injury.
+
+PART 3 — COMPLEXITY (score 1-10)
+T-20: Single vehicle / single property, liability not in dispute — score 1-3.
+T-21: Two parties with agreed circumstances — score 3-4.
+T-22: Liability disputed, or circumstances inconsistent between parties — score 5-7.
+T-23: Three or more parties, uninsured third party, or foreign-registered vehicle — score 7-8.
+T-24: Litigation intimated, regulator involvement, or coverage dispute alongside quantum — score 9-10.
+T-25: Subsidence, flood, or escape-of-water property claims start at complexity 5 minimum due to investigation requirements.
+
+PART 4 — REPUTATIONAL (score 1-10)
+T-30: Standard claim, no aggravating features — score 1-2.
+T-31: Vulnerable customer indicators present (age, bereavement, illness, financial distress) — score 4 minimum.
+T-32: Media interest, MP correspondence, or social media escalation mentioned — score 7 minimum.
+T-33: Complaint already registered on this claim or policy — score 5 minimum.
+T-34: Weather event affecting multiple policyholders in the same postcode area — score 5 minimum (surge handling).
+
+PART 5 — OVERALL BANDING
+T-40: LOW — all four dimension scores 4 or below AND financial exposure score 3 or below.
+T-41: MEDIUM — any dimension score of 5-6, none above 6.
+T-42: HIGH — any dimension score of 7-8, none above 8.
+T-43: LARGE LOSS — any dimension score of 9-10, OR estimated exposure over £100,000, OR fatality.
+T-44: LARGE LOSS claims must be referred for facultative reinsurance assessment where exposure may exceed £500,000.
+
+PART 6 — RESERVE GUIDANCE
+T-50: LOW band — reserve £250 to £2,500; recommend midpoint of best available estimate.
+T-51: MEDIUM band — reserve £2,500 to £15,000.
+T-52: HIGH band — reserve £15,000 to £100,000.
+T-53: LARGE LOSS band — reserve minimum £100,000; recommended figure set by Large Loss adjuster, initial system reserve at best estimate plus 20% contingency.
+T-54: Where injury is present, reserves must include a personal injury element per the Judicial College Guidelines band mentioned, minimum £2,000 per injured party.
+T-55: Reserves are set gross of excess and net of any recoverable VAT for VAT-registered policyholders.

@@ -1,0 +1,52 @@
+POLICY COVERAGE RULES — UK MOTOR & PROPERTY
+Version 2.7 — Underwriting Reference for Claims Handlers
+
+SECTION 1 — MOTOR: COMPREHENSIVE COVER
+C-01: Accidental damage to the insured vehicle is covered, including collision, regardless of fault (Section 1 of the policy wording).
+C-02: Fire, theft, and attempted theft of the insured vehicle are covered under Section 2.
+C-03: Windscreen and glass damage is covered under Section 3 with a reduced excess of £75 and no effect on no-claims discount.
+C-04: Third-party property damage is covered up to £20,000,000; third-party injury is unlimited (Section 4).
+C-05: A courtesy car is provided while the vehicle is under repair at an approved repairer (Section 5).
+C-06: Personal belongings in the vehicle are covered up to £300 per incident (Section 6).
+C-07: The policy operates on a named-driver basis. Cover applies only when the vehicle is driven by a driver listed on the schedule.
+
+SECTION 2 — MOTOR: EXCLUSIONS
+CX-01: No cover where the driver was under the influence of alcohol or drugs, or refused a lawful breath test.
+CX-02: No cover where the vehicle was being used for hire or reward (including undeclared food delivery or courier work).
+CX-03: No cover where the driver did not hold a valid licence for the vehicle class.
+CX-04: Wear and tear, mechanical or electrical breakdown, and pre-existing damage are excluded.
+CX-05: Track days, racing, and off-road use are excluded unless separately endorsed.
+CX-06: Loss of use, depreciation, and diminution in value are excluded.
+CX-07: Theft is excluded where the keys were left in or on the unattended vehicle.
+
+SECTION 3 — PROPERTY: BUILDINGS COVER
+C-20: Buildings are covered against fire, lightning, explosion, and earthquake (Section A).
+C-21: Escape of water from fixed tanks, apparatus, or pipes is covered (Section B), subject to a £450 escape-of-water excess.
+C-22: Storm and flood damage are covered (Section C). Storm requires wind speeds exceeding 47mph or extraordinary rainfall as validated against Met Office data.
+C-23: Subsidence, heave, and landslip are covered (Section D) with a £1,000 excess.
+C-24: Accidental damage to underground services (pipes, cables) is covered (Section E).
+C-25: Alternative accommodation is covered up to 20% of the buildings sum insured while the home is uninhabitable (Section F).
+C-26: Theft or attempted theft damage to the buildings is covered (Section G), provided there is evidence of forcible and violent entry.
+
+SECTION 4 — PROPERTY: CONTENTS COVER
+C-30: Contents are covered against the same perils as buildings (Sections A-D) while in the home.
+C-31: Valuables (jewellery, watches, art) are covered up to £2,500 per item unless individually specified on the schedule.
+C-32: Money in the home is covered up to £500.
+C-33: Contents temporarily removed from the home are covered up to £5,000 within the UK.
+C-34: Freezer contents are covered up to £1,000 following breakdown or power failure.
+
+SECTION 5 — PROPERTY: EXCLUSIONS
+CX-20: Gradual deterioration, damp, rot, and infestation are excluded.
+CX-21: No cover for escape of water or theft where the home has been unoccupied for more than 60 consecutive days.
+CX-22: Frost damage to external pipes and structures is excluded.
+CX-23: Storm damage to gates, fences, and hedges is excluded.
+CX-24: Theft without forcible and violent entry or exit is excluded (contents), except where entry was gained by deception.
+CX-25: Business equipment beyond £5,000 and business stock of any value are excluded unless endorsed.
+CX-26: Deliberate acts by the policyholder or household members are excluded.
+
+SECTION 6 — GENERAL CONDITIONS
+C-40: The policyholder must notify claims as soon as reasonably possible; late notification alone is not grounds for declinature unless it prejudices the insurer's position (ICOBS 8.1).
+C-41: Fraud or material misrepresentation in the claim voids the claim and may void the policy (Consumer Insurance (Disclosure and Representations) Act 2012).
+C-42: The insurer may repair, replace, or pay cash at its option, subject to the sum insured.
+C-43: Underinsurance: where the sum insured is less than 75% of full value, claims may be proportionately reduced (average clause, commercial policies only).
+C-44: Any decision to decline coverage in whole or part must be reviewed by a human claims handler before communication to the customer.

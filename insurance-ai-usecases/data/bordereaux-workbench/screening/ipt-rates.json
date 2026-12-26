@@ -1,0 +1,54 @@
+{
+  "note": "Insurance premium tax / parafiscal rates used by the deterministic tax-screening agent (Agent 7). Rates are public and set by statute. This file is the reference corpus: the agent never generates a rate, so it cannot invent one — the same reasoning as UC4's evidence-retrieval agent working only from CISA KEV.",
+  "verify_before_use": "Tax rates change in budgets. Each entry carries `as_at` and `source`. The agent must refuse to assert a tax finding against a rate whose `as_at` predates the bordereau period, rather than silently applying a stale rate.",
+  "as_at": "2026-08-06",
+  "territories": {
+    "GB": {
+      "name": "United Kingdom",
+      "taxes": [
+        {
+          "type": "IPT",
+          "label": "Insurance Premium Tax (standard rate)",
+          "rate_percent": 12.0,
+          "as_at": "2022-06-01",
+          "applies_to": "most general insurance",
+          "source": "HMRC IPT rates"
+        },
+        {
+          "type": "IPT_HIGHER",
+          "label": "Insurance Premium Tax (higher rate)",
+          "rate_percent": 20.0,
+          "as_at": "2022-06-01",
+          "applies_to": "travel insurance, and insurance sold with mechanical/electrical appliances and some vehicles",
+          "source": "HMRC IPT rates"
+        }
+      ],
+      "exempt_classes": [
+        "reinsurance",
+        "long-term insurance (life)",
+        "commercial goods in international transit",
+        "commercial aircraft and ships",
+        "risks located outside the UK"
+      ],
+      "levies": [
+        {
+          "type": "FLOOD_RE",
+          "label": "Flood Re levy",
+          "applies_to": "UK household buildings/contents ceded to Flood Re",
+          "rate_percent": null,
+          "note": "Not a premium-rate tax; ceded per the Flood Re scheme. Present so the validator knows a Flood Re column is expected on UK household risks rather than flagging it as unmapped."
+        }
+      ]
+    },
+    "IE": {
+      "name": "Ireland",
+      "taxes": [
+        { "type": "STAMP_DUTY", "label": "Non-life insurance levy", "rate_percent": 3.0, "as_at": "2016-01-01", "applies_to": "most non-life", "source": "Irish Revenue" },
+        { "type": "ICF_LEVY", "label": "Insurance Compensation Fund levy", "rate_percent": 2.0, "as_at": "2016-01-01", "applies_to": "most non-life", "source": "Irish Revenue" }
+      ],
+      "exempt_classes": ["reinsurance", "health insurance", "marine, aviation and transit"],
+      "levies": []
+    }
+  },
+  "unknown_territory_behaviour": "If a risk's territory is not in this file, the tax check must return 'not assessable' and say so on the finding — never 'compliant'. Silence and a pass look identical to a reader, and only one of them is honest."
+}

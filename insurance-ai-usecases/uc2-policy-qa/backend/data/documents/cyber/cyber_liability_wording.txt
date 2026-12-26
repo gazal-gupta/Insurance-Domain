@@ -1,0 +1,50 @@
+CYBER LIABILITY INSURANCE POLICY WORDING
+Named Insured: Northbridge Data Systems Inc.
+Limit of Liability: USD 10,000,000 aggregate, all coverage parts combined.
+
+INSURING AGREEMENT 1 — NETWORK SECURITY & PRIVACY LIABILITY
+The Insurer will pay Damages and Claims Expenses the Insured becomes legally obligated to pay because of
+a Claim arising from a Network Security Failure or a Privacy Event. Retention: USD 100,000 each Claim.
+
+INSURING AGREEMENT 2 — BUSINESS INTERRUPTION
+The Insurer will pay the Insured's Business Income Loss and Extra Expense directly resulting from the
+actual and necessary interruption of the Insured's Computer System caused by a Network Security Failure.
+Waiting Period: 8 hours from the time the Insured first discovers the interruption. No Business
+Interruption payment is due for loss sustained during the Waiting Period.
+Indemnity Period: up to 180 days from expiry of the Waiting Period.
+
+INSURING AGREEMENT 3 — CYBER EXTORTION
+The Insurer will reimburse Extortion Monies paid by the Insured, with the Insurer's prior written consent,
+directly resulting from a Security Threat, including a ransomware demand. Sub-limit: USD 2,000,000, part
+of and not in addition to the aggregate Limit of Liability. This Insuring Agreement DOES cover payment of
+a ransom demand where consent conditions in Section 6 are met; it does not cover any uninsured portion of
+lost or corrupted data recovery beyond the sub-limit.
+
+INSURING AGREEMENT 4 — DATA RECOVERY & SYSTEM RESTORATION
+Reasonable and necessary costs to restore, recreate, or recollect Electronic Data corrupted or destroyed
+by a Network Security Failure. Sub-limit: USD 1,000,000.
+
+SECTION 5 — SOCIAL ENGINEERING FRAUD
+Loss resulting from the Insured's transfer of funds in reliance on a fraudulent instruction impersonating
+a client, vendor, or employee is EXCLUDED from this Cyber Liability policy. Social engineering fraud is
+covered, if at all, under a separate Crime/Fidelity policy — this policy does not respond to that peril.
+
+SECTION 6 — CONDITIONS PRECEDENT TO COVER
+Cover under Insuring Agreements 1-4 is conditional on the Insured maintaining, at all times during the
+Policy Period:
+  (a) Multi-Factor Authentication (MFA) on all remote access to the Insured's Computer System, all
+      privileged/administrative accounts, and all email access
+  (b) Endpoint Detection and Response (EDR) software on all servers and endpoints
+  (c) Offline or immutable backups tested at least quarterly
+Material failure to maintain MFA on privileged accounts at the time of a Network Security Failure entitles
+the Insurer to reduce claim payment proportionate to the increased risk, per the Conditions clause.
+
+SECTION 7 — REGULATORY FINES AND PCI-DSS ASSESSMENTS
+Sub-limit for regulatory fines and penalties (where insurable by law): USD 500,000.
+Sub-limit for PCI-DSS non-compliance assessments and fines: USD 250,000, included within, not in addition
+to, the regulatory fines sub-limit.
+
+SECTION 8 — EXCLUSIONS
+This policy does not cover: (a) bodily injury or property damage; (b) war or cyber-war as defined by the
+War Exclusion Clause LMA5564; (c) infrastructure failure not caused by a Network Security Failure; (d)
+betterment or upgrade costs beyond restoring pre-incident functionality.

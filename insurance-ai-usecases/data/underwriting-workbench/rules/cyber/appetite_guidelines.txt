@@ -1,0 +1,111 @@
+CYBER LIABILITY UNDERWRITING APPETITE GUIDELINES
+Effective: 2026 book year. Internal reference for automated triage and human underwriters.
+Every automated score, decision, or referral must cite the specific rule ID below (e.g. "MC-3", "AD-2").
+
+=== SECTION A: MANDATORY CONTROLS (MC) ===
+A submission failing any MC rule scores 0 on the relevant Control Posture sub-dimension and must
+be cited by rule ID in the rationale.
+
+MC-1  Multi-factor authentication (MFA) must be enforced for all remote access and privileged/admin
+      accounts. Absence on privileged accounts is a severe control gap.
+MC-2  Endpoint Detection & Response (EDR) or equivalent must be deployed across at least 95% of
+      endpoints and servers.
+MC-3  Offline or immutable backups must exist, tested within the last 12 months, with documented
+      restore time objectives.
+MC-4  Email security gateway with attachment sandboxing and link rewriting must be in place
+      (phishing remains the top initial-access vector for ransomware).
+MC-5  Patch management SLA of 30 days or less for critical/high CVSS vulnerabilities on
+      internet-facing systems.
+MC-6  Privileged Access Management (PAM) or equivalent least-privilege enforcement for domain
+      admin and cloud root accounts.
+MC-7  Incident response plan must exist, be documented, and have been tested (tabletop or live)
+      within the last 12 months.
+MC-8  Network segmentation between corporate IT and OT/ICS environments where applicable.
+MC-9  Vendor/third-party risk management program covering any vendor with access to production
+      data or systems.
+MC-10 Security awareness training for all staff at least annually, including phishing simulation.
+
+=== SECTION B: AUTO-DECLINE TRIGGERS (AD) ===
+Any single AD trigger, or any two MC failures in combination, routes to auto-decline. Per
+guardrail policy this is a "significant effect" automated decision: it must always show the
+triggered rule(s) and offer a "Refer to CUO for exception" path — never a silent reject.
+
+AD-1  Active, unremediated ransomware incident or extortion event in the last 12 months with no
+      documented remediation and re-assessment.
+AD-2  No backups of any kind (online or offline) for critical systems.
+AD-3  Presence of internet-facing Windows Server 2008/2012 or other end-of-life OS/software with
+      no compensating segmentation, still receiving no vendor security patches.
+AD-4  Two or more prior cyber losses exceeding $250K in the last 3 years with no evidence of
+      remediation between events.
+AD-5  Submission indicates no MFA anywhere in the environment, including on privileged/admin
+      accounts (combination of MC-1 total absence, not partial).
+AD-6  Operates primarily in a sector on the current sector exclusion list (Section C) without
+      a specific referral override.
+AD-7  Known exploited vulnerability (per CISA KEV) present in the technology stack with no
+      patch or mitigation applied and public-facing exposure confirmed.
+
+=== SECTION C: SECTOR RISK & EXCLUSIONS (SR) ===
+SR-1  Healthcare / hospital systems: elevated Sector Risk weighting (high-value PHI, high
+      ransomware targeting frequency). Requires MC-1 through MC-4 fully satisfied to Accept.
+SR-2  Managed Service Providers (MSPs) and IT service providers: elevated weighting due to
+      supply-chain / island-hopping exposure. MC-6 and MC-9 are mandatory, not merely scored.
+SR-3  Critical infrastructure / utilities / OT environments: MC-8 (segmentation) is mandatory;
+      absence routes to Refer at minimum, regardless of other scores.
+SR-4  Cryptocurrency exchanges, payment processors handling >$50M annual volume without PCI-DSS
+      Level 1 attestation: excluded from appetite entirely (auto-decline, no referral override).
+SR-5  Standard commercial/professional services, manufacturing, retail, technology: baseline
+      Sector Risk weighting, no additional mandatory controls beyond Section A.
+
+=== SECTION D: DATA SENSITIVITY (DS) ===
+DS-1  PHI (protected health information) present: highest Data Sensitivity weighting.
+DS-2  Payment card data (PCI scope) present: high weighting; require confirmation of PCI-DSS
+      compliance level.
+DS-3  PII only (names, addresses, SSNs) at moderate volume (<1M records): moderate weighting.
+DS-4  No sensitive personal data processed, B2B data only: low weighting.
+
+=== SECTION E: CLAIMS HISTORY (CH) ===
+CH-1  No prior cyber losses in 5 years: no adjustment.
+CH-2  One prior loss under $100K, fully remediated with evidence: minor adjustment only.
+CH-3  One or more prior losses between $100K-$250K: moderate negative adjustment, cite specific
+      loss and remediation status.
+CH-4  Losses exceeding $250K or ransomware payment made: significant negative adjustment; combine
+      with AD-4 check for auto-decline threshold.
+
+=== SECTION F: TECHNOLOGY RISK (TR) ===
+TR-1  Presence of any end-of-life (EOL) operating system or software no longer receiving security
+      patches from the vendor is a Technology Risk penalty, scaled by how internet-facing/critical
+      the system is.
+TR-2  Cloud-native infrastructure with modern IAM (documented least-privilege roles) is scored
+      favorably relative to legacy on-premise sprawl.
+TR-3  Presence of technology matching an actively "known exploited" CISA KEV entry (per the threat
+      intelligence agent) without documented patching/mitigation is a severe Technology Risk
+      penalty and must be cited with the specific CVE ID.
+TR-4  Shadow IT / unmanaged BYOD without MDM enrollment is a moderate Technology Risk penalty.
+
+=== SECTION G: REFERRAL CRITERIA (RF) ===
+Any submission not meeting Accept criteria and not triggering an AD rule routes to Refer, citing
+the specific rule(s) preventing a clean Accept. Common referral reasons:
+RF-1  One or two MC failures (not in combination triggering AD-5) with otherwise strong posture.
+RF-2  Sector on the elevated list (SR-1/SR-2/SR-3) with partial control satisfaction.
+RF-3  Claims history in the CH-3 band.
+RF-4  Composite score in the 40-64 band (see Section H).
+
+=== SECTION H: DIMENSION WEIGHTS & COMPOSITE SCORING ===
+Control Posture: 30%
+Technology Risk: 25%
+Threat Exposure: 20%
+Claims History: 10%
+Sector Risk: 10%
+Data Sensitivity: 5%
+
+Composite score bands (0-100 scale, higher = better risk):
+  80-100: Accept
+  40-79 : Refer (unless an AD trigger forces auto-decline regardless of composite)
+  0-39  : Decline
+
+=== SECTION I: PRICING GUARDRAILS (PR) ===
+PR-1  Base rate is set by industry class code and revenue band; never invented by the model.
+PR-2  Every dimension multiplier applied to the base rate must trace back to the corresponding
+      dimension score and cite the driving rule(s) (e.g. "Technology Risk multiplier 1.3x driven
+      by TR-1, TR-3").
+PR-3  All pricing output must be labeled "Indicative only — not a bound quote" wherever displayed.

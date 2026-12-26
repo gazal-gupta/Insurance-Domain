@@ -1,0 +1,42 @@
+DIRECTORS & OFFICERS LIABILITY INSURANCE POLICY
+Named Insured: Ashcombe Holdings plc
+Limit of Liability: USD 25,000,000 aggregate, shared across all Insuring Clauses.
+
+INSURING CLAUSE A (SIDE A) — INDIVIDUAL NON-INDEMNIFIABLE LOSS
+The Insurer will pay Loss on behalf of any Insured Person for a Claim first made during the Policy Period,
+to the extent the Company does not and is not permitted or required to indemnify the Insured Person
+(including where the Company is insolvent). No retention applies to Insuring Clause A.
+
+INSURING CLAUSE B (SIDE B) — COMPANY REIMBURSEMENT
+The Insurer will reimburse the Company for Loss it pays as indemnification to an Insured Person for a
+Claim first made during the Policy Period. Retention: USD 250,000 each Claim.
+
+INSURING CLAUSE C (SIDE C) — ENTITY / SECURITIES COVER
+The Insurer will pay Loss on behalf of the Company itself, but only in respect of a Securities Claim.
+Retention: USD 500,000 each Claim. Entity cover under Clause C does NOT extend to contractual liability
+assumed by the Company, or to trade practices/antitrust claims, which are excluded under Section 5.
+
+SECTION 4 — REGULATORY INVESTIGATIONS
+Cover under Insuring Clause A extends to an Insured Person's legal representation costs in connection with
+a formal regulatory investigation, including where the Insured Person receives a target letter, subpoena,
+or formal request for testimony from a regulator, even before any formal charges are filed. Informal
+inquiries or routine regulatory sweeps not directed at a named Insured Person are not a covered
+Investigation.
+
+SECTION 5 — PRESUMPTIVE INDEMNIFICATION
+Where the Company's bylaws or applicable law create a presumption that the Company will indemnify its
+directors and officers to the fullest extent permitted, that presumption applies for purposes of
+allocating a Loss between Insuring Clause A and Insuring Clause B, regardless of whether the Company
+actually advances or pays the indemnification in a timely manner.
+
+SECTION 6 — EXCLUSIONS
+This policy does not cover Loss arising from: (a) any dishonest or fraudulent act, if established by final,
+non-appealable adjudication; (b) bodily injury, property damage, or emotional distress; (c) bodily conduct
+or profit gained in fact to which the Insured Person was not legally entitled, if so established; (d)
+pending or prior litigation existing before the Policy inception date disclosed in the proposal; (e)
+trade practices, antitrust, or unfair competition claims under Entity cover (Clause C) specifically.
+
+SECTION 7 — SEVERABILITY AND PRIORITY OF PAYMENTS
+No knowledge or conduct of any one Insured Person shall be imputed to any other Insured Person for
+purposes of determining coverage. In the event of insufficient Limit of Liability to pay all covered Loss,
+the Insurer will pay Insuring Clause A Loss to Insured Persons in priority to Insuring Clause B and C Loss.

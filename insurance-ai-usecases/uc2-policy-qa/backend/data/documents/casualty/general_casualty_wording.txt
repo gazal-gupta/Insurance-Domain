@@ -1,0 +1,46 @@
+GENERAL CASUALTY / COMMERCIAL GENERAL LIABILITY (CGL) POLICY
+Named Insured: Ridgeline Contractors Inc.
+Basis: Occurrence
+
+SECTION 1 — COVERAGE A: BODILY INJURY AND PROPERTY DAMAGE LIABILITY
+The Insurer will pay those sums the Insured becomes legally obligated to pay as damages because of
+"bodily injury" or "property damage" caused by an "occurrence" during the Policy Period. This insurance
+applies only if the "bodily injury" or "property damage" occurs during the Policy Period, regardless of
+when the claim is made -- this is an Occurrence-basis policy, not Claims-Made.
+Each Occurrence Limit: USD 2,000,000. General Aggregate Limit: USD 4,000,000 (does not apply to Products-
+Completed Operations, which has its own separate aggregate).
+
+SECTION 2 — PRODUCTS-COMPLETED OPERATIONS
+Covers "bodily injury" and "property damage" arising out of the Insured's product or completed work, after
+the work has been completed or abandoned, or the product has left the Insured's possession. Products-
+Completed Operations Aggregate Limit: USD 4,000,000, separate from and not eroding the General Aggregate.
+
+SECTION 3 — SELF-INSURED RETENTION (SIR)
+Self-Insured Retention: USD 250,000 each occurrence, applying to indemnity and allocated defence costs
+combined, before the Insurer's payment obligation attaches. The Insured must retain approved defence
+counsel and continues to control the defence within the SIR layer, subject to the Insurer's right to
+associate in the defence of any claim reasonably likely to exceed the SIR.
+
+SECTION 4 — ADDITIONAL INSUREDS
+Any person or entity for whom the Insured is required by written contract to provide additional insured
+status is included as an Additional Insured, but only with respect to liability arising out of the Named
+Insured's ongoing operations performed for that Additional Insured, and only to the extent required by
+the underlying contract.
+
+SECTION 5 — CONTRACTUAL LIABILITY
+This policy covers liability the Insured assumes under an "insured contract", including liability assumed
+under a tort-based indemnification clause in a construction contract, but excludes liability for punitive
+damages or liquidated damages clauses that exceed the Insured's liability that would exist absent the
+contract.
+
+SECTION 6 — EXCLUSIONS
+This policy excludes: (a) "bodily injury" to an employee arising in the course of employment (covered
+under Workers' Compensation); (b) pollution, except sudden and accidental discharge; (c) professional
+services errors (covered, if at all, under a separate Professional Indemnity policy); (d) damage to the
+Insured's own work product, except as carved back for Products-Completed Operations; (e) punitive or
+exemplary damages where uninsurable by law of the applicable jurisdiction.
+
+SECTION 7 — CLAIMS NOTIFICATION
+The Insured must give written notice of an "occurrence" or offence as soon as practicable, including how,
+when, and where the occurrence took place, and the names and addresses of any injured persons and
+witnesses.
