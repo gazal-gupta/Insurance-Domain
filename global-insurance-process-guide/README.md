@@ -24,6 +24,19 @@ Open `process-flows/index.html`, then go to:
 - Scores in the calculators and strategy pages are analyst judgement. Use them to frame a discussion, then replace them with reference calls, RFP answers and demo results.
 - Facts are as of December 2026. Check dates and regulations before a client meeting.
 
+## Source of truth and the live artifacts
+
+This folder is the main copy. The two Claude artifacts are published copies of it:
+
+- Process flows: https://claude.ai/artifact/GaT4Yy1vApYzyZsn1MjLhN
+- Indian ecosystem: https://claude.ai/artifact/SDBQ9tB5R6G9rBHzjDgoBP
+
+To change a page:
+
+1. Edit the file in this folder and commit it.
+2. Update the artifacts from the paths listed in [`artifacts.json`](artifacts.json), one entry per file.
+3. Do not edit an artifact directly. A change made only there will be overwritten at the next update.
+
 ## Notes
 
 - Changes you make on a page (weights, scores, roadmap settings) last only until the page is reloaded. The benefits tracker saves data only when the app runs as a Claude artifact.
