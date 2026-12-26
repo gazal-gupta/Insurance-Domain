@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RFP question bank and scripted demo for a core insurance platform</title>
+<meta name="claude:search" content="RFP question bank, scripted demo scripts, scoring anchors and RFP process flow for an Indian general insurer selecting a core insurance platform. Each question maps to one of ten scoring criteria in the calculator (Indian regulatory fit, speed, business-led configuration, APIs, Indian references, implementation partners, scale, five-year cost, exit, commercial and specialty depth) and to products: private car, two-wheeler, commercial vehicle, fire and property, retail health, group health, marine, engineering and liability. Rate vendor answers and send the scores to the calculator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151311,#ece8e2);--pan:light-dark(#fff,#221f1c);--mut:light-dark(#5d5750,#a8a198);--rule:light-dark(#cfc9c1,#3a3531);--acc:light-dark(#c8371e,#ff6a4d);--soft:light-dark(#f4f1ec,#2a2623);--ok:light-dark(#2d6a3e,#6cc28a);--wn:light-dark(#8a5a00,#e0a940)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Overpass",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a{color:var(--acc)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 22px}
+.back{font-size:14px;display:inline-block;margin:0 14px 14px 0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+.lead{font-size:18px;max-width:74ch;margin:0 0 10px}
+.mut{color:var(--mut)}.intro{max-width:78ch}
+nav.scroll{display:flex;gap:6px;padding:10px 40px 10px 0;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+nav.scroll a{color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:6px 10px;font-size:14px;background:var(--pan)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ink);color:var(--bg)}
+@media(min-width:900px){.sticky{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}}
+section{padding:34px 0;border-top:2px solid var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.c{background:var(--ok);color:var(--pan)}.l{background:var(--wn);color:var(--pan)}.g{background:var(--acc);color:var(--pan)}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:1px 7px;border:1px solid var(--ink);border-radius:3px;white-space:nowrap;margin:0 4px 4px 0;background:var(--pan)}
+.pill.must{background:var(--acc);border-color:var(--acc);color:var(--pan)}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:var(--rule);border:2px solid var(--ink);margin-top:20px}
+.verdict div{background:var(--pan);padding:14px 16px}
+.verdict b{display:block;font-size:20px;line-height:1.2;margin-bottom:4px}
+button,select,input[type=search]{font:inherit;font-size:15px;min-height:44px;border:2px solid var(--ink);background:var(--pan);color:var(--ink);padding:6px 10px}
+button{cursor:pointer;font-weight:700}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+label.ck{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:700;font-size:15px}
+label.ck input{width:20px;height:20px;accent-color:var(--acc)}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0;padding:12px;background:var(--pan);border:2px solid var(--ink)}
+.tools label.f{display:flex;flex-direction:column;font-size:13px;font-weight:700;gap:2px}
+.tools input[type=search]{width:240px}
+.count{font-weight:700;margin:6px 0 12px}
+/* flow */
+.flow{display:grid;gap:0;max-width:900px}
+.fs{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,270px);gap:12px;align-items:start}
+.fs .n{width:44px;height:44px;border:2px solid var(--ink);background:var(--pan);display:grid;place-items:center;font-weight:800}
+.fs.gate .n{transform:rotate(45deg);width:34px;height:34px;margin:5px;border-color:var(--acc);background:var(--soft)}
+.fs.gate .n span{transform:rotate(-45deg);color:var(--acc)}
+.fs .bx{background:var(--pan);border:2px solid var(--ink);padding:10px 12px;font-size:14px}
+.fs.gate .bx{border-style:dashed;border-color:var(--acc)}
+.fs .bx b{display:block;font-size:16px}
+.fs .bx .wk{float:right;font-weight:700;color:var(--mut);font-size:13px;margin-left:8px}
+.fs .no{font-size:13px;border-left:4px solid var(--acc);padding:6px 10px;background:var(--soft);align-self:center}
+.down{height:22px;margin-left:21px;border-left:2px solid var(--ink)}
+@media(max-width:700px){.fs{grid-template-columns:44px minmax(0,1fr)}.fs .no{grid-column:2}}
+/* cards */
+.qs{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+@media(max-width:420px){.qs{grid-template-columns:1fr}}
+.q{background:var(--pan);border:2px solid var(--ink);padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.q.must{border-left:8px solid var(--acc)}
+.q .id{font-weight:800;font-size:13px;color:var(--acc);letter-spacing:.02em}
+.q .qt{font-weight:700;font-size:16px;line-height:1.35}
+.q .why{font-size:14px;color:var(--mut)}
+.q dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:4px 10px;margin:0;font-size:14px}
+.q dt{font-weight:700;font-size:13px}
+.q dd{margin:0}
+.q .rate{display:flex;align-items:center;gap:8px;border-top:1px solid var(--rule);padding-top:8px;font-size:14px;font-weight:700}
+.q .rate select{flex:1}
+.q mark{background:color-mix(in srgb,var(--acc) 25%,transparent);color:inherit}
+/* demo */
+.demos{display:grid;gap:14px}
+details.dm{background:var(--pan);border:2px solid var(--ink)}
+details.dm summary{cursor:pointer;padding:12px 14px;font-weight:800;font-size:17px;list-style:none;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+details.dm summary::-webkit-details-marker{display:none}
+details.dm summary::before{content:"+";font-weight:800;color:var(--acc);width:14px}
+details.dm[open] summary::before{content:"–"}
+details.dm summary .mut{font-weight:400;font-size:14px}
+.dmb{padding:0 14px 14px 38px;display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:16px;font-size:14px}
+@media(max-width:800px){.dmb{grid-template-columns:1fr;padding-left:14px}}
+.dmb ol{margin:4px 0 0;padding-left:20px}.dmb li{margin:3px 0}
+.dmb h4{margin:8px 0 2px;font-size:14px}
+.dmb .box{background:var(--soft);padding:8px 12px;border-left:4px solid var(--ok);margin-bottom:8px}
+.dmb .box.red{border-left-color:var(--acc)}
+/* tables */
+table{border-collapse:collapse;width:100%;background:var(--pan);font-size:14px;border:2px solid var(--ink)}
+th{text-align:left;font-size:13px;background:var(--ink);color:var(--bg);padding:7px 9px;vertical-align:bottom}
+td{border-top:1px solid var(--rule);padding:7px 9px;vertical-align:top}
+td:first-child{font-weight:700}
+td.num{font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+td .up{color:var(--ok);font-weight:700}td .dn{color:var(--acc);font-weight:700}
+.hint{display:none;font-size:14px;color:var(--mut);margin:6px 0}
+@media(max-width:1000px){.hint{display:block}}
+.lead2{background:var(--pan);border:2px solid var(--ink);border-left:8px solid var(--acc);padding:12px 16px;margin:14px 0;max-width:90ch}
+.msg{font-weight:700;min-height:24px}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mut);border-top:2px solid var(--ink)}
+.totop[hidden]{display:none}.totop{position:fixed;right:16px;bottom:16px;z-index:6;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px;padding:12px 14px;min-height:44px;border:2px solid var(--ink)}
+.totop:hover,.totop:focus-visible{background:var(--acc);border-color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}.tools input[type=search]{width:100%}.tools label.f{flex:1 1 140px}}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header class="w" id="top">
+<a class="back" href="index.html">← Ecosystem map</a><a class="back" href="deep.html">← Deep SWOTs</a><a class="back" href="tools.html">← Platform comparison</a><a class="back" href="calc.html">← Scoring calculator</a>
+<h1>RFP question bank and scripted demo for a core insurance platform</h1>
+<p class="lead">Built for an Indian general insurer choosing its core platform. Every question maps to one of the ten criteria in the <a href="calc.html">scoring calculator</a>, so a vendor's written answers, demo and reference calls turn into scores you can defend to the board.</p>
+<div class="verdict">
+<div><b>Ask for evidence, not claims</b>Every question says what a good answer looks like, the red flag, and the evidence to demand: a live screen, a masked sample, a named client. A "yes, configurable" answer with no evidence scores 2 at most.</div>
+<div><b>Make them do your hardest case live</b>The nine demo scripts use your own data, sent two weeks before. The vendor drives their system while you watch the clock. Slides do not count.</div>
+<div><b>Score with fixed anchors</b>Each criterion has written anchors for scores 1, 3 and 5. Three scorers score alone first, then agree. This keeps scores comparable across vendors and survives an audit.</div>
+</div>
+</header>
+
+<div class="sticky"><div class="w"><nav class="scroll" aria-label="Sections"><a href="#process">RFP process</a><a href="#bank">Question bank</a><a href="#demo">Scripted demos</a><a href="#anchors">Scoring anchors</a><a href="#eval">Evaluation summary</a><a href="#method">How to use</a><a href="https://claude.ai/artifact/GaT4Yy1vApYzyZsn1MjLhN#map" target="_blank" rel="noopener">Process flows ↗</a></nav></div></div>
+
+<main class="w">
+<section id="process" style="border-top:0">
+<h2>RFP process: eight steps and four gates</h2>
+<p class="mut intro">Durations are typical for a greenfield insurer with a small selection team <span class="tag g">guessing</span>. Agree your own with the steering committee. A vendor that fails a gate leaves the process unless the executive committee accepts the risk in writing.</p>
+<div class="flow" id="fl"></div>
+</section>
+
+<section id="bank">
+<h2>Question bank</h2>
+<p class="mut intro">Filter by criterion, stage or product. Questions marked <span class="pill must">Must-have</span> link to the gates in the calculator: a weak answer here should fail the vendor, not just lower its score. Copy the filtered list into your RFP document, or choose a vendor under "Rate answers for" to score each answer.</p>
+<div class="tools" role="group" aria-label="Filter questions">
+<label class="f">Search<input type="search" id="q" placeholder="e.g. NHCX, renewal, GST"></label>
+<label class="f">Criterion<select id="fc"></select></label>
+<label class="f">Stage<select id="fs"></select></label>
+<label class="f">Product<select id="fp"></select></label>
+<label class="ck"><input type="checkbox" id="fm"> Must-have only</label>
+<label class="f">Rate answers for<select id="rv"></select></label>
+<button id="cp">Copy filtered questions</button>
+</div>
+<p class="count" id="cnt" aria-live="polite"></p>
+<div class="qs" id="qs"></div>
+</section>
+
+<section id="demo">
+<h2>Scripted demos: nine scenarios on your own data</h2>
+<p class="mut intro">Send the data pack and scripts to every shortlisted vendor at the same time, two weeks before the demo. Each scenario has a time box. Stop the clock when the vendor asks to "show that offline" and record it as not shown.</p>
+<div class="demos" id="dms"></div>
+</section>
+
+<section id="anchors">
+<h2>Scoring anchors: what a 1, 3 and 5 look like</h2>
+<p class="mut intro">Scores 2 and 4 sit between the anchors. If scorers differ by two points or more on a criterion, they discuss the evidence before agreeing a score. They do not average.</p>
+<p class="hint">Swipe sideways to see all three anchors →</p>
+<div class="scroll"><table id="an" style="min-width:980px"></table></div>
+</section>
+
+<section id="eval">
+<h2>Evaluation summary</h2>
+<p class="mut intro">Built from the ratings you enter in the question bank. A criterion score is the average of its rated answers, with must-have questions counted twice, rounded to a whole score from 1 to 5. The desk-research score from the calculator is shown beside it, so you can see where the RFP changed the view.</p>
+<div class="tools" role="group" aria-label="Evaluation actions">
+<label class="f">Evidence level of these scores<select id="ev"><option value="rfi">Request for information</option><option value="demo" selected>Scripted demo</option><option value="ref">Reference calls</option></select></label>
+<button id="send">Open in the scoring calculator</button>
+<button id="cpe">Copy summary as text</button>
+<button id="clr">Clear all ratings</button>
+</div>
+<p class="msg" id="msg" aria-live="polite"></p>
+<div class="scroll"><table id="es" style="min-width:900px"></table></div>
+</section>
+
+<section id="method">
+<h2>How to use this page</h2>
+<ol class="intro">
+<li><b>Lock the weights first.</b> Agree criteria weights and must-haves in the calculator and record them in the steering committee minutes before the RFP goes out.</li>
+<li><b>Cut the bank to fit.</b> Use about 25 questions at RFI and 60 to 70 at RFP. Vendors answer short lists better. Keep every must-have question.</li>
+<li><b>Send the same pack to everyone.</b> Questions, demo scripts, data pack and answer template go to all vendors on the same day. Share every clarification answer with all vendors.</li>
+<li><b>Score alone, then agree.</b> At least three scorers: one from business, one from technology, one from finance or actuarial. Rate answers here, one vendor at a time.</li>
+<li><b>Move the scores to the calculator.</b> "Open in the scoring calculator" carries the agreed scores and the evidence level across. The calculator then shows whether the gap between vendors is real.</li>
+</ol>
+<p class="mut intro">Ratings stay only in this browser session. Copy the summary before you close the page.</p>
+</section>
+</main>
+
+<footer class="w">
+<p><span class="tag c">certain</span> checked at source during this review. <span class="tag l">likely</span> public information I did not check again, or a rule whose detail may have changed: confirm with the current IRDAI circular before the RFP goes out. <span class="tag g">guessing</span> my judgement. Regulatory items are written as test cases, not legal advice.</p>
+</footer>
+<a class="totop" href="#top" hidden>↑ Top</a>
+
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CR=[["reg","Indian regulatory fit"],["spd","Speed to first products"],["cfg","Business-led configuration"],["api","Partner and API ecosystem"],["ref","Indian general insurance references"],["si","Implementation partners in India"],["scl","Scale at high volume"],["tco","Five-year cost"],["exit","Lock-in and exit"],["com","Commercial and specialty depth"]];
+const CN=Object.fromEntries(CR);
+const VEN=[["mo","InsureMO"],["tcs","TCS BaNCS"],["gw","Guidewire"],["dc","Duck Creek"],["maj","Majesco"],["sap","Sapiens"],["own","Build in-house"]];
+const DESK={"mo":{"reg":3,"spd":5,"cfg":4,"api":5,"ref":3,"si":3,"scl":3,"tco":4,"exit":3,"com":2},"tcs":{"reg":5,"spd":3,"cfg":3,"api":3,"ref":5,"si":5,"scl":5,"tco":2,"exit":2,"com":3},"gw":{"reg":2,"spd":2,"cfg":4,"api":4,"ref":2,"si":4,"scl":5,"tco":1,"exit":2,"com":5},"dc":{"reg":4,"spd":3,"cfg":4,"api":4,"ref":4,"si":4,"scl":4,"tco":2,"exit":3,"com":4},"maj":{"reg":3,"spd":3,"cfg":4,"api":4,"ref":3,"si":3,"scl":4,"tco":3,"exit":3,"com":3},"sap":{"reg":2,"spd":3,"cfg":4,"api":3,"ref":2,"si":3,"scl":4,"tco":3,"exit":3,"com":3},"own":{"reg":5,"spd":1,"cfg":3,"api":5,"ref":3,"si":2,"scl":4,"tco":2,"exit":5,"com":2}};
+const ST=[["rfi","RFI"],["rfp","RFP written answer"],["demo","Scripted demo"],["refc","Reference call"]];
+const SN=Object.fromEntries(ST);
+const PRD=[["all","All products"],["pc","Private car"],["tw","Two-wheeler"],["cv","Commercial vehicle"],["fire","Fire and property (SFSP, UC, IAR)"],["hl","Retail health"],["gmc","Group health"],["mar","Marine"],["eng","Engineering and liability"]];
+const PN=Object.fromEntries(PRD);
+/* [id, criterion, stages, products, must, question, why, good, red, evidence, confidence of the rule behind it] */
+const Q=[
+["REG-01","reg",["rfi","rfp"],["all"],1,"List every IRDAI return and public disclosure your platform produces today for a live Indian general insurer. Mark which ones come straight from the platform and which need a separate reporting tool.","Returns are usually left to the end of a programme and then built in a hurry. They decide whether you can file on day one.","A named list, a named live insurer, and the source of each return (platform or data mart).","\"Our reporting tool can be configured to produce any return.\"","Masked samples of two quarterly returns produced from the platform.","c"],
+["REG-02","reg",["rfp","demo"],["pc","tw"],1,"Show how your product handles the IRDAI four-section structure for private car and two-wheeler policies due from 15 December 2026: separate premium, sum insured, endorsement and cancellation for each section.","Motor is the largest retail line. A platform built on the old package-or-liability choice needs rework before launch.","Already configured for an Indian client, or a dated build plan with the circular reference.","Treats it as a later change request with no date.","Live screen of a policy schedule with the four sections.","l"],
+["REG-03","reg",["rfp","demo"],["pc","tw"],1,"Show a new private car with a three-year third-party cover and a one-year own-damage cover, and a new two-wheeler with five-year third party and one-year own damage. Show the separate expiry dates, renewal notices and refunds.","Long-term third-party cover for new vehicles has been the rule since 2018. Separate expiry dates break platforms built for one term.","Two covers on one policy record with their own dates, renewals and cancellation rules.","Two separate policies linked by hand.","Demo D2.","c"],
+["REG-04","reg",["rfp"],["all"],1,"Describe how GST is worked out at line level: place of supply, exempt products (individual health and life covers exempt from 22 September 2025), reverse charge on commissions, credit notes on cancellation and e-invoicing for business customers.","Wrong GST on premium or commission is a direct cost and a tax notice risk.","Rules held as configuration, with an Indian client filing returns from the platform's data.","GST handled in the finance system only, after the event.","GST register for one month from a live client, masked.","l"],
+["REG-05","reg",["rfp","demo"],["all"],1,"Show customer identity checks: search and download from the Central KYC Registry, Aadhaar-based e-KYC through a licensed agency, video KYC, and upload of new records to CKYC.","KYC is required before a policy is issued. A slow KYC step loses online sales.","Built connectors live with an Indian insurer, with turnaround times.","\"Integration through our API layer\" with no built connector.","Demo D1, step 2.","l"],
+["REG-06","reg",["rfp","demo"],["pc","tw","cv"],0,"Show vehicle details fetched from Vahan by registration number, the claim and no-claim bonus history check with the Insurance Information Bureau, and your regular data submissions to the Bureau.","These checks stop no-claim bonus fraud and wrong vehicle details at the point of sale.","Live connectors and the submission file formats.","Manual entry of vehicle details by the agent.","Demo D1, step 1.","c"],
+["REG-07","reg",["rfp","demo"],["hl","gmc"],1,"Show a cashless pre-authorisation and claim through the National Health Claims Exchange (NHCX), and the clocks for the one-hour cashless decision and three-hour discharge approval.","Hospitals are moving to NHCX. Missing the cashless time limits brings complaints and regulatory findings.","NHCX messages exchanged in a live or sandbox environment, with the clocks shown on screen.","\"Our TPA partner does that.\"","Demo D4, steps 6 and 7.","l"],
+["REG-08","reg",["rfp","demo"],["fire","mar","eng"],1,"Show the obligatory cession to GIC Re, the cession to the terrorism pool, and the order of preference for Indian reinsurers when placing facultative business.","Errors in the obligatory cession are a regulatory breach and hard to correct after the year closes.","Cession rules configured by treaty year, with the cession rate as a parameter.","Cessions calculated in a spreadsheet each quarter.","Demo D6, step 5, and a sample cession statement.","c"],
+["REG-09","reg",["rfp"],["all"],1,"Describe the data your platform provides for Ind AS 117: contract groups, cohorts by year, premium allocation approach, onerous contract tests and cash flows by policy.","The accounting standard needs policy-level data the actuaries cannot rebuild later.","A data model and extract used by an Indian or IFRS 17 client, with field list.","\"Your actuarial system will handle that.\"","Field list of the Ind AS 117 extract.","l"],
+["REG-10","reg",["rfi","rfp"],["all"],1,"Confirm that all data, backups and system logs stay in India. Describe how you support consent, access and erasure requests under the Digital Personal Data Protection Act.","IRDAI's cyber security guidelines and the data protection law both shape hosting. A breach here can stop the programme.","Named Indian cloud regions for production and disaster recovery, and a consent record per customer.","Support staff outside India with direct access to production data, without controls.","Hosting diagram and audit report.","l"],
+["REG-11","reg",["rfp"],["all"],0,"Describe your readiness for Bima Sugam, the industry marketplace: policy issue, servicing and claim requests arriving through it.","Bima Sugam may become a major sales and service channel. The platform should treat it like any other partner API.","A plan that reuses the partner API layer, with no new core build.","No awareness of Bima Sugam.","Architecture note.","l"],
+["REG-12","reg",["rfp"],["all"],0,"Show how complaints are logged, aged and reported, and linked to Bima Bharosa, IRDAI's grievance system.","Complaint ratios are published and watched by IRDAI and the market.","Complaint record linked to the policy and claim, with turnaround reports.","Complaints held in a separate CRM with no link to the policy.","Screen of a complaint record.","l"],
+["REG-13","reg",["rfp","demo"],["hl"],1,"Show health rules: the 60-month moratorium on non-disclosure, waiting periods per condition, portability from another insurer with credit for time served, and cumulative bonus at renewal.","These rules decide which claims you can refuse. Wrong set-up pays claims you should not, or refuses ones you must pay.","Rules configured per product and plan, applied at claim time automatically.","Waiting periods checked by the claims team by hand.","Demo D4, steps 3 and 8.","l"],
+["REG-14","reg",["rfp"],["fire"],0,"Show the standard Bharat Sookshma and Bharat Laghu Udyam products, with their fixed wording and the rules for sum insured bands.","Small business property covers are a fast way to grow commercial premium.","Products ready as templates for an Indian client.","Built from scratch in the project.","Product list.","l"],
+["SPD-01","spd",["rfi"],["all"],1,"Name your fastest go-live for an Indian general insurer: products, months from contract to first policy, size of the team, and what was left for later.","Speed claims are usually based on one product with no billing or reinsurance. Ask what was really live.","A named client, a dated plan and the scope that went live.","Only global examples, or a time quoted from signature to user testing.","Reference call question REF-02.","c"],
+["SPD-02","spd",["rfp"],["all"],1,"Give a plan to launch our first two products (two-wheeler and retail health) with the critical path, including IRDAI product filing, Indian rails, payment, KYC and the first IRDAI returns.","The plan shows whether the vendor understands an Indian launch or only a system go-live.","A plan of 9 to 12 months that names each Indian rail and filing step.","A plan with no regulatory or integration steps.","Plan and resource chart.","g"],
+["SPD-03","spd",["rfi","rfp"],["all"],0,"List the Indian product templates you already hold, by line, with the clients they came from.","Templates save months, but only if they were built for India.","A list per line with the year they were last updated.","Global templates relabelled for India.","Template list.","c"],
+["SPD-04","spd",["rfp"],["all"],0,"Define the minimum scope for day one and what can follow: billing, reinsurance, general ledger, agent portal and data warehouse.","A clear minimum scope protects the launch date. Leaving out billing or reinsurance usually costs more later.","A phased scope with the workarounds named and costed.","Everything promised on day one at the same price.","Phased scope table.","g"],
+["SPD-05","spd",["demo"],["pc"],0,"Add a new add-on cover (for example, tyre protection) with its rate and wording, and issue a policy with it, during the demo.","The time to add a cover is the best single test of speed to market.","Done by a business analyst inside 45 minutes.","Needs a developer or a later session.","Demo D7.","g"],
+["CFG-01","cfg",["demo"],["all"],1,"Ask a business analyst (not a developer) to change a rate table and an underwriting rule, test it and send it for approval in the demo.","If business users cannot change products, every change waits for IT and the vendor.","Changed, tested and versioned on screen by a business user.","\"Our developers can do it overnight.\"","Demo D7.","g"],
+["CFG-02","cfg",["rfp","demo"],["all"],1,"Show product versions: a policy sold on last year's rates keeps them for its endorsements and is moved to the new version only at renewal.","Wrong version handling changes premiums on existing policies and creates complaints.","Version dates on every rule and rate, with old policies untouched.","One live version only.","Demo D7, step 4.","c"],
+["CFG-03","cfg",["rfp","demo"],["all"],0,"Show the underwriting authority matrix: who can approve which risk, sum insured and discount, and how referrals reach the right underwriter.","Delegated authority controls loss ratio. It must be data, not code.","Authority by role, line and amount, changed by the business.","Hard-coded approval steps.","Screen of the authority matrix.","c"],
+["CFG-04","cfg",["rfp"],["all"],0,"Show how policy schedules, certificates and letters are built, including Hindi and regional languages, digital signatures and QR codes.","Documents are the customer's view of the insurer and are often rebuilt late.","A template tool used by the business, with Indian language samples.","Documents built by the vendor's developers only.","Two sample documents.","c"],
+["CFG-05","cfg",["rfp"],["all"],0,"Describe configuration release control: approval steps, audit trail, rollback and moving changes between environments.","Business-led configuration without control creates audit findings.","Every change logged with who, what and when, and a rollback in one step.","Changes made straight in production.","Audit log sample.","c"],
+["CFG-06","cfg",["rfp","demo"],["all"],0,"Show how actuaries supply rates: upload from a spreadsheet, rating engine, and testing a new rate against last month's quotes.","Actuaries need to test rate changes before they go live.","Spreadsheet upload with validation and a test run against past quotes.","Rates typed in by hand.","Demo D7, step 2.","c"],
+["API-01","api",["rfi","rfp"],["all"],1,"Send your published API list for quote, bind, issue, endorse, cancel, renew, first notice of loss and payment, with OpenAPI specifications, before contract.","Distribution in India runs through partners. Missing APIs mean custom builds for each partner.","A full API list with specifications and a developer sandbox.","APIs \"built in the project as needed\".","OpenAPI files and sandbox access.","c"],
+["API-02","api",["rfp","demo"],["pc","tw"],1,"Give measured quote response times through an aggregator API at peak load at a live client: average and the slowest 5 percent.","Aggregators rank insurers partly on speed. A slow quote loses the sale.","Measured numbers from a named client, with the load tested.","Numbers from a vendor lab only.","Load test report.","g"],
+["API-03","api",["rfp"],["all"],0,"Show embedded insurance for a bank, a vehicle maker or an online seller: partner-specific products, prices, commission and branding from one platform.","Embedded sales need many small partner set-ups without new code.","Partner set-up as configuration, with a live Indian example.","A copy of the product per partner.","Partner set-up screen.","c"],
+["API-04","api",["rfp","demo"],["all"],0,"Show the agent and point-of-sale person portal and mobile app: quote, KYC, payment link and policy download.","Agents and point-of-sale persons sell most motor and health policies outside cities.","A working portal and app used by an Indian client's agents.","Portal only in the roadmap.","Demo D1, alternative path.","c"],
+["API-05","api",["rfp"],["all"],0,"Describe the events the platform sends to other systems (policy issued, claim paid) and how the data warehouse receives data.","Analytics and fraud tools need data within minutes, not the next day.","Event streaming with a published event list.","Nightly file extracts only.","Event catalogue.","c"],
+["API-06","api",["rfp","demo"],["all"],0,"Show payment gateways, UPI AutoPay for renewals, refunds to the original payment source, and matching of bank receipts.","Failed or unmatched payments cause policies issued without premium.","Built connectors and an automatic match rate from a live client.","Matching done by the finance team in spreadsheets.","Demo D8, step 1.","c"],
+["API-07","api",["rfp"],["hl","gmc"],0,"Describe the link to third-party administrators (TPAs) for health: member data, pre-authorisation, claim files and settlement data.","Most health claims in India run through TPAs. A weak link slows cashless decisions.","A standard TPA link used with a named TPA.","Daily file exchange by email.","Interface list.","c"],
+["REF-01","ref",["rfi"],["all"],1,"List live Indian general insurers on your platform: modules live, lines, policy volume, go-live year, and a contact for a reference call.","Indian references are the strongest evidence. Pilots and signed deals are not references.","At least one live insurer with core modules in production, willing to take a call.","Only logos, or clients in other countries.","Contact names.","c"],
+["REF-02","ref",["refc"],["all"],1,"Ask the reference: what took longer than planned, what you built outside the platform, how many releases you took last year, and whether you would choose it again.","These four questions show the true cost and fit better than any vendor answer.","Specific answers with numbers. A clear yes to choosing it again.","The reference talks only about the vendor's people, not the product.","Call notes from two scorers.","g"],
+["REF-03","ref",["rfi","refc"],["all"],0,"Name any Indian client that paused, left or replaced your platform in the last five years, and why.","A vendor that answers this honestly is easier to work with when things go wrong.","An honest answer with the lesson learnt.","\"None\" when the market says otherwise.","Vendor statement.","g"],
+["REF-04","ref",["refc"],["all"],0,"Visit a reference client's operations floor and watch underwriters and claims staff use the system for an hour.","Staff on the floor show what the system is really like to use.","Staff work fast without workarounds or spreadsheets.","Many side spreadsheets and manual steps.","Visit notes.","g"],
+["SI-01","si",["rfi"],["all"],0,"Name your Indian implementation partners and the number of people certified on your platform in India, by partner.","A thin partner pool raises cost and risk when people leave.","Several partners with named, certified people in India.","One partner, or only the vendor's own team.","Certification list.","c"],
+["SI-02","si",["rfp"],["all"],1,"Send CVs for the proposed team. Show who worked on an Indian general insurance go-live, and agree key people who cannot be changed without your approval.","The team matters more than the product in the first year.","Named people with Indian general insurance experience, and key-person terms in the contract.","Roles with no names.","CVs and contract clause.","g"],
+["SI-03","si",["rfp"],["all"],1,"State who carries delivery risk: the vendor, the partner or you. Offer fixed price for the first release, with clear exclusions.","Split responsibility is the most common cause of disputes in core programmes.","One party accountable for the first release, at a fixed price.","Time and materials with no cap and no single owner.","Commercial proposal.","g"],
+["SI-04","si",["rfp"],["all"],0,"Describe the plan to move knowledge to your team, and the date your staff can change products without the vendor.","Without it you pay the vendor for every change for years.","A dated plan with certification for your staff.","Training at the end only.","Knowledge transfer plan.","g"],
+["SI-05","si",["rfp"],["all"],0,"Describe support after go-live: hours in India time, response times by severity, and penalties when they are missed.","Policies are sold at night and on holidays. Support must cover the hours you sell.","Round-the-clock support for severe issues, with service credits.","Office-hours support only.","Support terms.","c"],
+["SCL-01","scl",["rfp"],["pc","tw","hl"],1,"Give performance test results from a live client at peak volume: quotes and policies per hour, and the March renewal peak.","Motor renewals and year-end sales create sharp peaks. A slow system loses sales on the busiest days.","Measured results at a named client, at volumes above your five-year plan.","Results from a lab with small data.","Load test report.","g"],
+["SCL-02","scl",["rfp"],["all"],0,"Give timings for batch jobs: renewal notices for one million policies, month-end close and the general ledger posting.","Night batches that run into the working day stop sales.","Measured timings with the data volume.","No measured numbers.","Batch timings.","g"],
+["SCL-03","scl",["rfi","rfp"],["all"],1,"Describe hosting: Indian cloud regions, disaster recovery site, the maximum data you can lose (RPO) and the time to recover (RTO), and when you last tested it.","IRDAI expects tested business continuity. An untested recovery plan is not a plan.","Named Indian regions, recovery tested in the last year, results shared.","Recovery never tested with a client.","Last test report.","l"],
+["SCL-04","scl",["rfp"],["all"],0,"Describe upgrades: how often, how much downtime, and whether you can choose when to take them.","Forced upgrades can break your configuration close to a regulatory date.","Planned upgrades with no or short downtime, and a test window.","Upgrades only with a new project.","Release calendar for the last year.","c"],
+["SCL-05","scl",["rfp"],["hl","gmc"],0,"Give claim volumes handled per day at a live health client during a peak, such as monsoon fever season.","Health claims peak in some months. Cashless time limits still apply.","Measured volumes at a named client.","No health client at volume.","Volume report.","g"],
+["TCO-01","tco",["rfp"],["all"],1,"Give five-year cost broken into licence (and its basis: premium, policies or users), hosting, implementation, support and upgrades, for three growth cases.","Licence on premium can grow faster than your profit. The board needs all costs, not just year one.","A full five-year table for low, base and high growth.","Year-one price only.","Cost template filled in.","g"],
+["TCO-02","tco",["rfp"],["all"],1,"Cap yearly price increases in the contract, including after a change of vendor ownership.","Several vendors are owned by private equity firms, which often raise prices.","A fixed cap, for example linked to inflation, for the contract term.","No cap.","Contract clause.","l"],
+["TCO-03","tco",["rfp"],["all"],0,"Give the rate card and the cost of three typical changes: a new add-on cover, a new partner API and a new IRDAI return.","Change cost is where most of the five-year cost sits.","Fixed prices per change type.","Day rates only.","Rate card.","g"],
+["TCO-04","tco",["rfp"],["all"],0,"List what is priced separately: extra environments, Indian rails, data migration, the data warehouse and testing tools.","Hidden extras turn a low bid into a high one.","An all-in price with extras listed and priced.","Many items \"to be agreed\".","Price schedule.","g"],
+["EXIT-01","exit",["rfp","demo"],["all"],1,"Export all policy, claim and customer data for a test company in a documented format during the demo, and confirm you can do this at any time at no extra cost.","If you cannot take your data out, you cannot leave or run claims after you leave.","A full export in the session, with the data model document.","Export only through a paid project at exit.","Demo D9.","g"],
+["EXIT-02","exit",["rfp"],["all"],1,"Confirm you own your product configuration and rules, and can export them in a readable form.","Your products are your business. They should not be locked in the vendor's format.","Ownership in the contract and a readable export.","Configuration owned by the vendor.","Contract clause.","g"],
+["EXIT-03","exit",["rfp"],["all"],0,"Describe exit help: length of the exit period, support to run off open claims, and the price.","Claims can stay open for years after a policy ends.","An exit period of at least 12 months at agreed rates.","No exit terms.","Contract clause.","g"],
+["EXIT-04","exit",["rfp"],["all"],0,"Describe what happens if the vendor is sold or stops the product: source code escrow, notice period and continued support.","Ownership of several vendors changed in 2024 and 2025.","Escrow or a step-in right, and a long notice period.","No protection.","Contract clause.","c"],
+["COM-01","com",["rfp","demo"],["fire"],1,"Show a fire policy for a business with many locations: sum insured per location, extra perils (earthquake, storm, flood), declarations and a risk inspection report.","Property is the base of commercial lines. Location-level data is needed for catastrophe exposure.","Location-level risk data, perils and premiums on one policy.","One sum insured for the whole policy.","Demo D6.","c"],
+["COM-02","com",["rfp","demo"],["fire","mar","eng"],1,"Show coinsurance with a lead and follower insurers, and facultative reinsurance placed above the treaty, with the accounting for each party.","Large Indian risks are often shared between insurers. Errors in shares create disputes and unpaid balances.","Shares held on the policy, flowing to premium, claims and accounts.","Shares tracked in spreadsheets.","Demo D6, steps 3 and 5.","c"],
+["COM-03","com",["rfp"],["mar"],0,"Show a marine cargo open policy with declarations of each shipment and certificates issued by the customer.","Marine cargo depends on fast certificate issue for exporters.","Open policy with online declarations and certificates.","Each shipment as a new policy.","Screen of an open policy.","c"],
+["COM-04","com",["rfp"],["eng"],0,"Show contractor's all risks and erection all risks policies with project period extensions and stage-wise sum insured.","Engineering covers run for years and change often.","Extensions and changes as endorsements with pro rata premium.","Manual premium calculations.","Screen of a project policy.","c"],
+["COM-05","com",["rfp"],["eng"],0,"Show liability covers on a claims-made basis with retroactive dates and extended reporting periods.","Wrong trigger set-up pays claims outside the cover.","Trigger, retroactive date and reporting period held as data.","Wording only, no data.","Screen of a liability policy.","c"],
+["COM-06","com",["rfp","demo"],["gmc"],1,"Show a group health policy: upload of 2,000 members, additions and deletions during the year, pro rata premium, corporate buffer and claims reports for the employer.","Group health is a large share of Indian health premium and has heavy servicing.","Member-level data with automatic endorsements and invoices.","Member lists held outside the platform.","Demo D5.","c"],
+["COM-07","com",["rfp","demo"],["pc","cv","fire"],0,"Show surveyor appointment for claims above the survey limit, the survey report, and the link to the claim decision.","Surveys decide the claim amount. Delays drive complaints.","Surveyor assignment rules and a digital report in the claim file.","Survey reports by email.","Demo D6, step 6.","c"]
+];
+const FLOW=[
+{n:"Agree scope, products and weights",o:"Steering committee",wk:"Weeks 1–2",t:"Fix the products for the first two years and lock the weights and must-haves in the calculator. Record them in the minutes."},
+{gate:1,n:"Gate A: weights signed off",o:"Executive committee",t:"No vendor contact on scoring until the weights are signed.",no:"If the weights change later, record why. Audit and the board will ask."},
+{n:"Request for information to the long list",o:"Selection team",wk:"Weeks 3–5",t:"Send about 25 RFI questions to six or seven vendors. Score them with the anchors."},
+{n:"Shortlist three or four vendors",o:"Steering committee",wk:"Week 6",t:"Drop vendors that fail an RFI must-have question, such as no Indian hosting or no live Indian reference."},
+{n:"Issue the RFP, demo scripts and data pack",o:"Procurement",wk:"Week 6",t:"Same pack, same day, to every shortlisted vendor. Include the answer template and the cost template."},
+{n:"Clarification window",o:"Procurement",wk:"Weeks 6–8",t:"Questions in writing only. Every answer is sent to all vendors."},
+{n:"Score written answers",o:"Three scorers",wk:"Weeks 9–10",t:"Each scorer rates answers alone, then all three agree a score per criterion."},
+{gate:1,n:"Gate B: must-haves shown live in the scripted demo",o:"Selection team",wk:"Weeks 11–12",t:"A must-have item not shown on screen counts as not met.",no:"Allow one written follow-up. If it is still not shown, the vendor fails the gate."},
+{n:"Reference calls and site visit",o:"Two scorers",wk:"Week 13",t:"Use the reference questions. Speak to staff, not only to the IT head."},
+{gate:1,n:"Gate C: proof of concept with the top two",o:"Selection team",wk:"Weeks 14–18",t:"Build one product end to end on your data, including one Indian rail, the billing and one return.",no:"A proof of concept that misses its success measures stops the selection for that vendor."},
+{n:"Best and final offer and contract",o:"Procurement and legal",wk:"Weeks 19–22",t:"Agree data export, India hosting, price cap, key people, exit help and escrow before price is final."},
+{gate:1,n:"Gate D: board approval",o:"Board",t:"Present the calculator result with its evidence level, the risks and the five-year cost.",no:"If the gap between the top two is inside the evidence margin, say so and explain the deciding reason."}
+];
+const DEMO=[
+{id:"D1",n:"Private car through an aggregator, with KYC and renewal",min:75,p:["pc"],data:"Vehicle registration number, last year's policy from another insurer with 35% no-claim bonus, customer KYC details, aggregator quote request file.",steps:["Fetch vehicle details from Vahan by registration number.","Check claim and no-claim bonus history with the Insurance Information Bureau; complete CKYC search or e-KYC.","Return a quote through the aggregator API; add zero depreciation and engine protection covers.","Collect payment by UPI and issue the policy with the four sections on the schedule.","Endorse mid-term: change the bank named on the loan and show the premium effect.","Cancel the own-damage section and show the refund to the original payment source.","Generate the renewal notice and renew with the no-claim bonus moved up one step."],pass:"Every step on screen, no developer, policy schedule shows the four sections, refund correct to the rupee.",red:"Steps skipped as \"standard\", data typed in by hand, schedule built outside the platform."},
+{id:"D2",n:"New two-wheeler with long-term third-party cover",min:30,p:["tw"],data:"New two-wheeler invoice, dealer code, customer details.",steps:["Issue five-year third-party cover with one-year own-damage cover on one record.","Show the two expiry dates and the two renewal schedules.","Renew own damage at year one alone, at a new rate.","Cancel in year two after a sale of the vehicle; show the third-party refund rule."],pass:"Two terms handled on one record with correct refunds.",red:"Two separate policies joined by a reference number."},
+{id:"D3",n:"Commercial vehicle fleet",min:30,p:["cv"],data:"Fleet list of 40 goods vehicles with past claims.",steps:["Upload the fleet list and rate it with a fleet discount.","Refer the risk to an underwriter above the agent's authority.","Add five vehicles mid-term and remove two, with pro rata premium.","Issue a certificate for each vehicle."],pass:"Upload, referral and mid-term changes without manual premium sums.",red:"Each vehicle handled as a separate policy by hand."},
+{id:"D4",n:"Retail health family floater: sale to claim",min:90,p:["hl"],data:"Family of four with one declared pre-existing condition, previous policy with another insurer for portability, hospital bill for a planned surgery.",steps:["Quote and complete the proposal online with the health questions.","Refer the declared condition to an underwriter; accept with a waiting period.","Port in from the other insurer and give credit for the years already served.","Issue the policy and member cards.","Register a planned hospital stay through the TPA link.","Receive the cashless pre-authorisation through NHCX and decide within the one-hour clock.","Approve discharge within the three-hour clock and settle the claim.","Renew with cumulative bonus and show the moratorium count."],pass:"Waiting periods and portability credit applied by rules; both clocks visible.",red:"Claim decision made outside the platform; clocks tracked in a spreadsheet."},
+{id:"D5",n:"Group health for an employer",min:45,p:["gmc"],data:"Member list of 2,000 employees and dependants, mid-year joiners and leavers file.",steps:["Upload the member list with validation errors shown.","Issue the policy and member cards.","Process the joiners and leavers file; show pro rata premium and the endorsement invoice.","Use the corporate buffer for one claim.","Produce the employer's claims report."],pass:"Upload and endorsements in minutes with correct invoice.",red:"Member data kept by the TPA only."},
+{id:"D6",n:"Fire policy with coinsurance, reinsurance and a claim",min:90,p:["fire"],data:"Manufacturing business with three locations, sum insured per location, coinsurance 60% lead and 40% follower, treaty limits.",steps:["Enter the three locations with sum insured and perils; attach a risk inspection report.","Rate and refer to the underwriter for approval.","Set coinsurance shares and issue the lead policy.","Show the premium split and statements to the follower insurer.","Place facultative reinsurance for the amount above the treaty; show the obligatory and terrorism pool cessions.","Register a fire claim, appoint a surveyor, load the survey report and set the reserve.","Pay the claim and show recoveries due from the follower insurer and the reinsurers."],pass:"Shares and cessions flow to premium, claims and accounts with no spreadsheet.",red:"Coinsurance or reinsurance handled in a separate tool by hand."},
+{id:"D7",n:"Business user changes a product live",min:45,p:["all"],data:"New add-on cover wording and rate table, a changed rule for no-claim bonus.",steps:["A business analyst adds the new add-on cover and its wording.","An actuary uploads the new rate table from a spreadsheet and tests it against past quotes.","Change one underwriting rule and send all changes for approval.","Show that existing policies keep the old version until renewal.","Move the change to the test environment and issue one policy."],pass:"Done by business users within the time box, with an audit trail.",red:"A developer takes over, or the vendor asks to finish it later."},
+{id:"D8",n:"Month-end finance and returns",min:60,p:["all"],data:"One month of test transactions loaded by the vendor from your data pack.",steps:["Match bank receipts to premiums, including UPI AutoPay renewals.","Post to the general ledger and show the trial balance by line.","Produce the GST register for the month.","Produce the premium register and one IRDAI return.","Produce the reinsurance statements and bordereaux.","Produce the Ind AS 117 data extract."],pass:"All outputs produced from the platform or its standard data mart.",red:"Outputs shown as samples prepared before the demo."},
+{id:"D9",n:"Exit test: take your data out",min:20,p:["all"],data:"The test company used in the earlier scenarios.",steps:["Export all policy, claim, customer and payment data for the test company.","Export the product configuration and rules in a readable form.","Show the data model document that explains the export."],pass:"Full export in the session, readable without the vendor's tools.",red:"Export needs a separate paid project."}
+];
+const AN={reg:["Indian rules not built; each one a change request","Most rules built for one Indian client; some gaps planned","All tested rules live at an Indian client, including the newest motor and health rules"],
+spd:["No Indian launch; plan longer than 18 months","Indian launch in 12 to 18 months for two products","Two products live in under 12 months at a named Indian client"],
+cfg:["Every change needs a developer","Business users change rates; rules and products need developers","Business users change rates, rules, covers and documents with version control"],
+api:["APIs built per partner in the project","Core APIs published; partner set-up needs some code","Full published APIs, sandbox, events, and partner set-up as configuration"],
+ref:["No live Indian general insurer","One Indian client live on part of the platform","Several Indian general insurers live on core modules and willing to talk"],
+si:["Vendor team only, few people in India","One or two partners with certified people","Several partners with deep certified teams in India"],
+scl:["No measured results at volume","Measured results at a client smaller than your plan","Measured results above your five-year volumes, and a tested recovery"],
+tco:["Highest five-year cost, extras unpriced","Mid-range cost with most extras priced","Lowest five-year cost, all-in price and a price cap"],
+exit:["Data and configuration locked; no exit terms","Data export at exit only, for a fee","Export at any time at no cost, readable configuration, exit help and escrow"],
+com:["Retail lines only","Fire and marine covered; engineering and liability thin","Full commercial lines with coinsurance and facultative reinsurance live"]};
+/* state */
+let S={rv:'',r:{},ev:'demo'};
+function sel(id,opts,v){document.getElementById(id).innerHTML=opts.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${esc(n)}</option>`).join('')}
+sel('fc',[['','All criteria'],...CR]);sel('fs',[['','All stages'],...ST]);sel('fp',[['','All products'],...PRD.slice(1)]);
+function drawRv(){sel('rv',[['','Not rating'],...VEN],S.rv);document.getElementById('ev').value=S.ev}
+const RT=[[0,'Not rated'],[5,'5 – Fully met, with evidence'],[4,'4 – Met, small gaps'],[3,'3 – Partly met'],[2,'2 – Claim only, no evidence'],[1,'1 – Not met']];
+function hl(s,t){const e=esc(s);if(!t)return e;const x=t.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return e.replace(new RegExp('('+esc(x)+')','gi'),'<mark>$1</mark>')}
+function filtered(){const t=document.getElementById('q').value.trim().toLowerCase(),c=document.getElementById('fc').value,s=document.getElementById('fs').value,p=document.getElementById('fp').value,m=document.getElementById('fm').checked;
+ return Q.filter(q=>(!c||q[1]===c)&&(!s||q[2].includes(s))&&(!p||q[3].includes(p)||q[3].includes('all'))&&(!m||q[4])&&(!t||q.slice(5,10).join(' ').toLowerCase().includes(t)||q[0].toLowerCase().includes(t)))}
+function drawQ(){const t=document.getElementById('q').value.trim();const L=filtered();
+ document.getElementById('cnt').textContent=`${L.length} of ${Q.length} questions shown · ${L.filter(q=>q[4]).length} must-have`+(S.rv?` · rating for ${VEN.find(v=>v[0]===S.rv)[1]}: ${Object.keys(S.r[S.rv]||{}).length} rated`:'');
+ document.getElementById('qs').innerHTML=L.length?L.map(q=>{const v=S.rv?((S.r[S.rv]||{})[q[0]]||0):0;
+ return `<article class="q${q[4]?' must':''}" id="q-${q[0]}"><div><span class="id">${q[0]}</span> <span class="pill">${esc(CN[q[1]])}</span>${q[4]?'<span class="pill must">Must-have</span>':''}<span class="tag ${q[10]}" title="Confidence in the rule or fact behind this question">${{c:'certain',l:'likely',g:'guessing'}[q[10]]}</span></div>
+ <div class="qt">${hl(q[5],t)}</div><div class="why">${hl(q[6],t)}</div>
+ <dl><dt>Good answer</dt><dd>${hl(q[7],t)}</dd><dt>Red flag</dt><dd>${hl(q[8],t)}</dd><dt>Evidence</dt><dd>${hl(q[9],t)}</dd><dt>Stage</dt><dd>${q[2].map(s=>esc(SN[s])).join(', ')}</dd><dt>Products</dt><dd>${q[3].map(p=>esc(PN[p])).join(', ')}</dd></dl>
+ ${S.rv?`<div class="rate"><label for="r-${q[0]}">Rating</label><select id="r-${q[0]}" data-q="${q[0]}">${RT.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${n}</option>`).join('')}</select></div>`:''}</article>`}).join(''):'<p>No question matches these filters. Clear the search or choose "All".</p>'}
+function drawFlow(){let n=0;document.getElementById('fl').innerHTML=FLOW.map((f,i)=>{const lbl=f.gate?String.fromCharCode(65+FLOW.slice(0,i).filter(x=>x.gate).length):String(++n);
+ return (i?'<div class="down"></div>':'')+`<div class="fs${f.gate?' gate':''}"><div class="n"><span>${lbl}</span></div><div class="bx">${f.wk?`<span class="wk">${esc(f.wk)}</span>`:''}<b>${esc(f.n)}</b><span class="mut">${esc(f.o)}</span><br>${esc(f.t)}</div><div class="no">${esc(f.no||'')}</div></div>`}).join('');
+ document.querySelectorAll('#fl .no').forEach(e=>{if(!e.textContent)e.remove()})}
+function drawDemo(){document.getElementById('dms').innerHTML=DEMO.map(d=>{const qs=Q.filter(q=>q[9].includes(d.id)).map(q=>`<a href="#q-${q[0]}">${q[0]}</a>`).join(', ');
+ return `<details class="dm" id="${d.id}"><summary>${d.id}. ${esc(d.n)} <span class="mut">${d.min} minutes · ${d.p.map(p=>esc(PN[p])).join(', ')}</span></summary><div class="dmb"><div><h4>Steps the vendor performs live</h4><ol>${d.steps.map(s=>`<li>${esc(s)}</li>`).join('')}</ol></div>
+ <div><h4>Data you send two weeks before</h4><p style="margin:2px 0 10px">${esc(d.data)}</p><div class="box"><b>Pass:</b> ${esc(d.pass)}</div><div class="box red"><b>Red flag:</b> ${esc(d.red)}</div>${qs?`<p class="mut" style="margin:6px 0 0">Tests questions ${qs}</p>`:''}</div></div></details>`}).join('')}
+function drawAn(){document.getElementById('an').innerHTML='<thead><tr><th>Criterion</th><th>1 – Weak</th><th>3 – Adequate</th><th>5 – Strong</th><th>Questions</th></tr></thead><tbody>'+CR.map(([k,n])=>`<tr><td>${esc(n)}</td>${AN[k].map(a=>`<td>${esc(a)}</td>`).join('')}<td>${Q.filter(q=>q[1]===k).length}</td></tr>`).join('')+'</tbody>'}
+function crit(v){const r=S.r[v]||{};const o={};CR.forEach(([k])=>{let s=0,w=0,n=0;Q.forEach(q=>{if(q[1]!==k)return;const x=r[q[0]];if(!x)return;const wt=q[4]?2:1;s+=x*wt;w+=wt;n++});o[k]=w?{s:Math.max(1,Math.min(5,Math.round(s/w))),avg:s/w,n}:null});return o}
+function rated(){return VEN.filter(([k])=>Object.keys(S.r[k]||{}).length)}
+function drawEval(){const V=rated();const t=document.getElementById('es');
+ if(!V.length){t.innerHTML='<tbody><tr><td style="font-weight:400">No ratings yet. In the question bank, choose a vendor under "Rate answers for" and rate its answers.</td></tr></tbody>';return}
+ const C=Object.fromEntries(V.map(([k])=>[k,crit(k)]));
+ t.innerHTML='<thead><tr><th>Criterion</th>'+V.map(([k,n])=>`<th>${esc(n)}<br><span style="font-weight:400">RFP score (desk)</span></th>`).join('')+'</tr></thead><tbody>'+CR.map(([k,n])=>`<tr><td>${esc(n)}</td>${V.map(([v])=>{const x=C[v][k],d=DESK[v][k];if(!x)return `<td class="num mut">– (${d})</td>`;const df=x.s-d;return `<td class="num"><b>${x.s}</b> (${d}) ${df?`<span class="${df>0?'up':'dn'}">${df>0?'▲':'▼'}${Math.abs(df)}</span>`:''}<br><span class="mut">${x.n} rated</span></td>`}).join('')}</tr>`).join('')
+ +'<tr><td>Must-have answers rated 1 or 2</td>'+V.map(([v])=>{const b=Q.filter(q=>q[4]&&(S.r[v]||{})[q[0]]&&(S.r[v][q[0]]<=2)).map(q=>q[0]);return `<td>${b.length?`<span class="dn">${b.join(', ')}</span>`:'None'}</td>`}).join('')+'</tr></tbody>'}
+function render(){drawRv();drawQ();drawEval()}
+document.querySelector('#bank .tools').addEventListener('input',e=>{if(e.target.id==='rv'){S.rv=e.target.value}drawQ()});
+document.getElementById('qs').addEventListener('change',e=>{const q=e.target.dataset.q;if(!q||!S.rv)return;const v=+e.target.value;S.r[S.rv]=S.r[S.rv]||{};if(v)S.r[S.rv][q]=v;else delete S.r[S.rv][q];
+ document.getElementById('cnt').textContent=document.getElementById('cnt').textContent.replace(/\d+ rated$/,Object.keys(S.r[S.rv]).length+' rated');drawEval()});
+document.getElementById('ev').addEventListener('change',e=>S.ev=e.target.value);
+async function copy(txt,b,lbl){try{await navigator.clipboard.writeText(txt);b.textContent='Copied'}catch(_){b.textContent='Copy blocked'}setTimeout(()=>b.textContent=lbl,2000)}
+document.getElementById('cp').addEventListener('click',e=>{const L=filtered();copy(['RFP question bank – core insurance platform','',...L.map(q=>`${q[0]} [${CN[q[1]]}${q[4]?', MUST-HAVE':''}] ${q[5]}\n   Why: ${q[6]}\n   Evidence required: ${q[9]}`)].join('\n'),e.target,'Copy filtered questions')});
+function evalText(){const V=rated();if(!V.length)return 'No ratings yet.';return ['RFP evaluation summary ('+document.getElementById('ev').selectedOptions[0].text+')','',...V.map(([v,n])=>{const c=crit(v);return n+': '+CR.map(([k,cn])=>`${cn} ${c[k]?c[k].s:'–'} (desk ${DESK[v][k]})`).join('; ')})].join('\n')}
+document.getElementById('cpe').addEventListener('click',e=>copy(evalText(),e.target,'Copy summary as text'));
+document.getElementById('clr').addEventListener('click',()=>{if(!rated().length){document.getElementById('msg').textContent='Nothing to clear.';return}S.r={};render();document.getElementById('msg').textContent='All ratings cleared.'});
+document.getElementById('send').addEventListener('click',()=>{const V=rated();if(!V.length){document.getElementById('msg').textContent='Rate at least one vendor first.';return}
+ const out={ev:S.ev,s:Object.fromEntries(V.map(([v])=>{const c=crit(v);return [v,Object.fromEntries(Object.entries(c).filter(([,x])=>x).map(([k,x])=>[k,x.s]))]}))};
+ location.href='calc.html#import='+encodeURIComponent(JSON.stringify(out))});
+addEventListener('claude:export',e=>e.detail.setRows('#bank',filtered().map(q=>({ID:q[0],Criterion:CN[q[1]],'Must-have':q[4]?'Yes':'No',Stage:q[2].map(s=>SN[s]).join(', '),Products:q[3].map(p=>PN[p]).join(', '),Question:q[5],Why:q[6],'Good answer':q[7],'Red flag':q[8],Evidence:q[9]}))));
+const tp=document.querySelector('.totop');const f=()=>tp.hidden=scrollY<900;addEventListener('scroll',f,{passive:true});f();
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?.(d=>{if(d&&d.r){S=d;render()}});
+drawFlow();drawDemo();drawAn();render();
+}
+</script>
+<script src="ui.js"></script>
+</body>
+</html>

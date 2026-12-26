@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Core platforms compared through the insurance process</title>
+<meta name="claude:search" content="Compares seven core insurance platform options for an Indian general insurer (InsureMO, TCS BaNCS, Guidewire, Duck Creek, Majesco, Sapiens, build in-house) step by step through the general insurance process: product, quote, underwriting, issue, billing, endorsement and renewal, claims, reinsurance, finance and reporting. Includes a swimlane process flow, a module map, a side-by-side table, a selection flow with gates, and sources.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151311,#ece8e2);--pan:light-dark(#fff,#221f1c);--mut:light-dark(#5d5750,#a8a198);--rule:light-dark(#cfc9c1,#3a3531);--acc:light-dark(#c8371e,#ff6a4d);--soft:light-dark(#f4f1ec,#2a2622);--ok:light-dark(#1d6b3a,#6fd29a);--wn:light-dark(#8a5a00,#f2c063)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Overpass",system-ui,sans-serif;overflow-x:clip}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a{color:var(--acc)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 22px}
+.back{font-size:14px;display:inline-block;margin:0 14px 14px 0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h3{font-size:19px;margin:18px 0 6px;line-height:1.25}
+.lead{font-size:18px;max-width:74ch;margin:0 0 10px}
+.mut{color:var(--mut)}.intro{max-width:78ch}
+nav.scroll{display:flex;gap:6px;padding:10px 40px 10px 0;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+nav.scroll a{color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:6px 10px;font-size:14px;background:var(--pan)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ink);color:var(--bg)}
+@media(min-width:900px){.sticky{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}}
+section{padding:34px 0;border-top:2px solid var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.c{background:var(--ok);color:var(--pan)}.l{background:var(--wn);color:var(--pan)}.g{background:var(--acc);color:var(--pan)}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:var(--rule);border:2px solid var(--ink);margin-top:20px}
+.verdict div{background:var(--pan);padding:14px 16px}
+.verdict b{display:block;font-size:20px;line-height:1.2;margin-bottom:4px}
+.hint{display:none;font-size:14px;color:var(--mut);margin:6px 0}
+@media(max-width:1100px){.hint{display:block}}
+/* swimlane */
+.lane{display:grid;grid-template-columns:150px repeat(10,minmax(0,1fr));min-width:1180px;border:2px solid var(--ink);background:var(--rule);gap:1px}
+.lane>div{background:var(--pan);padding:8px 9px;font-size:13px;line-height:1.35}
+.lane .lh{background:var(--ink);color:var(--bg);font-weight:700;font-size:13px;display:flex;align-items:center}
+.lane .st{background:var(--soft);font-weight:800;font-size:13px;position:relative;cursor:pointer}
+.lane .st em{display:block;font-style:normal;color:var(--acc);font-size:18px;line-height:1}
+.lane .st:hover,.lane .st.on{background:var(--acc);color:var(--pan)}.lane .st.on em,.lane .st:hover em{color:var(--pan)}
+.lane .core{font-weight:700}
+.lane .core::after{content:"→";position:absolute;right:-9px;top:50%;transform:translateY(-50%);color:var(--acc);font-weight:800;z-index:1}
+.lane .core{position:relative}.lane .core.last::after{content:none}
+.lane .rail{color:var(--mut)}
+.lane .corner{background:var(--ink)}
+/* matrix */
+table{border-collapse:collapse;width:100%;background:var(--pan);font-size:14px;border:2px solid var(--ink)}
+th{text-align:left;font-size:13px;background:var(--ink);color:var(--bg);padding:7px 9px;vertical-align:bottom}
+td{border-top:1px solid var(--rule);padding:7px 9px;vertical-align:top}
+td:first-child{font-weight:700}
+tr.on td{background:color-mix(in srgb,var(--acc) 12%,var(--pan))}
+.mk{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:7px;vertical-align:-1px;border:2px solid var(--ok);font-size:0}
+.mk.n{background:var(--ok)}.mk.p{border-color:var(--wn);background:linear-gradient(90deg,var(--wn) 50%,transparent 50%)}.mk.b{border-color:var(--acc);background:transparent}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:14px;margin:8px 0}
+.filter{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+button{font:inherit;font-size:15px;min-height:44px;border:2px solid var(--ink);background:var(--pan);color:var(--ink);padding:6px 12px;cursor:pointer;font-weight:700}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.hidecol{display:none}
+/* selection flow */
+.flow{display:grid;gap:0;max-width:860px}
+.fs{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,260px);gap:12px;align-items:start}
+.fs .n{width:44px;height:44px;border:2px solid var(--ink);background:var(--pan);display:grid;place-items:center;font-weight:800}
+.fs.gate .n{transform:rotate(45deg);width:34px;height:34px;margin:5px;border-color:var(--acc);background:var(--soft)}
+.fs.gate .n span{transform:rotate(-45deg);color:var(--acc)}
+.fs .bx{background:var(--pan);border:2px solid var(--ink);padding:10px 12px;font-size:14px}
+.fs.gate .bx{border-style:dashed;border-color:var(--acc)}
+.fs .bx b{display:block;font-size:16px}
+.fs .no{font-size:13px;border-left:4px solid var(--acc);padding:6px 10px;background:var(--soft);align-self:center}
+.fs .no:empty{display:none}
+.down{height:22px;margin-left:21px;border-left:2px solid var(--ink)}
+@media(max-width:700px){.fs{grid-template-columns:44px minmax(0,1fr)}.fs .no{grid-column:2}}
+.src li{margin:4px 0;font-size:14px}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mut);border-top:2px solid var(--ink)}
+.totop[hidden]{display:none}.totop{position:fixed;right:16px;bottom:16px;z-index:6;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px;padding:12px 14px;min-height:44px;border:2px solid var(--ink)}
+.totop:hover,.totop:focus-visible{background:var(--acc);border-color:var(--acc)}
+@media(max-width:600px){table{font-size:13px}}
+.pfl{display:flex;flex-direction:column;gap:2px;margin-top:6px;font-size:13px;font-weight:400}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header class="w" id="top">
+<a class="back" href="index.html">← Ecosystem map</a><a class="back" href="deep.html">← Deep SWOTs and scorecard</a>
+<h1>Seven core platforms, compared step by step through the insurance process</h1>
+<p class="lead">Vendor brochures compare features. An insurer runs a process. This page follows one policy and one claim through ten steps, shows which module of each platform does the work, and marks where you still need a partner or your own build.</p>
+<div class="verdict">
+<div><b>Three global suites now have Indian references</b>TCS BaNCS runs Bajaj General and Magma HDI. Duck Creek runs HDFC ERGO. InsureMO shows SBI General and UOI logos on its site and is ProTec's choice. Guidewire and Sapiens have no named Indian general insurer that I found.</div>
+<div><b>Ownership changed: ask about the roadmap</b>Advent took Sapiens private in December 2025. Thoma Bravo owns Majesco. Private equity owners often raise prices and narrow focus, so write price caps and a product roadmap into the contract.</div>
+<div><b>A middle office is not a full core</b>InsureMO is built as an API and configuration layer. Test billing, reinsurance, general ledger and IRDAI returns as hard as you test quote and issue: that is where greenfield programmes slip.</div>
+</div>
+</header>
+
+<div class="sticky"><div class="w"><nav class="scroll" aria-label="Sections"><a href="#lane">Process flow</a><a href="#map">Module map</a><a href="#side">Side by side</a><a href="#select">Selection flow</a><a href="#rails">Indian rails</a><a href="#sources">Sources</a><a href="calc.html">Scoring calculator →</a><a href="rfp.html">RFP question bank →</a><a href="https://claude.ai/artifact/GaT4Yy1vApYzyZsn1MjLhN#map" target="_blank" rel="noopener">Process flows ↗</a></nav></div></div>
+
+<main class="w">
+<section id="lane" style="border-top:0">
+<h2>Process flow: one policy and one claim, ten steps</h2>
+<p class="mut intro">Read left to right. The top lane is what the customer or partner does, the middle lane is the insurer's process run by the core platform, and the bottom lane is the Indian industry systems each step must connect to. Click a step number to see which module of each platform handles it.</p>
+<p class="hint">Swipe sideways to see all ten steps →</p>
+<div class="scroll"><div class="lane" id="sl"></div></div>
+</section>
+
+<section id="map">
+<h2>Module map: which part of each platform does each step</h2>
+<p class="mut intro">Module names come from vendor websites and documents. A full mark means the vendor sells a module for that step. It does not mean the module already handles Indian rules: that is what the bottom row and the side-by-side table show. Prove each mark in the scripted demo.</p>
+<div class="legend"><span><span class="mk n"></span>Vendor module</span><span><span class="mk p"></span>Partial: add-on, partner or thin</span><span><span class="mk b"></span>You build it or buy separately</span></div>
+<div class="filter" id="pf" role="group" aria-label="Show platforms"></div>
+<div class="scroll"><table id="mm" style="min-width:1100px"></table></div>
+<p class="mut" style="font-size:14px">All marks are <span class="tag l">likely</span> analyst judgement unless the module name links to a fact on the side-by-side table.</p>
+</section>
+
+<section id="side">
+<h2>Side by side</h2>
+<p class="mut intro">Facts that change the decision, each with a confidence tag. The last two rows are my recommendation, not fact.</p>
+<div class="scroll"><table id="sbs" style="min-width:1100px"></table></div>
+</section>
+
+<section id="select">
+<h2>Selection flow: four gates before you sign</h2>
+<p class="mut intro">Each diamond is a gate. A vendor that fails a gate leaves the shortlist, unless the executive committee accepts the risk in writing.</p>
+<div class="flow" id="fl"></div>
+</section>
+
+<section id="rails">
+<h2>Indian rails every platform must connect to</h2>
+<p class="mut intro">None of the seven options gives you these out of the box as a finished, tested link. Budget each one as a separate integration and ask each vendor which ones another Indian client already runs.</p>
+<div class="scroll"><table id="rt" style="min-width:760px"></table></div>
+</section>
+
+<section id="sources">
+<h2>Sources checked for this page (December 2026)</h2>
+<ul class="src" id="srcl"></ul>
+</section>
+</main>
+
+<footer class="w">
+<p><span class="tag c">certain</span> checked at the vendor's own page, a press release or a reliable news source during this review. <span class="tag l">likely</span> public information I did not check again, or my judgement. <span class="tag g">guessing</span> inference with little evidence. Vendor pages are marketing: they show what is sold, not how well it works in India.</p>
+</footer>
+<a class="totop" href="#top">↑ Top</a>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TG={c:'certain',l:'likely',g:'guessing'};
+const tg=t=>t?` <span class="tag ${t}">${TG[t]}</span>`:'';
+/* steps: [name, customer lane, insurer lane, Indian rails] */
+const S=[
+['Product and rating','Product team files with IRDAI under Use and File','Configure covers, rates, rules and forms','IRDAI product filing'],
+['Distribution and quote','Customer, agent, bank or aggregator asks for a price','Quote by API or portal; apply discounts and commission','Bima Sugam, aggregator APIs'],
+['Underwriting and checks','Customer gives KYC and risk details','Rules, referrals, fraud and sanctions checks','CKYC, Aadhaar eKYC, Vahan, IIB'],
+['Issue and documents','Customer pays and receives the policy','Issue policy, schedule, certificate and tax invoice','E-insurance account, DigiLocker, GST'],
+['Billing and collections','Payment by UPI, card, bank or float','Match premium, cash before cover, refunds','Payment gateways, UPI, bank APIs'],
+['Endorsement and renewal','Customer changes details or renews','Mid-term changes, renewal notices, no-claim bonus','Vahan, IIB claims history'],
+['Claims','Customer reports a loss; garage or hospital involved','First notice, survey, reserve, approve, pay, recover','NHCX, TPA, surveyors, IIB fraud'],
+['Reinsurance','Reinsurers and GIC Re receive cessions','Cede by treaty and facultative; recover claims','Obligatory cession to GIC Re'],
+['Finance and Ind AS 117','Auditors and actuaries use the numbers','Post to general ledger; reserving; Ind AS 117 measurement','GST returns, statutory accounts'],
+['Regulatory and management reporting','Board and IRDAI receive returns','IRDAI returns, solvency, complaints and MIS','IRDAI portals, Bima Bharosa']
+];
+const PROC="https://claude.ai/artifact/GaT4Yy1vApYzyZsn1MjLhN";const PFL=[[["product-filing", "Product development and filing"]], [["motor-quote", "Motor quote"], ["intermediary-onboarding", "Intermediary onboarding"]], [["kyc", "KYC"], ["motor-referral", "Motor referral"]], [["bind-issuance", "Bind and issuance"], ["motor-issuance", "Motor issuance"]], [["collection", "Premium collection"]], [["endorsement", "Endorsement"], ["motor-renewal", "Motor renewal"]], [["motor-od-claim", "Motor own-damage claim"], ["health-cashless", "Health cashless claim"]], [["reinsurance-cycle", "Reinsurance cycle"]], [["actuarial-cycle", "Actuarial cycle"]], [["regulatory-return", "Regulatory return"]]];
+/* platforms */
+const PF=[['mo','InsureMO'],['tcs','TCS BaNCS'],['gw','Guidewire'],['dc','Duck Creek'],['maj','Majesco'],['sap','Sapiens'],['own','Build in-house']];
+/* module map [mark, text] per step per platform: n native, p partial, b build */
+const MM={
+mo:[['n','Easy Designer, SPOCK formula service and Excel Rating Service'],['n','Quote and policy APIs; app templates such as travel and personal accident'],['p','Rules through configuration; referral workbench to confirm'],['n','Policy issue APIs and document generation'],['p','Billing and collection services; test cash-before-cover and float'],['n','Endorsement and renewal APIs'],['p','Claims APIs; embedded health portal for TPAs; survey app via partner'],['p','Reinsurance service; test treaty and facultative depth'],['p','General ledger feed through the iHub integration hub'],['b','Build IRDAI returns on your data platform']],
+tcs:[['n','BaNCS product configuration'],['p','Agent and customer portals; partner APIs smaller than API-first rivals'],['n','Underwriting within BaNCS policy administration'],['n','BaNCS policy administration'],['n','BaNCS billing and collections'],['n','BaNCS endorsements and renewals'],['n','BaNCS claims management'],['n','BaNCS reinsurance'],['n','Accounting through to finance (Magma HDI scope)'],['p','Indian regulatory reports; confirm current IRDAI formats']],
+gw:[['n','PolicyCenter product designer and rating'],['p','Digital portals and partner marketplace; Indian partners few'],['n','PolicyCenter underwriting and referrals'],['n','PolicyCenter'],['n','BillingCenter'],['n','PolicyCenter'],['n','ClaimCenter'],['n','Reinsurance management'],['p','General ledger integration'],['b','Indian returns must be built']],
+dc:[['n','Duck Creek Rating and Policy'],['p','Distribution and producer tools; Indian partner APIs to confirm'],['n','Duck Creek Policy underwriting rules'],['n','Duck Creek Policy'],['n','Duck Creek Billing'],['n','Duck Creek Policy'],['n','Duck Creek Claims'],['n','Duck Creek Reinsurance'],['p','General ledger integration'],['p','Clarity data foundation; Indian returns to confirm with HDFC ERGO']],
+maj:[['n','Product configurator in the P&C Intelligent Core'],['p','Digital engagement layer'],['n','Policy underwriting'],['n','Policy'],['n','Billing'],['n','Policy servicing'],['n','Claims'],['p','Reinsurance through partner or add-on'],['p','General ledger integration'],['p','Data and analytics; Indian returns to build']],
+sap:[['n','IDIT product factory'],['p','Digital portals'],['n','IDIT underwriting'],['n','IDIT policy'],['n','IDIT billing'],['n','IDIT servicing'],['n','IDIT claims'],['n','Sapiens reinsurance product'],['n','Sapiens financial and compliance products'],['b','Indian returns must be built']],
+own:[['b','Build a product and rating engine'],['b','Build partner APIs: your strength'],['b','Build rules engine or buy one'],['b','Build'],['b','Build or buy billing'],['b','Build'],['b','Build, or buy claims only'],['b','Buy a reinsurance system'],['b','Buy finance and Ind AS 117 tools'],['b','Build']]
+};
+const ML={n:'Vendor module',p:'Partial',b:'Build'};
+const IR={mo:'Yes: ProTec selected; SBI General, UOI logos',tcs:'Yes: Bajaj General, Magma HDI',gw:'None found',dc:'Yes: HDFC ERGO',maj:'Unnamed case study',sap:'None found',own:'Digit, ACKO'};
+/* swimlane */
+const sl=document.getElementById('sl');
+let h='<div class="corner"></div>'+S.map((s,i)=>`<div class="st" tabindex="0" role="button" data-i="${i}" aria-label="Step ${i+1}: ${esc(s[0])}. Show modules"><em>${i+1}</em>${esc(s[0])}</div>`).join('');
+h+='<div class="lh">Customer or partner</div>'+S.map(s=>`<div>${esc(s[1])}</div>`).join('');
+h+='<div class="lh">Insurer process (core platform)</div>'+S.map((s,i)=>`<div class="core${i===S.length-1?' last':''}">${esc(s[2])}</div>`).join('');
+h+='<div class="lh">Indian rails</div>'+S.map(s=>`<div class="rail">${esc(s[3])}</div>`).join('');
+sl.innerHTML=h;
+/* module map */
+let shown=new Set(PF.map(p=>p[0]));
+const pf=document.getElementById('pf');
+pf.innerHTML=PF.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="true">${esc(n)}</button>`).join('');
+function drawMM(){
+ const cols=PF.filter(p=>shown.has(p[0]));
+ document.getElementById('mm').innerHTML=`<thead><tr><th>Step</th>${cols.map(p=>`<th>${esc(p[1])}</th>`).join('')}</tr></thead><tbody>${S.map((s,i)=>`<tr id="m-${i}"><td>${i+1}. ${esc(s[0])}<span class="pfl">${PFL[i].map(([h,n])=>`<a href="${PROC}#${h}" target="_blank" rel="noopener">${esc(n)} flow ↗</a>`).join('')}</span></td>${cols.map(([k])=>{const c=MM[k][i];return `<td><span class="mk ${c[0]}" role="img" aria-label="${ML[c[0]]}"></span>${esc(c[1])}</td>`}).join('')}</tr>`).join('')}
+<tr><td>Count of 10 steps</td>${cols.map(([k])=>`<td><b>${MM[k].filter(c=>c[0]==='n').length}</b> vendor module, ${MM[k].filter(c=>c[0]==='p').length} partial</td>`).join('')}</tr><tr><td>Indian live reference</td>${cols.map(([k])=>`<td>${esc(IR[k])}</td>`).join('')}</tr></tbody>`;
+}
+drawMM();
+pf.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;if(shown.has(k)){if(shown.size>1)shown.delete(k)}else shown.add(k);pf.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(shown.has(x.dataset.k))));drawMM()});
+function pick(i){sl.querySelectorAll('.st').forEach(x=>x.classList.toggle('on',+x.dataset.i===i));drawMM();const r=document.getElementById('m-'+i);r.classList.add('on');r.scrollIntoView({block:'center',behavior:'instant'})}
+sl.addEventListener('click',e=>{const t=e.target.closest('.st');if(t)pick(+t.dataset.i)});
+sl.addEventListener('keydown',e=>{const t=e.target.closest('.st');if(t&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(+t.dataset.i)}});
+/* side by side: [row label, [text,tag] x7] */
+const SB=[
+['Owner in 2026',[['eBaoTech-linked InsureMO company','l'],['Tata Consultancy Services (listed)','c'],['Guidewire Software (listed)','c'],['Vista Equity Partners','l'],['Thoma Bravo since 2020','c'],['Advent; deal closed 17 December 2025','c'],['You','']]],
+['Live Indian general insurers',[['ProTec selected it; SBI General and UOI logos on its site','c'],['Bajaj General and Magma HDI; GIC third-party motor earlier','c'],['None named in this review','c'],['HDFC ERGO full suite since 2023','c'],['Unnamed Indian case study','l'],['None named in this review','c'],['Digit and ACKO built their own','l']]],
+['Built as',[['Insurance middle office: APIs, configuration, integration hub, multi-tenant','c'],['Full suite; cloud or SaaS on AWS offered','c'],['Full suite: PolicyCenter, BillingCenter, ClaimCenter on Guidewire Cloud','c'],['Full suite SaaS: policy, rating, billing, claims, reinsurance; India data centre','c'],['Full suite SaaS: policy, billing, claims','c'],['IDIT suite plus reinsurance and finance products; IDIT Go pre-configured','c'],['Whatever you design','']]],
+['How updates arrive',[['Platform services updated centrally','l'],['Release upgrades, often run by TCS','l'],['Several cloud updates a year','l'],['Continuous SaaS delivery','c'],['SaaS releases','l'],['SaaS releases','l'],['Your own team','']]],
+['Analyst view (Gartner, North America)',[['Not in the SaaS P&C core Magic Quadrant','l'],['Not checked for this page',''],['Leader 2025','c'],['Leader 2026','c'],['Leader 2024; included 2025','c'],['Not checked for this page',''],['Not applicable','']]],
+['AI positioning',[['Publishes MCP tools so AI assistants can read its documentation','c'],['Agentic AI for specialty underwriting (white paper, Dec 2026)','c'],['Not checked for this page',''],['"Intelligent Core": agentic platform','c'],['"AI-native" core with GenAI and agentic AI','c'],['AI Customer Experience Labs; ADIA investment','c'],['Your choice of models','']]],
+['Best fit (my view)',[['Greenfield, partner-led, retail lines','l'],['Mid-size to large insurer that values Indian references','l'],['Commercial and specialty-led, large budget','l'],['Mid-size to large insurer wanting global SaaS with India hosting','l'],['Mid-size insurer, retail and SME','g'],['Insurer that wants policy, reinsurance and finance from one vendor','g'],['Digital insurer with a large engineering team','l']]],
+['Main risk for an Indian insurer (my view)',[['Back office depth: billing, reinsurance, GL and returns','l'],['Cost and dependence on TCS for change','l'],['No Indian reference; Indian rules built from zero','c'],['Price, and only one large Indian reference','l'],['Unclear Indian references','l'],['No Indian reference; new owner\'s priorities','l'],['Slow launch and key-person risk','l']]]
+];
+document.getElementById('sbs').innerHTML=`<thead><tr><th></th>${PF.map(p=>`<th>${esc(p[1])}</th>`).join('')}</tr></thead><tbody>${SB.map(([n,r])=>`<tr><td>${esc(n)}</td>${r.map(([t,g])=>`<td>${esc(t)}${tg(g)}</td>`).join('')}</tr>`).join('')}</tbody>`;
+/* selection flow: [gate?, title, text, if-no] */
+const FL=[
+[0,'Fix scope','Launch products, channels and volumes for three years. Without it every vendor looks good.',''],
+[0,'Long list of seven','The options on this page, plus any regional vendor your board asks for.',''],
+[1,'Gate 1: a live Indian general insurer you can call?','Ask for the name, modules and go-live date.','If no: drop, or keep only with a written risk acceptance and a longer proof of concept.'],
+[0,'Request for information','Indian rule coverage, India hosting, price model, partner list.',''],
+[1,'Gate 2: covers most Indian rules out of the box?','Four-section motor, GST, NHCX, obligatory cession, IRDAI returns, Ind AS 117 feeds.','If no: price the build into the five-year cost and move on only if it still wins.'],
+[0,'Scripted demo','Vendor configures your hardest products live: four-section private car, group health, fire.',''],
+[1,'Gate 3: business users changed a product without code?','Your product team, not the vendor, makes one change during the demo.','If no: expect vendor change requests for every product change; score speed and cost down.'],
+[0,'Reference calls and proof of concept','Two Indian clients without the vendor present; two to four weeks on one product end to end.',''],
+[1,'Gate 4: five-year cost and exit terms acceptable?','Licence, hosting, implementation, run team, change requests, data export and exit help.','If no: negotiate price caps and exit clauses, or go to the second choice.'],
+[0,'Contract and mobilise','IRDAI outsourcing rules, data in India, service levels, roadmap commitment.','']
+];
+let sn=0;document.getElementById('fl').innerHTML=FL.map((f,i)=>`${i?'<div class="down" aria-hidden="true"></div>':''}<div class="fs${f[0]?' gate':''}"><div class="n"><span>${f[0]?'?':++sn}</span></div><div class="bx"><b>${esc(f[1])}</b>${esc(f[2])}</div><div class="no">${esc(f[3])}</div></div>`).join('');
+/* rails */
+const RL=[['CKYC and Aadhaar eKYC','Identity at proposal','All platforms through a KYC partner'],['Vahan','Vehicle details for motor quote and renewal','Integration through partner or iHub-style layer'],['IIB (Insurance Information Bureau)','Claims history and fraud checks','Batch and API feeds; build'],['NHCX','Health cashless and claims exchange','TPA or direct link; build if no TPA covers it'],['Bima Sugam','Industry marketplace for sale and service','New; no vendor has a proven link yet'],['E-insurance account and DigiLocker','Electronic policy delivery','Repository partner'],['GST','Tax invoices and returns','Native in Indian-ready suites; build for others'],['GIC Re obligatory cession','Reinsurance cession and returns','Reinsurance module plus reporting'],['Bima Bharosa and Ombudsman','Complaints','Complaints system integration']];
+document.getElementById('rt').innerHTML=`<thead><tr><th>Rail</th><th>Used for</th><th>How platforms usually connect</th></tr></thead><tbody>${RL.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td>${esc(r[2])} <span class="tag l">likely</span></td></tr>`).join('')}</tbody>`;
+/* sources */
+const SR=[['InsureMO documentation: Utility and Admin overview (Easy Designer, SPOCK, Excel Rating, iHub, API gateway)','https://docs.insuremo.com/common/doc_00000355'],['InsureMO: embedded health management portal for TPAs','https://insuremo.com/en/partner-app/embedded-health-management-portal'],['Economic Times: Bajaj Allianz General moves core operations to TCS BaNCS on cloud','https://economictimes.indiatimes.com/tech/ites/bajaj-allianz-general-insurance-moves-core-operations-to-tcs-bancs-on-cloud/articleshow/73152822.cms'],['Financial IT: Standard Bank selects TCS BaNCS Cloud (SaaS on AWS)','https://financialit.net/news/banking/standard-bank-selects-tcs-bancstm-cloud-digital-claims-transformation-short-term'],['Duck Creek: India launch with HDFC ERGO (August 2023)','https://www.duckcreek.com/resource/press-releases/duck-creek-technologies-expands-to-the-indian-market-offering-its-global-core-technology-platform-to-india-based-insurance-carriers/'],['Duck Creek: Leader in the 2026 Gartner Magic Quadrant','https://www.duckcreek.com/resource/blog/duck-creek-is-a-leader-in-the-2026-gartner-magic-quadrant-what-we-feel-it-says-about-the-future-of-the-insurance-core/'],['Guidewire: Leader in the 2025 Gartner Magic Quadrant','https://www.nasdaq.com/press-release/guidewire-named-leader-2025-gartnerr-magic-quadranttm-saas-pc-core-platforms-2025-09'],['Majesco P&C Intelligent Core','https://www.majesco.com/intelligent-solutions/intelligent-core-for-pc/'],['Majesco: Leader in the 2024 Gartner Magic Quadrant','https://www.businesswire.com/news/home/20241107187331/en/Majesco-Named-a-Leader-in-the-2024-Gartner-Magic-Quadrant-for-SaaS-PC-Insurance-Core-Platforms-North-America'],['Sapiens: acquisition by Advent closed 17 December 2025','https://sapiens.com/newsroom/sapiens-announces-leadership-appointments-following-closing-of-acquisition-by-advent/'],['Advent: Sapiens welcomes ADIA as an investor','https://www.adventinternational.com/news/sapiens-welcomes-adia-as-an-investor/'],['TCS: insurance white papers, including agentic AI in specialty underwriting','https://www.tcs.com/what-we-do/industries/insurance']];
+document.getElementById('srcl').innerHTML=SR.map(s=>`<li><a href="${esc(s[1])}">${esc(s[0])}</a></li>`).join('');
+const t=document.querySelector('.totop');const f=()=>t.hidden=scrollY<900;addEventListener('scroll',f,{passive:true});f();
+}
+</script>
+<script src="ui.js"></script>
+</body>
+</html>

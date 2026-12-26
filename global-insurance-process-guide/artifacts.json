@@ -1,0 +1,25 @@
+{
+  "note": "This repository is the source of truth. Edit files here, commit, then update each artifact from these paths. Never edit an artifact directly.",
+  "artifacts": [
+    {
+      "title": "Global insurance process flows",
+      "slug": "7e24af63-7403-4ce2-800a-cb3fd49d94e1",
+      "url": "https://claude.ai/artifact/GaT4Yy1vApYzyZsn1MjLhN",
+      "files": [{"as": "index.html", "path": "process-flows/index.html"}]
+    },
+    {
+      "title": "Indian insurance ecosystem: players and SWOT",
+      "slug": "cc27cceb-9310-488a-a046-7f7295b3fc2a",
+      "url": "https://claude.ai/artifact/SDBQ9tB5R6G9rBHzjDgoBP",
+      "files": [
+        {"as": "index.html", "path": "india-ecosystem/index.html"},
+        {"as": "deep.html", "path": "india-ecosystem/deep.html"},
+        {"as": "tools.html", "path": "india-ecosystem/tools.html"},
+        {"as": "calc.html", "path": "india-ecosystem/calc.html"},
+        {"as": "rfp.html", "path": "india-ecosystem/rfp.html"},
+        {"as": "theme.css", "path": "india-ecosystem/theme.css"},
+        {"as": "ui.js", "path": "india-ecosystem/ui.js"}
+      ]
+    }
+  ]
+}
