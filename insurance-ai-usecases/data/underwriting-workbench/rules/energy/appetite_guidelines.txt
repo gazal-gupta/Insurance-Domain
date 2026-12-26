@@ -1,0 +1,36 @@
+ENERGY & POWER UNDERWRITING APPETITE GUIDELINES (STUB)
+Placeholder guidelines — not yet calibrated against real energy-sector underwriting judgment.
+Sufficient to exercise the pipeline end-to-end; treat all decisions from this line as
+illustrative only.
+
+=== SECTION A: MANDATORY CONTROLS (MC) ===
+MC-1  Process safety management (PSM) program required for any upstream or midstream operation.
+MC-2  Business interruption / contingent business interruption exposure must be documented with
+      a maximum foreseeable loss (MFL) estimate.
+
+=== SECTION B: AUTO-DECLINE TRIGGERS (AD) ===
+AD-1  Unremediated regulatory violation (EPA, OSHA, or equivalent) with an active enforcement
+      action.
+AD-2  Two or more prior property or environmental losses exceeding $1M in the last 5 years with
+      no risk improvement evidence.
+
+=== SECTION G: REFERRAL CRITERIA (RF) ===
+RF-1  One MC failure with otherwise acceptable operations profile.
+RF-2  Composite score in the 40-79 band (see Section H).
+
+=== SECTION H: DIMENSION WEIGHTS & COMPOSITE SCORING ===
+Process Safety: 30%
+Business Interruption Exposure: 25%
+Environmental / Regulatory Risk: 20%
+Loss History: 15%
+Asset Age & Maintenance: 10%
+
+Composite score bands (0-100 scale, higher = better risk):
+  80-100: Accept
+  40-79 : Refer (unless an AD trigger forces auto-decline regardless of composite)
+  0-39  : Decline
+
+=== SECTION I: PRICING GUARDRAILS (PR) ===
+PR-1  Base rate is set by operation class and revenue/asset-value band; never invented by the
+      model.
+PR-3  All pricing output must be labeled "Indicative only — not a bound quote".

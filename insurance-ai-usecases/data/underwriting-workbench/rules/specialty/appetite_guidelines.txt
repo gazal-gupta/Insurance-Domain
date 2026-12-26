@@ -1,0 +1,35 @@
+SPECIALTY LINES UNDERWRITING APPETITE GUIDELINES (STUB)
+Placeholder guidelines representing a generic bespoke/specialty risk appetite (e.g. management
+liability, product recall, kidnap & ransom) — not yet calibrated against a real specialty class
+underwriting guide. Sufficient to exercise the pipeline end-to-end only.
+
+=== SECTION A: MANDATORY CONTROLS (MC) ===
+MC-1  Underlying policy wording and terms must be documented and reviewed against the specialty
+      program's approved wording library.
+MC-2  Prior claims/incident history must be fully disclosed for the look-back period defined by
+      the specific specialty class.
+
+=== SECTION B: AUTO-DECLINE TRIGGERS (AD) ===
+AD-1  Risk falls outside the specialty program's defined class of business appetite entirely.
+AD-2  Material non-disclosure identified between the submission and third-party verification
+      sources.
+
+=== SECTION G: REFERRAL CRITERIA (RF) ===
+RF-1  Non-standard wording request requiring bespoke drafting — refer to specialty wording team.
+RF-2  Composite score in the 40-79 band (see Section H).
+
+=== SECTION H: DIMENSION WEIGHTS & COMPOSITE SCORING ===
+Program Fit: 30%
+Disclosure Quality: 25%
+Loss History: 20%
+Wording Complexity: 15%
+Counterparty / Reputational Risk: 10%
+
+Composite score bands (0-100 scale, higher = better risk):
+  80-100: Accept
+  40-79 : Refer (unless an AD trigger forces auto-decline regardless of composite)
+  0-39  : Decline
+
+=== SECTION I: PRICING GUARDRAILS (PR) ===
+PR-1  Base rate is set by specialty class code and limit band; never invented by the model.
+PR-3  All pricing output must be labeled "Indicative only — not a bound quote".

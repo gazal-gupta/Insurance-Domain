@@ -1,0 +1,109 @@
+===== PAGE 1 - Risk Details =====
+
+BINDING AUTHORITY AGREEMENT
+
+SPECIMEN DOCUMENT - SYNTHETIC. Written for the UC5 Bordereaux Workbench.
+This is not a real binder and no part of it is taken from a client contract.
+Structure follows the Market Reform Contract layout for illustration only.
+
+UNIQUE MARKET REFERENCE: B1234KES2026001
+
+RISK DETAILS
+
+TYPE                    Binding Authority Agreement in respect of
+                        Commercial Property (SME) business.
+
+COVERHOLDER             Kestrel Underwriting Limited
+                        Specimen House, London EC3M 0AA
+                        Lloyd's Coverholder PIN 445120XTD
+
+PERIOD                  1.1 This Agreement is effective from 1 January 2026
+                        and expires at 23:59 GMT on 31 December 2026, both
+                        days inclusive.
+
+                        1.2 Risks may only be bound with an inception date
+                        falling within the Period stated at 1.1.
+
+TERRITORIAL LIMITS      2.1 The Coverholder is authorised to bind risks where
+                        the location of the risk is in the United Kingdom of
+                        Great Britain and Northern Ireland only.
+
+                        2.2 No risk situated outside the United Kingdom may be
+                        bound under this Agreement under any circumstances.
+
+CLASS OF BUSINESS       3.1 Commercial Property, comprising buildings,
+                        contents, stock and business interruption written for
+                        small and medium sized commercial enterprises.
+
+                        3.2 The following are excluded from this Agreement and
+                        may not be bound: waste and recycling operations,
+                        fireworks manufacture or storage, nightclubs, licensed
+                        premises where alcohol sales exceed 60 per cent of
+                        turnover, and any premises used for the storage of
+                        flammable liquids in excess of 1,000 litres.
+
+===== PAGE 2 - Limits and Deductibles =====
+
+LIMITS AND DEDUCTIBLES
+
+SUM INSURED             4.1 The Coverholder shall not bind any one risk where
+                        the total sum insured exceeds GBP 5,000,000.
+
+                        4.2 Where the total sum insured for any one risk
+                        exceeds GBP 2,500,000 the Coverholder shall obtain a
+                        surveyor's report prior to binding.
+
+DEDUCTIBLE              5.1 A minimum deductible of GBP 1,000 each and every
+                        claim shall apply to every risk bound under this
+                        Agreement.
+
+                        5.2 No risk may be bound with a deductible lower than
+                        that stated at 5.1 without the prior written agreement
+                        of the Underwriters.
+
+AGGREGATE               6.1 The aggregate limit of liability of the
+                        Underwriters under this Agreement shall not exceed
+                        GBP 40,000,000 in respect of the Period.
+
+ESTIMATED PREMIUM       7.1 The estimated premium income for the Period is
+INCOME                  GBP 1,200,000.
+
+                        7.2 The Coverholder shall not bind risks producing
+                        gross written premium in excess of GBP 1,500,000 in
+                        the Period, being the gross premium income limit.
+
+===== PAGE 3 - Remuneration and Reporting =====
+
+REMUNERATION
+
+COMMISSION              8.1 The Coverholder shall be entitled to commission of
+                        22.5 per cent of gross written premium in respect of
+                        all business bound under this Agreement.
+
+                        8.2 No additional fee, charge or commission may be
+                        deducted from premium without the prior written
+                        agreement of the Underwriters.
+
+TAXES                   9.1 The Coverholder is responsible for the correct
+                        calculation, collection and reporting of all premium
+                        taxes and levies applicable to each risk bound.
+
+REPORTING
+
+BORDEREAUX              10.1 The Coverholder shall provide a risk and premium
+                        bordereau to the Underwriters within 15 business days
+                        of the end of each calendar month.
+
+                        10.2 Each bordereau shall be provided in accordance
+                        with Lloyd's Coverholder Reporting Standards version
+                        5.2 and shall contain every field designated mandatory
+                        for the class and territory of the business bound.
+
+                        10.3 A claims bordereau shall be provided monthly on
+                        the same timetable, reporting movements in the period
+                        together with the reserve position as at the period
+                        end.
+
+AUDIT                   11.1 The Underwriters may audit the Coverholder's
+                        records in respect of this Agreement at any time on
+                        14 days written notice.

@@ -1,0 +1,50 @@
+[
+  {
+    "id": "L-01",
+    "label": "Staged slip-and-fall",
+    "description": "An alleged public-liability slip/trip with no contemporaneous accident-book entry, first notified via a claims management company rather than the claimant, and CCTV that is unavailable by the time it's requested.",
+    "signals": [
+      "no accident book entry",
+      "claims management company",
+      "no wet-floor sign",
+      "CCTV retention had already lapsed",
+      "notified six weeks later"
+    ]
+  },
+  {
+    "id": "L-02",
+    "label": "Referral-mill soft-tissue claim",
+    "description": "A soft-tissue injury claim where the medical report shows no objective clinical findings and the same clinic/legal firm pairing recurs across unrelated claims.",
+    "signals": [
+      "no objective clinical findings",
+      "same clinic",
+      "same legal firm",
+      "ongoing severe pain",
+      "appears on two other"
+    ]
+  },
+  {
+    "id": "L-03",
+    "label": "Employer collusion",
+    "description": "An employer's liability claim inconsistent with the employer's own rota, RIDDOR filing, or payroll records, suggesting collusion between claimant and employer.",
+    "signals": [
+      "does not list him as scheduled",
+      "no record of",
+      "PAYE records",
+      "no onboarding paperwork",
+      "right-to-work check"
+    ]
+  },
+  {
+    "id": "L-04",
+    "label": "Phantom employee injury",
+    "description": "A claimed workplace injury for an individual who cannot be verified as an employee at all, with unreachable contact details.",
+    "signals": [
+      "unreachable and unregistered",
+      "no record of a",
+      "unable to produce any",
+      "PAYE",
+      "no payslip"
+    ]
+  }
+]

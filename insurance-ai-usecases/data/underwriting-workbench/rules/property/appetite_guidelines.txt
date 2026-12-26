@@ -1,0 +1,116 @@
+COMMERCIAL PROPERTY UNDERWRITING APPETITE GUIDELINES
+Effective: 2026 book year. Internal reference for automated triage and human underwriters.
+Every automated score, decision, or referral must cite the specific rule ID below (e.g. "MC-2", "AD-3").
+
+=== SECTION A: MANDATORY CONTROLS (MC) ===
+A submission failing any MC rule scores 0 on the relevant Construction/Protection sub-dimension and
+must be cited by rule ID in the rationale.
+
+MC-1  Automatic sprinkler system required for any occupancy over 50,000 sq ft or any habitational
+      occupancy over 3 stories.
+MC-2  Central-station monitored fire alarm required for all occupied commercial buildings.
+MC-3  Roof condition must have been inspected or replaced within the last 15 years for buildings
+      in a hurricane or hail-exposed region.
+MC-4  Electrical system must be updated to current code within the last 25 years, or have a
+      documented electrical inspection within the last 5 years.
+MC-5  Buildings in a designated wildfire high-risk zone must maintain defensible space (minimum
+      30 ft vegetation clearance) and have non-combustible or fire-resistant roofing.
+MC-6  Buildings in a FEMA Special Flood Hazard Area (zones beginning A or V) must carry flood
+      insurance and, where available, hold a current elevation certificate.
+MC-7  Housekeeping and storage practices must not include hazardous material storage adjacent to
+      unprotected combustible construction.
+MC-8  Security system (monitored alarm or guard service) required for vacant or seasonally
+      unoccupied buildings.
+MC-9  Boiler and machinery equipment over 15 years old must have a current inspection certificate.
+MC-10 Business continuity/disaster recovery plan should exist for any single-location operation
+      with revenue dependency on that location.
+
+=== SECTION B: AUTO-DECLINE TRIGGERS (AD) ===
+Any single AD trigger, or any two MC failures in combination, routes to auto-decline. Per
+guardrail policy this is a "significant effect" automated decision: it must always show the
+triggered rule(s) and offer a "Refer to CUO for exception" path — never a silent reject.
+
+AD-1  Building has been vacant or unoccupied for more than 60 consecutive days with no active
+      security monitoring (MC-8 total absence, not partial).
+AD-2  Unrepaired fire, water, or structural damage from a prior loss with no restoration plan or
+      timeline in place.
+AD-3  Wood-frame construction located in a wildfire zone rated "Extreme" with no defensible space
+      clearance and no fire-resistant roofing (combination of MC-5 total absence).
+AD-4  Two or more prior property losses exceeding $250K in the last 5 years with no risk
+      improvement evidence between events.
+AD-5  Building located in a FEMA flood zone beginning with "V" (high-velocity coastal wave zone)
+      with no flood insurance and no elevation certificate.
+AD-6  Known unremediated code violations from a fire marshal or building inspector with no
+      abatement date.
+AD-7  Operates primarily in a sector on the current occupancy exclusion list (Section C) without
+      a specific referral override.
+
+=== SECTION C: OCCUPANCY RISK & EXCLUSIONS (OR) ===
+OR-1  Habitational (apartments, condos): elevated Occupancy Risk weighting given life-safety
+      exposure; MC-1 and MC-2 are mandatory, not merely scored.
+OR-2  Manufacturing/industrial with hazardous processes: elevated weighting; MC-7 and MC-9 are
+      mandatory.
+OR-3  Warehouse/storage, especially high-piled combustible storage: elevated weighting; MC-1 is
+      mandatory regardless of square footage.
+OR-4  Vacant or under-renovation buildings: excluded from standard appetite; refer to a
+      specialty vacant-property program instead of standard commercial property.
+OR-5  Standard retail, office, and general commercial occupancy: baseline Occupancy Risk
+      weighting, no additional mandatory controls beyond Section A.
+
+=== SECTION D: CATASTROPHE / NATURAL HAZARD EXPOSURE (CAT) ===
+CAT-1 Wildfire zones rated "Extreme" or "Very High": highest Catastrophe Exposure weighting;
+      requires MC-5 fully satisfied to Accept.
+CAT-2 FEMA flood zones beginning A or V: high weighting; requires MC-6 fully satisfied to Accept.
+CAT-3 Hurricane/named-storm coastal counties: high weighting; requires MC-3 (roof condition)
+      fully satisfied to Accept.
+CAT-4 Earthquake fault zones (California, Pacific Northwest): moderate-to-high weighting
+      depending on construction type (unreinforced masonry scores worst).
+CAT-5 Low-CAT interior regions with no material wildfire, flood, hurricane, or earthquake
+      exposure: baseline Catastrophe Exposure weighting.
+
+=== SECTION E: LOSS HISTORY (LH) ===
+LH-1  No prior property losses in 5 years: no adjustment.
+LH-2  One prior loss under $100K, fully repaired with evidence: minor adjustment only.
+LH-3  One or more prior losses between $100K-$250K: moderate negative adjustment, cite the
+      specific loss and repair status.
+LH-4  Losses exceeding $250K, or any unrepaired loss: significant negative adjustment; combine
+      with AD-2/AD-4 checks for auto-decline threshold.
+
+=== SECTION F: CONSTRUCTION RISK (CR) ===
+CR-1  Non-combustible or fire-resistive construction (steel frame, reinforced concrete, masonry)
+      is scored favorably relative to wood frame or mixed construction.
+CR-2  Roof age and condition drive a material portion of the Construction Risk score in
+      hail/hurricane-exposed regions — see MC-3.
+CR-3  Buildings older than 40 years without documented electrical/plumbing/roof updates score
+      poorly on Construction Risk.
+CR-4  Modern construction (built or fully renovated within the last 15 years) to current code is
+      scored favorably.
+
+=== SECTION G: REFERRAL CRITERIA (RF) ===
+Any submission not meeting Accept criteria and not triggering an AD rule routes to Refer, citing
+the specific rule(s) preventing a clean Accept. Common referral reasons:
+RF-1  One or two MC failures (not in combination triggering an AD rule) with otherwise strong
+      construction and protection.
+RF-2  Occupancy on the elevated list (OR-1/OR-2/OR-3) with partial control satisfaction.
+RF-3  Loss history in the LH-3 band.
+RF-4  Composite score in the 40-79 band (see Section H).
+
+=== SECTION H: DIMENSION WEIGHTS & COMPOSITE SCORING ===
+Construction Risk: 25%
+Catastrophe Exposure: 30%
+Occupancy Risk: 15%
+Protection Systems: 15%
+Loss History: 15%
+
+Composite score bands (0-100 scale, higher = better risk):
+  80-100: Accept
+  40-79 : Refer (unless an AD trigger forces auto-decline regardless of composite)
+  0-39  : Decline
+
+=== SECTION I: PRICING GUARDRAILS (PR) ===
+PR-1  Base rate is set by occupancy class and total insured value band; never invented by the
+      model.
+PR-2  Every dimension multiplier applied to the base rate must trace back to the corresponding
+      dimension score and cite the driving rule(s) (e.g. "Catastrophe Exposure multiplier 1.4x
+      driven by CAT-1, MC-5").
+PR-3  All pricing output must be labeled "Indicative only — not a bound quote" wherever displayed.

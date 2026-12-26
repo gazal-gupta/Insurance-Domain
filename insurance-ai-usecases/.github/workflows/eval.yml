@@ -1,0 +1,80 @@
+name: Evaluation
+
+# Runs the checks that need no database and no model quota, on every push and
+# pull request.
+#
+# The DB-backed gates (schema, runner, pipeline, API, eval persistence) are
+# deliberately NOT here: they need Supabase credentials, and a workflow that
+# silently skips half the suite when a secret is absent is worse than one that
+# never claimed to run it. Those are listed at the bottom of this file and run
+# locally, or here once the secrets exist.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # 22, not 20: @supabase/supabase-js resolves a WebSocket implementation
+          # when a client is constructed, and on Node 20 there is no global
+          # WebSocket to find. lib/supabase/server.ts builds its client at module
+          # scope, so the eval step died on import — before running a single case.
+          # Supabase's own deprecation notice asks for 22+ for the same reason.
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Typecheck
+        run: npx tsc --noEmit
+
+      - name: Fetch the UK Sanctions List
+        # Not committed on purpose — a frozen sanctions list keeps passing its
+        # own tests while going out of date. The loader runs two tests: the copy
+        # must be recent AND must come from the list the authority publishes
+        # (the UK Sanctions List, which replaced the OFSI Consolidated List on
+        # 28 Jan 2026). This must run before the screening agent does.
+        run: npm run fetch:sanctions
+
+      - name: UC5 reference data
+        run: npm run verify:uc5-reference
+
+      - name: UC5 ingestion
+        run: npm run verify:uc5-ingest
+
+      - name: UC5 gold set and guardrails
+        run: npm run gold-test:uc5
+
+      # Exits 1 on a failed case and 2 on a regression against the previous
+      # stored run. --no-save because CI has no database; drift detection is a
+      # local and deployed-environment capability, not a CI one.
+      - name: Cross-use-case evaluation (free suites)
+        run: npm run eval -- --no-save
+        env:
+          # store.ts constructs a Supabase client at import time. Placeholders
+          # keep the import from throwing on a run that never writes.
+          NEXT_PUBLIC_SUPABASE_URL: https://placeholder.supabase.co
+          SUPABASE_SERVICE_ROLE_KEY: placeholder
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: placeholder
+
+# Not run here, and why:
+#
+#   verify:uc5-schema     needs a real database
+#   verify:uc5-runner     needs a real database (writes audit rows)
+#   verify:uc5-pipeline   needs a real database
+#   verify:uc5-api        needs a running dev server and a database
+#   verify:eval           needs a real database
+#   eval --all            spends model quota
+#
+# Add SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY as repository secrets and these
+# can move into this workflow. Until then they are run by hand, and saying so
+# here is the difference between a known gap and an unknown one.

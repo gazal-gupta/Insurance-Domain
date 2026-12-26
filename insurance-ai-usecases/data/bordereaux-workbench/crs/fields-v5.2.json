@@ -1,0 +1,3500 @@
+{
+  "standard": "Lloyd's Coverholder Reporting Standards",
+  "version": "5.2",
+  "published": "2019-08-20",
+  "source_url": "https://assets.lloyds.com/assets/pdf-reporting-standards-lloyds-coverholder-reporting-standards-user-guide-v52/1/pdf-reporting-standards-lloyds-coverholder-reporting-standards-user-guide-V52.pdf",
+  "extracted_at": "2026-08-05",
+  "extracted_by": "scripts/build-crs-dictionary.ts",
+  "note": "Field IDs, names and per-context requirement levels extracted from Appendix One. Requirement levels are our classification of Lloyd's prose; condition summaries are truncated. Types, patterns and header aliases are NOT in the standard machine-readably and live in validators.json.",
+  "contexts": [
+    "claims",
+    "claims_reporting",
+    "premium_core_risk",
+    "premium_paid",
+    "risk"
+  ],
+  "field_count": 291,
+  "fields": [
+    {
+      "id": "CR0001",
+      "label": "Reporting period start date",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks written on Lloyd’s Asia platform. To be supplied where known for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels."
+        },
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known."
+        },
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known."
+        }
+      },
+      "source_page": 45
+    },
+    {
+      "id": "CR0002",
+      "label": "Reporting period end date",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to include the month and year as a minimum. NEW! Mandatory for any risks written on Lloyd’s Asia platform"
+        },
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to include the month and year as a minimum."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to include the month and year as a minimum."
+        }
+      },
+      "source_page": 45
+    },
+    {
+      "id": "CR0005",
+      "label": "Unique Market Reference UMR",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to provide either UMR (CR0005) or agreement number (CR0006) where the business is being written through a Hong Kong domiciled coverholder or service company, regardless o…"
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        },
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 45
+    },
+    {
+      "id": "CR0006",
+      "label": "Agreement No",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to provide either UMR (CR0005) or agreement Number (CR0006) where the business is being written through a Hong Kong domiciled coverholder or service company, regardless o…"
+        },
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "If the UMR is not known, then the agreement number should be stated; either an agreement number or the UMR to be reported."
+        },
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "If the UMR is not known, then the agreement number should be stated; either an agreement number or the UMR to be reported."
+        }
+      },
+      "source_page": 45
+    },
+    {
+      "id": "CR0007",
+      "label": "Section Number",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to provide the section for any multi-section binding authorities and coverholder appointment agreements."
+        },
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to provide the section for any multi-section binding authorities and coverholder appointment agreements."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to provide the section for any multi-section binding authorities and coverholder appointment agreements."
+        }
+      },
+      "source_page": 46
+    },
+    {
+      "id": "CR0008",
+      "label": "Binding Authority Contract Inception Date",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 46
+    },
+    {
+      "id": "CR0009",
+      "label": "Binding Authority Contract Expiry Date",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 46
+    },
+    {
+      "id": "CR0010",
+      "label": "Year of Account",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "It is not mandatory for the coverholder to provide this information; however, it must be provided by the broker if it cannot be deduced from the UMR."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual claim."
+        }
+      },
+      "source_page": 46
+    },
+    {
+      "id": "CR0011",
+      "label": "London Broker Reference",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "It is not mandatory for the coverholder to provide this information; however, it must be provided by the broker if it cannot be deduced from the UMR."
+        }
+      },
+      "source_page": 47
+    },
+    {
+      "id": "CR0013",
+      "label": "Coverholder Name",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk."
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        },
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 47
+    },
+    {
+      "id": "CR0014",
+      "label": "Coverholder PIN",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk."
+        },
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "Should be stated if known."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Should be stated if known. Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual clai…"
+        }
+      },
+      "source_page": 47
+    },
+    {
+      "id": "CR0015",
+      "label": "Third Party Administrator Name",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where a TPA/DCA is submitting the report."
+        }
+      },
+      "source_page": 47
+    },
+    {
+      "id": "CR0016",
+      "label": "Lloyd's Risk Code",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "To be supplied where known, one or more of the Lloyd’s risk code, section number or a narrative description of the class of business must be given."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "To be supplied where known, one or more of the Lloyd’s risk code, section number or a free text description of the class of business must be given."
+        }
+      },
+      "source_page": 47
+    },
+    {
+      "id": "CR0017",
+      "label": "Class of Business Description",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory that either Lloyd’s risk code (CR0016) or class of business (CR0017) be provided for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels."
+        },
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "One or more of the Lloyd’s risk code, section number or a free text description of the class of business must be given."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "One or more of the Lloyd’s risk code, section number or a free text description of the class of business must be given."
+        }
+      },
+      "source_page": 48
+    },
+    {
+      "id": "CR0018",
+      "label": "Wet Marine Indicator",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "This applies to selected risks where the risk is Canadian, i.e. meets the Federal requirements of Part XIII of Canada’s Insurance Companies Act to insure in Canada a risk."
+        }
+      },
+      "source_page": 48
+    },
+    {
+      "id": "CR0019",
+      "label": "Type of Insurance",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "To be supplied where known. Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual cla…"
+        }
+      },
+      "source_page": 48
+    },
+    {
+      "id": "CR0020",
+      "label": "Original Currency of premium",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_paid": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 49
+    },
+    {
+      "id": "CR0021",
+      "label": "Total gross written premium, sum of instalments in original currency of premium payment",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 49
+    },
+    {
+      "id": "CR0022",
+      "label": "Risk, Transaction Type",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform. Mandatory for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels."
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 49
+    },
+    {
+      "id": "CR0025",
+      "label": "US Classification of risk",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all risks where the country of origin is the US, or the original currency of premium is US dollars."
+        }
+      },
+      "source_page": 50
+    },
+    {
+      "id": "CR0026",
+      "label": "Policy or Group Ref",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk to provide either certific…"
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "To be supplied where known, or as applicable. Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location…"
+        }
+      },
+      "source_page": 51
+    },
+    {
+      "id": "CR0027",
+      "label": "Number of Policies",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the risk or the insured are located in Spain."
+        }
+      },
+      "source_page": 51
+    },
+    {
+      "id": "CR0028",
+      "label": "Number of Vehicles",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the risk or the insured are located in Spain."
+        }
+      },
+      "source_page": 51
+    },
+    {
+      "id": "CR0029",
+      "label": "Certificate Reference",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        },
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 51
+    },
+    {
+      "id": "CR0030",
+      "label": "Risk Inception Date",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        },
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 51
+    },
+    {
+      "id": "CR0031",
+      "label": "Risk Expiry Date",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        },
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 52
+    },
+    {
+      "id": "CR0032",
+      "label": "Period of Cover - Narrative",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Required where the period of cover cannot be expressed as dates."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Required where the period of cover cannot be expressed as dates."
+        }
+      },
+      "source_page": 52
+    },
+    {
+      "id": "CR0033",
+      "label": "Name or Registration No of Aircraft, Vehicle, Vessel etc.",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to provide the registration number for all aircraft. Mandatory to provide the registration number for Spanish vehicles."
+        },
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 52
+    },
+    {
+      "id": "CR0034",
+      "label": "Insured or reinsured First Name",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all insurance where the insured is an individual."
+        }
+      },
+      "source_page": 52
+    },
+    {
+      "id": "CR0035",
+      "label": "Insured or reinsured Full Name, Last Name or Company Name",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        },
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 52
+    },
+    {
+      "id": "CR0036",
+      "label": "Fiscal Code",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "The individual policyholder’s fiscal code is required where the insured is located in Italy for insurance premiums paid on personal accident and life risks."
+        }
+      },
+      "source_page": 53
+    },
+    {
+      "id": "CR0037",
+      "label": "NAIC Code",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for business classified as US Reinsurance. New! For US insurance business, provide if known."
+        }
+      },
+      "source_page": 53
+    },
+    {
+      "id": "CR0038",
+      "label": "Insured or reinsured address",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels."
+        },
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known."
+        }
+      },
+      "source_page": 54
+    },
+    {
+      "id": "CR0039",
+      "label": "Insured or reinsured Country Sub-division: State, Province, Territory, Canton etc.",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all countries which include sub-divisions."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all countries which include sub-divisions."
+        }
+      },
+      "source_page": 54
+    },
+    {
+      "id": "CR0040",
+      "label": "Insured or reinsured Postcode, Zip Code or similar",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all binding authority/coverholder appointment agreements and risks/polices which incept on or after 1 January 2016 for all insureds and re- insureds where the insured…"
+        },
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known."
+        }
+      },
+      "source_page": 54
+    },
+    {
+      "id": "CR0041",
+      "label": "Insured or reinsured Country",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        },
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 55
+    },
+    {
+      "id": "CR0042",
+      "label": "Location of risk - Location ID",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known, or as applicable."
+        }
+      },
+      "source_page": 55
+    },
+    {
+      "id": "CR0046",
+      "label": "Location of risk Address",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for Flood Re. Required for risks located in France, Italy and Spain. Used for reporting of fire brigade charges in Spain."
+        },
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known."
+        }
+      },
+      "source_page": 55
+    },
+    {
+      "id": "CR0047",
+      "label": "Location of risk County",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for Flood Re Preferred for risks located in countries with counties"
+        }
+      },
+      "source_page": 56
+    },
+    {
+      "id": "CR0048",
+      "label": "Location of risk Country Sub-division",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all countries which include states and provinces."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "This field is only mandatory if the location of the risk is different to the insured details already specified in the column “Insured or Reinsured State, Province, Territory, Canto…"
+        }
+      },
+      "source_page": 56
+    },
+    {
+      "id": "CR0049",
+      "label": "Location of risk Postcode, zip code or similar",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels. New! Mandatory for any risks located in Spain for tax reporting."
+        },
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks located in Spain for tax reporting. A risk is located in Spain for tax purposes if it relates to:  fixed and/or moveable property (excluding goods in trans…"
+        },
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known."
+        }
+      },
+      "source_page": 56
+    },
+    {
+      "id": "CR0050",
+      "label": "Location of risk Country",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "This field is only mandatory if the location of the risk is different to the insured details already specified in the column “Insured or Reinsured Country.”"
+        }
+      },
+      "source_page": 58
+    },
+    {
+      "id": "CR0051",
+      "label": "Total Sum insured Currency",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks written on Lloyd’s Asia platform Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of t…"
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 58
+    },
+    {
+      "id": "CR0052",
+      "label": "Total Sum insured Amount",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks written on Lloyd’s Asia platform. Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of…"
+        },
+        "premium_core_risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 58
+    },
+    {
+      "id": "CR0053",
+      "label": "Deductible/Excess Currency",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform. Mandatory for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels."
+        },
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 59
+    },
+    {
+      "id": "CR0054",
+      "label": "Deductible/Excess Amount",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform. Mandatory for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels."
+        },
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 59
+    },
+    {
+      "id": "CR0055",
+      "label": "Deductible/Excess Basis",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels."
+        },
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Required for Ontario liability business, earthquake coverage in British Columbia and Quebec."
+        },
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known."
+        }
+      },
+      "source_page": 60
+    },
+    {
+      "id": "CR0056",
+      "label": "Transaction Type",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels."
+        },
+        "premium_paid": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 60
+    },
+    {
+      "id": "CR0057",
+      "label": "Effective Date of Transaction",
+      "contexts": {
+        "risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 61
+    },
+    {
+      "id": "CR0058",
+      "label": "Expiry Date of Transaction",
+      "contexts": {
+        "risk": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 61
+    },
+    {
+      "id": "CR0059",
+      "label": "Gross premium paid this time in original currency of premium",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 62
+    },
+    {
+      "id": "CR0060",
+      "label": "Terrorism premium or allocation in original currency of premium",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "optional",
+          "condition_summary": "If you are unable to provide the terrorism premium (such as UK Pool Re or US TRIA terrorism premium) as a separate transaction, then this should instead be shown in this column."
+        }
+      },
+      "source_page": 62
+    },
+    {
+      "id": "CR0061",
+      "label": "Commission %",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory that either the coverholder commission amount (CR0235) or coverholder commission % (CR0061) must be completed where it is charged where the business is being written thro…"
+        },
+        "premium_paid": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 62
+    },
+    {
+      "id": "CR0062",
+      "label": "Commission amount in original currency of premium",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 63
+    },
+    {
+      "id": "CR0063",
+      "label": "Accessori amount in original currency of premium",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for Italian transactions; if no accessori has been deducted then state zero."
+        }
+      },
+      "source_page": 63
+    },
+    {
+      "id": "CR0064",
+      "label": "Total Taxes and Levies in original currency of premium",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory if taxes have been added or deducted from the gross premium being declared."
+        }
+      },
+      "source_page": 63
+    },
+    {
+      "id": "CR0065",
+      "label": "Net Premium to London in original currency of premium",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 63
+    },
+    {
+      "id": "CR0066",
+      "label": "Settlement currency of premium payments to London",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 64
+    },
+    {
+      "id": "CR0067",
+      "label": "Rate of exchange between original currency of premium and settlement currency of premium payment to London",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where payment to London is being made in a different currency to the original currency of the premium."
+        }
+      },
+      "source_page": 64
+    },
+    {
+      "id": "CR0068",
+      "label": "Net Premium to London in settlement currency of premium payments to London",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where payment to the broker in London is being made in a different currency to the original currency of the premium."
+        }
+      },
+      "source_page": 64
+    },
+    {
+      "id": "CR0069",
+      "label": "Brokerage percentage of gross premium",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to either provide brokerage percentage of gross premium (CR0069) or Lloyd’s brokerage amount for the Risk (CR1278) where the business is being written through a Hong Kong…"
+        },
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required where the brokerage is being settled in the original currency."
+        }
+      },
+      "source_page": 64
+    },
+    {
+      "id": "CR0070",
+      "label": "Brokerage Amount in original currency of premium payment",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all transactions. This information can be provided in either the bordereau or in an accompanying document from the London broker"
+        }
+      },
+      "source_page": 65
+    },
+    {
+      "id": "CR0071",
+      "label": "Final Net Premium in original currency of premium payment",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all transactions. This information can be provided in either the bordereau or in an accompanying document from the London broker."
+        }
+      },
+      "source_page": 65
+    },
+    {
+      "id": "CR0072",
+      "label": "Final net premium settlement currency",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all transactions where the London broker is settling in a different currency to that which the coverholder paid them."
+        }
+      },
+      "source_page": 65
+    },
+    {
+      "id": "CR0073",
+      "label": "Rate of Exchange original currency of premium payment to final net premium settlement currency",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required where the brokerage is being settled in a different currency to the original currency."
+        }
+      },
+      "source_page": 65
+    },
+    {
+      "id": "CR0074",
+      "label": "Brokerage Amount in final net premium settlement currency",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required where the premium is being settled in a different currency to the original currency."
+        }
+      },
+      "source_page": 66
+    },
+    {
+      "id": "CR0075",
+      "label": "Final Net Premium in final net premium settlement currency",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required where the premium is being settled in a different currency to the original currency."
+        }
+      },
+      "source_page": 66
+    },
+    {
+      "id": "CR0076",
+      "label": "Final net premium percentage for Lloyd's",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required where 100% of the final net premium is not for the Lloyd's market; but the submission is being made for the Lloyd's market."
+        }
+      },
+      "source_page": 66
+    },
+    {
+      "id": "CR0077",
+      "label": "Tax Jurisdiction",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all taxes, levies and Para fiscal charges"
+        }
+      },
+      "source_page": 66
+    },
+    {
+      "id": "CR0078",
+      "label": "Tax Type",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all taxes, levies and Para fiscal charges."
+        }
+      },
+      "source_page": 66
+    },
+    {
+      "id": "CR0079",
+      "label": "Amount of Taxable Premium",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all taxes, levies and Para fiscal charges"
+        }
+      },
+      "source_page": 66
+    },
+    {
+      "id": "CR0080",
+      "label": "Tax Percentage",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all taxes, levies and Para fiscal charges where the tax is a percentage"
+        }
+      },
+      "source_page": 67
+    },
+    {
+      "id": "CR0081",
+      "label": "Tax Fixed Rate",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all taxes, levies and Para fiscal charges where the tax is a fixed rate or a multiple of a fixed rate"
+        }
+      },
+      "source_page": 67
+    },
+    {
+      "id": "CR0082",
+      "label": "Tax Multiplier",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all taxes, levies and Para fiscal charges where the tax is a multiple of a fixed rate"
+        }
+      },
+      "source_page": 67
+    },
+    {
+      "id": "CR0083",
+      "label": "Tax Amount",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all taxes, levies and Para fiscal charges For high product risk products this is where the total IPT should be stated."
+        }
+      },
+      "source_page": 67
+    },
+    {
+      "id": "CR0084",
+      "label": "Tax Administered By",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all taxes, levies and Para fiscal charges"
+        }
+      },
+      "source_page": 67
+    },
+    {
+      "id": "CR0085",
+      "label": "Tax Payable By",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Required for all taxes, levies and Para fiscal charges"
+        }
+      },
+      "source_page": 67
+    },
+    {
+      "id": "CR0086",
+      "label": "Other fee Description",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "For high product risk products this is the description of the total other fees to be paid by Lloyd’s customer in connection with this product."
+        }
+      },
+      "source_page": 67
+    },
+    {
+      "id": "CR0087",
+      "label": "Other fee Amount",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "For high product risk products this is the total other fees to be paid by Lloyd’s customer in connection with this product."
+        }
+      },
+      "source_page": 68
+    },
+    {
+      "id": "CR0088",
+      "label": "US State of Filing",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all direct insurance risks filed in the US."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all direct insurance risks filed in the US."
+        }
+      },
+      "source_page": 68
+    },
+    {
+      "id": "CR0089",
+      "label": "Intermediary Role",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "Any of the following intermediaries who are involved in the transaction should be specified: - Open market correspondents, producing brokers or local brokers."
+        }
+      },
+      "source_page": 68
+    },
+    {
+      "id": "CR0090",
+      "label": "Intermediary Name",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "Any of the following intermediaries who are involved in the transaction should be specified: - open market correspondents, producing brokers or local brokers."
+        }
+      },
+      "source_page": 69
+    },
+    {
+      "id": "CR0091",
+      "label": "Intermediary Reference No etc.",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        },
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "Any of the following intermediaries who are involved in the transaction should be specified: - open market correspondents, producing brokers or local brokers."
+        }
+      },
+      "source_page": 69
+    },
+    {
+      "id": "CR0092",
+      "label": "Intermediary Address",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "Any of the following intermediaries who are involved in the transaction should be specified: - open market correspondents, producing brokers or local brokers."
+        }
+      },
+      "source_page": 69
+    },
+    {
+      "id": "CR0093",
+      "label": "Intermediary Country Sub-division",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "Any of the following intermediaries who are involved in the transaction should be specified: - open market correspondents, producing brokers or local brokers."
+        }
+      },
+      "source_page": 69
+    },
+    {
+      "id": "CR0094",
+      "label": "Intermediary Postcode, zip or similar",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "Any of the following intermediaries who are involved in the transaction should be specified: - open market correspondents, producing brokers or local brokers."
+        }
+      },
+      "source_page": 69
+    },
+    {
+      "id": "CR0095",
+      "label": "Intermediary Country (see code list)",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "Any of the following intermediaries who are involved in the transaction should be specified: - open market correspondents, producing brokers or local brokers."
+        }
+      },
+      "source_page": 69
+    },
+    {
+      "id": "CR0096",
+      "label": "Surplus lines broker Name",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all risks filed in the US which are classified as US surplus lines."
+        }
+      },
+      "source_page": 69
+    },
+    {
+      "id": "CR0097",
+      "label": "Surplus lines broker Licence No",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all risks filed in the US which are classified as US surplus lines."
+        }
+      },
+      "source_page": 69
+    },
+    {
+      "id": "CR0098",
+      "label": "New Jersey Surplus Lines Association No",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all risks filed in the US in the State of New Jersey which are classified as US surplus lines."
+        }
+      },
+      "source_page": 70
+    },
+    {
+      "id": "CR0099",
+      "label": "Surplus lines broker Address",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "optional",
+          "condition_summary": "Preferred for all risks filed in the US which are classified as US surplus lines."
+        }
+      },
+      "source_page": 70
+    },
+    {
+      "id": "CR0100",
+      "label": "Surplus lines broker State",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all risks filed in the US which are classified as US surplus lines."
+        }
+      },
+      "source_page": 70
+    },
+    {
+      "id": "CR0101",
+      "label": "Surplus lines broker Zip Code",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "optional",
+          "condition_summary": "Preferred for all risks filed in the US which are classified as US surplus lines."
+        }
+      },
+      "source_page": 70
+    },
+    {
+      "id": "CR0102",
+      "label": "Surplus lines broker Country",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all risks filed in the US which are classified as US surplus lines where the surplus lines broker is not located in the US."
+        }
+      },
+      "source_page": 70
+    },
+    {
+      "id": "CR0103",
+      "label": "Sum Insured Amount of the claim",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known."
+        }
+      },
+      "source_page": 70
+    },
+    {
+      "id": "CR0104",
+      "label": "Claim Reference",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 71
+    },
+    {
+      "id": "CR0105",
+      "label": "Claim Status",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 71
+    },
+    {
+      "id": "CR0106",
+      "label": "Refer claim to Underwriters",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 71
+    },
+    {
+      "id": "CR0107",
+      "label": "Denial",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 71
+    },
+    {
+      "id": "CR0108",
+      "label": "ISO Property Claim Services Code, PCS Code",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "If the loss is located in the US and the cause of loss is classed as a catastrophe, one of the following must be completed:  “PCS code”  ”Lloyd’s catastrophe code”  “Catastrophe…"
+        }
+      },
+      "source_page": 71
+    },
+    {
+      "id": "CR0109",
+      "label": "Original Currency in which claimant should be paid",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 72
+    },
+    {
+      "id": "CR0110",
+      "label": "Settlement Currency in which coverholder should be paid",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "This field is mandatory where the settlement currency is different to the original currency."
+        }
+      },
+      "source_page": 72
+    },
+    {
+      "id": "CR0111",
+      "label": "Rate of Exchange between the original currency in which claimant should be paid and settlement currency in which coverholder should be paid",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "This field is mandatory where the settlement currency is different to the original currency."
+        }
+      },
+      "source_page": 72
+    },
+    {
+      "id": "CR0112",
+      "label": "Location of loss - Address",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known."
+        }
+      },
+      "source_page": 72
+    },
+    {
+      "id": "CR0113",
+      "label": "Loss County",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all claims where the loss is located in the United States and the cause of loss is deemed to be a catastrophe."
+        }
+      },
+      "source_page": 72
+    },
+    {
+      "id": "CR0114",
+      "label": "Location of loss Country Sub-division",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Required when the loss location is in a country with sub-divisions."
+        }
+      },
+      "source_page": 72
+    },
+    {
+      "id": "CR0115",
+      "label": "Location of loss - Postcode / Zip Code or similar",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known."
+        }
+      },
+      "source_page": 72
+    },
+    {
+      "id": "CR0116",
+      "label": "Location of loss Country",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 72
+    },
+    {
+      "id": "CR0117",
+      "label": "Cause of Loss Code",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Either a cause of loss code or a loss description is required. Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 73
+    },
+    {
+      "id": "CR0118",
+      "label": "Loss Description",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Either a cause of loss code or a loss description is required."
+        }
+      },
+      "source_page": 74
+    },
+    {
+      "id": "CR0119",
+      "label": "Date of Loss from",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the date can be expressed either as one date (Date of Loss) or using Date of Loss from."
+        }
+      },
+      "source_page": 74
+    },
+    {
+      "id": "CR0120",
+      "label": "Date of Loss to",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where a loss has occurred over a period of longer then one day."
+        }
+      },
+      "source_page": 74
+    },
+    {
+      "id": "CR0122",
+      "label": "Claimant Name",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "This is mandatory where the claimant is not the insured. Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of t…"
+        }
+      },
+      "source_page": 74
+    },
+    {
+      "id": "CR0126",
+      "label": "Paid this month - Indemnity",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 75
+    },
+    {
+      "id": "CR0127",
+      "label": "Paid this month - Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 75
+    },
+    {
+      "id": "CR0128",
+      "label": "Previously Paid - Indemnity",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 75
+    },
+    {
+      "id": "CR0129",
+      "label": "Previously Paid - Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 75
+    },
+    {
+      "id": "CR0130",
+      "label": "Reserve - Indemnity",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 75
+    },
+    {
+      "id": "CR0131",
+      "label": "Reserve - Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 75
+    },
+    {
+      "id": "CR0132",
+      "label": "Change this month - Indemnity",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "It is recommended to report this field."
+        }
+      },
+      "source_page": 76
+    },
+    {
+      "id": "CR0133",
+      "label": "Change this month - Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "It is recommended to report this field."
+        }
+      },
+      "source_page": 76
+    },
+    {
+      "id": "CR0134",
+      "label": "Total Incurred - Indemnity",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 76
+    },
+    {
+      "id": "CR0135",
+      "label": "Total Incurred - Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "mandatory",
+          "condition_summary": null
+        }
+      },
+      "source_page": 76
+    },
+    {
+      "id": "CR0136",
+      "label": "Date First Advised / Notification Date",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all claims to be reported as part of the claims transaction submission if not being reported separately."
+        }
+      },
+      "source_page": 76
+    },
+    {
+      "id": "CR0137",
+      "label": "Date Closed (Merged with CR0318 which was a duplicate)",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all claims open on or after 1 January 2016, where the claim status CR0105 is closed, or closed this month."
+        }
+      },
+      "source_page": 77
+    },
+    {
+      "id": "CR0138",
+      "label": "Lloyd's Catastrophe Code",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "Lloyd’s Brussels must clearly identify and report all annuity type claims separately."
+        }
+      },
+      "source_page": 77
+    },
+    {
+      "id": "CR0139",
+      "label": "Catastrophe Name",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known, or as applicable. If the cause of loss is classed as a catastrophe, one of the following must be completed:  “PCS code”  ”Lloyd’s Catastrophe Code” …"
+        }
+      },
+      "source_page": 77
+    },
+    {
+      "id": "CR0140",
+      "label": "Paid this month - Expenses",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 77
+    },
+    {
+      "id": "CR0141",
+      "label": "Paid this month - Attorney Coverage Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 78
+    },
+    {
+      "id": "CR0142",
+      "label": "Paid this month - Adjusters Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 78
+    },
+    {
+      "id": "CR0143",
+      "label": "Paid this month - Defence Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 78
+    },
+    {
+      "id": "CR0144",
+      "label": "Paid this month - TPA Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the insured or the risk is located in South Africa excluding reinsurance; for any risks or claims attached to any annual binders renewing or incepting after 30 June…"
+        }
+      },
+      "source_page": 78
+    },
+    {
+      "id": "CR0145",
+      "label": "Previously Paid - Expenses",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 78
+    },
+    {
+      "id": "CR0146",
+      "label": "Previously Paid - Attorney Coverage Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 78
+    },
+    {
+      "id": "CR0147",
+      "label": "Previously Paid - Adjusters Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable"
+        }
+      },
+      "source_page": 79
+    },
+    {
+      "id": "CR0148",
+      "label": "Previously Paid - Defence Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 79
+    },
+    {
+      "id": "CR0149",
+      "label": "Previously Paid - TPA Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the insured or the risk is located in South Africa excluding reinsurance; for any risks or claims attached to any annual binders renewing or incepting after 30 June…"
+        }
+      },
+      "source_page": 79
+    },
+    {
+      "id": "CR0150",
+      "label": "Reserve - Expenses",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 79
+    },
+    {
+      "id": "CR0151",
+      "label": "Reserve - Attorney Coverage Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable"
+        }
+      },
+      "source_page": 79
+    },
+    {
+      "id": "CR0152",
+      "label": "Reserve - Adjusters Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 79
+    },
+    {
+      "id": "CR0153",
+      "label": "Reserve - Defence Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 79
+    },
+    {
+      "id": "CR0154",
+      "label": "Reserve - TPA Fees",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the insured or the risk is located in South Africa excluding reinsurance; for any risks or claims attached to any annual binders renewing or incepting after 30 June…"
+        }
+      },
+      "source_page": 80
+    },
+    {
+      "id": "CR0155",
+      "label": "Total Incurred as a result of any fees or claims",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 80
+    },
+    {
+      "id": "CR0156",
+      "label": "Percentage Ceded",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 80
+    },
+    {
+      "id": "CR0157",
+      "label": "Accident and Health and Medical Expenses - Plan",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 80
+    },
+    {
+      "id": "CR0158",
+      "label": "Accident and Health and Medical Expenses - Patient Name",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 80
+    },
+    {
+      "id": "CR0159",
+      "label": "Accident and Health and Medical Expenses - Treatment Type",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 80
+    },
+    {
+      "id": "CR0160",
+      "label": "Accident and Health and Medical Expenses - Country of Treatment",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 80
+    },
+    {
+      "id": "CR0161",
+      "label": "Accident and Health and Medical Expenses - Date of Treatment",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable."
+        }
+      },
+      "source_page": 81
+    },
+    {
+      "id": "CR0162",
+      "label": "Expert - Role",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "Experts who are involved in the transaction should be specified, this could include adjusters, lawyers, accountants etc."
+        }
+      },
+      "source_page": 81
+    },
+    {
+      "id": "CR0163",
+      "label": "Expert - Firm / Company Name",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "Experts who are involved in the transaction should be specified, this could include adjusters, lawyers, accountants etc."
+        }
+      },
+      "source_page": 81
+    },
+    {
+      "id": "CR0164",
+      "label": "Expert - Reference No etc.",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "Experts who are involved in the transaction should be specified, this could include adjusters, lawyers, accountants etc."
+        }
+      },
+      "source_page": 81
+    },
+    {
+      "id": "CR0165",
+      "label": "Expert - Address",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "Experts who are involved in the transaction should be specified, this could include adjusters, lawyers, accountants etc."
+        }
+      },
+      "source_page": 81
+    },
+    {
+      "id": "CR0166",
+      "label": "Expert - State, Province, Territory, Canton etc.",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "Experts who are involved in the transaction should be specified, this could include adjusters, lawyers, accountants etc."
+        }
+      },
+      "source_page": 81
+    },
+    {
+      "id": "CR0167",
+      "label": "Expert - Postcode / Zip Code or similar",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "Experts who are involved in the transaction should be specified, this could include adjusters, lawyers, accountants etc."
+        }
+      },
+      "source_page": 81
+    },
+    {
+      "id": "CR0168",
+      "label": "Expert - Country",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "Experts who are involved in the transaction should be specified, this could include adjusters, lawyers, accountants etc."
+        }
+      },
+      "source_page": 81
+    },
+    {
+      "id": "CR0169",
+      "label": "Notes",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "As required. Due to the increase in insurance premium tax reporting requirements in EU/EEA countries, we need to know about all business which is exempt from premium tax and taxabl…"
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "As required. Where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual claim - Mandatory if managem…"
+        }
+      },
+      "source_page": 81
+    },
+    {
+      "id": "CR0170",
+      "label": "A-Buildings",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any UK Pool Re Properties."
+        }
+      },
+      "source_page": 82
+    },
+    {
+      "id": "CR0172",
+      "label": "C-Contents",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any UK Pool Re Properties."
+        }
+      },
+      "source_page": 82
+    },
+    {
+      "id": "CR0173",
+      "label": "D-Business Interruption or ALE",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "As required."
+        }
+      },
+      "source_page": 82
+    },
+    {
+      "id": "CR0175",
+      "label": "Participation / % Ceded",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance to provide details of the co-insured proportion and share of the l…"
+        }
+      },
+      "source_page": 82
+    },
+    {
+      "id": "CR0201",
+      "label": "Terrorism - Acceptance Date",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to report for US property and terrorism risks"
+        }
+      },
+      "source_page": 82
+    },
+    {
+      "id": "CR0202",
+      "label": "Terrorism - Declination Date",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to report for US property and terrorism risks where the terrorism coverage has been offered and declined."
+        }
+      },
+      "source_page": 82
+    },
+    {
+      "id": "CR0220",
+      "label": "Medicare – United States Bodily Injury Claim",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for claims involving bodily injury to US citizens."
+        }
+      },
+      "source_page": 83
+    },
+    {
+      "id": "CR0221",
+      "label": "Medicare – Eligibility Check Performance",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for claims involving bodily injury to US citizens."
+        }
+      },
+      "source_page": 83
+    },
+    {
+      "id": "CR0222",
+      "label": "Medicare – Outcome of Eligibility Status Check",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Required where the Medicare – Eligibility Check Performance = “Y” (CR0221)."
+        }
+      },
+      "source_page": 83
+    },
+    {
+      "id": "CR0223",
+      "label": "Medicare – Conditional Payments",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Required where the Medicare – Eligibility Check Performance = “Y” (CR0221)."
+        }
+      },
+      "source_page": 83
+    },
+    {
+      "id": "CR0224",
+      "label": "Medicare – MSP Compliance Services",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Required where the Medicare – Conditional Payments field is greater than 0 (CR0223)."
+        }
+      },
+      "source_page": 84
+    },
+    {
+      "id": "CR0225",
+      "label": "IMO Ship Identification Number",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for vessels registered in Germany, including those with dual registration, where tax has to be paid to the Lloyd’s syndicate and administered centrally by Lloyd’s."
+        }
+      },
+      "source_page": 84
+    },
+    {
+      "id": "CR0226",
+      "label": "Country of registration",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all aircraft, vehicles, ships and vessels."
+        }
+      },
+      "source_page": 84
+    },
+    {
+      "id": "CR0227",
+      "label": "Referred to London",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for coverholders located in the EEA on binding authorities where the coverholder is required by the terms of the binding authority to refer certain risks to London before…"
+        }
+      },
+      "source_page": 84
+    },
+    {
+      "id": "CR0230",
+      "label": "Transaction Number",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform"
+        }
+      },
+      "source_page": 84
+    },
+    {
+      "id": "CR0235",
+      "label": "Coverholder Commission Amount for the whole risk/written premium",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        }
+      },
+      "source_page": 85
+    },
+    {
+      "id": "CR0237",
+      "label": "Total London taxes",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels."
+        }
+      },
+      "source_page": 85
+    },
+    {
+      "id": "CR0270",
+      "label": "Tax Amount for the whole risk",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk to provide the IA Levy Amo…"
+        }
+      },
+      "source_page": 85
+    },
+    {
+      "id": "CR0278",
+      "label": "Insured Policyholder type",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "For high product risk products this is forms part of the policy type information."
+        }
+      },
+      "source_page": 86
+    },
+    {
+      "id": "CR0279",
+      "label": "Insured Total number of employees",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "For high product risk products this is forms part of the policy type information."
+        }
+      },
+      "source_page": 86
+    },
+    {
+      "id": "CR0280",
+      "label": "Insured Revenue or Turnover",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "For high product risk products this is forms part of the policy type information."
+        }
+      },
+      "source_page": 86
+    },
+    {
+      "id": "CR0288",
+      "label": "Number of Instalments",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "optional",
+          "condition_summary": "To be provided where possible for premiums being paid for risks incepting on Coverholder Appointment Agreements for Lloyd’s Brussels."
+        }
+      },
+      "source_page": 87
+    },
+    {
+      "id": "CR0289",
+      "label": "Instalment Basis",
+      "contexts": {
+        "premium_paid": {
+          "requirement": "optional",
+          "condition_summary": "To be provided where possible for premiums being paid for risks incepting on Coverholder Appointment Agreements for Lloyd’s Brussels."
+        }
+      },
+      "source_page": 87
+    },
+    {
+      "id": "CR0299",
+      "label": "Reason for cancellation",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "For high product risk products this is the reason for cancellation."
+        }
+      },
+      "source_page": 87
+    },
+    {
+      "id": "CR0300",
+      "label": "Date claim opened",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to provide for all claims to identify those open"
+        }
+      },
+      "source_page": 88
+    },
+    {
+      "id": "CR0301",
+      "label": "Date coverage confirmed",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "For high product risk products this is the date coverage agreed (in whole or in part)."
+        }
+      },
+      "source_page": 88
+    },
+    {
+      "id": "CR0302",
+      "label": "Date claim amount agreed",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "For high product risk products this is the date claim amount agreed (in whole or in part)."
+        }
+      },
+      "source_page": 88
+    },
+    {
+      "id": "CR0303",
+      "label": "Date claims paid (final)",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the insured or the risk is located in South Africa excluding reinsurance; for any risks or claims attached to any annual binders renewing or incepting after 30 June…"
+        }
+      },
+      "source_page": 88
+    },
+    {
+      "id": "CR0304",
+      "label": "Date fees paid (final)",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to provide for all claims which are open on or after 1 January 2016 where Claim Status (CR0105) is Open – Fees paid, claims outstanding or Open – Claim and fees paid; and…"
+        }
+      },
+      "source_page": 88
+    },
+    {
+      "id": "CR0306",
+      "label": "Date reopened",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to provide for all claims which are open on or after 1 January 2016 where Claim Status (CR0105) is Reopened; and where the insured or reinsured is located in the UK or EE…"
+        }
+      },
+      "source_page": 88
+    },
+    {
+      "id": "CR0307",
+      "label": "Date of subrogation",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to provide for all claims which are open on or after 1 January 2016 where Claim Status (CR0105) is closed but subrogation/recovery being pursued and where the insured or…"
+        }
+      },
+      "source_page": 89
+    },
+    {
+      "id": "CR0311",
+      "label": "Date claim denied",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the insured or the risk is located in South Africa excluding reinsurance; for any risks or claims attached to any annual binders renewing or incepting after 30 June…"
+        }
+      },
+      "source_page": 89
+    },
+    {
+      "id": "CR0312",
+      "label": "Reason for Denial",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "For high product risk products this is the reason for denial. Mandatory to provide for all claims which are open on or after 1 January 2016 where the Denial Flag (CR0107) is Yes; a…"
+        }
+      },
+      "source_page": 89
+    },
+    {
+      "id": "CR0313",
+      "label": "Amount claimed",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "For high product risk products this is the amount claimed. Mandatory to provide for all claims which are open on or after 1 January 2016 where the insured has specified an amount c…"
+        }
+      },
+      "source_page": 90
+    },
+    {
+      "id": "CR0315",
+      "label": "Policy Issuance Date",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to be supplied if not otherwise provided"
+        }
+      },
+      "source_page": 90
+    },
+    {
+      "id": "CR0316",
+      "label": "Date claim withdrawn",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to provide for all claims which are open on or after 1 January 2016 where the status of the claim (CR0105) is withdrawn; and where the insured or reinsured is located in…"
+        }
+      },
+      "source_page": 90
+    },
+    {
+      "id": "CR0317",
+      "label": "Ex gratia payment",
+      "contexts": {
+        "claims": {
+          "requirement": "optional",
+          "condition_summary": "To be supplied where known or as applicable"
+        }
+      },
+      "source_page": 90
+    },
+    {
+      "id": "CR0319",
+      "label": "Claim not paid as within excess",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "**See Reason for Denial (CR0312) above, In respect of a claim open on or after 1 January 2016 where the claim is not paid because the amount of the claim is less than the deductibl…"
+        }
+      },
+      "source_page": 90
+    },
+    {
+      "id": "CR0320",
+      "label": "Risk, reason for endorsement",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory UK Flood Re property risks; optional for other risks."
+        }
+      },
+      "source_page": 90
+    },
+    {
+      "id": "CR0321",
+      "label": "Risk, reason for reinstatement",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory UK Flood Re property risks; optional for other risks."
+        }
+      },
+      "source_page": 91
+    },
+    {
+      "id": "CR0322",
+      "label": "Risk, original inception date",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance where this is the original inception date."
+        }
+      },
+      "source_page": 91
+    },
+    {
+      "id": "CR0323",
+      "label": "Risk, number of locations",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties and for liability risks. Optional for other classes"
+        }
+      },
+      "source_page": 91
+    },
+    {
+      "id": "CR0324",
+      "label": "Insured, occupation description",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance to provide details of the nature of the insured organisation/occup…"
+        }
+      },
+      "source_page": 91
+    },
+    {
+      "id": "CR0325",
+      "label": "Insured, Assets",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 92
+    },
+    {
+      "id": "CR0326",
+      "label": "Additional insured, policy type",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for employers’ liability reporting where the insured is located in the UK. Recommended values “P” for parent, “C” for child."
+        }
+      },
+      "source_page": 92
+    },
+    {
+      "id": "CR0327",
+      "label": "Additional insured, employer name",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for employers’ liability where the insured is located in the UK."
+        }
+      },
+      "source_page": 92
+    },
+    {
+      "id": "CR0328",
+      "label": "Additional insured, employer, ERN exempt flag",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for employers’ liability where the insured is located in the UK."
+        }
+      },
+      "source_page": 92
+    },
+    {
+      "id": "CR0329",
+      "label": "Additional insured, employer reference number",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for employers’ liability where the insured is located in the UK unless the Insured ERN Exempt Flag = “Y”."
+        }
+      },
+      "source_page": 92
+    },
+    {
+      "id": "CR0330",
+      "label": "FRID",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "optional",
+          "condition_summary": "Recommended for UK Flood Re Properties"
+        }
+      },
+      "source_page": 93
+    },
+    {
+      "id": "CR0331",
+      "label": "Property type",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re property; recommended for other property"
+        }
+      },
+      "source_page": 93
+    },
+    {
+      "id": "CR0332",
+      "label": "Property, eligibility category",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 93
+    },
+    {
+      "id": "CR0333",
+      "label": "Property, resilience work",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 93
+    },
+    {
+      "id": "CR0334",
+      "label": "Property, basement",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 93
+    },
+    {
+      "id": "CR0335",
+      "label": "Property, basement usage",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties which are known to have a basement"
+        }
+      },
+      "source_page": 93
+    },
+    {
+      "id": "CR0336",
+      "label": "Property, number of bedrooms",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 94
+    },
+    {
+      "id": "CR0337",
+      "label": "Property, wall construction",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 94
+    },
+    {
+      "id": "CR0338",
+      "label": "Property, roof construction",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 94
+    },
+    {
+      "id": "CR0339",
+      "label": "Property, rebuilding costs",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 95
+    },
+    {
+      "id": "CR0340",
+      "label": "Property, rebuilding basis indicator",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 95
+    },
+    {
+      "id": "CR0341",
+      "label": "Property, transaction rating date",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 95
+    },
+    {
+      "id": "CR0342",
+      "label": "Property, building excess amount",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 95
+    },
+    {
+      "id": "CR0343",
+      "label": "Property, buildings new annual premium",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 95
+    },
+    {
+      "id": "CR0344",
+      "label": "Property, transaction premium",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 95
+    },
+    {
+      "id": "CR0345",
+      "label": "Property, building alternative accommodation limit",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 95
+    },
+    {
+      "id": "CR0346",
+      "label": "Property, high value art",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 95
+    },
+    {
+      "id": "CR0347",
+      "label": "Property, contents blanket sum insured",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 95
+    },
+    {
+      "id": "CR0348",
+      "label": "Property, contents transaction rating date",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 96
+    },
+    {
+      "id": "CR0349",
+      "label": "Property, contents excess amount",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 96
+    },
+    {
+      "id": "CR0350",
+      "label": "Property, contents new annual premium",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 96
+    },
+    {
+      "id": "CR0351",
+      "label": "Property, contents transaction premium",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 96
+    },
+    {
+      "id": "CR0352",
+      "label": "Property, contents alternative accommodation list",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 96
+    },
+    {
+      "id": "CR0353",
+      "label": "Property, total premium payable",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for UK Flood Re properties"
+        }
+      },
+      "source_page": 96
+    },
+    {
+      "id": "CR0354",
+      "label": "Policy basis",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance where this is the policy basis"
+        }
+      },
+      "source_page": 96
+    },
+    {
+      "id": "CR0356",
+      "label": "Limit of indemnity",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance"
+        }
+      },
+      "source_page": 96
+    },
+    {
+      "id": "CR0357",
+      "label": "Professional Fees",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 96
+    },
+    {
+      "id": "CR0358",
+      "label": "Other risk factors, description",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 97
+    },
+    {
+      "id": "CR0359",
+      "label": "Other risk factors, Value",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance to provide either, turnover, assets, professional fees or total nu…"
+        }
+      },
+      "source_page": 97
+    },
+    {
+      "id": "CR0360",
+      "label": "APRA Product Type",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 97
+    },
+    {
+      "id": "CR0362",
+      "label": "Jurisdiction of claim",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance. This field is mandatory for finalised claims only."
+        }
+      },
+      "source_page": 97
+    },
+    {
+      "id": "CR0364",
+      "label": "General nature of loss",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 98
+    },
+    {
+      "id": "CR0366",
+      "label": "Body functions or structures affected",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 98
+    },
+    {
+      "id": "CR0367",
+      "label": "Severity of loss",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 98
+    },
+    {
+      "id": "CR0368",
+      "label": "Litigation status",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 99
+    },
+    {
+      "id": "CR0369",
+      "label": "Diary date",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory, but this does need not be reported on the same submission as the other data discussed here"
+        }
+      },
+      "source_page": 99
+    },
+    {
+      "id": "CR0370",
+      "label": "Peer review date",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory to report the dates of any peer reviews. This does need not be reported on the same submission as the other data discussed here."
+        }
+      },
+      "source_page": 99
+    },
+    {
+      "id": "CR0371",
+      "label": "Date first reserve established",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory that this field is completed if there is a reserve, but this does need not be reported on the same submission as the other data discussed here."
+        }
+      },
+      "source_page": 99
+    },
+    {
+      "id": "CR0372",
+      "label": "Claim first notification acknowledgement date",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all claims, but this does need not be reported on the same submission as the other data discussed here."
+        }
+      },
+      "source_page": 100
+    },
+    {
+      "id": "CR0374",
+      "label": "Pool Re Zone",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all UK pool re risks"
+        }
+      },
+      "source_page": 100
+    },
+    {
+      "id": "CR0375",
+      "label": "Gross third-party recoveries received",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 100
+    },
+    {
+      "id": "CR0376",
+      "label": "Gross third-party recoveries outstanding",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance."
+        }
+      },
+      "source_page": 100
+    },
+    {
+      "id": "CR0377",
+      "label": "Cover Type",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the insured or the risk is located in South Africa excluding reinsurance; for any risks or claims attached to any annual binders renewing or incepting after 30 June…"
+        }
+      },
+      "source_page": 100
+    },
+    {
+      "id": "CR0378",
+      "label": "Distribution Channel",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the insured or the risk is located in South Africa excluding reinsurance; for any risks or claims attached to any annual binders renewing or inception get after 30…"
+        }
+      },
+      "source_page": 100
+    },
+    {
+      "id": "CR1250",
+      "label": "IA-Levy - Co-insurance code",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk."
+        }
+      },
+      "source_page": 101
+    },
+    {
+      "id": "CR1251",
+      "label": "IA-Levy - Total gross written premium amount",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for co-insurance where Lloyd’s is the lead, where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location o…"
+        }
+      },
+      "source_page": 101
+    },
+    {
+      "id": "CR1252",
+      "label": "Paid this month fees – VAT applied",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "A breakdown of fees is mandatory for any claims on any risks incepting on coverholder appointment agreements with Lloyd’s Brussels. All appropriate fields to be completed."
+        }
+      },
+      "source_page": 101
+    },
+    {
+      "id": "CR1253",
+      "label": "Paid this month fees – VAT Amount",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "A breakdown of fees is mandatory for any claims on any risks incepting on coverholder appointment agreements with Lloyd’s Brussels. All appropriate fields to be completed."
+        }
+      },
+      "source_page": 101
+    },
+    {
+      "id": "CR1254",
+      "label": "Paid this month fees – exempt Belgian VAT",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "A breakdown of fees is mandatory for any claims on any risks incepting on coverholder appointment agreements with Lloyd’s Brussels. All appropriate fields to be completed."
+        }
+      },
+      "source_page": 102
+    },
+    {
+      "id": "CR1255",
+      "label": "Paid this month fees – no VAT applied",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "A breakdown of fees is mandatory for any claims on any risks incepting on coverholder appointment agreements with Lloyd’s Brussels. All appropriate fields to be completed."
+        }
+      },
+      "source_page": 102
+    },
+    {
+      "id": "CR1256",
+      "label": "Spanish tax identification number",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Spain - Mandatory for all new policies incepting or renewing on or after 1 July 2018 for risks located in the following Spanish regions - Spain Navarra (NV)."
+        }
+      },
+      "source_page": 102
+    },
+    {
+      "id": "CR1257",
+      "label": "Heads of damage – past economic loss",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance for any finalised claims; to be reported in the period in which th…"
+        }
+      },
+      "source_page": 102
+    },
+    {
+      "id": "CR1258",
+      "label": "Heads of damage – future economic loss",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance for any finalised claims; to be reported in the period in which th…"
+        }
+      },
+      "source_page": 103
+    },
+    {
+      "id": "CR1259",
+      "label": "Heads of damage - Past medical, hospital",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance for any finalised claims; to be reported in the period in which th…"
+        }
+      },
+      "source_page": 103
+    },
+    {
+      "id": "CR1260",
+      "label": "Heads of damage - Future medical, hospital",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance for any finalised claims; to be reported in the period in which th…"
+        }
+      },
+      "source_page": 103
+    },
+    {
+      "id": "CR1261",
+      "label": "Heads of damage - Future caring services",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance for any finalised claims; to be reported in the period in which th…"
+        }
+      },
+      "source_page": 104
+    },
+    {
+      "id": "CR1262",
+      "label": "Heads of damage - General damages",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance for any finalised claims; to be reported in the period in which th…"
+        }
+      },
+      "source_page": 104
+    },
+    {
+      "id": "CR1263",
+      "label": "Heads of damage - Interest",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance for any finalised claims; to be reported in the period in which th…"
+        }
+      },
+      "source_page": 105
+    },
+    {
+      "id": "CR1264",
+      "label": "Heads of damage - Plaintiff legal costs",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance for any finalised claims; to be reported in the period in which th…"
+        }
+      },
+      "source_page": 105
+    },
+    {
+      "id": "CR1265",
+      "label": "Heads of damage - Defendant legal costs",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance for any finalised claims; to be reported in the period in which th…"
+        }
+      },
+      "source_page": 105
+    },
+    {
+      "id": "CR1266",
+      "label": "Heads of damage - Investigation costs",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance for any finalised claims; to be reported in the period in which th…"
+        }
+      },
+      "source_page": 106
+    },
+    {
+      "id": "CR1267",
+      "label": "Heads of damage – other",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance for any finalised claims; to be reported in the period in which th…"
+        }
+      },
+      "source_page": 106
+    },
+    {
+      "id": "CR1268",
+      "label": "Lead syndicate number",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company,…"
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk or claim."
+        }
+      },
+      "source_page": 106
+    },
+    {
+      "id": "CR1269",
+      "label": "Hong Kong Insured Occupation Code",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual claim"
+        }
+      },
+      "source_page": 107
+    },
+    {
+      "id": "CR1270",
+      "label": "IA Accounting Class",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual claim."
+        }
+      },
+      "source_page": 107
+    },
+    {
+      "id": "CR1271",
+      "label": "Accessori – written amount",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for Italian transactions; if no accessori has been deducted then state zero. This should form part of the Lloyd’s Brussels Risk Data."
+        }
+      },
+      "source_page": 107
+    },
+    {
+      "id": "CR1272",
+      "label": "IA Sub-accounting class",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory when type of insurance (CR0019) is direct and the IA Accounting class (CR1270) has been provided; otherwise optional where the business is being written through a Hong Ko…"
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory when type of insurance (CR0019) is direct and the IA Accounting class (CR1270) has been provided; otherwise optional where the business is being written through a Hong Ko…"
+        }
+      },
+      "source_page": 108
+    },
+    {
+      "id": "CR1273",
+      "label": "Nature of claim",
+      "contexts": {
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where IA Accounting class (CR1270) is Motor Vehicle, Damage and Liability MDL and type of insurance (CR0019) is direct and the business is being written through a Hong Ko…"
+        }
+      },
+      "source_page": 108
+    },
+    {
+      "id": "CR1275",
+      "label": "Type of vehicle - code",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for class of business code (CR1270) Motor Vehicle, Damage and Liability MDL and type of insurance (CR0019) is direct where the business is being written through a Hong Ko…"
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for class of business code (CR1270) Motor Vehicle, Damage and Liability MDL and type of insurance (CR0019) is direct where the business is being written through a Hong Ko…"
+        }
+      },
+      "source_page": 108
+    },
+    {
+      "id": "CR1276",
+      "label": "Number of vessels",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for class of business code (CR1270) Ships, Damage and Liability SDL; IA Sub-accounting class (CR1272) Local Vessels Liability – Comprehensive LVLC or Local Vessels Liabil…"
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for class of business code (CR1270) Ships, Damage and Liability SDL; sub-class of business code (New! Correction CR1272) Local Vessels Liability – Comprehensive LVLC or L…"
+        }
+      },
+      "source_page": 109
+    },
+    {
+      "id": "CR1277",
+      "label": "Estimated premium income",
+      "contexts": {
+        "risk": {
+          "requirement": "optional",
+          "condition_summary": "Where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk - Either Gross Written Premium (CR00…"
+        }
+      },
+      "source_page": 109
+    },
+    {
+      "id": "CR1278",
+      "label": "Lloyd's brokerage amount for the risk",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk."
+        }
+      },
+      "source_page": 109
+    },
+    {
+      "id": "CR1279",
+      "label": "Management expense",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any management expenses (costs arising from the management of a binding authority); where the business is being written through a Hong Kong domiciled coverholder or s…"
+        },
+        "claims_reporting": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual claim where there is a manageme…"
+        }
+      },
+      "source_page": 109
+    },
+    {
+      "id": "CR1280",
+      "label": "Net premium to underwriters for the risk",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk or claim."
+        }
+      },
+      "source_page": 110
+    },
+    {
+      "id": "CR1281",
+      "label": "Cover type – level 1",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the insured or the risk is located in South Africa excluding reinsurance; for any risks or claims attached to any annual binders renewing or incepting after 30 June…"
+        }
+      },
+      "source_page": 110
+    },
+    {
+      "id": "CR1282",
+      "label": "Cover type – level 2",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the insured or the risk is located in South Africa excluding reinsurance; for any risks or claims attached to any annual binders renewing or incepting after 30 June…"
+        }
+      },
+      "source_page": 110
+    },
+    {
+      "id": "CR1283",
+      "label": "Cover type – level 3",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the insured or the risk is located in South Africa excluding reinsurance; for any risks or claims attached to any annual binders renewing or incepting after 30 June…"
+        }
+      },
+      "source_page": 111
+    },
+    {
+      "id": "CR1284",
+      "label": "Australia insured occupation code",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory in Australia for reporting to APRA on public and product liability and professional indemnity insurance to provide details of the nature of the insured organisation/occup…"
+        }
+      },
+      "source_page": 111
+    },
+    {
+      "id": "CR1285",
+      "label": "UK insured occupation code",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for all UK pool re risks Mandatory where the location of risk country (CR0050) is the UK; or the insured or reinsured country (CR0041) is the UK for all commercial risks…"
+        }
+      },
+      "source_page": 112
+    },
+    {
+      "id": "CR1288",
+      "label": "New! 100% Net written premium in USD",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks written on Lloyd’s Asia platform, where this information cannot be determined from the binder or section reference."
+        }
+      },
+      "source_page": 112
+    },
+    {
+      "id": "CR1292",
+      "label": "New! Amount of Taxable Written Premium",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk."
+        }
+      },
+      "source_page": 112
+    },
+    {
+      "id": "CR1294",
+      "label": "New! Local sub producers commission amount (written/risk)",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks written by Service Company on Lloyd’s Asia platform."
+        }
+      },
+      "source_page": 112
+    },
+    {
+      "id": "CR1295",
+      "label": "New! Local sub-producer commission %",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory where the business is being written through a Hong Kong domiciled coverholder or service company, regardless of the location of the actual risk."
+        }
+      },
+      "source_page": 112
+    },
+    {
+      "id": "CR1297",
+      "label": "Lloyd’s Platform",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels, where this information cannot be determined from the binder or section reference."
+        },
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any risks incepting on coverholder appointment agreements with Lloyd’s Brussels, where this information cannot be determined from the binder or section reference."
+        },
+        "claims": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for any claims on any risks incepting on coverholder appointment agreements with Lloyd’s Brussels, where this information cannot be determined from the binder or section…"
+        }
+      },
+      "source_page": 113
+    },
+    {
+      "id": "CR1298",
+      "label": "Industrial sector of the insured",
+      "contexts": {
+        "premium_core_risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory, to be provided by 1 September 2020, where the type of insurance (CR0019) is direct and one of the following has not been provided  Australian Insured Occupation Code, A…"
+        }
+      },
+      "source_page": 113
+    },
+    {
+      "id": "CR1299",
+      "label": "Reinsurance basis",
+      "contexts": {
+        "risk": {
+          "requirement": "conditional",
+          "condition_summary": "Mandatory for risks incepting on coverholder appointment agreements with Lloyd’s Brussels where CR0019 is not Direct."
+        }
+      },
+      "source_page": 114
+    }
+  ]
+}

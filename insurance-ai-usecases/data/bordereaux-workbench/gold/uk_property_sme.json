@@ -1,0 +1,114 @@
+{
+  "note": "Gold set for the UK Property SME programme. Every case is AUTHORED — the fixtures are synthetic and the expectations were written by hand from the defects deliberately seeded into them. A precision figure computed from this is a measure of whether the engine still does what it did yesterday. It is NOT evidence of accuracy on real coverholder files, and nothing derived from it may be reported as if it were.",
+  "source": "seed",
+  "programme_id": "uk_property_sme",
+  "cases": [
+    {
+      "id": "ugly-june-2026",
+      "label": "June 2026 as received — four seeded defects plus formatting hazards",
+      "riskFile": "ugly-june-2026.xlsx",
+      "claimsFile": "claims-june-2026.xlsx",
+      "expectedDecision": "Rejected — returned to coverholder",
+      "expectedFindings": [
+        {
+          "ruleId": "BC-SUM-INSURED",
+          "count": 1,
+          "severity": "critical",
+          "why": "Marchmont Dental Practice carries GBP 7,500,000 against a GBP 5,000,000 per-risk limit"
+        },
+        {
+          "ruleId": "BC-TERRITORY",
+          "count": 1,
+          "severity": "critical",
+          "why": "Saltmarsh Engineering is located in IE; the binder permits GB only"
+        },
+        {
+          "ruleId": "TX-RATE-MISMATCH",
+          "count": 1,
+          "severity": "major",
+          "why": "Uppingham Bookbinders taxed at 20% where UK IPT is 12%"
+        },
+        {
+          "ruleId": "DQ-DUPLICATE-REFERENCE",
+          "count": 1,
+          "severity": "major",
+          "why": "PRP-2026-1009 appears twice"
+        },
+        {
+          "ruleId": "DQ-MANDATORY-VALUE",
+          "count": 1,
+          "severity": "major",
+          "why": "Pentland Print Services has no risk postcode"
+        },
+        {
+          "ruleId": "DQ-NEGATIVE-PREMIUM",
+          "count": 1,
+          "severity": "major",
+          "why": "Rookery Farm Shop shows -2,450 on a transaction that is not a cancellation"
+        },
+        {
+          "ruleId": "DQ-DATE-AMBIGUOUS",
+          "count": 2,
+          "severity": "minor",
+          "why": "two inception dates are text and could be read either way round"
+        },
+        {
+          "ruleId": "RC-ORPHAN-CLAIM",
+          "count": 1,
+          "severity": "critical",
+          "why": "CLM-2026-0004 is against a certificate that was never reported"
+        },
+        {
+          "ruleId": "RC-EXCEEDS-SUM-INSURED",
+          "count": 1,
+          "severity": "critical",
+          "why": "CLM-2026-0005 incurs GBP 440,000 against a GBP 310,000 sum insured"
+        },
+        {
+          "ruleId": "RC-LOSS-BEFORE-INCEPTION",
+          "count": 1,
+          "severity": "critical",
+          "why": "CLM-2026-0006 has a loss date before its certificate incepted"
+        },
+        {
+          "ruleId": "TX-NOT-ASSESSABLE",
+          "count": 0,
+          "severity": "minor",
+          "why": "Ireland IS in the rate table and the Irish row is correctly taxed at 3%, so nothing is unassessable. A finding here would mean the per-territory rate lookup regressed to a per-file one."
+        }
+      ],
+      "mustNotFind": [
+        {
+          "ruleId": "BC-DEDUCTIBLE",
+          "why": "every row carries the GBP 1,000 minimum deductible exactly"
+        },
+        {
+          "ruleId": "BC-CLASS",
+          "why": "every row is Commercial Property, which the binder authorises"
+        },
+        {
+          "ruleId": "BC-PERIOD",
+          "why": "every inception falls inside the 2026 binder period"
+        },
+        {
+          "ruleId": "SC-NOT-SCREENED",
+          "why": "the UK Sanctions List is present, current and from the authority's own source; this firing means screening silently stopped running"
+        },
+        {
+          "ruleId": "AC-AGGREGATE-CAP",
+          "why": "the file's total sum insured is around half the GBP 40,000,000 aggregate"
+        }
+      ]
+    },
+    {
+      "id": "clean-june-2026",
+      "label": "June 2026 clean control — the false-positive test",
+      "riskFile": "clean-june-2026.xlsx",
+      "claimsFile": null,
+      "expectedDecision": "Accepted clean",
+      "expectedFindings": [],
+      "mustFindNothing": true,
+      "why": "Without a file that produces zero findings, a validator that flags everything scores perfectly on recall. This case is the reason the recall number above means anything."
+    }
+  ]
+}

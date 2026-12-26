@@ -1,0 +1,63 @@
+[
+  {
+    "id": "M-01",
+    "label": "Staged collision",
+    "description": "A collision engineered between consenting or unwitting parties, often at a low-speed convenient location (roundabout, car park), with an at-fault party who admits liability immediately and leaves before full details are exchanged.",
+    "signals": [
+      "rear-ended",
+      "admitted fault",
+      "left the scene",
+      "cash settlement",
+      "policy incepted",
+      "roundabout"
+    ]
+  },
+  {
+    "id": "M-02",
+    "label": "Phantom passenger / crash-for-cash whiplash",
+    "description": "Uninjured or unrelated passengers added to a genuine or staged collision to inflate a personal injury claim via whiplash.",
+    "signals": [
+      "whiplash",
+      "rear-seat passengers",
+      "unrelated to the claimant",
+      "pressuring for cash",
+      "independent engineer inspection"
+    ]
+  },
+  {
+    "id": "M-03",
+    "label": "Arson-for-profit vehicle",
+    "description": "A vehicle deliberately destroyed by fire shortly after a sum-insured increase, with no credible witness or CCTV of the loss event.",
+    "signals": [
+      "burnt out",
+      "stolen",
+      "sum insured",
+      "no witness",
+      "no CCTV"
+    ]
+  },
+  {
+    "id": "M-04",
+    "label": "Cloned VIN / phantom vehicle",
+    "description": "A vehicle identity that does not match DVLA records, missing service history, and a claimant unable or unwilling to produce ownership documentation.",
+    "signals": [
+      "does not match DVLA",
+      "service history",
+      "MOT certificate",
+      "logbook",
+      "different explanations"
+    ]
+  },
+  {
+    "id": "M-05",
+    "label": "Ghost broker policy",
+    "description": "A policy purchased through an unauthorised intermediary, often via social media or cash-only arrangement, with no genuine insurer record of cover.",
+    "signals": [
+      "no record of the policy",
+      "cash only",
+      "social media advert",
+      "fake insurance document",
+      "policy purchased"
+    ]
+  }
+]

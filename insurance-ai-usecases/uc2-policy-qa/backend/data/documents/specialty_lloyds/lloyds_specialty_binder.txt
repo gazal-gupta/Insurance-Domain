@@ -1,0 +1,48 @@
+LLOYD'S SYNDICATE BINDING AUTHORITY — SPECIALTY LINES (KIDNAP & RANSOM, FINE ART, CONTINGENCY)
+Syndicate: Lloyd's Syndicate 4271
+Coverholder: Sentinel Risk Partners Ltd.
+Binder Reference: B-4271-SPEC-2026
+
+SECTION 1 — BINDING AUTHORITY SCOPE
+This Binder delegates authority to the Coverholder to underwrite and bind Kidnap & Ransom (K&R), Fine Art
+& Specie, and Event Contingency risks on behalf of the Syndicate, subject to the underwriting guidelines
+in Schedule C and the aggregate binding limit below.
+Aggregate Binding Limit: USD 100,000,000 across all risks bound in the Binder Year.
+Individual risk binding authority: up to USD 10,000,000 limit of liability per risk without prior
+Syndicate referral; risks above this threshold require a line slip arrangement with the Syndicate's active
+underwriter before binding.
+
+SECTION 2 — KIDNAP & RANSOM (K&R)
+Limit of Liability: USD 10,000,000 any one insured event.
+This limit is INCLUSIVE of response consultant fees, negotiation costs, and ransom monies paid, i.e.
+response consultant costs erode the same USD 10,000,000 limit rather than being payable in addition to it.
+Territory: Worldwide, excluding countries subject to comprehensive UN/EU/UK/US sanctions at time of the
+event.
+
+SECTION 3 — FINE ART & SPECIE
+All Risks physical loss or damage to scheduled fine art items, on an agreed value basis per item as listed
+in Schedule D. Aggregate limit: USD 25,000,000. Deductible: nil for scheduled items; USD 10,000 for
+unscheduled items covered under the newly acquired property clause (90-day automatic cover, sub-limit USD
+500,000 per item).
+
+SECTION 4 — EVENT CONTINGENCY
+Covers financial loss from cancellation, abandonment, postponement, or curtailment of a scheduled event
+due to a covered cause (adverse weather, venue unavailability, non-appearance of a named principal).
+Limit: as stated in the individual risk schedule, subject to the USD 10,000,000 per-risk binding authority
+threshold in Section 1.
+
+SECTION 5 — TERRITORY AND CONFIDENTIALITY
+This Binder extends worldwide except as excluded in Section 2. All K&R policies bound under this Binder
+must include a strict confidentiality clause prohibiting the insured from disclosing the existence of K&R
+cover, as publicity is itself an aggravating risk factor recognized in the underwriting guidelines.
+
+SECTION 6 — CLAIMS AND REPORTING
+The Coverholder must report any claim, and any circumstance reasonably likely to become a claim, to the
+Syndicate's claims team within 48 hours of becoming aware of it. Bordereaux of all risks bound must be
+submitted to the Syndicate monthly within 15 days of month-end.
+
+SECTION 7 — EXCLUSIONS
+This Binder excludes: (a) war and terrorism, except where specifically held back-to-back under a separate
+terrorism extension; (b) fraud or dishonesty by the insured or a member of the insured's immediate family;
+(c) any risk located in a country on the Syndicate's excluded territories list in Schedule E at time of
+binding.
