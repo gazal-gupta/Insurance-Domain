@@ -97,50 +97,69 @@ For the full failure analysis – root causes, what corrected each failure and a
 
 ## 5. Reference architecture for a London carrier
 
+**How does information get in?**
+
 ```mermaid
-flowchart TB
-  subgraph In[Inputs]
-    E[Broker email and documents]
-    P[Placing platforms]
-    BX[Bordereaux]
-    API[Broker / MGA APIs]
-  end
-  subgraph Ing[Ingestion]
-    ING[Document and data ingestion<br/>extraction, mapping, validation]
-  end
-  subgraph Core[Underwriting and policy]
-    UWB[Underwriting workbench]
-    PRC[Pricing models]
-    PAS[Policy administration]
-    EXP[Exposure and cat modelling]
-  end
-  subgraph Fin[Finance and claims]
-    ACC[Technical accounting]
-    CLM[Claims]
-    RI[Outwards reinsurance]
-    GL[General ledger and reporting]
-  end
-  subgraph Mkt[Market]
-    BUR[Bureau - Velonetic]
-  end
-  subgraph Data[Data]
-    DP[Data platform]
-    MI[MI, analytics, AI]
-  end
+flowchart TD
+  %% map
+  E[Broker email and documents]
+  ING[Document and data ingestion<br/>extraction, mapping, validation]
+  BX[Bordereaux]
+  API[Broker / MGA APIs]
+  P[Placing platforms]
+  UWB[Underwriting workbench]
   E --> ING
   BX --> ING
   API --> ING
   P --> UWB
   ING --> UWB
+```
+
+**How is the risk underwritten and recorded?**
+
+```mermaid
+flowchart TD
+  %% map
+  UWB[Underwriting workbench]
+  PRC[Pricing models]
+  PAS[Policy administration]
+  EXP[Exposure and cat modelling]
+  RI[Outwards reinsurance]
+  CLM[Claims]
   UWB <--> PRC
   UWB --> PAS
   PAS --> EXP
+  PAS --> RI
+  CLM --> RI
+```
+
+**How does money and claims data flow?**
+
+```mermaid
+flowchart TD
+  %% map
+  PAS[Policy administration]
+  ACC[Technical accounting]
+  BUR[Bureau - Velonetic]
+  CLM[Claims]
+  GL[General ledger and reporting]
   PAS --> ACC
   ACC <--> BUR
   CLM <--> BUR
-  PAS --> RI
-  CLM --> RI
   ACC --> GL
+```
+
+**How does data reach reporting and AI?**
+
+```mermaid
+flowchart TD
+  %% map
+  PAS[Policy administration]
+  DP[Data platform]
+  ACC[Technical accounting]
+  CLM[Claims]
+  EXP[Exposure and cat modelling]
+  MI[MI, analytics, AI]
   PAS --> DP
   ACC --> DP
   CLM --> DP

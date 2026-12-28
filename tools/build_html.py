@@ -140,6 +140,8 @@ def enhance_mermaid(code):
     if not (first.startswith("flowchart") or first.startswith("graph")):
         return INIT + "\n" + "\n".join(lines) + "\n", "other"
     lines[0] = re.sub(r"\bLR\b", "TD", lines[0])  # top-down fits the reading column
+    if any(l.strip() == "%% map" for l in lines):
+        return INIT + "\n" + "\n".join(lines) + "\n", "map"  # relationships, not steps
     if any(l.strip().startswith("subgraph") for l in lines):
         return INIT + "\n" + "\n".join(lines) + "\n", "flow"
     # parse nodes, labels, shapes and edges

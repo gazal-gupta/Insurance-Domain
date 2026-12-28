@@ -16,55 +16,91 @@
 **One-page infographic:** [Lloyd's market structure](interactive/Lloyds-Market-Structure-Infographic.html) – clients, distribution, syndicates, members' capital, Chain of Security and oversight on one page.
 ## 1. Lloyd's on one page
 
+**How does business reach a syndicate?**
+
 ```mermaid
-flowchart TB
-  subgraph Demand[Clients and distribution]
-    CL[Clients worldwide]
-    RB[Retail / producing brokers]
-    LB[Lloyd's brokers]
-    CH[Coverholders, MGAs,<br/>service companies]
-  end
-  subgraph Market[The Lloyd's market]
-    MA[Managing agents]
-    SY[Syndicates - annual ventures<br/>by year of account]
-    UW[Underwriters: lead and follow]
-    CLM[Claims teams]
-  end
-  subgraph Capital[Capital]
-    MEM[Members: corporate, Names,<br/>institutional / London Bridge]
-    FAL[Funds at Lloyd's]
-    CF[Central Fund]
-  end
-  subgraph Corp[Corporation of Lloyd's]
-    COU[Council, Chair, CEO]
-    OVS[Market oversight - combined<br/>division from Nov 2026]
-    CAP[Capital and Central Fund]
-    DA[Delegated authority team - ATLAS]
-    LE[Lloyd's Europe and<br/>international platforms]
-  end
-  subgraph Infra[Infrastructure]
-    VEL[Velonetic bureau:<br/>accounting, settlement, claims]
-    PLT[Placing platforms]
-  end
-  subgraph Reg[Regulators]
-    PRA[PRA]
-    FCA[FCA]
-  end
-  CL --> RB --> LB --> UW
-  CL --> CH --> SY
+flowchart TD
+  %% map
+  CL[Clients worldwide]
+  RB[Retail / producing brokers]
+  LB[Lloyd's brokers]
+  UW[Underwriters: lead and follow]
+  CH[Coverholders, MGAs,<br/>service companies]
+  SY[Syndicates - annual ventures<br/>by year of account]
+  CL --> RB
+  RB --> LB
+  LB --> UW
+  CL --> CH
+  CH --> SY
   LB --> CH
   UW --> SY
+```
+
+**Who runs the syndicate and who funds it?**
+
+```mermaid
+flowchart TD
+  %% map
+  MA[Managing agents]
+  UW[Underwriters: lead and follow]
+  CLM[Claims teams]
+  MEM[Members: corporate, Names,<br/>institutional / London Bridge]
+  FAL[Funds at Lloyd's]
+  SY[Syndicates - annual ventures<br/>by year of account]
+  CF[Central Fund]
   MA --> UW
   MA --> CLM
-  MEM --> FAL --> SY
+  MEM --> FAL
+  FAL --> SY
   CF -. backs .-> SY
-  COU --> OVS --> MA
+```
+
+**What does the Corporation of Lloyd's control?**
+
+```mermaid
+flowchart TD
+  %% map
+  COU[Council, Chair, CEO]
+  OVS[Market oversight - combined<br/>division from Nov 2026]
+  MA[Managing agents]
+  CAP[Capital and Central Fund]
+  FAL[Funds at Lloyd's]
+  DA[Delegated authority team - ATLAS]
+  CH[Coverholders, MGAs,<br/>service companies]
+  LE[Lloyd's Europe and<br/>international platforms]
+  COU --> OVS
+  OVS --> MA
   CAP --> FAL
   DA --> CH
+```
+
+**Which shared systems are used?**
+
+```mermaid
+flowchart TD
+  %% map
+  SY[Syndicates - annual ventures<br/>by year of account]
+  VEL[Velonetic bureau:<br/>accounting, settlement, claims]
+  LB[Lloyd's brokers]
+  PLT[Placing platforms]
+  UW[Underwriters: lead and follow]
   SY --- VEL
   LB --- VEL
   LB --- PLT
   UW --- PLT
+```
+
+**Who do the regulators supervise?**
+
+```mermaid
+flowchart TD
+  %% map
+  PRA[PRA]
+  COU[Council, Chair, CEO]
+  MA[Managing agents]
+  FCA[FCA]
+  LB[Lloyd's brokers]
+  CH[Coverholders, MGAs,<br/>service companies]
   PRA -.-> COU
   PRA -.-> MA
   FCA -.-> MA

@@ -22,52 +22,84 @@ This chapter gives you the full cast. For each party we cover four things: **wha
 
 ## 2. The full map
 
+**How does a risk reach the market?**
+
 ```mermaid
-flowchart TB
-  subgraph Demand[Demand side]
-    INS[Insured / Client]
-    RB[Retail / producing broker]
-    CH[Coverholder / MGA]
-  end
-  subgraph Inter[Intermediaries]
-    WB[London wholesale /<br/>Lloyd's broker]
-  end
-  subgraph Lloyds[Lloyd's]
-    COR[Corporation of Lloyd's<br/>Council, executive, oversight,<br/>Central Fund]
-    MA[Managing agents]
-    SYN[Syndicates]
-    MEM[Members: corporate,<br/>Names, investors]
-    MAA[Members' agents]
-  end
-  subgraph Company[Company market]
-    CO[Insurers and reinsurers<br/>IUA members]
-  end
-  subgraph Infra[Market infrastructure]
-    VEL[Velonetic - bureau]
-    PLAT[Placing platforms]
-    ASSOC[LMA, IUA, LIIBA, LMG, LIMOSS]
-  end
-  subgraph Reg[Regulators]
-    PRA[PRA]
-    FCA[FCA]
-  end
-  INS --> RB --> WB
+flowchart TD
+  %% map
+  INS[Insured / Client]
+  RB[Retail / producing broker]
+  WB[London wholesale /<br/>Lloyd's broker]
+  CH[Coverholder / MGA]
+  MA[Managing agents]
+  CO[Insurers and reinsurers<br/>IUA members]
+  INS --> RB
+  RB --> WB
   INS --> CH
   CH --> MA
   CH --> CO
   WB --> MA
   WB --> CO
-  MA --> SYN
-  MEM -- capital --> SYN
+```
+
+**Who provides the capital at Lloyd's?**
+
+```mermaid
+flowchart TD
+  %% map
+  MAA[Members' agents]
+  MEM[Members: corporate,<br/>Names, investors]
+  SYN[Syndicates]
+  MA[Managing agents]
+  COR[Corporation of Lloyd's<br/>Council, executive, oversight,<br/>Central Fund]
   MAA -. advises .-> MEM
+  MEM -- capital --> SYN
+  MA --> SYN
   COR -. oversees .-> MA
+```
+
+**Who does the PRA supervise (money and solvency)?**
+
+```mermaid
+flowchart TD
+  %% map
+  PRA[PRA]
+  COR[Corporation of Lloyd's<br/>Council, executive, oversight,<br/>Central Fund]
+  MA[Managing agents]
+  CO[Insurers and reinsurers<br/>IUA members]
   PRA -. prudential .-> COR
   PRA -. prudential .-> MA
   PRA -. prudential .-> CO
+  COR -. oversees .-> MA
+```
+
+**Who does the FCA supervise (conduct)?**
+
+```mermaid
+flowchart TD
+  %% map
+  FCA[FCA]
+  WB[London wholesale /<br/>Lloyd's broker]
+  MA[Managing agents]
+  CO[Insurers and reinsurers<br/>IUA members]
+  CH[Coverholder / MGA]
   FCA -. conduct .-> WB
   FCA -. conduct .-> MA
   FCA -. conduct .-> CO
   FCA -. conduct .-> CH
+```
+
+**Which shared services does the market use?**
+
+```mermaid
+flowchart TD
+  %% map
+  MA[Managing agents]
+  VEL[Velonetic - bureau]
+  CO[Insurers and reinsurers<br/>IUA members]
+  WB[London wholesale /<br/>Lloyd's broker]
+  PLAT[Placing platforms]
+  ASSOC[LMA, IUA, LIIBA, LMG, LIMOSS]
   MA --- VEL
   CO --- VEL
   WB --- VEL

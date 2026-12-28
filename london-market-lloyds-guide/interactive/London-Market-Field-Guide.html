@@ -12843,32 +12843,16 @@ flowchart TD
 <p>This chapter gives you the full cast. For each party we cover four things: <strong>what it does</strong>, <strong>how it earns money</strong>, <strong>who regulates it</strong>, and <strong>what it means for a consultant</strong>.</p>
 <hr />
 <h2 id="m02-2-the-full-map">2. The full map</h2>
-<div class="diagram" data-kind="overview"><div class="dbar"><b class="dtitle">Overview</b><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+<p><strong>How does a risk reach the market?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart TD
-  P1["Part 1: Demand side · Intermediaries · Lloyd's"]
-  P2["Part 2: Lloyd's · Company market · Market infrastructure · Regulato…"]
-  P1 --&gt; P2
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 1 of 2</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
-flowchart TD
-  subgraph Demand[Demand side]
-    INS[Insured / Client]
-    RB[Retail / producing broker]
-    CH[Coverholder / MGA]
-  end
-  subgraph Inter[Intermediaries]
-    WB[London wholesale /&lt;br/&gt;Lloyd's broker]
-  end
-  subgraph Lloyds[Lloyd's]
-    COR[Corporation of Lloyd's&lt;br/&gt;Council, executive, oversight,&lt;br/&gt;Central Fund]
-    MA[Managing agents]
-    SYN[Syndicates]
-  end
+  %% map
+  INS[Insured / Client]
+  RB[Retail / producing broker]
+  WB[London wholesale /&lt;br/&gt;Lloyd's broker]
+  CH[Coverholder / MGA]
+  MA[Managing agents]
   CO[Insurers and reinsurers&lt;br/&gt;IUA members]
-  MEM[Members: corporate,&lt;br/&gt;Names, investors]
-  PRA[PRA]
-  FCA[FCA]
-  VEL[Velonetic - bureau]
-  PLAT[Placing platforms]
   INS --&gt; RB
   RB --&gt; WB
   INS --&gt; CH
@@ -12876,70 +12860,63 @@ flowchart TD
   CH --&gt; CO
   WB --&gt; MA
   WB --&gt; CO
-  MA --&gt; SYN
-  MEM -- capital --&gt; SYN
-  COR -. oversees .-&gt; MA
-  PRA -. prudential .-&gt; COR
-  PRA -. prudential .-&gt; MA
-  FCA -. conduct .-&gt; WB
-  FCA -. conduct .-&gt; MA
-  FCA -. conduct .-&gt; CH
-  MA --- VEL
-  WB --- VEL
-  WB --- PLAT
-  MA --- PLAT
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class CO ghost
-  class MEM ghost
-  class PRA ghost
-  class FCA ghost
-  class VEL ghost
-  class PLAT ghost
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 2 of 2</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+</pre></div></div>
+<p><strong>Who provides the capital at Lloyd's?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart TD
-  subgraph Lloyds[Lloyd's]
-    MEM[Members: corporate,&lt;br/&gt;Names, investors]
-    MAA[Members' agents]
-  end
-  subgraph Company[Company market]
-    CO[Insurers and reinsurers&lt;br/&gt;IUA members]
-  end
-  subgraph Infra[Market infrastructure]
-    VEL[Velonetic - bureau]
-    PLAT[Placing platforms]
-    ASSOC[LMA, IUA, LIIBA, LMG, LIMOSS]
-  end
-  subgraph Reg[Regulators]
-    PRA[PRA]
-    FCA[FCA]
-  end
-  CH[Coverholder / MGA]
-  WB[London wholesale /&lt;br/&gt;Lloyd's broker]
+  %% map
+  MAA[Members' agents]
+  MEM[Members: corporate,&lt;br/&gt;Names, investors]
   SYN[Syndicates]
+  MA[Managing agents]
+  COR[Corporation of Lloyd's&lt;br/&gt;Council, executive, oversight,&lt;br/&gt;Central Fund]
+  MAA -. advises .-&gt; MEM
+  MEM -- capital --&gt; SYN
+  MA --&gt; SYN
+  COR -. oversees .-&gt; MA
+</pre></div></div>
+<p><strong>Who does the PRA supervise (money and solvency)?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  PRA[PRA]
   COR[Corporation of Lloyd's&lt;br/&gt;Council, executive, oversight,&lt;br/&gt;Central Fund]
   MA[Managing agents]
-  CH --&gt; CO
-  WB --&gt; CO
-  MEM -- capital --&gt; SYN
-  MAA -. advises .-&gt; MEM
+  CO[Insurers and reinsurers&lt;br/&gt;IUA members]
   PRA -. prudential .-&gt; COR
   PRA -. prudential .-&gt; MA
   PRA -. prudential .-&gt; CO
+  COR -. oversees .-&gt; MA
+</pre></div></div>
+<p><strong>Who does the FCA supervise (conduct)?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  FCA[FCA]
+  WB[London wholesale /&lt;br/&gt;Lloyd's broker]
+  MA[Managing agents]
+  CO[Insurers and reinsurers&lt;br/&gt;IUA members]
+  CH[Coverholder / MGA]
   FCA -. conduct .-&gt; WB
   FCA -. conduct .-&gt; MA
   FCA -. conduct .-&gt; CO
   FCA -. conduct .-&gt; CH
+</pre></div></div>
+<p><strong>Which shared services does the market use?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  MA[Managing agents]
+  VEL[Velonetic - bureau]
+  CO[Insurers and reinsurers&lt;br/&gt;IUA members]
+  WB[London wholesale /&lt;br/&gt;Lloyd's broker]
+  PLAT[Placing platforms]
+  ASSOC[LMA, IUA, LIIBA, LMG, LIMOSS]
   MA --- VEL
   CO --- VEL
   WB --- VEL
   WB --- PLAT
   MA --- PLAT
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class CH ghost
-  class WB ghost
-  class SYN ghost
-  class COR ghost
-  class MA ghost
 </pre></div></div>
 <h3 id="m02-2-1-each-party-through-three-lenses">2.1 Each party through three lenses</h3>
 <div class="table-wrap"><table>
@@ -20615,80 +20592,67 @@ flowchart TB
 <p><strong>Rule for data models:</strong> a London carrier's model must hold UMR, MRC sections, signed lines by insurer, CDR fields, risk codes, tax and regulatory data, and the links between premium entries (SND/OSND) and claims (UCR/TR).</p>
 <hr />
 <h2 id="m08-5-reference-architecture-for-a-london-carrier">5. Reference architecture for a London carrier</h2>
-<div class="diagram" data-kind="overview"><div class="dbar"><b class="dtitle">Overview</b><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+<p><strong>How does information get in?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart TD
-  P1["Part 1: Inputs · Ingestion · Underwriting and policy"]
-  P2["Part 2: Underwriting and policy · Finance and claims · Market · Data"]
-  P1 --&gt; P2
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 1 of 2</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
-flowchart TD
-  subgraph In[Inputs]
-    E[Broker email and documents]
-    P[Placing platforms]
-    BX[Bordereaux]
-    API[Broker / MGA APIs]
-  end
-  subgraph Ing[Ingestion]
-    ING[Document and data ingestion&lt;br/&gt;extraction, mapping, validation]
-  end
-  subgraph Core[Underwriting and policy]
-    UWB[Underwriting workbench]
-    PRC[Pricing models]
-    PAS[Policy administration]
-  end
-  EXP[Exposure and cat modelling]
-  ACC[Technical accounting]
-  RI[Outwards reinsurance]
-  DP[Data platform]
+  %% map
+  E[Broker email and documents]
+  ING[Document and data ingestion&lt;br/&gt;extraction, mapping, validation]
+  BX[Bordereaux]
+  API[Broker / MGA APIs]
+  P[Placing platforms]
+  UWB[Underwriting workbench]
   E --&gt; ING
   BX --&gt; ING
   API --&gt; ING
   P --&gt; UWB
   ING --&gt; UWB
+</pre></div></div>
+<p><strong>How is the risk underwritten and recorded?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  UWB[Underwriting workbench]
+  PRC[Pricing models]
+  PAS[Policy administration]
+  EXP[Exposure and cat modelling]
+  RI[Outwards reinsurance]
+  CLM[Claims]
   UWB &lt;--&gt; PRC
   UWB --&gt; PAS
   PAS --&gt; EXP
-  PAS --&gt; ACC
   PAS --&gt; RI
-  PAS --&gt; DP
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class EXP ghost
-  class ACC ghost
-  class RI ghost
-  class DP ghost
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 2 of 2</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+  CLM --&gt; RI
+</pre></div></div>
+<p><strong>How does money and claims data flow?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart TD
-  subgraph Core[Underwriting and policy]
-    EXP[Exposure and cat modelling]
-  end
-  subgraph Fin[Finance and claims]
-    ACC[Technical accounting]
-    CLM[Claims]
-    RI[Outwards reinsurance]
-    GL[General ledger and reporting]
-  end
-  subgraph Mkt[Market]
-    BUR[Bureau - Velonetic]
-  end
-  subgraph Data[Data]
-    DP[Data platform]
-    MI[MI, analytics, AI]
-  end
+  %% map
   PAS[Policy administration]
-  PAS --&gt; EXP
+  ACC[Technical accounting]
+  BUR[Bureau - Velonetic]
+  CLM[Claims]
+  GL[General ledger and reporting]
   PAS --&gt; ACC
   ACC &lt;--&gt; BUR
   CLM &lt;--&gt; BUR
-  PAS --&gt; RI
-  CLM --&gt; RI
   ACC --&gt; GL
+</pre></div></div>
+<p><strong>How does data reach reporting and AI?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  PAS[Policy administration]
+  DP[Data platform]
+  ACC[Technical accounting]
+  CLM[Claims]
+  EXP[Exposure and cat modelling]
+  MI[MI, analytics, AI]
   PAS --&gt; DP
   ACC --&gt; DP
   CLM --&gt; DP
   EXP --&gt; DP
   DP --&gt; MI
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class PAS ghost
 </pre></div></div>
 <h3 id="m08-5-1-layer-by-layer">5.1 Layer by layer</h3>
 <div class="table-wrap"><table>
@@ -24966,36 +24930,16 @@ flowchart TD
 <hr />
 <p><strong>One-page infographic:</strong> <a href="interactive/Lloyds-Market-Structure-Infographic.html">Lloyd's market structure</a> – clients, distribution, syndicates, members' capital, Chain of Security and oversight on one page.</p>
 <h2 id="m21-1-lloyd-s-on-one-page">1. Lloyd's on one page</h2>
-<div class="diagram" data-kind="overview"><div class="dbar"><b class="dtitle">Overview</b><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+<p><strong>How does business reach a syndicate?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart TD
-  P1["Part 1: Clients and distribution · The Lloyd's market"]
-  P2["Part 2: The Lloyd's market · Capital · Corporation of Lloyd's"]
-  P3["Part 3: Corporation of Lloyd's · Infrastructure · Regulators"]
-  P1 --&gt; P2
-  P1 --&gt; P3
-  P2 --&gt; P3
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 1 of 3</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
-flowchart TD
-  subgraph Demand[Clients and distribution]
-    CL[Clients worldwide]
-    RB[Retail / producing brokers]
-    LB[Lloyd's brokers]
-    CH[Coverholders, MGAs,&lt;br/&gt;service companies]
-  end
-  subgraph Market[The Lloyd's market]
-    MA[Managing agents]
-    SY[Syndicates - annual ventures&lt;br/&gt;by year of account]
-  end
+  %% map
+  CL[Clients worldwide]
+  RB[Retail / producing brokers]
+  LB[Lloyd's brokers]
   UW[Underwriters: lead and follow]
-  CLM[Claims teams]
-  FAL[Funds at Lloyd's]
-  CF[Central Fund]
-  OVS[Market oversight - combined&lt;br/&gt;division from Nov 2026]
-  DA[Delegated authority team - ATLAS]
-  VEL[Velonetic bureau:&lt;br/&gt;accounting, settlement, claims]
-  PLT[Placing platforms]
-  PRA[PRA]
-  FCA[FCA]
+  CH[Coverholders, MGAs,&lt;br/&gt;service companies]
+  SY[Syndicates - annual ventures&lt;br/&gt;by year of account]
   CL --&gt; RB
   RB --&gt; LB
   LB --&gt; UW
@@ -25003,111 +24947,70 @@ flowchart TD
   CH --&gt; SY
   LB --&gt; CH
   UW --&gt; SY
-  MA --&gt; UW
-  MA --&gt; CLM
-  FAL --&gt; SY
-  CF -. backs .-&gt; SY
-  OVS --&gt; MA
-  DA --&gt; CH
-  SY --- VEL
-  LB --- VEL
-  LB --- PLT
-  PRA -.-&gt; MA
-  FCA -.-&gt; MA
-  FCA -.-&gt; LB
-  FCA -.-&gt; CH
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class UW ghost
-  class CLM ghost
-  class FAL ghost
-  class CF ghost
-  class OVS ghost
-  class DA ghost
-  class VEL ghost
-  class PLT ghost
-  class PRA ghost
-  class FCA ghost
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 2 of 3</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+</pre></div></div>
+<p><strong>Who runs the syndicate and who funds it?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart TD
-  subgraph Market[The Lloyd's market]
-    UW[Underwriters: lead and follow]
-    CLM[Claims teams]
-  end
-  subgraph Capital[Capital]
-    MEM[Members: corporate, Names,&lt;br/&gt;institutional / London Bridge]
-    FAL[Funds at Lloyd's]
-    CF[Central Fund]
-  end
-  subgraph Corp[Corporation of Lloyd's]
-    COU[Council, Chair, CEO]
-    OVS[Market oversight - combined&lt;br/&gt;division from Nov 2026]
-  end
-  LB[Lloyd's brokers]
-  SY[Syndicates - annual ventures&lt;br/&gt;by year of account]
+  %% map
   MA[Managing agents]
-  CAP[Capital and Central Fund]
-  PLT[Placing platforms]
-  PRA[PRA]
-  LB --&gt; UW
-  UW --&gt; SY
+  UW[Underwriters: lead and follow]
+  CLM[Claims teams]
+  MEM[Members: corporate, Names,&lt;br/&gt;institutional / London Bridge]
+  FAL[Funds at Lloyd's]
+  SY[Syndicates - annual ventures&lt;br/&gt;by year of account]
+  CF[Central Fund]
   MA --&gt; UW
   MA --&gt; CLM
   MEM --&gt; FAL
   FAL --&gt; SY
   CF -. backs .-&gt; SY
+</pre></div></div>
+<p><strong>What does the Corporation of Lloyd's control?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  COU[Council, Chair, CEO]
+  OVS[Market oversight - combined&lt;br/&gt;division from Nov 2026]
+  MA[Managing agents]
+  CAP[Capital and Central Fund]
+  FAL[Funds at Lloyd's]
+  DA[Delegated authority team - ATLAS]
+  CH[Coverholders, MGAs,&lt;br/&gt;service companies]
+  LE[Lloyd's Europe and&lt;br/&gt;international platforms]
   COU --&gt; OVS
   OVS --&gt; MA
   CAP --&gt; FAL
-  UW --- PLT
-  PRA -.-&gt; COU
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class LB ghost
-  class SY ghost
-  class MA ghost
-  class CAP ghost
-  class PLT ghost
-  class PRA ghost
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 3 of 3</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
-flowchart TD
-  subgraph Corp[Corporation of Lloyd's]
-    CAP[Capital and Central Fund]
-    DA[Delegated authority team - ATLAS]
-    LE[Lloyd's Europe and&lt;br/&gt;international platforms]
-  end
-  subgraph Infra[Infrastructure]
-    VEL[Velonetic bureau:&lt;br/&gt;accounting, settlement, claims]
-    PLT[Placing platforms]
-  end
-  subgraph Reg[Regulators]
-    PRA[PRA]
-    FCA[FCA]
-  end
-  FAL[Funds at Lloyd's]
-  CH[Coverholders, MGAs,&lt;br/&gt;service companies]
-  SY[Syndicates - annual ventures&lt;br/&gt;by year of account]
-  LB[Lloyd's brokers]
-  UW[Underwriters: lead and follow]
-  COU[Council, Chair, CEO]
-  MA[Managing agents]
-  CAP --&gt; FAL
   DA --&gt; CH
+</pre></div></div>
+<p><strong>Which shared systems are used?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  SY[Syndicates - annual ventures&lt;br/&gt;by year of account]
+  VEL[Velonetic bureau:&lt;br/&gt;accounting, settlement, claims]
+  LB[Lloyd's brokers]
+  PLT[Placing platforms]
+  UW[Underwriters: lead and follow]
   SY --- VEL
   LB --- VEL
   LB --- PLT
   UW --- PLT
+</pre></div></div>
+<p><strong>Who do the regulators supervise?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  PRA[PRA]
+  COU[Council, Chair, CEO]
+  MA[Managing agents]
+  FCA[FCA]
+  LB[Lloyd's brokers]
+  CH[Coverholders, MGAs,&lt;br/&gt;service companies]
   PRA -.-&gt; COU
   PRA -.-&gt; MA
   FCA -.-&gt; MA
   FCA -.-&gt; LB
   FCA -.-&gt; CH
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class FAL ghost
-  class CH ghost
-  class SY ghost
-  class LB ghost
-  class UW ghost
-  class COU ghost
-  class MA ghost
 </pre></div></div>
 <p><strong>In one sentence:</strong> clients' risks reach Lloyd's through brokers and coverholders; underwriters employed by managing agents accept them on behalf of syndicates; members' capital (with the Central Fund behind it) backs the promises; the bureau moves the money and records; the Corporation supervises the market under the oversight of the PRA and FCA.</p>
 <hr />
@@ -29686,45 +29589,17 @@ flowchart TD
 <p><strong>Tags on system names.</strong> Market and Lloyd's systems are named as publicly described by Lloyd's, Velonetic and market bodies. Lloyd's Core Market Returns (CMR), Market Data Collections (MDC) and ATLAS are confirmed on Lloyd's own pages <span class="tag tag-certain">certain</span>. Bureau component names (IMR, ECF, CLASS) and some tools are tagged <span class="tag tag-likely">likely</span> because names and services change – Velonetic is modernising incrementally after Blueprint Two. Vendor product names for firm-level systems are <strong>examples of the type, not recommendations</strong>, and are tagged <span class="tag tag-likely">likely</span>; always confirm the client's own landscape.</p>
 <hr />
 <h2 id="m24-1-the-application-landscape-on-one-page">1. The application landscape on one page</h2>
-<div class="diagram" data-kind="overview"><div class="dbar"><b class="dtitle">Overview</b><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+<p><strong>How does a risk get from the client to the underwriter?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart TD
-  P1["Part 1: Client and producing broker · Lloyd's broker · Placing plat…"]
-  P2["Part 2: Managing agent"]
-  P3["Part 3: Managing agent · Coverholders and DCAs · Velonetic bureau"]
-  P4["Part 4: Velonetic bureau · Corporation of Lloyd's · Regulators"]
-  P1 --&gt; P2
-  P1 --&gt; P3
-  P1 --&gt; P4
-  P2 --&gt; P3
-  P2 --&gt; P4
-  P3 --&gt; P4
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 1 of 4</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
-flowchart TD
-  subgraph CLIENT[Client and producing broker]
-    C1[Client risk data and documents]
-    C2[Retail broker system]
-  end
-  subgraph BROKER[Lloyd's broker]
-    B1[Broker placing and accounting system]
-    B2[Broker document management]
-  end
-  subgraph PLAT[Placing platforms]
-    P1[PPL Next Gen]
-    P2[Whitespace]
-  end
-  subgraph MA[Managing agent]
-    M1[Submission ingestion]
-    M2[Underwriting workbench]
-  end
-  M3[Pricing models]
-  M4[Exposure and cat modelling]
-  M5[Policy administration system]
-  M14[Sanctions screening]
-  L2[Crystal+ - licensing and tax]
-  V1[Premium processing and signing]
-  V2[Insurers Market Repository - documents]
-  V4[Claims - ECF and CLASS]
-  M15[Document management]
+  %% map
+  C1[Client risk data and documents]
+  C2[Retail broker system]
+  B1[Broker placing and accounting system]
+  P1[PPL Next Gen]
+  P2[Whitespace]
+  M1[Submission ingestion]
+  M2[Underwriting workbench]
   C1 --&gt; C2
   C2 --&gt; B1
   B1 --&gt; P1
@@ -29733,190 +29608,119 @@ flowchart TD
   P1 -- electronic MRC and lines --&gt; M2
   P2 -- electronic MRC and lines --&gt; M2
   M1 --&gt; M2
-  M2 &lt;--&gt; M3
-  M2 --&gt; M4
-  M2 --&gt; M5
-  M14 --&gt; M2
-  L2 --&gt; M2
-  B1 -- premium submission --&gt; V1
-  B2 -- documents --&gt; V2
-  B1 -- claim advice --&gt; V4
-  M15 --- M2
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class M3 ghost
-  class M4 ghost
-  class M5 ghost
-  class M14 ghost
-  class L2 ghost
-  class V1 ghost
-  class V2 ghost
-  class V4 ghost
-  class M15 ghost
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 2 of 4</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+</pre></div></div>
+<p><strong>What does the underwriter use to price and bind?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart TD
-  subgraph MA[Managing agent]
-    M3[Pricing models]
-    M4[Exposure and cat modelling]
-    M5[Policy administration system]
-    M6[DA and bordereaux platform]
-    M7[Technical accounting and credit control]
-    M8[Claims system]
-    M9[Outwards reinsurance system]
-    M10[Reserving and actuarial tools]
-  end
+  %% map
   M2[Underwriting workbench]
-  V3[Central accounting and settlement]
-  H1[Coverholder rating and policy system]
-  L1[ATLAS - coverholders]
-  H2[DCA claims system]
-  V4[Claims - ECF and CLASS]
-  M12[General ledger and IFRS 17 or UK GAAP]
-  M11[Capital model]
-  M13[Data platform and MI]
+  M3[Pricing models]
+  M4[Exposure and cat modelling]
+  M5[Policy administration system]
+  M14[Sanctions screening]
+  L2[Crystal+ - licensing and tax]
   M15[Document management]
   M2 &lt;--&gt; M3
   M2 --&gt; M4
   M2 --&gt; M5
-  M5 --&gt; M7
-  M5 --&gt; M9
-  V3 -- signings and settlements --&gt; M7
-  H1 -- bordereaux --&gt; M6
-  M6 --&gt; M5
-  M6 --&gt; M4
-  M6 --&gt; M7
-  L1 --&gt; M6
-  H2 -- claims bordereaux --&gt; M6
-  V4 &lt;--&gt; M8
-  M8 --&gt; M9
-  M8 --&gt; M10
-  M7 --&gt; M12
-  M10 --&gt; M12
-  M10 --&gt; M11
-  M4 --&gt; M11
-  M5 --&gt; M13
-  M7 --&gt; M13
-  M8 --&gt; M13
-  M15 --- M8
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class M2 ghost
-  class V3 ghost
-  class H1 ghost
-  class L1 ghost
-  class H2 ghost
-  class V4 ghost
-  class M12 ghost
-  class M11 ghost
-  class M13 ghost
-  class M15 ghost
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 3 of 4</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
-flowchart TD
-  subgraph MA[Managing agent]
-    M11[Capital model]
-    M12[General ledger and IFRS 17 or UK GAAP]
-    M13[Data platform and MI]
-    M14[Sanctions screening]
-    M15[Document management]
-  end
-  subgraph CH[Coverholders and DCAs]
-    H1[Coverholder rating and policy system]
-    H2[DCA claims system]
-  end
-  subgraph VEL[Velonetic bureau]
-    V1[Premium processing and signing]
-  end
-  M2[Underwriting workbench]
-  B1[Broker placing and accounting system]
-  V3[Central accounting and settlement]
-  M6[DA and bordereaux platform]
-  M7[Technical accounting and credit control]
-  M10[Reserving and actuarial tools]
-  M4[Exposure and cat modelling]
-  M5[Policy administration system]
-  M8[Claims system]
-  L3[CMR and MDC - market returns]
-  R1[BoE BEEDS - PRA returns]
-  R2[FCA RegData]
   M14 --&gt; M2
-  B1 -- premium submission --&gt; V1
-  V1 --&gt; V3
-  H1 -- bordereaux --&gt; M6
-  H2 -- claims bordereaux --&gt; M6
-  M7 --&gt; M12
-  M10 --&gt; M12
-  M10 --&gt; M11
-  M4 --&gt; M11
-  M5 --&gt; M13
-  M7 --&gt; M13
-  M8 --&gt; M13
-  M12 --&gt; L3
-  M11 --&gt; L3
-  M13 --&gt; L3
-  M12 --&gt; R1
-  M13 --&gt; R2
-  M15 --- M2
-  M15 --- M8
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class M2 ghost
-  class B1 ghost
-  class V3 ghost
-  class M6 ghost
-  class M7 ghost
-  class M10 ghost
-  class M4 ghost
-  class M5 ghost
-  class M8 ghost
-  class L3 ghost
-  class R1 ghost
-  class R2 ghost
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 4 of 4</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
-flowchart TD
-  subgraph VEL[Velonetic bureau]
-    V2[Insurers Market Repository - documents]
-    V3[Central accounting and settlement]
-    V4[Claims - ECF and CLASS]
-  end
-  subgraph LLOYDS[Corporation of Lloyd's]
-    L1[ATLAS - coverholders]
-    L2[Crystal+ - licensing and tax]
-    L3[CMR and MDC - market returns]
-  end
-  subgraph REG[Regulators]
-    R1[BoE BEEDS - PRA returns]
-    R2[FCA RegData]
-  end
-  M2[Underwriting workbench]
-  B2[Broker document management]
-  V1[Premium processing and signing]
-  M7[Technical accounting and credit control]
-  M6[DA and bordereaux platform]
-  B1[Broker placing and accounting system]
-  M8[Claims system]
-  M12[General ledger and IFRS 17 or UK GAAP]
-  M11[Capital model]
-  M13[Data platform and MI]
   L2 --&gt; M2
+  M15 --- M2
+</pre></div></div>
+<p><strong>How is premium processed through the bureau?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  B1[Broker placing and accounting system]
+  V1[Premium processing and signing]
+  B2[Broker document management]
+  V2[Insurers Market Repository - documents]
+  V3[Central accounting and settlement]
+  M7[Technical accounting and credit control]
+  M5[Policy administration system]
+  M9[Outwards reinsurance system]
+  B1 -- premium submission --&gt; V1
   B2 -- documents --&gt; V2
   V1 --&gt; V3
   V3 -- signings and settlements --&gt; M7
+  M5 --&gt; M7
+  M5 --&gt; M9
+</pre></div></div>
+<p><strong>How does delegated business come in?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  H1[Coverholder rating and policy system]
+  M6[DA and bordereaux platform]
+  H2[DCA claims system]
+  L1[ATLAS - coverholders]
+  M5[Policy administration system]
+  M4[Exposure and cat modelling]
+  M7[Technical accounting and credit control]
+  H1 -- bordereaux --&gt; M6
+  H2 -- claims bordereaux --&gt; M6
   L1 --&gt; M6
+  M6 --&gt; M5
+  M6 --&gt; M4
+  M6 --&gt; M7
+</pre></div></div>
+<p><strong>How is a claim handled?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  B1[Broker placing and accounting system]
+  V4[Claims - ECF and CLASS]
+  M8[Claims system]
+  M9[Outwards reinsurance system]
+  M10[Reserving and actuarial tools]
+  M15[Document management]
   B1 -- claim advice --&gt; V4
   V4 &lt;--&gt; M8
+  M8 --&gt; M9
+  M8 --&gt; M10
+  M15 --- M8
+</pre></div></div>
+<p><strong>How do finance, reserving and capital connect?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  M7[Technical accounting and credit control]
+  M12[General ledger and IFRS 17 or UK GAAP]
+  M10[Reserving and actuarial tools]
+  M11[Capital model]
+  M4[Exposure and cat modelling]
+  M7 --&gt; M12
+  M10 --&gt; M12
+  M10 --&gt; M11
+  M4 --&gt; M11
+</pre></div></div>
+<p><strong>What feeds the data platform?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  M5[Policy administration system]
+  M13[Data platform and MI]
+  M7[Technical accounting and credit control]
+  M8[Claims system]
+  M5 --&gt; M13
+  M7 --&gt; M13
+  M8 --&gt; M13
+</pre></div></div>
+<p><strong>How are returns sent to Lloyd's and regulators?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  M12[General ledger and IFRS 17 or UK GAAP]
+  L3[CMR and MDC - market returns]
+  M11[Capital model]
+  M13[Data platform and MI]
+  R1[BoE BEEDS - PRA returns]
+  R2[FCA RegData]
   M12 --&gt; L3
   M11 --&gt; L3
   M13 --&gt; L3
   M12 --&gt; R1
   M13 --&gt; R2
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class M2 ghost
-  class B2 ghost
-  class V1 ghost
-  class M7 ghost
-  class M6 ghost
-  class B1 ghost
-  class M8 ghost
-  class M12 ghost
-  class M11 ghost
-  class M13 ghost
 </pre></div></div>
 <hr />
 <h2 id="m24-2-application-catalogue">2. Application catalogue</h2>
@@ -31509,121 +31313,84 @@ flowchart TD
 <p>Carriers and managing agents may run policy administration, underwriting, rating, claims, reinsurance, finance and ERP, document management, actuarial, cat modelling, a data warehouse or lakehouse, and workflow tools. Brokers run broking systems, CRM, placement workbenches, document stores, accounting and client portals. Do not assume one vendor is used everywhere, or that a market standard decides a carrier's core platform.</p>
 <p><strong>Application inventory – 13 attributes per system:</strong> capability; business owner; platform or vendor; version; deployment model; system-of-record status; integrations; data classification; control owner; support model; end-of-life status; resilience tier; strategic role.</p>
 <h3 id="m24-reference-architecture-risk-to-cash-and-claims">Reference architecture: risk to cash and claims</h3>
-<div class="diagram" data-kind="overview"><div class="dbar"><b class="dtitle">Overview</b><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+<p><strong>What is the path from risk to policy?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart TD
-  P1["Part 1: Distribution · Market_placement"]
-  P2["Part 2: Risk_carrier · Shared_market"]
-  P3["Part 3: Shared_market · Data_AI_control"]
-  P1 --&gt; P2
-  P1 --&gt; P3
-  P2 --&gt; P3
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 1 of 3</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
-flowchart TD
-  subgraph Distribution
-    A[Insured or producing broker]
-    B[Wholesale or Lloyd's broker]
-  end
-  subgraph Market_placement
-    C[Submission intake and enrichment]
-    D[Digital placing and negotiation e.g. PPL]
-    E[Underwriting workbench and pricing]
-    F[MRC, wording and contract record]
-  end
+  %% map
+  A[Insured or producing broker]
+  B[Wholesale or Lloyd's broker]
+  C[Submission intake and enrichment]
+  D[Digital placing and negotiation e.g. PPL]
+  E[Underwriting workbench and pricing]
+  F[MRC, wording and contract record]
   G[Policy administration]
-  H[Exposure and portfolio data]
-  L[Velonetic processing and settlement]
-  M[Standards: CDR, ACORD, MBG]
-  O[Integration: API and event layer]
   A --&gt; B
   B --&gt; C
   C --&gt; D
   D --&gt; E
   E --&gt; F
   F --&gt; G
-  E --&gt; H
-  D &lt;--&gt; L
-  F &lt;--&gt; M
-  C --&gt; O
-  D --&gt; O
-  E --&gt; O
-  F --&gt; O
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class G ghost
-  class H ghost
-  class L ghost
-  class M ghost
-  class O ghost
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 2 of 3</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+</pre></div></div>
+<p><strong>What happens after the policy exists?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart TD
-  subgraph Risk_carrier
-    G[Policy administration]
-    H[Exposure and portfolio data]
-    I[Claims management]
-    J[Reinsurance]
-    K[Finance and ERP]
-  end
-  subgraph Shared_market
-    L[Velonetic processing and settlement]
-  end
-  F[MRC, wording and contract record]
+  %% map
   E[Underwriting workbench and pricing]
-  D[Digital placing and negotiation e.g. PPL]
-  M[Standards: CDR, ACORD, MBG]
-  N[Lloyd's DA tools: ATLAS, DCOM, audit]
-  O[Integration: API and event layer]
-  F --&gt; G
+  H[Exposure and portfolio data]
+  G[Policy administration]
+  I[Claims management]
+  J[Reinsurance]
+  K[Finance and ERP]
   E --&gt; H
   G --&gt; I
   I --&gt; J
   G --&gt; K
-  K &lt;--&gt; L
-  D &lt;--&gt; L
-  G &lt;--&gt; M
-  N &lt;--&gt; G
-  N &lt;--&gt; H
-  G --&gt; O
-  H --&gt; O
-  I --&gt; O
-  J --&gt; O
-  K --&gt; O
-  L --&gt; O
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class F ghost
-  class E ghost
-  class D ghost
-  class M ghost
-  class N ghost
-  class O ghost
-</pre></div></div><div class="diagram" data-kind="flow" data-part="detail"><div class="dbar"><b class="dtitle">Detail 3 of 3</b><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+</pre></div></div>
+<p><strong>How do carrier systems use shared market services?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
 flowchart TD
-  subgraph Shared_market
-    M[Standards: CDR, ACORD, MBG]
-    N[Lloyd's DA tools: ATLAS, DCOM, audit]
-  end
-  subgraph Data_AI_control
-    O[Integration: API and event layer]
-    P[Data platform and data products]
-    Q[AI services and orchestration]
-    R[Identity, audit, model risk, security]
-  end
-  F[MRC, wording and contract record]
-  G[Policy administration]
-  H[Exposure and portfolio data]
-  C[Submission intake and enrichment]
-  D[Digital placing and negotiation e.g. PPL]
-  E[Underwriting workbench and pricing]
-  I[Claims management]
-  J[Reinsurance]
+  %% map
   K[Finance and ERP]
   L[Velonetic processing and settlement]
+  D[Digital placing and negotiation e.g. PPL]
+  F[MRC, wording and contract record]
+  M[Standards: CDR, ACORD, MBG]
+  G[Policy administration]
+  N[Lloyd's DA tools: ATLAS, DCOM, audit]
+  H[Exposure and portfolio data]
+  K &lt;--&gt; L
+  D &lt;--&gt; L
   F &lt;--&gt; M
   G &lt;--&gt; M
   N &lt;--&gt; G
   N &lt;--&gt; H
+</pre></div></div>
+<p><strong>Which placement systems feed the integration layer?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  C[Submission intake and enrichment]
+  O[Integration: API and event layer]
+  D[Digital placing and negotiation e.g. PPL]
+  E[Underwriting workbench and pricing]
+  F[MRC, wording and contract record]
   C --&gt; O
   D --&gt; O
   E --&gt; O
   F --&gt; O
+</pre></div></div>
+<p><strong>Which carrier and market systems feed the integration layer?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  G[Policy administration]
+  O[Integration: API and event layer]
+  H[Exposure and portfolio data]
+  I[Claims management]
+  J[Reinsurance]
+  K[Finance and ERP]
+  L[Velonetic processing and settlement]
+  M[Standards: CDR, ACORD, MBG]
   G --&gt; O
   H --&gt; O
   I --&gt; O
@@ -31631,22 +31398,20 @@ flowchart TD
   K --&gt; O
   L --&gt; O
   M --&gt; O
+</pre></div></div>
+<p><strong>How do data, AI and controls sit on top?</strong></p>
+<div class="diagram" data-kind="map"><div class="dbar"><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  %% map
+  O[Integration: API and event layer]
+  P[Data platform and data products]
+  Q[AI services and orchestration]
+  R[Identity, audit, model risk, security]
   O &lt;--&gt; P
   P &lt;--&gt; Q
   R --- O
   R --- P
   R --- Q
-  classDef ghost fill:#F3F5F8,stroke:#9AA5B4,color:#4E5A6B,stroke-dasharray:4 3
-  class F ghost
-  class G ghost
-  class H ghost
-  class C ghost
-  class D ghost
-  class E ghost
-  class I ghost
-  class J ghost
-  class K ghost
-  class L ghost
 </pre></div></div>
 <p>This is a logical model, not a claim that every carrier uses these components. It deliberately separates standards, shared services, carrier systems and the data and AI layer.</p>
 <h3 id="m24-systems-of-record-the-essential-discovery-exercise">Systems of record – the essential discovery exercise</h3>

@@ -14,98 +14,153 @@
 
 ## 1. The application landscape on one page
 
+**How does a risk get from the client to the underwriter?**
+
 ```mermaid
-flowchart TB
-  subgraph CLIENT[Client and producing broker]
-    C1[Client risk data and documents]
-    C2[Retail broker system]
-  end
-  subgraph BROKER[Lloyd's broker]
-    B1[Broker placing and accounting system]
-    B2[Broker document management]
-  end
-  subgraph PLAT[Placing platforms]
-    P1[PPL Next Gen]
-    P2[Whitespace]
-  end
-  subgraph MA[Managing agent]
-    M1[Submission ingestion]
-    M2[Underwriting workbench]
-    M3[Pricing models]
-    M4[Exposure and cat modelling]
-    M5[Policy administration system]
-    M6[DA and bordereaux platform]
-    M7[Technical accounting and credit control]
-    M8[Claims system]
-    M9[Outwards reinsurance system]
-    M10[Reserving and actuarial tools]
-    M11[Capital model]
-    M12[General ledger and IFRS 17 or UK GAAP]
-    M13[Data platform and MI]
-    M14[Sanctions screening]
-    M15[Document management]
-  end
-  subgraph CH[Coverholders and DCAs]
-    H1[Coverholder rating and policy system]
-    H2[DCA claims system]
-  end
-  subgraph VEL[Velonetic bureau]
-    V1[Premium processing and signing]
-    V2[Insurers Market Repository - documents]
-    V3[Central accounting and settlement]
-    V4[Claims - ECF and CLASS]
-  end
-  subgraph LLOYDS[Corporation of Lloyd's]
-    L1[ATLAS - coverholders]
-    L2[Crystal+ - licensing and tax]
-    L3[CMR and MDC - market returns]
-  end
-  subgraph REG[Regulators]
-    R1[BoE BEEDS - PRA returns]
-    R2[FCA RegData]
-  end
-  C1 --> C2 --> B1
+flowchart TD
+  %% map
+  C1[Client risk data and documents]
+  C2[Retail broker system]
+  B1[Broker placing and accounting system]
+  P1[PPL Next Gen]
+  P2[Whitespace]
+  M1[Submission ingestion]
+  M2[Underwriting workbench]
+  C1 --> C2
+  C2 --> B1
   B1 --> P1
   B1 --> P2
   B1 -- submission documents --> M1
   P1 -- electronic MRC and lines --> M2
   P2 -- electronic MRC and lines --> M2
   M1 --> M2
+```
+
+**What does the underwriter use to price and bind?**
+
+```mermaid
+flowchart TD
+  %% map
+  M2[Underwriting workbench]
+  M3[Pricing models]
+  M4[Exposure and cat modelling]
+  M5[Policy administration system]
+  M14[Sanctions screening]
+  L2[Crystal+ - licensing and tax]
+  M15[Document management]
   M2 <--> M3
   M2 --> M4
   M2 --> M5
   M14 --> M2
   L2 --> M2
-  M5 --> M7
-  M5 --> M9
+  M15 --- M2
+```
+
+**How is premium processed through the bureau?**
+
+```mermaid
+flowchart TD
+  %% map
+  B1[Broker placing and accounting system]
+  V1[Premium processing and signing]
+  B2[Broker document management]
+  V2[Insurers Market Repository - documents]
+  V3[Central accounting and settlement]
+  M7[Technical accounting and credit control]
+  M5[Policy administration system]
+  M9[Outwards reinsurance system]
   B1 -- premium submission --> V1
   B2 -- documents --> V2
   V1 --> V3
   V3 -- signings and settlements --> M7
+  M5 --> M7
+  M5 --> M9
+```
+
+**How does delegated business come in?**
+
+```mermaid
+flowchart TD
+  %% map
+  H1[Coverholder rating and policy system]
+  M6[DA and bordereaux platform]
+  H2[DCA claims system]
+  L1[ATLAS - coverholders]
+  M5[Policy administration system]
+  M4[Exposure and cat modelling]
+  M7[Technical accounting and credit control]
   H1 -- bordereaux --> M6
+  H2 -- claims bordereaux --> M6
+  L1 --> M6
   M6 --> M5
   M6 --> M4
   M6 --> M7
-  L1 --> M6
-  H2 -- claims bordereaux --> M6
+```
+
+**How is a claim handled?**
+
+```mermaid
+flowchart TD
+  %% map
+  B1[Broker placing and accounting system]
+  V4[Claims - ECF and CLASS]
+  M8[Claims system]
+  M9[Outwards reinsurance system]
+  M10[Reserving and actuarial tools]
+  M15[Document management]
   B1 -- claim advice --> V4
   V4 <--> M8
   M8 --> M9
   M8 --> M10
+  M15 --- M8
+```
+
+**How do finance, reserving and capital connect?**
+
+```mermaid
+flowchart TD
+  %% map
+  M7[Technical accounting and credit control]
+  M12[General ledger and IFRS 17 or UK GAAP]
+  M10[Reserving and actuarial tools]
+  M11[Capital model]
+  M4[Exposure and cat modelling]
   M7 --> M12
   M10 --> M12
   M10 --> M11
   M4 --> M11
+```
+
+**What feeds the data platform?**
+
+```mermaid
+flowchart TD
+  %% map
+  M5[Policy administration system]
+  M13[Data platform and MI]
+  M7[Technical accounting and credit control]
+  M8[Claims system]
   M5 --> M13
   M7 --> M13
   M8 --> M13
+```
+
+**How are returns sent to Lloyd's and regulators?**
+
+```mermaid
+flowchart TD
+  %% map
+  M12[General ledger and IFRS 17 or UK GAAP]
+  L3[CMR and MDC - market returns]
+  M11[Capital model]
+  M13[Data platform and MI]
+  R1[BoE BEEDS - PRA returns]
+  R2[FCA RegData]
   M12 --> L3
   M11 --> L3
   M13 --> L3
   M12 --> R1
   M13 --> R2
-  M15 --- M2
-  M15 --- M8
 ```
 
 ---
@@ -425,62 +480,116 @@ Carriers and managing agents may run policy administration, underwriting, rating
 
 ### Reference architecture: risk to cash and claims
 
+**What is the path from risk to policy?**
+
 ```mermaid
-flowchart LR
- subgraph Distribution
+flowchart TD
+  %% map
   A[Insured or producing broker]
   B[Wholesale or Lloyd's broker]
- end
- subgraph Market_placement
   C[Submission intake and enrichment]
   D[Digital placing and negotiation e.g. PPL]
   E[Underwriting workbench and pricing]
   F[MRC, wording and contract record]
- end
- subgraph Risk_carrier
   G[Policy administration]
+  A --> B
+  B --> C
+  C --> D
+  D --> E
+  E --> F
+  F --> G
+```
+
+**What happens after the policy exists?**
+
+```mermaid
+flowchart TD
+  %% map
+  E[Underwriting workbench and pricing]
+  H[Exposure and portfolio data]
+  G[Policy administration]
+  I[Claims management]
+  J[Reinsurance]
+  K[Finance and ERP]
+  E --> H
+  G --> I
+  I --> J
+  G --> K
+```
+
+**How do carrier systems use shared market services?**
+
+```mermaid
+flowchart TD
+  %% map
+  K[Finance and ERP]
+  L[Velonetic processing and settlement]
+  D[Digital placing and negotiation e.g. PPL]
+  F[MRC, wording and contract record]
+  M[Standards: CDR, ACORD, MBG]
+  G[Policy administration]
+  N[Lloyd's DA tools: ATLAS, DCOM, audit]
+  H[Exposure and portfolio data]
+  K <--> L
+  D <--> L
+  F <--> M
+  G <--> M
+  N <--> G
+  N <--> H
+```
+
+**Which placement systems feed the integration layer?**
+
+```mermaid
+flowchart TD
+  %% map
+  C[Submission intake and enrichment]
+  O[Integration: API and event layer]
+  D[Digital placing and negotiation e.g. PPL]
+  E[Underwriting workbench and pricing]
+  F[MRC, wording and contract record]
+  C --> O
+  D --> O
+  E --> O
+  F --> O
+```
+
+**Which carrier and market systems feed the integration layer?**
+
+```mermaid
+flowchart TD
+  %% map
+  G[Policy administration]
+  O[Integration: API and event layer]
   H[Exposure and portfolio data]
   I[Claims management]
   J[Reinsurance]
   K[Finance and ERP]
- end
- subgraph Shared_market
   L[Velonetic processing and settlement]
   M[Standards: CDR, ACORD, MBG]
-  N[Lloyd's DA tools: ATLAS, DCOM, audit]
- end
- subgraph Data_AI_control
+  G --> O
+  H --> O
+  I --> O
+  J --> O
+  K --> O
+  L --> O
+  M --> O
+```
+
+**How do data, AI and controls sit on top?**
+
+```mermaid
+flowchart TD
+  %% map
   O[Integration: API and event layer]
   P[Data platform and data products]
   Q[AI services and orchestration]
   R[Identity, audit, model risk, security]
- end
- A --> B --> C --> D --> E --> F --> G
- E --> H
- G --> I --> J
- G --> K
- K <--> L
- D <--> L
- F <--> M
- G <--> M
- N <--> G
- N <--> H
- C --> O
- D --> O
- E --> O
- F --> O
- G --> O
- H --> O
- I --> O
- J --> O
- K --> O
- L --> O
- M --> O
- O <--> P
- P <--> Q
- R --- O
- R --- P
- R --- Q
+  O <--> P
+  P <--> Q
+  R --- O
+  R --- P
+  R --- Q
 ```
 
 This is a logical model, not a claim that every carrier uses these components. It deliberately separates standards, shared services, carrier systems and the data and AI layer.
