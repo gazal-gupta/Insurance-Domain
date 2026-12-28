@@ -6,7 +6,7 @@
 <title>Global insurance process flows</title>
 <meta name="claude:search" content="Interactive swimlane flowcharts of insurance processes by region, starting with Indian general insurance and the Lloyd’s commercial and specialty market. Readers switch region, pick a flow by stage or line of business, click any step for the actor, system and rules, and walk through each flow step by step. Laid out like BPMN swimlane diagrams with coloured actor lanes, numbered steps and decision branches. Also sizes opportunities, tracks benefits and builds a printable client pack.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;500;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e6edef);--mut:light-dark(#56626c,#9aaeb6);--rule:light-dark(#dde2e5,#22333a);--pan:light-dark(#f5f7f8,#111c20);--card:light-dark(#ffffff,#16252b);--teal:light-dark(#0b5d63,#5ec4ca);--tbg:light-dark(#e3f0f0,#0f3034);--stop:light-dark(#b42318,#f27a6e);--back:light-dark(#c2410c,#f59a5f);--good:light-dark(#1a7f37,#4cc26e);--warn:light-dark(#8a5a00,#e3b341)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -42,7 +42,7 @@ nav{border-right:1px solid var(--rule);overflow:auto;padding:10px 10px 48px;back
 .navmap{display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font-weight:600}
 .navmap.on,.navmap:hover{background:var(--tbg);color:var(--teal)}
 main{overflow:auto;padding:18px clamp(16px,2.6vw,32px) 64px}
-h1{font:800 clamp(28px,3.3vw,42px)/1.08 Overpass,system-ui,sans-serif;margin:6px 0 8px}
+h1{font:700 clamp(28px,3.3vw,42px)/1.08 Overpass,system-ui,sans-serif;margin:6px 0 8px}
 h2{font:600 18px/1.3 Overpass,sans-serif;margin:28px 0 10px}
 .lede{color:var(--mut);max-width:72ch;margin:0 0 12px;font-size:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
@@ -91,7 +91,7 @@ svg.sw{display:block}
 .ah{fill:var(--mut)}.ahb{fill:var(--back)}.aht{fill:var(--teal)}
 .lb rect{fill:var(--bg);stroke:var(--rule)}
 .lb text{font:600 12px Overpass,sans-serif;fill:var(--ink)}
-svg.dim .nd:not(.on){opacity:.35}
+svg.dim .nd:not(.on){opacity:.5}
 svg.dim .ed:not(.hi),svg.dim .lb:not(.hi){opacity:.18}
 .ed.hi{stroke:var(--teal);stroke-width:2.6}
 .dp{border:1px solid var(--rule);border-radius:14px;padding:16px;background:var(--pan);position:sticky;top:0}
@@ -298,7 +298,7 @@ nav{background:var(--pan)}
 .rst{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:12px}
 @media(max-width:520px){.rst{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rst div{background:var(--card);border:1px solid var(--rule);border-radius:14px;padding:8px 10px;font-size:13px;line-height:1.3;box-shadow:var(--sh)}
-.rst b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1;color:var(--teal);margin-bottom:3px;font-weight:800}
+.rst b{display:block;font-size:clamp(22px,2.6vw,30px);line-height:1;color:var(--teal);margin-bottom:3px;font-weight:700;font-variant-numeric:tabular-nums}
 .rcap{font-size:13px;color:var(--mut);margin:6px 2px 0}
 @media(max-width:600px){.top{gap:6px}#rg,#brbtn,#cxobtn{display:none!important}#pf{max-width:100px!important}#mapbtn{padding:0;width:40px}#mapbtn span{display:none}#q{flex:1;min-width:0!important}.top input,.top select{padding:0 8px}}
 .eco{margin:14px 0 0;border:1px solid var(--rule);border-radius:14px;background:var(--card);box-shadow:var(--sh)}
@@ -310,7 +310,7 @@ nav{background:var(--pan)}
 .ukt,.ukg{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
 .ukt>div,.ukg>div{background:var(--card);border:1px solid var(--rule);border-radius:16px;padding:14px;box-shadow:var(--sh)}
 .ukt ol{margin:8px 0;padding-left:20px}.ukt li:first-child{font-weight:700;color:var(--teal)}.ukt p,.ukg p{margin:6px 0 0;font-size:14px;color:var(--mut)}
-.ukg .gk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:800;margin-right:8px}
+.ukg .gk{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;font-weight:700;margin-right:8px}
 table.ukm{border-collapse:collapse;font-size:13.5px;min-width:1250px}.ukm th,.ukm td{text-align:left;vertical-align:top;padding:8px;border-bottom:1px solid var(--rule)}.ukm td:first-child{min-width:230px}.ukm .mut{color:var(--mut);font-size:12.5px;margin:3px 0}.ukm tr[id]{scroll-margin-top:12px}.ukm .emk{margin-bottom:4px}
 .uks{columns:2 320px;padding-left:20px}.uks li{margin:4px 0}
 .archf{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 4px}.archf .chip{text-decoration:none;min-height:40px;padding:6px 14px;color:var(--ink)}.archf .chip.on{background:var(--teal);color:#fff;border-color:var(--teal)}
@@ -335,9 +335,10 @@ table.ukm{border-collapse:collapse;font-size:13.5px;min-width:1250px}.ukm th,.uk
 .rmlg{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;margin:6px 0 10px}.rmlg span{display:inline-flex;align-items:center;gap:6px}.rmlg i{display:inline-block;width:14px;height:10px;border-radius:2px}.rmlg .rmgk{width:16px;height:16px;border-radius:3px;transform:rotate(45deg);background:var(--ink);color:transparent;font-size:0}.rmlg .rmek{width:2px;height:14px;background:#b3261e;border-radius:0}
 .rmw{overflow-x:auto;border:1px solid var(--rule);border-radius:14px;background:var(--card)}.rmg{min-width:980px}.rmrow{display:grid;grid-template-columns:200px 1fr;border-bottom:1px solid var(--rule)}.rmrow:last-child{border-bottom:0}.rml{position:sticky;left:0;background:var(--card);padding:10px;display:flex;flex-direction:column;gap:3px;font-size:13px;z-index:2;border-right:1px solid var(--rule)}.rmt{position:relative;min-height:58px}.rmh .rmt{min-height:34px}.rmh .rml{font-weight:700;font-size:12px}
 .rmy{position:absolute;top:0;bottom:0;padding:9px 8px;font-size:12px;font-weight:700;border-left:1px solid var(--rule)}.rmgl{position:absolute;top:0;bottom:0;width:1px;background:var(--rule)}.rmend{position:absolute;top:0;bottom:0;width:2px;background:#b3261e;opacity:.8}
-.rmb{position:absolute;top:20px;height:16px;border-radius:4px;cursor:default;outline-offset:2px}.rmb:focus-visible,.rmgt:focus-visible{outline:2px solid var(--ink)}.rmgt{position:absolute;top:13px;width:22px;height:22px;margin-left:-11px;display:grid;place-items:center;font-size:9px;font-weight:800;color:var(--card);background:var(--ink);border-radius:4px;transform:rotate(45deg);z-index:1}.rmgt em{transform:rotate(-45deg);font-style:normal}
+.rmb{position:absolute;top:20px;height:16px;border-radius:4px;cursor:default;outline-offset:2px}.rmb:focus-visible,.rmgt:focus-visible{outline:2px solid var(--ink)}.rmgt{position:absolute;top:13px;width:22px;height:22px;margin-left:-11px;display:grid;place-items:center;font-size:9px;font-weight:700;color:var(--card);background:var(--ink);border-radius:4px;transform:rotate(45deg);z-index:1}.rmgt em{transform:rotate(-45deg);font-style:normal}
 .rml .rmfl{font-weight:600}@media(max-width:600px){.rmrow{grid-template-columns:132px 1fr}.rml{font-size:12px;padding:8px}}
 .rmtipb{position:absolute;z-index:20;max-width:300px;padding:8px 10px;border-radius:10px;background:var(--ink);color:var(--card);font-size:12px;box-shadow:var(--sh);pointer-events:none}
+td,th,.ctr,.gsv,.rmy{font-variant-numeric:tabular-nums}::selection{background:color-mix(in srgb,var(--teal) 22%,transparent)}
 </style>
 </head>
 <body>
@@ -6214,7 +6215,7 @@ ${ecoPanel(f)}
 </div><aside class="dp" id="dp" aria-live="polite"></aside></div>
 <div class="tabs" role="tablist"><button class="on" data-t="steps">All steps</button><button data-t="x">Exceptions</button><button data-t="op">Opportunities for CXOs</button><button data-t="rules">Rules and controls</button><button data-t="tp">Tested practice and sources</button></div>
 <div class="tp" id="tabp"></div>`;
-  drawBoard();showTab(wantTab||'steps');wantTab=null;select(0,false);
+  drawBoard();showTab(wantTab||'steps');wantTab=null;select(0,false,true);
   main.scrollTop=0;
   document.getElementById('bp').onclick=()=>select(Math.max(0,sel-1),true);
   document.getElementById('bn').onclick=()=>select(Math.min(cur.S.length-1,sel+1),true);
@@ -6237,14 +6238,23 @@ function drawBoard(){
   s+=`<line class="sep" x1="0" x2="${G.W}" y1="${HH}" y2="${HH}"/>`;
   for(let c=0;c<G.nc;c++){const x=24+c*CW;s+=`<text class="sh" x="${x+CW/2}" y="25" text-anchor="middle">Stage ${c+1}</text>`;if(c)s+=`<line class="gl" x1="${x}" x2="${x}" y1="${HH}" y2="${G.H}"/>`}
   const N=G.N;let eh='',lh='';
+  // diagram-design connector rules: orthogonal elbows (r=8), one attach point per edge on a shared box edge
+  const fo={},fi={},slot=(m,id,k)=>{(m[id]=m[id]||[]).push(k)};
+  f.E.forEach((e,k)=>{if(!e.bk){slot(fo,e.a,k);slot(fi,e.b,k)}});
+  const off=(m,id,k)=>{const a=m[id]||[k];return (a.indexOf(k)-(a.length-1)/2)*12};
+  // one vertical track per edge in each gutter, so elbows that share a gutter never stack
+  const gt={};f.E.forEach((e,k)=>{if(!e.bk){const A=N[e.a],B=N[e.b];if(B.x>A.x+A.w+16&&Math.abs((B.y+B.h/2)-(A.y+A.h/2))>=1)slot(gt,A.x+A.w,k)}});
+  const track=(sx,k)=>{const a=gt[sx]||[k],n=a.length,sp=n>1?Math.min(10,28/(n-1)):0;return (a.indexOf(k)-(n-1)/2)*sp};
   f.E.forEach((e,k)=>{
-    const A=N[e.a],B=N[e.b];let d,mx,my;
-    if(!e.bk){const sx=A.x+A.w,sy=A.y+A.h/2,tx=B.x,ty=B.y+B.h/2,dx=Math.max(36,(tx-sx)/2);
-      d=`M${sx} ${sy}C${sx+dx} ${sy} ${tx-dx} ${ty} ${tx-2} ${ty}`;mx=(sx+3*(sx+dx)+3*(tx-dx)+tx)/8;my=(sy+3*sy+3*ty+ty)/8;}
-    else{const sx=A.x+A.w/2,sy=A.y+A.h,tx=B.x+B.w/2,ty=B.y+B.h,dy=Math.max(sy,ty)+44;
-      d=`M${sx} ${sy}C${sx} ${dy} ${tx} ${dy} ${tx} ${ty+2}`;mx=(sx+3*sx+3*tx+tx)/8;my=(sy+3*dy+3*dy+ty)/8;}
+    const A=N[e.a],B=N[e.b];let d,mx,my,side=0;const r0=8;
+    if(!e.bk){const sx=A.x+A.w,sy=A.y+A.h/2+off(fo,e.a,k),tx=B.x,ty=B.y+B.h/2+off(fi,e.b,k);
+      if(Math.abs(ty-sy)<1||tx<=sx+r0*2){d=`M${sx} ${sy}L${tx-2} ${ty}`;mx=(sx+tx)/2;my=(sy+ty)/2}
+      else{const xm=Math.min(sx+18+track(sx,k),tx-r0-2),v=ty>sy?1:-1,r=Math.min(r0,Math.abs(ty-sy)/2);
+        d=`M${sx} ${sy}H${xm-r}Q${xm} ${sy} ${xm} ${sy+v*r}V${ty-v*r}Q${xm} ${ty} ${xm+r} ${ty}H${tx-2}`;mx=xm;my=(sy+ty)/2;side=1}}
+    else{const sx=A.x+A.w/2,sy=A.y+A.h,tx=B.x+B.w/2,ty=B.y+B.h,dy=Math.max(sy,ty)+44,h=tx<sx?-1:1,r=r0;
+      d=`M${sx} ${sy}V${dy-r}Q${sx} ${dy} ${sx+h*r} ${dy}H${tx-h*r}Q${tx} ${dy} ${tx} ${dy-r}V${ty+2}`;mx=(sx+tx)/2;my=dy;}
     eh+=`<path class="ed${e.bk?' bk':''}" data-k="${k}" d="${d}" marker-end="url(#${e.bk?'ahb':'ah'})"/>`;
-    if(e.lab){const w=e.lab.length*6.6+16;lh+=`<g class="lb" data-k="${k}"><rect x="${mx-w/2}" y="${my-11}" width="${w}" height="22" rx="11"/><text x="${mx}" y="${my+4}" text-anchor="middle">${esc(e.lab)}</text></g>`}
+    if(e.lab){const w=e.lab.length*6.6+16,lx=side?mx+8+w/2:mx;lh+=`<g class="lb" data-k="${k}"><rect x="${lx-w/2}" y="${my-11}" width="${w}" height="22" rx="11"/><text x="${lx}" y="${my+4}" text-anchor="middle">${esc(e.lab)}</text></g>`}
   });
   s+=eh;
   N.forEach(n=>{
@@ -6252,7 +6262,7 @@ function drawBoard(){
     const outs=f.E.filter(e=>e.a===n.i);
     let sum='';if(n.ty==='d'){sum=outs.map(e=>`${e.lab||'next'} → ${e.b+1}`).join(' · ');if(sum.length>34)sum=sum.slice(0,33)+'…'}
     s+=`<g class="nd ${n.ty}" data-i="${n.i}" style="--h:${L[2]}" tabindex="0" role="button" aria-label="Step ${n.i+1}: ${esc(n.t)}"><title>${esc(n.t)}: ${esc(n.d)}</title>
-<rect class="c" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10"/><rect class="sp" x="${n.x}" y="${n.y+8}" width="4" height="${n.h-16}" rx="2"/>
+<rect class="c" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10"/>
 <circle class="bc" cx="${n.x+24}" cy="${n.y+20}" r="11"/><text class="bn" x="${n.x+24}" y="${n.y+24}" text-anchor="middle">${n.i+1}</text>
 <text class="k" x="${n.x+42}" y="${n.y+24}">${T[n.ty]}</text>${n.m?`<text class="m" x="${n.x+n.w-12}" y="${n.y+24}" text-anchor="end">${esc(n.m)}</text>`:''}
 ${lines.map((l,j)=>`<text class="t" x="${n.x+14}" y="${n.y+46+j*16}">${esc(l)}</text>`).join('')}
@@ -6265,10 +6275,10 @@ ${n.ty==='d'?`<path d="M${n.x+108} ${n.y+20}l6-6 6 6-6 6z" fill="var(--teal)"/>`
   bw.querySelectorAll('.nd').forEach(g=>{g.onclick=()=>select(+g.dataset.i,false);g.onkeydown=ev=>{if(ev.key==='Enter'||ev.key===' '){ev.preventDefault();select(+g.dataset.i,false)}}});
 }
 
-function select(i,scroll){
+function select(i,scroll,auto){
   const f=cur;if(!f)return;sel=i;const n=f.G.N[i];const L=LANES[n.ln];
   const sw=document.getElementById('sw');
-  sw.classList.add('dim');
+  sw.classList.toggle('dim',!auto);// opening a flow shows it whole; dimming starts when the user picks a step
   const nb=new Set([i]);
   sw.querySelectorAll('.ed,.lb').forEach(p=>{const e=f.E[+p.dataset.k];const on=e.a===i||e.b===i;p.classList.toggle('hi',on);if(on){nb.add(e.a);nb.add(e.b)}});
   sw.querySelectorAll('.ed').forEach(p=>{p.setAttribute('marker-end',`url(#${p.classList.contains('hi')?'aht':p.classList.contains('bk')?'ahb':'ah'})`)});
