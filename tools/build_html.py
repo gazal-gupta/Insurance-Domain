@@ -254,12 +254,14 @@ def convert(mid, text):
     for i, code in enumerate(mermaids):
         code, kind = enhance_mermaid(code)
         blocks = []
-        for name, view, vkind in split(code) or [("", code, kind)]:
+        for name, view, vkind, links in split(code) or [("", code, kind, [])]:
             legend = f'<b class="dtitle">{name}</b>' * bool(name) + LEGENDS.get(vkind, "")
             part = ' data-part="detail"' * name.startswith("Detail")
             blocks.append(f'<div class="diagram" data-kind="{vkind}"{part}><div class="dbar">{legend}'
                           f'<button type="button" class="btn small enlarge">Enlarge</button></div>'
-                          f'<div class="dwrap"><pre class="mermaid">{html.escape(view, quote=False)}</pre></div></div>')
+                          f'<div class="dwrap"><pre class="mermaid">{html.escape(view, quote=False)}</pre></div>'
+                          + ('<ul class="dlinks">' + "".join(f"<li>{html.escape(x)}</li>" for x in links) + '</ul>') * bool(links)
+                          + '</div>')
         h = h.replace(f"<p>MERMAIDBLOCK{i}</p>", "".join(blocks))
     h = h.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     h = re.sub(r'<a href="(https?://)', r'<a target="_blank" rel="noopener" href="\1', h)
