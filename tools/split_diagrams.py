@@ -21,7 +21,22 @@ def short(text, n=34):
 
 def edge_text(op):
     m = re.search(r"\|([^|]*)\||^(?:--|-\.) (.*?) (?:-->|\.->)$", op)
-    return f", {m.group(1) or m.group(2)}" if m else ""
+    return f" ({m.group(1) or m.group(2)})" if m else ""
+
+
+def full(text):
+    text = re.sub(r"\s*<br\s*/?>\s*", " ", text).strip(' "[]{}()')
+    return text.rstrip(" :,;-")
+
+
+def cross_links(i, edges, part_of, defs):
+    """One line per source box and neighbouring detail, worded from detail i."""
+    lines = {}
+    for a, op, b in edges:
+        if part_of[a] != part_of[b]:
+            where = f"To detail {part_of[b]}" if part_of[a] == i else f"From detail {part_of[a]}"
+            lines.setdefault((where, a), []).append(full(defs[b] or b) + edge_text(op))
+    return [f"{where}: {full(defs[a] or a)} → {'; '.join(t)}" for (where, a), t in lines.items()]
 
 
 def overview(init, labels, links):
@@ -116,15 +131,15 @@ def split_flow(init, lines):
         out += [f"  {a} {op} {b}" for a, op, b in mine if part_of[a] == part_of[b]] + extra
         out += [f"  class {n} {classes[n]}" for n in g if n in classes]
         views.append("\n".join(out) + "\n")
-        notes.append([f"{short(defs[a] or a, 60)} → {short(defs[b] or b, 60)}{edge_text(op)} (detail {part_of[a]} to {part_of[b]})"
-                      for a, op, b in mine if part_of[a] != part_of[b]])
+        notes.append(cross_links(i, mine, part_of, defs))
         names = list(dict.fromkeys(titles[group[n]] for n in g if group[n]))
         label = short(" · ".join(names), 60) if names else f"{short(defs[g[0]] or g[0])}<br/>to {short(defs[g[-1]] or g[-1])}"
         labels.append(f"Part {i}: {label}")
     assert set(part_of) == set(defs), "nodes lost"
     for a, op, b in edges:
         inside = f"  {a} {op} {b}" in views[part_of[a] - 1]
-        assert inside if part_of[a] == part_of[b] else any(f"detail {part_of[a]} to {part_of[b]}" in x for x in notes[part_of[a] - 1]), f"edge lost: {a} {b}"
+        assert inside if part_of[a] == part_of[b] else any(
+            x.startswith(f"To detail {part_of[b]}: {full(defs[a] or a)}") and full(defs[b] or b) in x for x in notes[part_of[a] - 1]), f"edge lost: {a} {b}"
     links = sorted({(part_of[a], part_of[b]) for a, _, b in edges if part_of[a] != part_of[b]})
     return [("Overview", overview(init, labels, links), "overview", [])] + [
         (f"Detail {i} of {k}", c, "flow", notes[i - 1]) for i, c in enumerate(views, 1)]

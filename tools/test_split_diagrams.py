@@ -11,7 +11,8 @@ def chain(a, b):
 # a return link keeps its direction, and is listed under the detail views instead of as extra boxes
 views = split(INIT + "flowchart TD\n" + chain(0, 5) + chain(6, 11) + "  N11[s11] -- retry --> N0\n")
 assert "P2 --> P1" in views[0][1] and "P1 --> P2" not in views[0][1]
-assert views[1][3] == views[2][3] == ["s11 → s0, retry (detail 2 to 1)"]
+assert views[1][3] == ["From detail 2: s11 → s0 (retry)"]
+assert views[2][3] == ["To detail 1: s11 → s0 (retry)"]
 assert "N11" not in views[1][1]
 
 # syntax the splitter does not handle leaves the diagram whole
