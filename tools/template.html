@@ -218,6 +218,7 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); text-wrap: balance;
 .s-dec { background: #F4E9CC; border-color: #85610F; } .s-end { background: #DDE3EB; border-color: #14243A; } .s-actor { background: #14243A; border-color: #14243A; }
 .dleg .num { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: #1C6A73; color: #FFFFFF; font-style: normal; font-size: 11px; font-weight: 700; margin-left: 6px; }
 .dbar .enlarge { background: #14243A; color: #FFFFFF; border-color: #14243A; }
+.dtitle { font-size: 13px; font-weight: 600; }
 .dwrap { overflow-x: auto; padding: 16px; cursor: zoom-in; }
 .diagram.wide:not(.at-end) .dwrap { mask-image: linear-gradient(to right, #000 calc(100% - 56px), transparent); }
 .diagram .more { display: none; font-size: 12.5px; color: #3B4656; margin-left: auto; }
@@ -550,7 +551,7 @@ footer.foot { margin-top: 64px; font-size: 13px; color: var(--muted); border-top
   });
 
   /* Diagram count */
-  var dc = document.querySelectorAll(".diagram").length; if (dc) $("diagCount").textContent = dc;
+  var dc = document.querySelectorAll(".diagram:not([data-part])").length; if (dc) $("diagCount").textContent = dc;
 
   /* Diagram enlarge viewer */
   var lb = $("lightbox"), lbBody = $("lbBody"), zoom = 1, natW = 0, lastBtn = null;

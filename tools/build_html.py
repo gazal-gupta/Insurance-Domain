@@ -6,6 +6,7 @@ Outputs:
   london-market-lloyds-guide/interactive/London-Market-Field-Guide.html  (standalone, open locally)
   london-market-lloyds-guide/interactive/publish-body.html                (same page without document skeleton)
 """
+from split_diagrams import split
 import html
 import json
 import pathlib
@@ -106,7 +107,7 @@ INIT = ('%%{init: {"theme": "base", "themeVariables": {'
         '"noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", '
         '"sequenceNumberColor": "#FFFFFF"}, '
         '"flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, '
-        '"sequence": {"actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%')
+        '"sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%')
 
 CLASSDEFS = [
     "classDef startc fill:#14243A,stroke:#14243A,color:#FFFFFF,stroke-width:1.5px",
@@ -138,6 +139,7 @@ def enhance_mermaid(code):
         return INIT + "\n" + "\n".join(lines) + "\n", "sequence"
     if not (first.startswith("flowchart") or first.startswith("graph")):
         return INIT + "\n" + "\n".join(lines) + "\n", "other"
+    lines[0] = re.sub(r"\bLR\b", "TD", lines[0])  # top-down fits the reading column
     if any(l.strip().startswith("subgraph") for l in lines):
         return INIT + "\n" + "\n".join(lines) + "\n", "flow"
     # parse nodes, labels, shapes and edges
@@ -249,11 +251,14 @@ def convert(mid, text):
     h = markdown.markdown(body, extensions=["tables", "fenced_code", "sane_lists"])
     for i, code in enumerate(mermaids):
         code, kind = enhance_mermaid(code)
-        legend = LEGENDS.get(kind, "")
-        block = (f'<div class="diagram" data-kind="{kind}"><div class="dbar">{legend}'
-                 f'<button type="button" class="btn small enlarge">Enlarge</button></div>'
-                 f'<div class="dwrap"><pre class="mermaid">{html.escape(code, quote=False)}</pre></div></div>')
-        h = h.replace(f"<p>MERMAIDBLOCK{i}</p>", block)
+        blocks = []
+        for name, view, vkind in split(code) or [("", code, kind)]:
+            legend = f'<b class="dtitle">{name}</b>' * bool(name) + LEGENDS.get(vkind, "")
+            part = ' data-part="detail"' * name.startswith("Detail")
+            blocks.append(f'<div class="diagram" data-kind="{vkind}"{part}><div class="dbar">{legend}'
+                          f'<button type="button" class="btn small enlarge">Enlarge</button></div>'
+                          f'<div class="dwrap"><pre class="mermaid">{html.escape(view, quote=False)}</pre></div></div>')
+        h = h.replace(f"<p>MERMAIDBLOCK{i}</p>", "".join(blocks))
     h = h.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     h = re.sub(r'<a href="(https?://)', r'<a target="_blank" rel="noopener" href="\1', h)
     seen = set()
