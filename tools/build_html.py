@@ -98,21 +98,21 @@ def slug(s):
 
 INIT = ('%%{init: {"theme": "base", "themeVariables": {'
         '"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", '
-        '"primaryColor": "#FFF4DA", "primaryTextColor": "#14243A", "primaryBorderColor": "#9C7218", '
-        '"secondaryColor": "#DDEFF1", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", '
+        '"primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", '
+        '"secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", '
         '"edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", '
         '"actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", '
-        '"signalColor": "#1C6A73", "signalTextColor": "#14243A", "labelBoxBkgColor": "#DDEFF1", '
-        '"noteBkgColor": "#FFF4DA", "noteTextColor": "#14243A", "noteBorderColor": "#9C7218", '
+        '"signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", '
+        '"noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", '
         '"sequenceNumberColor": "#FFFFFF"}, '
         '"flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, '
         '"sequence": {"actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%')
 
 CLASSDEFS = [
-    "classDef startc fill:#2B7A4B,stroke:#1E5A37,color:#FFFFFF,stroke-width:2px",
-    "classDef stepc fill:#FFF4DA,stroke:#9C7218,color:#14243A,stroke-width:1.5px",
-    "classDef decc fill:#FDE7C4,stroke:#A86400,color:#14243A,stroke-width:2px",
-    "classDef endc fill:#1C6A73,stroke:#124A50,color:#FFFFFF,stroke-width:2px",
+    "classDef startc fill:#14243A,stroke:#14243A,color:#FFFFFF,stroke-width:1.5px",
+    "classDef stepc fill:#FFFFFF,stroke:#5A6577,color:#14243A,stroke-width:1px",
+    "classDef decc fill:#F4E9CC,stroke:#85610F,color:#14243A,stroke-width:2px",
+    "classDef endc fill:#DDE3EB,stroke:#14243A,color:#14243A,stroke-width:2px",
 ]
 
 LEGENDS = {
