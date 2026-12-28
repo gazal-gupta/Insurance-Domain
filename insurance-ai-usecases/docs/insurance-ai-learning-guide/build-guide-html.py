@@ -503,7 +503,7 @@ def build():
 </div></section>""")
 
     offers_html = "\n".join(
-        f"""    <div class="card offer" style="border-left-color:var(--t7)">
+        f"""    <div class="card offer" style="--tc:var(--t7)">
       <span class="pill">{kind}</span>
       <h4>{name}</h4>
       <p>{desc}</p>
@@ -556,7 +556,7 @@ def section_card(s, gvar):
     checks = "".join(
         f'<label class="chk"><input type="checkbox" data-s="{s["n"]}" data-i="{i}"><span>{c}</span></label>'
         for i, c in enumerate(s["checks"]))
-    return f"""    <article class="card sec-card" id="s{s['n']}" data-sec="{s['n']}" style="border-left-color:var(--{gvar})">
+    return f"""    <article class="card sec-card" id="s{s['n']}" data-sec="{s['n']}" style="--tc:var(--{gvar})">
       <div class="card-top">
         <div class="num">Section {s['n']}</div>
         <div class="ring" data-ring="{s['n']}"><span>0%</span></div>
@@ -580,7 +580,11 @@ def section_card(s, gvar):
     </article>"""
 
 
-TEMPLATE = r"""<title>Insurance AI Product &amp; Strategy Guide</title>
+TEMPLATE = r"""<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Insurance AI Product &amp; Strategy Guide</title>
 <style>
   :root{{
     --ground:#FAF8F5; --panel:#FFFFFF; --ink:#191F2B; --muted:#5C6675;
@@ -628,20 +632,23 @@ TEMPLATE = r"""<title>Insurance AI Product &amp; Strategy Guide</title>
   .navprog{{margin-left:auto;display:flex;align-items:center;gap:9px;flex:none;padding-left:14px}}
   .navprog .bar{{width:104px;height:6px;border-radius:99px;background:var(--track);overflow:hidden}}
   .navprog .bar i{{display:block;height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .3s ease}}
-  .navprog .pct{{font-size:12px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;min-width:34px}}
+  button.theme{{font:inherit;font-size:12px;font-weight:700;line-height:1;color:var(--muted);background:none;border:1px solid var(--line);
+    border-radius:8px;min-width:50px;height:30px;padding:0 9px;cursor:pointer;flex:none;margin-left:4px}}
+  @media (max-width:620px){{button.theme{{position:sticky;right:0;background:var(--ground)}}}}
+  button.theme:hover{{color:var(--ink);border-color:var(--accent)}}
+  .navprog .pct{{font-size:12px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums;min-width:34px}}
 
   header.hero{{padding:58px 0 34px;border-bottom:1px solid var(--line)}}
-  .eyebrow{{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:var(--accent)}}
-  h1{{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.4em 0 .3em;text-wrap:balance;font-weight:800}}
+  h1{{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.4em 0 .3em;text-wrap:balance;font-weight:700}}
   .lede{{font-size:clamp(16px,2.1vw,20px);color:var(--muted);max-width:68ch}}
-  .thesis{{margin-top:18px;padding:14px 18px;border-left:3px solid var(--amber);background:var(--panel);
+  .thesis{{margin-top:18px;padding:14px 18px;border:1px solid var(--line);background:var(--panel);
     border-radius:0 10px 10px 0;box-shadow:var(--shadow);max-width:72ch;font-size:15px}}
   .stats{{display:flex;flex-wrap:wrap;gap:26px;margin-top:26px}}
-  .stat .n{{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent)}}
-  .stat .l{{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}}
+  .stat .n{{font-size:30px;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent)}}
+  .stat .l{{font-size:12px;color:var(--muted)}}
 
   section.pad{{padding:38px 0}}
-  h2.sec{{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:0 0 16px}}
+  h2.sec{{font-size:13px;color:var(--muted);font-weight:700;margin:0 0 16px}}
   .ladder{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}}
   .rung{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}}
   .rung b{{display:block;font-size:15px}}.rung span{{color:var(--muted);font-size:13px}}
@@ -651,7 +658,7 @@ TEMPLATE = r"""<title>Insurance AI Product &amp; Strategy Guide</title>
   .dash{{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow)}}
   .dash-top{{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}}
   .dash-fig{{display:flex;align-items:baseline;gap:10px}}
-  .dash-fig .big{{font-size:40px;font-weight:800;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}}
+  .dash-fig .big{{font-size:40px;font-weight:700;letter-spacing:-.03em;color:var(--accent);font-variant-numeric:tabular-nums;line-height:1}}
   .dash-fig .cap{{color:var(--muted);font-size:13.5px;max-width:34ch}}
   .dash-actions{{display:flex;gap:8px;flex-wrap:wrap}}
   button.btn{{font:inherit;font-size:13px;font-weight:700;color:var(--ink);background:var(--panel);
@@ -675,20 +682,20 @@ TEMPLATE = r"""<title>Insurance AI Product &amp; Strategy Guide</title>
   .tier{{padding:32px 0;border-top:1px solid var(--line)}}
   .tier[hidden]{{display:none}}
   .tier-head{{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}}
-  .tier-badge{{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:#fff}}
-  .tier-head h3{{font-size:clamp(20px,2.6vw,26px);margin:0;letter-spacing:-.01em;font-weight:800}}
+  .tier-badge{{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;color:#fff}}
+  .tier-head h3{{font-size:clamp(20px,2.6vw,26px);margin:0;letter-spacing:-.01em;font-weight:700}}
   .tier-head .span{{color:var(--muted);font-size:13px;font-weight:600;font-variant-numeric:tabular-nums}}
   .tier-desc{{color:var(--muted);font-size:14.5px;max-width:80ch;margin:8px 0 20px}}
   .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px;align-items:start}}
-  .card{{position:relative;background:var(--panel);border:1px solid var(--line);border-left-width:3px;
+  .card{{position:relative;background:var(--panel);border:1px solid var(--line);
     border-radius:12px;padding:16px 16px 15px;box-shadow:var(--shadow)}}
   .card[hidden]{{display:none}}
-  .sec-card.done{{border-color:var(--accent);border-left-color:var(--accent)!important}}
+  .sec-card.done{{border-color:var(--accent);}}
   .card-top{{display:flex;align-items:center;justify-content:space-between;gap:10px}}
-  .card .num{{font-variant-numeric:tabular-nums;font-weight:800;font-size:13px;color:var(--muted);letter-spacing:.02em}}
+  .card .num{{font-variant-numeric:tabular-nums;font-weight:700;font-size:13px;color:var(--tc,var(--muted));letter-spacing:.02em}}
   .card h4{{margin:3px 0 7px;font-size:17px;line-height:1.25;letter-spacing:-.01em;font-weight:700}}
   .card p{{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}}
-  .ring{{font-size:11.5px;font-weight:800;color:var(--muted);background:var(--track);
+  .ring{{font-size:12px;font-weight:700;color:var(--muted);background:var(--track);
     border-radius:99px;padding:3px 9px;font-variant-numeric:tabular-nums;flex:none}}
   .ring.on{{background:var(--accent-soft);color:var(--accent)}}
   .ring.full{{background:var(--accent);color:#fff}}
@@ -701,7 +708,7 @@ TEMPLATE = r"""<title>Insurance AI Product &amp; Strategy Guide</title>
   button.expand .car{{transition:transform .18s ease}}
   button.expand[aria-expanded="true"] .car{{transform:rotate(180deg)}}
   .detail{{margin-top:14px;border-top:1px solid var(--line);padding-top:14px}}
-  .detail h5{{margin:0 0 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}}
+  .detail h5{{margin:0 0 8px;font-size:12px;color:var(--muted);font-weight:700}}
   .detail h5+.checks,.detail h5.mt{{margin-top:0}}
   .detail h5.mt{{margin-top:16px}}
   .sub-note{{text-transform:none;letter-spacing:0;font-weight:600;color:var(--muted)}}
@@ -714,33 +721,33 @@ TEMPLATE = r"""<title>Insurance AI Product &amp; Strategy Guide</title>
   a.open{{display:inline-block;margin-top:14px;font-size:13px;font-weight:700;color:var(--accent)}}
   a.open:hover{{text-decoration:underline}}
 
-  .pill{{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);
+  .pill{{display:inline-block;font-size:12px;font-weight:700;color:var(--accent);
     background:var(--accent-soft);padding:3px 8px;border-radius:999px;margin-bottom:8px}}
   .paths{{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}}
   .path{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;box-shadow:var(--shadow)}}
-  .path h4{{margin:6px 0 8px;font-size:17px;font-weight:800;letter-spacing:-.01em}}
+  .path h4{{margin:6px 0 8px;font-size:17px;font-weight:700;letter-spacing:-.01em}}
   .path p{{margin:0 0 12px;color:var(--muted);font-size:13.5px}}
   .seq{{display:flex;flex-wrap:wrap;gap:6px;align-items:center}}
-  .seq a{{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:800;color:#fff;background:var(--accent);
+  .seq a{{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:700;color:#fff;background:var(--accent);
     padding:3px 9px;border-radius:7px}}
   .seq a:hover{{opacity:.85}}
   .seq i{{color:var(--muted);font-style:normal;font-size:12px}}
   .offer .offer-meta{{display:flex;gap:8px;margin-top:9px;font-size:12.5px;line-height:1.45}}
   .offer .k{{color:var(--muted);font-weight:700;flex:none;min-width:66px}}
   .offer .v{{color:var(--ink)}}
-  .warn{{background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--amber);
+  .warn{{background:var(--panel);border:1px solid var(--line);
     border-radius:0 12px 12px 0;padding:18px 20px;box-shadow:var(--shadow);max-width:78ch}}
   .warn strong{{color:var(--amber)}}
   .grades{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin-top:16px}}
   .grade{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:13px 15px;box-shadow:var(--shadow)}}
-  .grade b{{display:block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}}
+  .grade b{{display:block;font-size:13px;color:var(--accent)}}
   .grade span{{color:var(--muted);font-size:13px}}
   .grade.d b{{color:var(--amber)}}
   footer{{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--muted);font-size:13px}}
   .note{{color:var(--muted);font-size:13px;margin-top:10px}}
   code{{background:var(--accent-soft);padding:1px 6px;border-radius:5px;font-size:.9em}}
   @media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
-  @media (max-width:620px){{header.hero{{padding:40px 0 26px}}.stats{{gap:18px}}.navprog .bar{{width:64px}}}}
+  @media (max-width:620px){{header.hero{{padding:40px 0 26px}}.stats{{gap:18px}}.navprog .bar{{display:none}}nav.top .brand{{font-size:14px}}}}
 {embed_css}
 </style>
 
@@ -751,11 +758,11 @@ TEMPLATE = r"""<title>Insurance AI Product &amp; Strategy Guide</title>
   <span class="navprog" title="Your progress through the exit checklists">
     <span class="bar"><i id="navbar"></i></span><span class="pct" id="navpct">0%</span>
   </span>
+  <button class="theme" id="theme" type="button" aria-label="Colour theme: system">Auto</button>
 </div></nav>
 
 <div id="home">
 <header class="hero"><div class="wrap">
-  <div class="eyebrow">The teaching layer · {n_sections} sections · {n_checks} checkpoints</div>
   <h1>Insurance AI Product &amp; Strategy Guide</h1>
   <p class="lede">One reader, two roles. The <strong>AI Product Manager</strong> who can take a product from problem to production and own it on Day 2 — and the <strong>AI Strategic Leader</strong> who decides which products should exist at all, and can defend the ones that shouldn't.</p>
   <div class="thesis">Every section runs one question through its domain: <em>what may the model propose here, and what may only code decide?</em> That is the <strong>deterministic boundary</strong>, and it is what makes {n_sections} sections a single argument rather than {n_sections} essays. Its one-line form, for a governance meeting: <em>the model proposes, code disposes, and a named human is accountable for what leaves the building.</em></div>
@@ -877,6 +884,21 @@ TEMPLATE = r"""<title>Insurance AI Product &amp; Strategy Guide</title>
 {embed_html}
 
 <script>
+// colour theme: system → light → dark, remembered where storage allows
+(function(){{
+  var b = document.getElementById("theme"), order = ["system", "light", "dark"], icon = {{system: "Auto", light: "Light", dark: "Dark"}};
+  var t = "system"; try {{ t = localStorage.getItem("iag-theme") || "system"; }} catch (e) {{}}
+  function apply(){{
+    if (t === "system") document.documentElement.removeAttribute("data-theme"); else document.documentElement.setAttribute("data-theme", t);
+    b.textContent = icon[t]; b.setAttribute("aria-label", "Colour theme: " + t); b.title = "Theme: " + t + " (click to change)";
+  }}
+  b.addEventListener("click", function(){{
+    t = order[(order.indexOf(t) + 1) % 3]; apply();
+    try {{ localStorage.setItem("iag-theme", t); }} catch (e) {{}}
+    document.dispatchEvent(new Event("themechange"));
+  }});
+  apply();
+}})();
 (function(){{
   var SECTIONS = {data};
   var KEY = "iaipsg.progress.v1";

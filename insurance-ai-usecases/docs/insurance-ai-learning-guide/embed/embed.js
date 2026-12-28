@@ -72,7 +72,7 @@
   }
   function buildToc(m){
     toc.innerHTML = m.heads.filter(function(h){ return h[0] >= 2 && h[0] <= 3; }).map(function(h){
-      return '<a href="#r/' + m.id + '/' + encodeURIComponent(h[1]) + '" data-lvl="' + h[0] + '">' + esc(h[2]) + '</a>';
+      return '<a href="#r/' + m.id + '/' + encodeURIComponent(h[1]) + '" data-lvl="' + h[0] + '" data-h="h-' + esc(h[1]) + '">' + esc(h[2]) + '</a>';
     }).join("");
   }
   function buildNav(m){
@@ -118,8 +118,38 @@
     var nodes = Array.prototype.slice.call(body.querySelectorAll("pre.mermaid"));
     if (!nodes.length) return;
     nodes.forEach(function(n){ n.title = "Click to enlarge or fit"; });
+    // the sources fill nodes with dark saturated colours that carry a meaning (human, code, model, risk);
+    // keep each hue, but as a pale tint with a hue border and ink text, per theme
+    var dk = isDark(), ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
+    var HUE = {"1e3a5f":["E8EEF6","2B5C8F","1A2636","7FA6CF"], "14532d":["E6F2EA","2E7D4F","15261C","6FBF8E"],
+      "78350f":["F7EEDF","9A5B1E","2A2216","E0A45C"], "7f1d1d":["F8E6E6","B23A3A","2C1717","E58585"],
+      "7c2d12":["FAEBE2","B44A18","2C1C14","EC9567"], "0f172a":["EEF0F3","5C6675","1D222C","98A2B3"],
+      "4a044e":["F3E6F4","8E3A92","261A2A","CF8FD2"], "4a1d6b":["F1E8F6","7B4A9E","231A2C","B993D6"],
+      "57534e":["F0EEEC","78716C","22201E","A8A29E"]};
+    nodes.forEach(function(n){
+      if (n.getAttribute("data-processed")) return;
+      n.textContent = n.textContent.replace(/^(\s*(?:classDef|style)\s.*)$/gm, function(l){
+        var m = l.match(/fill:#([0-9a-fA-F]{6})/), h = m && HUE[m[1].toLowerCase()];
+        if (!h) return l;
+        l = l.replace(/,?\s*stroke:#[0-9a-fA-F]+/g, "").replace(/,?\s*color:#[0-9a-fA-F]+/g, "");
+        return l.replace(m[0], "fill:#" + (dk ? h[2] : h[0]) + ",stroke:#" + (dk ? h[3] : h[1]) + ",color:" + ink);
+      });
+    });
     loadMermaid().then(function(m){
-      m.initialize({startOnLoad: false, theme: isDark() ? "dark" : "default", securityLevel: "strict"});
+      // diagrams draw from the page's own tokens: neutral nodes, muted lines, accent only on edges' labels
+      var cs = getComputedStyle(document.documentElement), v = function(k){ return cs.getPropertyValue(k).trim(); };
+      var ink = v("--ink"), muted = v("--muted"), line = v("--line"), panel = v("--panel"), ground = v("--ground");
+      m.initialize({startOnLoad: false, securityLevel: "strict", theme: "base", darkMode: isDark(),
+        themeVariables: {fontFamily: getComputedStyle(document.body).fontFamily, fontSize: "14px",
+          background: ground, primaryColor: panel, primaryTextColor: ink, primaryBorderColor: muted,
+          secondaryColor: ground, secondaryTextColor: ink, secondaryBorderColor: line,
+          tertiaryColor: ground, tertiaryTextColor: ink, tertiaryBorderColor: line,
+          lineColor: muted, textColor: ink, mainBkg: panel, nodeBorder: muted, clusterBkg: ground, clusterBorder: line,
+          titleColor: ink, edgeLabelBackground: ground, noteBkgColor: v("--amber-soft") || ground, noteTextColor: ink,
+          noteBorderColor: v("--amber"), actorBkg: panel, actorBorder: muted, actorTextColor: ink, signalColor: ink,
+          signalTextColor: ink, labelBoxBkgColor: panel, labelBoxBorderColor: muted, labelTextColor: ink,
+          loopTextColor: ink, activationBkgColor: v("--accent-soft"), activationBorderColor: v("--accent"),
+          sequenceNumberColor: panel, stateLabelColor: ink, transitionColor: muted, specialStateColor: ink}});
       return m.run({nodes: nodes.filter(function(n){ return document.contains(n); }), suppressErrors: true});
     }).catch(function(){
       nodes.forEach(function(n){ if (!n.getAttribute("data-processed")) n.classList.add("nomermaid"); });
@@ -185,6 +215,49 @@
   q().addEventListener("input", function(){ clearTimeout(timer); timer = setTimeout(runSearch, 180); });
   var clr = document.getElementById("clearq");
   if (clr) clr.addEventListener("click", function(){ hits.innerHTML = ""; });
+
+  // ── reading aids: where am I in this section ────────────────────────
+  var bar = document.getElementById("rread"), active = null, spyQueued = false;
+  function spy(){
+    spyQueued = false;
+    if (reader.hidden) return;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (bar) bar.style.width = (max > 0 ? Math.min(100, window.scrollY / max * 100) : 100) + "%";
+    var hs = body.querySelectorAll("h2[id],h3[id]"), id = null;
+    for (var i = 0; i < hs.length; i++) { if (hs[i].getBoundingClientRect().top < 140) id = hs[i].id; else break; }
+    var a = id ? toc.querySelector('a[data-h="' + id + '"]') : null;
+    if (a === active) return;
+    if (active) active.removeAttribute("aria-current");
+    active = a;
+    if (a) {
+      a.setAttribute("aria-current", "location");
+      var r = a.getBoundingClientRect(), w = tocwrap.getBoundingClientRect();
+      if (r.top < w.top || r.bottom > w.bottom) tocwrap.scrollTop += r.top - w.top - w.height / 3;
+    }
+  }
+  window.addEventListener("scroll", function(){ if (!spyQueued) { spyQueued = true; requestAnimationFrame(spy); } }, {passive: true});
+  G.hooks.push(function(){ active = null; requestAnimationFrame(spy); });
+
+  // keyboard: [ and ] move between sections, / jumps to search
+  document.addEventListener("keydown", function(e){
+    var t = e.target, tag = t && t.tagName;
+    if (e.ctrlKey || e.metaKey || e.altKey || tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT" || (t && t.isContentEditable)) return;
+    if (!reader.hidden && (e.key === "[" || e.key === "]")) {
+      var l = rnav.querySelector(e.key === "[" ? "a.prev" : "a.next");
+      if (l) { e.preventDefault(); go(l.getAttribute("href")); }
+    } else if (e.key === "/") {
+      e.preventDefault();
+      if (!reader.hidden) go("#home");
+      var box = q(); if (box) { box.focus(); try { box.scrollIntoView({block: "center"}); } catch (x) {} }
+    }
+  });
+
+  // a theme change redraws the open section's diagrams in the new palette
+  document.addEventListener("themechange", function(){
+    if (reader.hidden || !cur || !body.querySelector("pre.mermaid")) return;
+    var id = cur, y = window.scrollY;
+    cur = null; openDoc(id, ""); window.scrollTo(0, y);
+  });
 
   // arrival by link: #r/...
   if (location.hash.indexOf("#r/") === 0) route(location.hash);
