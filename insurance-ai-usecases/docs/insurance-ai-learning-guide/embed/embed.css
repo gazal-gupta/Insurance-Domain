@@ -19,7 +19,7 @@
     #rtocwrap summary{display:block;cursor:pointer;font-weight:700;font-size:13px}
     #rtocwrap:not([open]) #rtoc{display:none}
   }
-  .prose{max-width:82ch;font-size:16px;line-height:1.65;overflow-wrap:break-word;min-width:0}
+  .prose{max-width:74ch;font-size:16px;line-height:1.65;overflow-wrap:break-word;min-width:0}
   .prose h1{scroll-margin-top:130px;font-size:clamp(26px,4.2vw,38px);line-height:1.12;letter-spacing:-.02em;margin:.1em 0 .6em;text-wrap:balance}
   .prose h2{font-size:clamp(21px,3vw,26px);line-height:1.22;letter-spacing:-.01em;margin:2.1em 0 .6em;padding-top:.7em;
     border-top:1px solid var(--line);scroll-margin-top:120px}
@@ -35,7 +35,7 @@
   .prose a{color:var(--accent);text-decoration:underline;text-underline-offset:2px;text-decoration-thickness:1px}
   .prose a.repo::after{content:" ↗";font-size:.8em}
   .prose hr{border:0;border-top:1px solid var(--line);margin:2em 0}
-  .prose blockquote{margin:1.1em 0;padding:.35em 1.1em;border-left:3px solid var(--amber);background:var(--amber-soft);border-radius:0 10px 10px 0}
+  .prose blockquote{margin:1.1em 0;padding:.35em 1.1em;background:var(--amber-soft);border-radius:10px}
   .prose blockquote p{margin:.5em 0}
   .prose .tw{overflow-x:auto;margin:1.1em 0;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
   .prose table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
@@ -46,7 +46,7 @@
   .prose pre{background:var(--panel);border:1px solid var(--line);padding:12px 14px;border-radius:10px;overflow:auto;font-size:13px;line-height:1.5}
   .prose pre code{background:none;padding:0}
   .prose pre.mermaid{text-align:center;white-space:pre;font-family:inherit}
-  .prose pre.mermaid:not([data-processed]){color:var(--muted);font-size:11px;max-height:90px;overflow:hidden;text-align:left;font-family:ui-monospace,Menlo,monospace}
+  .prose pre.mermaid:not([data-processed]){color:var(--muted);font-size:12px;max-height:90px;overflow:hidden;text-align:left;font-family:ui-monospace,Menlo,monospace}
   .prose pre.mermaid.nomermaid{text-align:left;max-height:none;font-family:ui-monospace,Menlo,monospace}
   .prose pre.mermaid.nomermaid::before{content:"Diagram source (the renderer could not load in this view)";display:block;font:700 11px system-ui,sans-serif;color:var(--amber);margin-bottom:6px}
   .prose pre.mermaid[data-processed]{overflow-x:auto;cursor:zoom-in}
@@ -54,16 +54,31 @@
   .prose pre.mermaid svg{max-width:100%;height:auto}
   .rnav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:44px 0 0;padding-top:20px;border-top:1px solid var(--line)}
   .rnav a{flex:1 1 240px;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--panel);box-shadow:var(--shadow)}
-  .rnav a small{display:block;color:var(--muted);font-size:11.5px;text-transform:uppercase;letter-spacing:.08em;font-weight:700}
+  .rnav a small{display:block;color:var(--muted);font-size:12px;font-weight:700}
   .rnav a b{display:block;font-size:14.5px;margin-top:2px}
   .rnav a.next{text-align:right}
   .rnav a:hover{border-color:var(--accent)}
   #hits{margin:0 0 18px}
   #hits:empty{display:none}
-  #hits h5{margin:0 0 8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);font-weight:800}
+  #hits h5{margin:0 0 8px;font-size:12px;color:var(--muted);font-weight:700}
   #hits a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:7px;font-size:13px}
   #hits a:hover{border-color:var(--accent)}
   #hits a b{color:var(--accent);font-size:12px;letter-spacing:.02em}
   #hits a span{display:block;color:var(--muted);margin-top:2px;line-height:1.45}
   #hits mark{background:var(--amber-soft);color:var(--ink);border-radius:3px;padding:0 2px}
   .embednote{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:13.5px;margin:0 0 16px;max-width:80ch}
+  /* reading aids */
+  .rread{height:2px;background:transparent}
+  .rread i{display:block;height:100%;width:0;background:var(--accent)}
+  #rtoc a[aria-current]{color:var(--accent);background:var(--accent-soft);font-weight:700}
+  @media (min-width:901px){.rlayout{grid-template-columns:260px minmax(0,74ch);justify-content:center}}
+  @media (max-width:620px){
+    body:has(#reader:not([hidden])) nav.top .wrap > a{display:none}
+    .rbar .rprog{flex-basis:100%;text-align:right;margin-top:-2px}
+    .prose{font-size:16.5px}
+  }
+  @media print{
+    nav.top,.rbar,#rtocwrap,.rnav{display:none!important}
+    .rlayout{display:block}
+    .prose{max-width:none}
+  }
