@@ -1,0 +1,45 @@
+EXCESS OF LOSS (XL) REINSURANCE TREATY
+Cedant: Meridian General Insurance Co.
+Reinsurer Panel: Led by Consolidated Re SE (35%), balance subscribed by panel per Schedule B.
+Class of Business: Commercial Property, per-risk basis
+
+ARTICLE 1 — LAYERS
+This Treaty is arranged in two layers, both attaching per risk, each occurrence:
+  Layer 1: USD 5,000,000 excess of USD 5,000,000 (the Cedant's Retention)
+  Layer 2: USD 15,000,000 excess of USD 10,000,000
+
+ARTICLE 2 — RETENTION
+The Cedant's Retention is USD 5,000,000 each and every risk, each and every loss occurrence, before any
+recovery under Layer 1 attaches. The Retention applies net of the Quota Share Treaty cession, i.e. after
+the 40% quota share cession has already reduced the Cedant's gross exposure.
+
+ARTICLE 3 — REINSTATEMENTS
+Each Layer provides two (2) full reinstatements. Each reinstatement is at 100% additional premium,
+pro-rata as to amount and time remaining in the Treaty Period. Once both reinstatements on a Layer are
+exhausted, that Layer provides no further cover for the remainder of the Treaty Period.
+
+ARTICLE 4 — ANNUAL AGGREGATE LIMIT (AGCL)
+Notwithstanding the reinstatement provisions in Article 3, the Reinsurer's aggregate liability under Layer
+2 in any one Treaty Year shall not exceed USD 45,000,000 (i.e. the Layer 2 limit plus its two
+reinstatements). No separate annual aggregate limit is stated for Layer 1; it is limited only by the
+number of reinstatements available.
+
+ARTICLE 5 — PREMIUM
+Deposit premium: USD 3,200,000, payable in equal quarterly instalments. Rate on Line (ROL) for Layer 1:
+14.5%. Rate on Line for Layer 2: 6.0%. Final premium is adjusted at Treaty Year-end based on the Cedant's
+actual subject premium income, subject to a minimum premium of 80% of the deposit.
+
+ARTICLE 6 — DEFINITION OF LOSS OCCURRENCE
+"Loss Occurrence" means all individual losses arising out of and directly occasioned by one event. For
+windstorm, hail, or flood, all individual losses sustained within any period of 72 consecutive hours during
+the continuance of the event shall be deemed to constitute one Loss Occurrence.
+
+ARTICLE 7 — CLAIMS COOPERATION
+The Cedant shall notify the Reinsurer of any loss reasonably likely to involve this Treaty within 30 days
+of the Cedant becoming aware of it, and shall afford the Reinsurer the opportunity to participate in the
+adjustment of any such loss.
+
+ARTICLE 8 — EXCLUSIONS
+This Treaty excludes nuclear risks, war risks (except as originally insured and specifically included by
+endorsement), and terrorism losses exceeding the sub-limit stated in Schedule B, which are separately
+retroceded.

@@ -1,0 +1,42 @@
+ENERGY & POWER PACKAGE POLICY
+Named Insured: Trident Offshore Drilling LLC
+Operation: Gulf of Mexico offshore drilling and production platforms
+
+SECTION 1 — CONTROL OF WELL / OPERATOR'S EXTRA EXPENSE (OEE)
+The Insurer will pay the Insured's costs to regain control of an insured well following a blowout, crater,
+or loss of control, including the cost of relief well drilling if necessary, and the cost of redrilling or
+restoring a well destroyed or damaged as a result. Limit: USD 75,000,000 any one occurrence. Deductible:
+USD 2,500,000 each occurrence for control-of-well costs. Redrilling expense sub-limit: USD 30,000,000,
+included within, not in addition to, the USD 75,000,000 OEE limit.
+
+SECTION 2 — SUDDEN AND ACCIDENTAL POLLUTION (S&P)
+Covers cleanup, containment, and third-party liability costs arising from a sudden and accidental
+discharge of pollutants from insured operations. Sub-limit: USD 50,000,000 any one occurrence and in the
+annual aggregate. Gradual, seeping, or intentional discharge of pollutants is EXCLUDED; only sudden and
+accidental events trigger this Section.
+
+SECTION 3 — CONTINGENT BUSINESS INTERRUPTION (CBI)
+Covers loss of production income resulting from physical damage to the Beaumont Pipeline (the sole named
+dependency under this policy), the Insured's contracted transport route to shore facilities. Sub-limit:
+USD 20,000,000. This cover is strictly contingent on damage to the Beaumont Pipeline specifically; damage
+to any other third-party pipeline or dependency not named in the schedule is not covered under this
+Section.
+
+SECTION 4 — PLATFORM PHYSICAL DAMAGE
+Covers physical loss or damage to the insured platform, rig, and associated equipment. Limit: USD
+250,000,000 any one occurrence. Deductible: USD 5,000,000 each occurrence.
+
+SECTION 5 — REMOVAL OF WRECK
+Sub-limit of USD 40,000,000 for the cost of removing wreckage of the insured platform or equipment
+following a covered physical damage event, where removal is compelled by law or governmental authority.
+
+SECTION 6 — EXCLUSIONS
+This policy excludes: (a) war and confiscation risks; (b) losses arising from the Insured's failure to
+maintain well control equipment in accordance with API RP 53 standards, where such failure is a proximate
+cause of the loss; (c) fines and penalties, other than those covered incidentally within the S&P Section
+cleanup cost definition; (d) loss of reservoir or loss of hydrocarbon reserves in place.
+
+SECTION 7 — WARRANTIES
+The Insured warrants that blowout preventer (BOP) testing is conducted at intervals not exceeding 21 days
+during active drilling operations. Breach of this warranty, if causative of the loss, entitles the Insurer
+to decline the claim under Section 1 (Control of Well).

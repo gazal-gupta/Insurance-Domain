@@ -1,0 +1,22 @@
+[
+  { "zone_id": "WF-CA-EXTREME", "hazard_type": "Wildfire", "region": "California", "risk_tier": "Extreme", "description": "CAL FIRE Very High Fire Hazard Severity Zone — extreme wildfire exposure, common across foothill and chaparral communities including Malibu, Napa, and the Sierra foothills." },
+  { "zone_id": "WF-CA-VERYHIGH", "hazard_type": "Wildfire", "region": "California", "risk_tier": "Very High", "description": "CAL FIRE High Fire Hazard Severity Zone." },
+  { "zone_id": "WF-CO-HIGH", "hazard_type": "Wildfire", "region": "Colorado", "risk_tier": "High", "description": "Colorado Wildland-Urban Interface high hazard zone, Front Range foothills." },
+  { "zone_id": "WF-OR-HIGH", "hazard_type": "Wildfire", "region": "Oregon", "risk_tier": "High", "description": "Oregon Department of Forestry high wildfire risk classification." },
+  { "zone_id": "FL-FEMA-VE", "hazard_type": "Flood", "region": "Florida", "risk_tier": "Extreme", "description": "FEMA Flood Zone VE — coastal high-velocity wave action zone, Gulf and Atlantic coastline." },
+  { "zone_id": "FL-FEMA-AE", "hazard_type": "Flood", "region": "Florida", "risk_tier": "High", "description": "FEMA Flood Zone AE — 100-year floodplain with base flood elevations determined." },
+  { "zone_id": "FL-FEMA-AE-LA", "hazard_type": "Flood", "region": "Louisiana", "risk_tier": "High", "description": "FEMA Flood Zone AE — Mississippi River delta floodplain." },
+  { "zone_id": "FL-FEMA-A-TX", "hazard_type": "Flood", "region": "Texas", "risk_tier": "High", "description": "FEMA Flood Zone A — Gulf Coast and Houston-area floodplain, undetermined base flood elevation." },
+  { "zone_id": "HU-FL-COASTAL", "hazard_type": "Hurricane", "region": "Florida", "risk_tier": "Extreme", "description": "NOAA hurricane-prone coastal county, Category 3+ storm surge exposure." },
+  { "zone_id": "HU-LA-COASTAL", "hazard_type": "Hurricane", "region": "Louisiana", "risk_tier": "Extreme", "description": "NOAA hurricane-prone Gulf Coast county." },
+  { "zone_id": "HU-TX-COASTAL", "hazard_type": "Hurricane", "region": "Texas", "risk_tier": "High", "description": "NOAA hurricane-prone Gulf Coast county, Texas coastline." },
+  { "zone_id": "HU-NC-COASTAL", "hazard_type": "Hurricane", "region": "North Carolina", "risk_tier": "High", "description": "NOAA hurricane-prone Atlantic coastal county, Outer Banks region." },
+  { "zone_id": "EQ-CA-FAULT", "hazard_type": "Earthquake", "region": "California", "risk_tier": "High", "description": "USGS mapped active fault zone, San Andreas / Hayward fault system." },
+  { "zone_id": "EQ-WA-CASCADIA", "hazard_type": "Earthquake", "region": "Washington", "risk_tier": "High", "description": "USGS Cascadia Subduction Zone seismic hazard area." },
+  { "zone_id": "EQ-MO-NEWMADRID", "hazard_type": "Earthquake", "region": "Missouri", "risk_tier": "Moderate", "description": "USGS New Madrid Seismic Zone." },
+  { "zone_id": "SCS-TX-HAIL", "hazard_type": "Severe Convective Storm", "region": "Texas", "risk_tier": "High", "description": "NOAA hail alley — frequent large-hail and tornado exposure, North Texas corridor." },
+  { "zone_id": "SCS-OK-TORNADO", "hazard_type": "Severe Convective Storm", "region": "Oklahoma", "risk_tier": "High", "description": "NOAA Tornado Alley high-frequency tornado corridor." },
+  { "zone_id": "SCS-KS-HAIL", "hazard_type": "Severe Convective Storm", "region": "Kansas", "risk_tier": "High", "description": "NOAA hail alley, central plains." },
+  { "zone_id": "WF-AZ-MODERATE", "hazard_type": "Wildfire", "region": "Arizona", "risk_tier": "Moderate", "description": "Arizona wildland-urban interface moderate hazard zone." },
+  { "zone_id": "FL-FEMA-X-LOWRISK", "hazard_type": "Flood", "region": "General", "risk_tier": "Low", "description": "FEMA Flood Zone X — minimal flood hazard, outside the 500-year floodplain." }
+]

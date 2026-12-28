@@ -1,0 +1,44 @@
+FRAUD INDICATOR SCENARIOS — UK MOTOR & PROPERTY
+Version 4.1 — Special Investigations Unit Reference
+NOTE: These are indicators for investigation, never proof of fraud. All referrals remain confidential and must not be disclosed to the claimant.
+
+PART 1 — MOTOR INDICATORS
+F-01: Claim notified within 30 days of policy inception or renewal, particularly for theft or total loss.
+F-02: Incident occurred late at night in a remote location with no independent witnesses.
+F-03: Third party and policyholder use identical or near-identical phrasing to describe the incident (suggests collusion / staged accident).
+F-04: Low-speed impact with disproportionate injury claims, especially multiple occupants all claiming whiplash.
+F-05: The vehicle was recently advertised for sale, or the claimant mentions difficulty selling it.
+F-06: Finance outstanding exceeds the vehicle's market value (negative equity motive).
+F-07: The claimant is vague or inconsistent about the exact time, location, or direction of travel.
+F-08: Police were not called for an incident of a severity where police attendance would be expected.
+F-09: Vehicle fire with no mechanical defect history and forensic indicators of accelerant.
+F-10: "Phantom passenger" indicators: occupants added after first notification, or occupant details unknown to the policyholder.
+F-11: Induced accident indicators: sudden braking for no reason, disconnected brake lights, or a waved-through collision at a junction.
+F-12: The repairing garage, recovery agent, or claims management company was involved before the insurer was notified.
+
+PART 2 — PROPERTY INDICATORS
+F-20: Theft claim where there is no sign of forcible entry and no one else holds keys.
+F-21: High-value items (jewellery, watches, electronics) recently purchased with receipts unavailable, or purchased abroad in cash.
+F-22: The claimed items are inconsistent with the policyholder's stated occupation and income profile.
+F-23: Escape of water or fire shortly after a failed sale, repossession notice, or business difficulty (financial distress motive).
+F-24: The claim includes round-figure valuations for most items (e.g. exactly £500, £1,000, £2,000).
+F-25: Documentation offered is exclusively photocopies, screenshots, or edited PDFs; originals are never available.
+F-26: The incident date falls within an unoccupancy period, but the FNOL asserts occupation without corroboration.
+F-27: Prior claims history: three or more theft/damage claims in five years across household members.
+F-28: The policyholder increased contents sum insured or added specified items within 60 days before the loss.
+F-29: Fire loss where the policyholder removed sentimental or high-value items shortly before the incident.
+F-30: A "distraction burglary" narrative that shifts materially between the first call and written statement.
+
+PART 3 — BEHAVIOURAL INDICATORS (ALL CLASSES)
+F-40: Unusual pressure for fast settlement, refusal of inspection, or threats to escalate immediately on first contact.
+F-41: The claimant volunteers excessive unprompted detail with rehearsed precision, or conversely refuses reasonable questions.
+F-42: Contact details change repeatedly during the claim, or correspondence is handled entirely by an unrelated third party.
+F-43: The claimant is unusually knowledgeable about claims procedure, reserve levels, or settlement thresholds.
+F-44: Social media or open-source information contradicts the loss circumstances (e.g. the "stolen" vehicle photographed after the loss date).
+
+PART 4 — SCORING GUIDANCE
+F-50: LOW risk — zero or one indicator, with an otherwise coherent and corroborated account.
+F-51: MEDIUM risk — two to three indicators, or one indicator from Part 3 combined with any inconsistency in the account.
+F-52: HIGH risk — four or more indicators, or any single indicator with direct evidence (F-09 forensic, F-44 open-source contradiction).
+F-53: SIU referral is mandatory for HIGH risk, and for MEDIUM risk where the claimed amount exceeds £10,000.
+F-54: STP (straight-through processing) is prohibited for any claim scoring MEDIUM or above.

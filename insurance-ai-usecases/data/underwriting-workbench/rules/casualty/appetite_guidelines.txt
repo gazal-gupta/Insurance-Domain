@@ -1,0 +1,35 @@
+GENERAL CASUALTY / LIABILITY UNDERWRITING APPETITE GUIDELINES (STUB)
+Placeholder guidelines — not yet calibrated against real underwriting judgment. Sufficient to
+exercise the pipeline end-to-end; treat all decisions from this line as illustrative only.
+
+=== SECTION A: MANDATORY CONTROLS (MC) ===
+MC-1  Documented safety program / OSHA compliance plan required for any operation with field or
+      manual labor exposure.
+MC-2  Subcontractor insurance verification (COI tracking) required for any operation using
+      subcontractors.
+
+=== SECTION B: AUTO-DECLINE TRIGGERS (AD) ===
+AD-1  Two or more prior liability losses exceeding $500K in the last 5 years with no risk
+      improvement evidence.
+AD-2  Operates primarily in an excluded high-hazard class (e.g. demolition, asbestos abatement)
+      without a specialty program referral.
+
+=== SECTION G: REFERRAL CRITERIA (RF) ===
+RF-1  One MC failure with otherwise acceptable operations profile.
+RF-2  Composite score in the 40-79 band (see Section H).
+
+=== SECTION H: DIMENSION WEIGHTS & COMPOSITE SCORING ===
+Operational Risk: 30%
+Liability Loss History: 25%
+Contractual Risk Transfer: 20%
+Industry Class Hazard: 15%
+Safety Program Maturity: 10%
+
+Composite score bands (0-100 scale, higher = better risk):
+  80-100: Accept
+  40-79 : Refer (unless an AD trigger forces auto-decline regardless of composite)
+  0-39  : Decline
+
+=== SECTION I: PRICING GUARDRAILS (PR) ===
+PR-1  Base rate is set by class code and revenue band; never invented by the model.
+PR-3  All pricing output must be labeled "Indicative only — not a bound quote".

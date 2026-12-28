@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deep SWOTs and technology choice</title>
+<meta name="claude:search" content="A playbook page for a new Indian general insurer. It gives deep SWOT profiles of competitors, reinsurers, TPAs, core system vendors, distribution partners and point solutions, each with sourced facts and questions to ask. It includes an interactive weighted scorecard for choosing a core insurance platform, a reference architecture marked buy, build or partner, and an eight-step selection process. Similar to a vendor selection guide or market landscape study.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151311,#ece8e2);--pan:light-dark(#fff,#221f1c);--mut:light-dark(#5d5750,#a8a198);--rule:light-dark(#cfc9c1,#3a3531);--acc:light-dark(#c8371e,#ff6a4d);--soft:light-dark(#f4f1ec,#2a2622);--ok:light-dark(#1d6b3a,#6fd29a);--wn:light-dark(#8a5a00,#f2c063)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Overpass",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a{color:var(--acc)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 22px}
+.back{font-size:14px;display:inline-block;margin-bottom:14px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h3{font-size:19px;margin:0 0 6px;line-height:1.25}
+.lead{font-size:18px;max-width:74ch;margin:0 0 10px}
+.mut{color:var(--mut)}
+nav.scroll{display:flex;gap:6px;padding:10px 0;white-space:nowrap}
+nav.scroll a{color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:6px 10px;font-size:14px;background:var(--pan)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ink);color:var(--bg)}
+@media(min-width:900px){.sticky{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}}
+section{padding:34px 0;border-top:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.c{background:var(--ok);color:var(--pan)}.l{background:var(--wn);color:var(--pan)}.g{background:var(--acc);color:var(--pan)}
+.verdict{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:var(--rule);border:2px solid var(--ink);margin-top:20px}
+.verdict div{background:var(--pan);padding:14px 16px}
+.verdict b{display:block;font-size:20px;line-height:1.2;margin-bottom:4px}
+/* scorecard */
+.sc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
+@media(max-width:900px){.sc{grid-template-columns:1fr}}
+.presets{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+button,input,select{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--ink);background:var(--pan);color:var(--ink);padding:6px 12px}
+button{cursor:pointer;font-weight:700}button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.wt{background:var(--pan);border:2px solid var(--ink)}
+.wr{display:grid;grid-template-columns:minmax(0,1fr) 150px 26px;gap:10px;align-items:center;padding:8px 12px;border-top:1px solid var(--rule)}
+.wr:first-child{border-top:0}
+.wr label{font-size:15px;line-height:1.3}.wr label small{display:block;color:var(--mut);font-size:13px}
+.wr output{font-weight:800;text-align:right}
+input[type=range]{min-height:44px;border:0;padding:0;accent-color:var(--acc);width:100%;background:transparent}
+.bars{background:var(--pan);border:2px solid var(--ink);padding:14px 16px}
+.bar{margin:0 0 12px}
+.bar .t{display:flex;justify-content:space-between;gap:10px;font-size:15px}
+.bar .t b{font-weight:700}
+.track{height:22px;background:var(--soft);border:1px solid var(--rule);margin-top:4px}
+.fill{height:100%;background:var(--ink)}
+.bar.top .fill{background:var(--acc)}
+.bar.top .t b::after{content:"  highest for these weights";color:var(--acc);font-size:13px;font-weight:700}
+.why{font-size:14px;margin-top:10px}
+table{border-collapse:collapse;width:100%;background:var(--pan);font-size:14px;border:2px solid var(--ink)}
+th{text-align:left;font-size:13px;background:var(--ink);color:var(--bg);padding:7px 9px}
+td{border-top:1px solid var(--rule);padding:7px 9px;vertical-align:top}
+td.n{text-align:center;font-weight:800;width:56px}
+td.n span{display:block;font-weight:400;font-size:12px;color:var(--mut);text-align:left}
+.s5{background:color-mix(in srgb,var(--ok) 26%,var(--pan))}.s4{background:color-mix(in srgb,var(--ok) 14%,var(--pan))}.s2{background:color-mix(in srgb,var(--acc) 12%,var(--pan))}.s1{background:color-mix(in srgb,var(--acc) 24%,var(--pan))}
+/* architecture */
+.ra{border:2px solid var(--ink);background:var(--pan)}
+.rl{display:grid;grid-template-columns:180px minmax(0,1fr);border-top:1px solid var(--rule)}.rl:first-child{border-top:0}
+.rl>b{padding:12px;background:var(--soft);border-right:1px solid var(--rule);font-size:15px}
+.rb{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px;padding:10px}
+.rb div{border:1px solid var(--rule);padding:8px 10px;font-size:14px;border-left-width:5px}
+.rb div b{display:block}.rb div span{font-size:12px;font-weight:700}
+.buy{border-left-color:var(--ink)!important}.build{border-left-color:var(--acc)!important}.part{border-left-color:var(--wn)!important;border-left-style:double!important}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mut);margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;vertical-align:-2px;margin-right:4px}
+@media(max-width:700px){.rl{grid-template-columns:1fr}.rl>b{border-right:0;border-bottom:1px solid var(--rule)}}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:2px;background:var(--rule);border:2px solid var(--ink)}
+.steps div{background:var(--pan);padding:12px 14px;font-size:14px}
+.steps b{display:block;font-size:16px}.steps em{font-style:normal;color:var(--acc);font-weight:800;font-size:22px;display:block;line-height:1}
+/* profiles */
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding:6px 0 16px}
+.tools input{flex:1 1 220px}
+.grp{margin:26px 0 8px;font-size:22px;font-weight:800;border-bottom:2px solid var(--acc);padding-bottom:4px}
+.grp small{display:block;font-size:15px;font-weight:400;color:var(--mut)}
+article{background:var(--pan);border:2px solid var(--ink);margin:14px 0;padding:16px 18px}
+article header{padding:0;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;justify-content:space-between}
+.rel{font-size:13px;font-weight:700;border:1px solid var(--ink);padding:2px 8px}
+.facts{margin:10px 0;padding-left:18px;font-size:14px}
+.facts li{margin:3px 0}
+.sw4{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule);border:1px solid var(--rule);margin:10px 0}
+.sw4 div{background:var(--soft);padding:10px 12px;font-size:14px}
+.sw4 b{display:block;font-size:13px}.sw4 div:nth-child(2) b,.sw4 div:nth-child(4) b{color:var(--acc)}
+.sw4 ul{margin:4px 0 0;padding-left:18px}
+@media(max-width:560px){.sw4{grid-template-columns:1fr}}
+.act{border-left:4px solid var(--acc);padding:8px 12px;margin:10px 0;font-size:15px;background:var(--soft)}
+details{font-size:14px;margin-top:6px}summary{cursor:pointer;font-weight:700;min-height:32px}
+details ul{margin:6px 0;padding-left:18px}
+.src{font-size:13px;color:var(--mut);margin-top:8px}
+.hide{display:none}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mut);border-top:2px solid var(--ink)}
+@media(max-width:600px){table{font-size:13px}}
+
+nav.scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);padding-right:40px}
+.totop[hidden]{display:none}.totop{position:fixed;right:16px;bottom:16px;z-index:6;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px;padding:12px 14px;min-height:44px;border:2px solid var(--ink)}
+.totop:hover,.totop:focus-visible{background:var(--acc);border-color:var(--acc)}
+.glance{width:100%}.glance td:first-child{font-weight:700;white-space:nowrap}
+.lead2{border-left:5px solid var(--acc);background:var(--pan);padding:14px 16px;margin:16px 0 0;max-width:90ch}
+details.pg{margin:0 0 18px;border:2px solid var(--ink);background:var(--pan)}details.pg>summary{cursor:pointer;font-weight:700;padding:12px 14px;min-height:44px}details.pg[open]>summary{border-bottom:2px solid var(--ink)}details.pg table{border:0}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header class="w" id="top">
+<a class="back" href="index.html">← Ecosystem map and all players</a> &nbsp; <a class="back" href="tools.html">Platforms compared through the process →</a>
+<h1>Choose technology by operating model, not by vendor brand</h1>
+<p class="lead">A playbook for any new or modernising Indian general insurer. It profiles the 23 players that shape a launch decision, scores seven core-platform options against weights you set, and shows which parts of the architecture to buy, build or rent from a partner.</p>
+<div class="verdict">
+<div><b>Buy the core, build the edges</b>Buy policy, billing, claims and reinsurance. Build only what makes you different: pricing models, partner journeys and claims experience.</div>
+<div><b>Indian rules decide the shortlist</b>IRDAI returns, GST, four-section motor, third-party duties, NHCX and Ind AS 117 cost more to add later than any licence saving.</div>
+<div><b>Scores here start the RFP, they do not end it</b>Every score is my analyst view from public information. Replace it with scripted demos, Indian reference calls and a proof of concept.</div>
+</div>
+</header>
+
+<div class="sticky"><div class="w"><nav class="scroll" aria-label="Sections"><a href="#glance">Decision at a glance</a><a href="tools.html">Module-by-module comparison →</a><a href="calc.html">Scoring calculator →</a><a href="rfp.html">RFP question bank →</a><a href="#score">Core platform scorecard</a><a href="#arch">Reference architecture</a><a href="#process">Selection process</a><a href="#profiles">Deep SWOT profiles</a><a href="#g-comp">Competitors</a><a href="#g-re">Reinsurers</a><a href="#g-tpa">TPAs</a><a href="#g-core">Core platforms</a><a href="#g-dist">Distribution</a><a href="#g-pt">Point solutions</a><a href="https://claude.ai/artifact/GaT4Yy1vApYzyZsn1MjLhN#map" target="_blank" rel="noopener">Process flows ↗</a></nav></div></div>
+
+<main class="w">
+<section id="glance" style="border-top:0">
+<h2>Decision at a glance</h2>
+<p class="mut" style="max-width:78ch">The leading core platform for each insurer type, from the scorecard below with its starting weights. Where the gap is under 5 points, treat it as a tie and let the scripted demo decide.</p>
+<div class="scroll"><table class="glance" id="gl" style="min-width:720px"></table></div>
+<p style="margin:12px 0 0"><a href="calc.html" style="font-weight:700">Open the scoring calculator →</a> to change weights, add must-have gates, record evidence levels and test sensitivity with your own scores.</p>
+<p class="lead2"><b>The rule behind every row:</b> the platform matters less than three things you control. Fix the launch products before you talk to vendors, make each vendor configure your hardest product live, and write data export and exit support into the contract.</p>
+</section>
+<section id="score">
+<h2>Core platform scorecard</h2>
+<p class="mut" style="max-width:78ch">Pick the insurer type closest to yours, then adjust the weights. The bars show weighted scores out of 100. ProTec chose InsureMO; with the greenfield weights it also scores highest here. That is a consistency check, not proof: the scores are mine.</p>
+<div class="presets" id="presets" role="group" aria-label="Insurer type"></div>
+<div class="sc">
+<div class="wt" id="weights"></div>
+<div><div class="bars" id="bars" aria-live="polite"></div><p class="why" id="why"></p></div>
+</div>
+<h3 style="margin-top:22px">Scores and reasons (1 = weak, 5 = strong)</h3>
+<div class="scroll"><table id="mx" style="min-width:1120px"></table></div>
+<p class="mut" style="font-size:14px">For cost and lock-in, a higher score means cheaper and easier to leave. All scores are <span class="tag g">guessing</span> analyst judgement unless the reason cites a checked fact.</p>
+</section>
+
+<section id="arch">
+<h2>Reference architecture for a new general insurer</h2>
+<p class="mut" style="max-width:78ch">Each box is a capability with a recommendation. Buy what every insurer needs in the same way. Build what wins customers or prices risk better. Use a partner where an industry service already exists.</p>
+<div class="ra" id="ra"></div>
+<div class="legend"><span><i style="background:var(--ink)"></i>Buy (licensed product)</span><span><i style="background:var(--acc)"></i>Build (your difference)</span><span><i style="background:var(--wn)"></i>Partner or shared service</span></div>
+</section>
+
+<section id="process">
+<h2>Eight steps to choose and contract</h2>
+<div class="steps" id="steps"></div>
+</section>
+
+<section id="profiles">
+<h2>Deep SWOT profiles</h2>
+<p class="mut" style="max-width:78ch">Each profile gives checked facts with dates, the player's relationship to a new general insurer, a SWOT, what to do about it, and questions to ask them or about them. Figures are the latest I found (mostly FY2025); refresh them from FY2026 annual reports before a client meeting.</p>
+<div class="tools"><input id="q" type="search" placeholder="Search profiles" aria-label="Search profiles"><select id="gf" aria-label="Show group"><option value="">All groups</option></select></div>
+<details class="pg"><summary>All 23 players in one table: what to do about each</summary><div class="scroll"><table class="glance" id="pgl" style="min-width:720px"></table></div></details>
+<div id="prof"></div>
+</section>
+</main>
+
+<footer class="w">
+<p><span class="tag c">certain</span> checked at a primary or reliable source during this review. <span class="tag l">likely</span> public information not checked again, or from a secondary summary. <span class="tag g">guessing</span> my inference. SWOT points and scores are analyst judgement.</p>
+<p>Regulatory context checked for this review: Parliament passed the Sabka Bima Sabki Raksha (Amendment of Insurance Laws) Bill in December 2025, allowing 100% foreign ownership and a route to composite licences. IRDAI set 1 April 2026 for insurers to adopt Ind AS, including Ind AS 117 for insurance contracts <span class="tag l">likely</span>: confirm the final notification and any phasing.</p>
+</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TG={c:'certain',l:'likely',g:'guessing'};
+
+/* ---------- scorecard ---------- */
+const CR=[
+ ['reg','Indian regulatory fit','IRDAI returns, GST, motor sections, NHCX, Ind AS 117 feeds'],
+ ['spd','Speed to first products','Months to launch the first two products'],
+ ['cfg','Business-led configuration','Products and rules changed without code'],
+ ['api','Partner and API ecosystem','Embedded, aggregator and agent APIs'],
+ ['ref','Indian general insurance references','Live Indian insurers you can call'],
+ ['si','Implementation partners in India','Depth of skilled people and firms'],
+ ['scl','Scale at high volume','Motor and health peaks, renewals'],
+ ['tco','Five-year cost (higher = cheaper)','Licence, run and change cost'],
+ ['exit','Lock-in and exit (higher = easier)','Data ownership, standards, switching'],
+ ['com','Commercial and specialty depth','Fire, engineering, liability, marine']
+];
+const OP=[
+ {k:'mo',n:'InsureMO',s:{reg:[3,'SBI General and UOI logos on its site; ProTec chose it (checked). Which Indian rules are pre-built is not public'],spd:[5,'API-first platform built for fast product launch'],cfg:[4,'Configurable products; deep changes still need developers'],api:[5,'Middleware design: partner APIs are its core purpose'],ref:[3,'Indian users exist but public go-live detail is thin'],si:[3,'Smaller pool of skilled implementers than TCS or Guidewire'],scl:[3,'No public volume figures for Indian peaks: load-test in the proof of concept'],tco:[4,'Platform-as-a-service pricing usually lower at small scale'],exit:[3,'Proprietary platform; contract for data export'],com:[2,'Retail lines strongest; commercial depth to prove']}},
+ {k:'tcs',n:'TCS BaNCS',s:{reg:[5,'Bajaj Allianz General moved core operations to BaNCS on cloud; Magma HDI since 2012 (both checked)'],spd:[3,'Full suite takes longer to set up'],cfg:[3,'Rules-driven, but changes often go through TCS'],api:[3,'APIs available; ecosystem smaller than API-first platforms'],ref:[5,'Bajaj General and Magma HDI (checked); GIC third-party motor earlier; New India claims (likely)'],si:[5,'TCS itself is the largest Indian IT firm'],scl:[5,'Proven in banks and insurers at very high volume'],tco:[2,'Large implementation and run cost'],exit:[2,'Deep vendor dependence once live'],com:[3,'Covers P&C lines; specialty depth average']}},
+ {k:'gw',n:'Guidewire',s:{reg:[2,'Strong global content; Indian rules must be built'],spd:[2,'Long programmes are typical for the full suite'],cfg:[4,'Strong product designer'],api:[4,'Large partner marketplace'],ref:[2,'No named Indian general insurer go-live found in this review'],si:[4,'Global firms in India have Guidewire teams'],scl:[5,'Runs very large carriers worldwide'],tco:[1,'Highest licence and implementation cost in this set'],exit:[2,'Deep custom code creates lock-in'],com:[5,'Best commercial and specialty depth']}},
+ {k:'dc',n:'Duck Creek',s:{reg:[4,'Indian subsidiary and India data centre since 2023; HDFC ERGO full suite (checked)'],spd:[3,'SaaS with pre-built content; full suite still a multi-year programme'],cfg:[4,'Low-code product and rating configuration'],api:[4,'Open ecosystem and partner network'],ref:[4,'HDFC ERGO, the second-largest private general insurer (checked)'],si:[4,'About 1,000 staff in India plus partners such as Xceedance'],scl:[4,'Runs large global P&C carriers'],tco:[2,'Premium SaaS pricing'],exit:[3,'SaaS contract; data export terms need care'],com:[4,'Strong P&C and commercial lines; London market layer announced']}},
+ {k:'maj',n:'Majesco',s:{reg:[3,'Publishes an Indian general insurer case study (client not named)'],spd:[3,'Cloud suite with pre-built content'],cfg:[4,'Configurable products and rules'],api:[4,'Cloud and API focus'],ref:[3,'Indian reference exists; check name and scope'],si:[3,'Indian roots and teams; fewer outside partners'],scl:[4,'Mid to large carriers'],tco:[3,'Mid-range cost'],exit:[3,'Owned by Thoma Bravo since 2020: watch roadmap'],com:[3,'P&C suite; specialty depth average']}},
+ {k:'sap',n:'Sapiens',s:{reg:[2,'Indian rules must be added'],spd:[3,'IDIT Go is a pre-configured cloud version (checked)'],cfg:[4,'Strong configuration tools'],api:[3,'Good APIs, smaller India ecosystem'],ref:[2,'No Indian general insurer go-live found in this review'],si:[3,'Has Indian development centres'],scl:[4,'Mid to large carriers'],tco:[3,'Mid-range cost'],exit:[3,'Ownership change in 2025 (likely): check roadmap'],com:[3,'Commercial lines covered']}},
+ {k:'own',n:'Build in-house',s:{reg:[5,'Build exactly what Indian rules need'],spd:[1,'Slowest route for a new insurer'],cfg:[3,'Only as good as the tools you build'],api:[5,'Design APIs for your partners from day one'],ref:[3,'Digit and ACKO built their own (likely)'],si:[2,'Needs a large engineering team you must hire'],scl:[4,'Cloud-native if built well'],tco:[2,'People cost high and permanent'],exit:[5,'No vendor lock-in'],com:[2,'Commercial lines take years to build']}}
+];
+const PR={
+ green:{n:'Greenfield digital-first (like ProTec)',w:{reg:5,spd:5,cfg:4,api:5,ref:3,si:3,scl:3,tco:4,exit:3,com:2}},
+ mid:{n:'Mid-size insurer replacing legacy',w:{reg:5,spd:3,cfg:4,api:3,ref:5,si:4,scl:4,tco:3,exit:3,com:3}},
+ big:{n:'Large or public sector insurer',w:{reg:5,spd:2,cfg:3,api:3,ref:5,si:5,scl:5,tco:2,exit:3,com:4}},
+ spec:{n:'Commercial and specialty-led, large budget',w:{reg:4,spd:2,cfg:5,api:3,ref:3,si:4,scl:4,tco:1,exit:2,com:5}}
+};
+let W={...PR.green.w},cur='green';
+const pre=document.getElementById('presets');
+pre.innerHTML=Object.entries(PR).map(([k,p])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${esc(p.n)}</button>`).join('');
+const wt=document.getElementById('weights');
+wt.innerHTML=CR.map(([k,n,d])=>`<div class="wr"><label for="w-${k}">${esc(n)}<small>${esc(d)}</small></label><input type="range" id="w-${k}" min="0" max="5" step="1" value="${W[k]}"><output id="o-${k}">${W[k]}</output></div>`).join('');
+function calc(){
+ const tw=CR.reduce((a,[k])=>a+W[k],0)||1;
+ const r=OP.map(o=>({o,v:Math.round(CR.reduce((a,[k])=>a+W[k]*o.s[k][0],0)/(tw*5)*100)})).sort((a,b)=>b.v-a.v);
+ document.getElementById('bars').innerHTML=r.map((x,i)=>`<div class="bar${i===0?' top':''}"><div class="t"><b>${esc(x.o.n)}</b><span>${x.v}</span></div><div class="track"><div class="fill" style="width:${x.v}%"></div></div></div>`).join('');
+ const top=r[0],sec=r[1];
+ const lead=CR.filter(([k])=>W[k]>=4).map(([k,n])=>[n,top.o.s[k][0]-sec.o.s[k][0]]).filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0].replace(' (higher = cheaper)','').replace(' (higher = easier)','').toLowerCase().replace('api','API').replace('indian','Indian'));
+ document.getElementById('why').innerHTML=`<b>Why ${esc(top.o.n)} leads:</b> ${lead.length?'it beats '+esc(sec.o.n)+' on '+esc(lead.join(', '))+', which you weighted highly.':'the gap to '+esc(sec.o.n)+' is spread across many criteria.'} Gap to second place: ${top.v-sec.v} points. ${top.v-sec.v<5?'That is too close to call: decide on demos and reference calls.':''}`;
+}
+wt.addEventListener('input',e=>{const k=e.target.id.slice(2);if(!(k in W))return;W[k]=+e.target.value;document.getElementById('o-'+k).textContent=W[k];cur='';pre.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed','false'));calc()});
+pre.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;W={...PR[cur].w};CR.forEach(([k])=>{document.getElementById('w-'+k).value=W[k];document.getElementById('o-'+k).textContent=W[k]});pre.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));calc()});
+document.getElementById('mx').innerHTML=`<thead><tr><th>Criterion</th>${OP.map(o=>`<th>${esc(o.n)}</th>`).join('')}</tr></thead><tbody>${CR.map(([k,n])=>`<tr><td><b>${esc(n)}</b></td>${OP.map(o=>`<td class="n s${o.s[k][0]}">${o.s[k][0]}<span>${esc(o.s[k][1])}</span></td>`).join('')}</tr>`).join('')}</tbody>`;
+const sc=w=>{const tw=CR.reduce((a,[k])=>a+w[k],0)||1;return OP.map(o=>({o,v:Math.round(CR.reduce((a,[k])=>a+w[k]*o.s[k][0],0)/(tw*5)*100)})).sort((a,b)=>b.v-a.v)};
+document.getElementById('gl').innerHTML='<thead><tr><th>Insurer type</th><th>Leads</th><th>Runner-up</th><th>Gap</th><th>How to read it</th></tr></thead><tbody>'+Object.entries(PR).map(([k,p])=>{const r=sc(p.w),g=r[0].v-r[1].v;return `<tr><td>${esc(p.n)}</td><td>${esc(r[0].o.n)} (${r[0].v})</td><td>${esc(r[1].o.n)} (${r[1].v})</td><td>${g}</td><td>${g<5?'Too close to call: shortlist both and decide on the scripted demo and reference calls.':'Clear lead on these weights: still test it with a proof of concept on one product.'}</td></tr>`}).join('')+'</tbody>';
+calc();
+window.claude?.hot?.snapshot?.(()=>({W,cur}));
+window.claude?.hot?.ready?.(d=>{if(d&&d.W){W=d.W;cur=d.cur||'';CR.forEach(([k])=>{document.getElementById('w-'+k).value=W[k];document.getElementById('o-'+k).textContent=W[k]});pre.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.k===cur)));calc()}});
+
+/* ---------- architecture ---------- */
+const RA=[
+ ['Channels',[['Customer web and app','build','Your brand experience'],['Agent and POSP app','buy','Many ready products; integrate with PAS'],['Partner and embedded APIs','build','Your growth engine; design per partner'],['Aggregator and Bima Sugam links','part','Standard integrations']]],
+ ['Integration',[['API gateway and events','buy','Cloud gateway; standard event model'],['Partner onboarding and sandbox','build','Speed of partner launch is a lever']]],
+ ['Core insurance',[['Product factory and rating','buy','Part of the core platform'],['Policy administration','buy','The system of record'],['Billing and collections','buy','Core or specialist billing'],['Claims administration','buy','Core claims; motor and property workflows'],['Reinsurance administration','buy','Treaty, facultative, obligatory cession to GIC Re'],['Co-insurance','buy','Leader and follower accounting']]],
+ ['Point solutions',[['KYC and identity','part','IDfy, HyperVerge, CKYC, Aadhaar eKYC'],['Payments and payouts','part','Payment gateways, UPI, bank APIs'],['Motor damage AI and survey app','part','AI estimates plus surveyor workflow'],['Health claims: TPA and NHCX','part','Two TPAs plus NHCX link'],['Fraud analytics','buy','Rules plus models; IIB data'],['Pricing and risk models','build','Your underwriting edge']]],
+ ['Finance and data',[['General ledger','buy','Standard ERP'],['Ind AS 117 engine','buy','Specialist actuarial-finance tool'],['Data platform','buy','Cloud data lake and warehouse'],['IRDAI and management reporting','build','Owned by finance and compliance'],['Actuarial reserving','buy','Specialist tools; your actuaries own models']]],
+ ['Shared rails',[['E-insurance repository','part','At least one repository at launch'],['DigiLocker and CKYC','part','Government services'],['Vahan and IIB','part','Motor data and fraud checks'],['Insurance Ombudsman and Bima Bharosa','part','Complaint integration']]]
+];
+const LB={buy:'Buy',build:'Build',part:'Partner'};
+document.getElementById('ra').innerHTML=RA.map(([n,bx])=>`<div class="rl"><b>${esc(n)}</b><div class="rb">${bx.map(([t,k,d])=>`<div class="${k}"><span>${LB[k]}</span><b>${esc(t)}</b>${esc(d)}</div>`).join('')}</div></div>`).join('');
+
+/* ---------- steps ---------- */
+const ST=[
+ ['Fix scope first','List launch products, channels and volumes for three years. Without this, every vendor looks good.'],
+ ['Long list to short list','Start with 6 to 8 options; cut to 3 using the scorecard and Indian references.'],
+ ['Request for information','Ask for Indian rule coverage, live Indian clients, cloud hosting in India, and price model.'],
+ ['Scripted demos','Each vendor configures your product, for example four-section private car, live in front of you.'],
+ ['Reference calls','Speak to two Indian insurers per vendor, without the vendor in the room.'],
+ ['Proof of concept','Two to four weeks on one product end to end: quote, issue, endorse, claim, reinsurance, GL entry.'],
+ ['Five-year cost model','Licence, hosting, implementation, run team, change requests and exit cost.'],
+ ['Contract','Data ownership and export, India data hosting, service levels, IRDAI outsourcing rules, exit help, price caps.']
+];
+document.getElementById('steps').innerHTML=ST.map((s,i)=>`<div><em>${i+1}</em><b>${esc(s[0])}</b>${esc(s[1])}</div>`).join('');
+
+/* ---------- profiles ---------- */
+const G={comp:['Competitors','General insurers a new entrant competes with for customers, partners and talent'],re:['Reinsurers','Capacity partners that decide how much risk a new insurer can write'],tpa:['Health TPAs','Claims partners for health lines'],core:['Core platforms','Options for the system of record'],dist:['Distribution partners','Channels that bring retail volume'],pt:['Point solutions','Specialist services plugged into the core']};
+/* [grp,name,relationship,facts:[[text,conf]],S,W,O,T,action,ask,sources:[[label,url]]] */
+const P=[
+['comp','ICICI Lombard','Competitor: the benchmark private general insurer',
+ [['FY2025 gross direct premium ₹26,833 crore, up from ₹24,776 crore in FY2024.','c'],['Combined ratio 102.8% in FY2025 (103.3% in FY2024).','c'],['Largest private general insurer; merged Bharti AXA General in 2021.','l']],
+ ['Scale across motor, health, commercial and crop','Strong bank parent and corporate relationships','Mature digital servicing and claims'],
+ ['Combined ratio still above 100%: profit relies on investment income','Exposed to motor pricing cycles','Large legacy estate to keep modern'],
+ ['Composite licence entry into life or health synergies','Commercial and specialty growth','AI in claims at scale'],
+ ['Digital entrants on price in retail motor','Regulator pressure on expenses and commissions','Catastrophe losses'],
+ 'Do not compete on scale. Compete where they are slow: partner integration speed, niche commercial products, and claims service in specific segments. Use their combined ratio as the realistic target for year 5.',
+ ['What turnaround do they give brokers on SME quotes?','Which segments do they price out of?','What is their motor own-damage claim cycle time?'],
+ [['ICICI Bank 6-K (FY2025)','https://www.sec.gov/Archives/edgar/data/1103838/000095010325005162/dp227940_6k-1.htm']]],
+['comp','Go Digit','Competitor and the nearest model for a digital greenfield insurer',
+ [['Listed in 2024; backed by Fairfax.','l'],['Combined ratio on net earned premium 110.8% in FY2025.','l'],['Q4 FY2025 net profit ₹115.6 crore, 2.2 times a year earlier.','c'],['Q1 FY2026 gross written premium ₹3,046 crore, up 14.5%.','c']],
+ ['Partner APIs and fast product launch','Strong motor distribution through partners','Profitable at company level'],
+ ['Combined ratio above 110%: underwriting loses money','Motor-heavy portfolio','Depends on intermediaries for most volume'],
+ ['Health and commercial growth','Valueattics Re, from the same founder, adds reinsurance capacity','Composite licences'],
+ ['Motor price competition','Commission rules','Large insurers copying digital journeys'],
+ 'Study Digit as the template, including its weak spot: growth through partners came with a high combined ratio. Plan underwriting discipline from day one, not after scale.',
+ ['How did they integrate partners so fast?','What share of premium comes from the top 5 partners?','How long did their first products take to launch?'],
+ [['Business Standard Q4 FY25','https://www.business-standard.com/companies/quarterly-results/go-digit-general-insurance-s-q4-net-profit-up-2-2-times-at-115-61-crore-125042801316_1.html'],['Digit Q1 FY26 investor presentation','https://www.godigit.com/content/dam/godigit/general/investor-relations/stock-exchange-disclosures/investor-presentation-for-q1-fy-2025-26.pdf']]],
+['comp','ACKO','Competitor in direct digital and embedded insurance',
+ [['FY2025 consolidated net loss ₹424 crore, down 36.7% from ₹670 crore.','c'],['Operating revenue grew 34% in FY2025.','c'],['Direct-to-customer and embedded model, strong in motor and health.','l']],
+ ['Direct digital brand','Embedded partnerships with large platforms','Own technology stack'],
+ ['Still loss-making','High customer acquisition cost','Funding dependence'],
+ ['Health insurance growth','Embedded cover at scale','Claims automation'],
+ ['Price wars in motor','Funding market tightening','Regulator scrutiny of embedded selling'],
+ 'Shows that a direct digital brand is expensive to build. A new insurer should lead with partners and agents, and add direct digital later for renewals and servicing.',
+ ['What is their loss on each new direct customer?','Which embedded partners renew with them?','How fast do their claims settle?'],
+ [['Inc42','https://inc42.com/buzz/acko-narrows-fy25-loss-by-36-7-to-inr-424-cr/']]],
+['comp','Bajaj General','Competitor with the strongest underwriting record among large private insurers',
+ [['Formerly Bajaj Allianz General; renamed in 2025 after Bajaj Finserv took 100% ownership.','c'],['FY2025 profit after tax about ₹1,830 crore; solvency about 325%.','l']],
+ ['Underwriting discipline','High solvency','Bajaj Finance customer base for cross-sell'],
+ ['Loss of Allianz technical support and brand','Brand change in progress'],
+ ['Cross-sell to Bajaj Finance borrowers','Commercial and health growth'],
+ ['Talent moves after ownership change','Price competition'],
+ 'A rival for bank and NBFC partners. Expect it to push its own group channels hard; look for partners outside the Bajaj ecosystem.',
+ ['Is their underwriting team stable after the ownership change?','Which partners are they losing?'],
+ [['Bajaj rebrand coverage','https://www.facebook.com/punekarnews/posts/bajaj-finserv-rebrands-insurance-businesses-as-bajaj-general-insurance-and-bajaj/1201564048669900/']]],
+['comp','New India Assurance','Competitor that sets price floors in commercial and group lines',
+ [['Largest general insurer by premium; government-owned and listed.','l'],['FY2026 premium growth 10.9% against industry 9.3%; combined ratio reported at about 122.6%.','l']],
+ ['Scale, government schemes and corporate relationships','International branches'],
+ ['Combined ratio far above 100%','Old systems and slow decisions'],
+ ['Digital servicing','Partnerships with insurtechs'],
+ ['Private market share gains','Pressure to price for profit'],
+ 'Do not chase large corporate and group health business priced by public sector insurers. Pick commercial segments where service and speed matter more than price.',
+ ['Where are they withdrawing because of losses?','Which broker segments complain about their service?'],
+ [['Dealroom news summary','https://app.dealroom.co/news/feed/new-india-assurance-reports-40-profit-growth-10-9-premium-increase-in-fy26']]],
+['re','GIC Re','National reinsurer: obligatory partner',
+ [['Receives an obligatory share of every Indian general policy (4% for FY2026-27, likely).','l'],['FY2025 return on equity 9.2%; underwriting still unprofitable (AM Best).','c']],
+ ['Obligatory cessions and first preference','Large capital base','Knows the Indian market'],
+ ['Underwriting losses','Slow, bureaucratic processes'],
+ ['Health and life reinsurance growth','Support for new insurers'],
+ ['Valueattics Re and foreign branches compete for preference','Catastrophe losses'],
+ 'Build obligatory cession into the reinsurance module from day one, with automatic bordereaux. Meet GIC Re early: its terms shape the first treaty.',
+ ['What support do they give a new insurer in year 1?','What data and format do they need for bordereaux?'],
+ [['AM Best rating note','https://news.ambest.com/newscontent.aspx?altsrc=108&refnum=269726']]],
+['re','Valueattics Re','First private Indian reinsurer: possible lead partner',
+ [['Licensed by IRDAI in March 2025 as India\'s first private reinsurer.','c'],['Promoted by Kamesh Goyal (Digit founder) and Fairfax (Prem Watsa).','c']],
+ ['Indian status gives preference on cessions','Strong promoters','Understands digital insurers'],
+ ['New, with no track record','Possible conflict with Digit, a sister company'],
+ ['Treaty capacity for new insurers','Health and motor quota share'],
+ ['Price competition','Losses in early years'],
+ 'A natural partner for a new insurer, but check conflicts: your data will sit with a company linked to a competitor. Ask for data separation in the treaty.',
+ ['How do they separate your data from Digit?','What is their rating and capital?'],
+ [['Times of India','https://timesofindia.indiatimes.com/business/india-business/watsas-fairfax-group-gets-nod-for-reinsurance-company/articleshow/118981944.cms']]],
+['re','Foreign reinsurer branches','Capacity and technical partners (Swiss Re, Munich Re, Hannover Re, SCOR and others)',
+ [['Several global reinsurers run branches in India, for example Swiss Re in Mumbai.','c'],['The 2025 law lowers capital rules for foreign reinsurers.','l']],
+ ['Global capital and catastrophe models','Product and underwriting support'],
+ ['Lower preference than Indian reinsurers','Branch capital limits'],
+ ['More branches after the 2025 law','Parametric and health products'],
+ ['Global catastrophe losses raise prices'],
+ 'Use one global reinsurer as a technical partner for product design and pricing, not only for capacity. This matters most in health and commercial lines.',
+ ['Will they help design and price launch products?','What data do they need?'],
+ [['Reinsurance News','https://www.reinsurancene.ws/swiss-re-gets-india-reinsurance-branch-license/']]],
+['tpa','Medi Assist','Largest health TPA: default choice for group health',
+ [['Listed in January 2024.','c'],['Bought Paramount TPA; its group health share rises to about 36.6%.','c']],
+ ['Scale and hospital network','Technology and data','Serves many insurers'],
+ ['Concentration risk: many insurers depend on it','Fee pressure'],
+ ['NHCX services','Fraud analytics','Government schemes'],
+ ['Insurers moving claims in-house','Hospital disputes'],
+ 'Use Medi Assist for scale, but appoint a second TPA so you are not dependent on one firm. Put service levels and data access in the contract.',
+ ['What is their cashless approval time by hospital tier?','Can you get claim-level data daily?'],
+ [['Business Standard','https://www.business-standard.com/companies/news/medi-assist-set-to-buy-paramount-health-at-enterprise-value-of-rs-312-cr-124082600930_1.html']]],
+['tpa','FHPL','Large independent health TPA: second-supplier option',
+ [['One of the largest independent health TPAs.','l']],
+ ['Long insurer relationships','Independent of Medi Assist group'],
+ ['Smaller technology budget'],
+ ['Second-supplier role for new insurers'],
+ ['Consolidation'],
+ 'A good second TPA. Test its digital claims and NHCX readiness in the selection.',
+ ['Is it live on NHCX?','What is its fraud detection approach?'],[]],
+['tpa','MDIndia','Health TPA with early NHCX integration',
+ [['Integrated with the National Health Claims Exchange.','c']],
+ ['Early NHCX link','Government scheme experience'],
+ ['Mid-scale'],
+ ['Digital cashless through NHCX'],
+ ['Consolidation'],
+ 'Shortlist if NHCX-first claims is a launch goal.',
+ ['How many hospitals do they connect through NHCX today?'],
+ [['ET BFSI','https://bfsi.economictimes.indiatimes.com/news/insurance/mdindia-health-insurance-tpa-pvt-ltd-partners-with-nhcx-to-revolutionize-health-insurance-claims-processing/115453226']]],
+['core','InsureMO','Core platform option: API-first middle office',
+ [['ProTec General Insurance selected InsureMO.','c'],['Its site shows SBI General and UOI among clients.','c'],['Platform-as-a-service from eBaoTech; claims 500+ insurers, distributors and partners (vendor figure).','l']],
+ ['Fast product and partner launch','API-first design suits embedded and aggregator channels','Lower entry cost'],
+ ['Smaller Indian implementation talent pool','Commercial lines depth to prove','Proprietary platform'],
+ ['Greenfield and composite insurers','Bima Sugam and partner integration'],
+ ['Large vendors adding API layers','Dependence on vendor roadmap'],
+ 'Fits a greenfield, partner-led insurer. Make the vendor prove Indian rules (four-section motor, GST, IRDAI returns) in the proof of concept, and contract for data export.',
+ ['Show four-section motor configured live.','Which Indian insurers run claims on it, not only policy?','What happens to our data if we leave?'],
+ [['InsureMO site','https://insuremo.com/en'],['ProTec announcement','https://insuremo.com/en/news/protec-general-insurance-selects-insuremo-to-power-its-insurance-business']]],
+['core','TCS BaNCS','Core platform option: full suite from India\'s largest IT firm',
+ [['Bajaj Allianz General (now Bajaj General) moved its core operations to TCS BaNCS on cloud.','c'],['Magma HDI has used BaNCS as its core P&C platform since 2012, covering quotation to finance.','c'],['New India Assurance implemented BaNCS claims in 2014.','l']],
+ ['Indian references','Huge delivery capacity','Proven scale'],
+ ['High cost','Vendor dependence for changes','Slower launch'],
+ ['Large insurer modernisation','Cloud versions'],
+ ['API-first rivals in greenfield deals'],
+ 'Strong choice for a large or mid-size insurer that values Indian references and delivery capacity over speed and cost.',
+ ['What does a change request cost and how long does it take?','Can business users configure products?'],
+ [['TCS BaNCS newsletter','https://www.tcs.com/what-we-do/products-platforms/tcs-bancs/newsletter/bancs-insurance-capital-markets-customer-newsletter'],['Economic Times: Bajaj Allianz General on BaNCS','https://economictimes.indiatimes.com/tech/ites/bajaj-allianz-general-insurance-moves-core-operations-to-tcs-bancs-on-cloud/articleshow/73152822.cms']]],
+['core','Guidewire','Core platform option: global leader for P&C',
+ [['Named a Leader in the 2025 Gartner Magic Quadrant for SaaS P&C Core Platforms, North America.','c'],['Market-leading global P&C suite (PolicyCenter, BillingCenter, ClaimCenter) on Guidewire Cloud, which updates customers several times a year.','l'],['No named Indian general insurer go-live found in this review.','c']],
+ ['Best commercial and specialty depth','Large partner marketplace','Strong claims product'],
+ ['Highest cost','Indian rules must be built','Long programmes'],
+ ['Large Indian insurers modernising commercial lines'],
+ ['Cost hard to justify for a small insurer'],
+ 'Usually too expensive and slow for a greenfield launch. Consider it when commercial and specialty lines are the core of the strategy and the budget is large.',
+ ['Which Indian insurer is live, and on which modules?','What Indian content exists?'],
+ [['Guidewire Cloud','https://www.guidewire.com/products/technology/guidewire-cloud']]],
+['core','Duck Creek','Core platform option: global SaaS P&C suite with an Indian subsidiary',
+ [['Set up Duck Creek Technologies India LLP in August 2023 with an India data centre and about 1,000 local staff.','c'],['HDFC ERGO, the second-largest private general insurer, chose the full suite: policy, claims, billing, rating and reinsurance.','c'],['Named a Leader in the 2026 Gartner Magic Quadrant for SaaS P&C Core Platforms, North America.','c']],
+ ['A large live Indian reference','India data centre for data residency','Low-code configuration and continuous SaaS updates'],
+ ['Premium price','Only one major Indian full-suite reference found','Full suite is still a long programme'],
+ ['Mid-size and large Indian insurers replacing legacy','Commercial lines growth'],
+ ['TCS BaNCS on Indian references and cost','Implementation partner capacity in India'],
+ 'Put it on the shortlist for any mid-size or large insurer. Ask to speak to HDFC ERGO without the vendor in the room, and test Indian content in the scripted demo.',
+ ['Which HDFC ERGO modules are live, and for which lines?','What Indian regulatory content is pre-built?','What does SaaS pricing look like at your three-year volume?'],
+ [['Duck Creek India launch with HDFC ERGO','https://www.duckcreek.com/resource/press-releases/duck-creek-technologies-expands-to-the-indian-market-offering-its-global-core-technology-platform-to-india-based-insurance-carriers/'],['Duck Creek: 2026 Gartner Leader','https://www.duckcreek.com/resource/blog/duck-creek-is-a-leader-in-the-2026-gartner-magic-quadrant-what-we-feel-it-says-about-the-future-of-the-insurance-core/']]],
+['core','Majesco','Core platform option: cloud P&C suite',
+ [['Owned by Thoma Bravo since 2020; has acquired Vitech.','c'],['Named a Leader in the 2024 Gartner Magic Quadrant for SaaS P&C Core Platforms, North America, and included again in 2025.','c'],['Publishes an Indian general insurer case study (client not named).','l']],
+ ['Cloud suite with pre-built content','Indian roots'],
+ ['Private equity owner may change priorities','Fewer Indian references'],
+ ['Mid-size modernisation'],
+ ['Roadmap focus on US market'],
+ 'Shortlist for mid-size insurers. Ask for the named Indian reference and its scope.',
+ ['Who is the Indian general insurer client and what is live?','How much of the roadmap is for India?'],
+ [['Thoma Bravo','https://www.thomabravo.com/press-releases/thoma-bravo-completes-acquisition-of-majesco']]],
+['core','Sapiens','Core platform option: global suite with pre-configured cloud version',
+ [['Taken private by Advent for about $2.5 billion; the deal closed on 17 December 2025.','c'],['Offers IDIT Go, a pre-configured cloud P&C version.','c'],['No Indian general insurer go-live found in this review.','c']],
+ ['Configuration tools','Pre-built cloud option'],
+ ['Few Indian references','Indian rules must be added'],
+ ['Insurers wanting a packaged cloud core'],
+ ['Ownership change may shift roadmap (likely)'],
+ 'Keep as a challenger in the RFP to keep prices honest, unless it shows a live Indian reference.',
+ ['Which Indian insurer is live?','What is in IDIT Go out of the box?'],
+ [['PR Newswire','https://www.prnewswire.com/news-releases/sapiens-launches-idit-go-a-cloud-based-plug-n-play-pc--general-insurance-solution-301165744.html']]],
+['core','Build in-house','Core platform option: own engineering',
+ [['Digit and ACKO built much of their own technology.','l']],
+ ['Full control and no lock-in','Exact fit to your model'],
+ ['Slowest route to launch','Needs a large engineering team','Every rule change is your cost'],
+ ['Becomes a competitive edge at scale'],
+ ['Launch delay','Key-person risk'],
+ 'Not for the core at launch. Build only the edges: partner journeys, pricing models and customer apps.',
+ ['Can we hire 60 to 100 engineers in year 1?','Who maintains regulatory changes?'],[]],
+['dist','Policybazaar','Distribution partner: largest online marketplace',
+ [['Insurance premium through PB Fintech ₹9,217 crore in Q4 FY2026, up 46%.','l'],['Holds a broker licence.','l']],
+ ['Largest online reach in term and health','Strong renewals and offline stores'],
+ ['Expensive acquisition','Price-led customers switch'],
+ ['Motor and SME growth','Claims support services'],
+ ['Bima Sugam','Regulator scrutiny of sales'],
+ 'Gives fast retail volume but at high cost. Join with clear loss-ratio targets per product and real-time rating APIs.',
+ ['What loss ratio do insurers see on their book?','What does integration require?'],
+ [['The Arc','https://www.thearcweb.com/article/pb-fintech-results-insurance-lending-policybazaar-paisabazaar-ptIzRvlrwZXOzQiQ']]],
+['dist','InsuranceDekho and RenewBuy','Distribution partner: largest agent and POSP platform after merger',
+ [['InsuranceDekho and RenewBuy agreed a merger valued at about $1 billion.','l']],
+ ['Large POSP agent networks in small towns','Strong motor lead flow'],
+ ['Motor-heavy','Integration of two companies'],
+ ['Health and life through agents'],
+ ['Commission rules'],
+ 'Key partner for motor and small-town reach. Agree service levels for issuance and claims support.',
+ ['What share of their motor book renews with the same insurer?'],
+ [['VCCircle','https://www.vccircle.com/pebacked-insurancedekho-renewbuy-set-to-seal-merger']]],
+['dist','Turtlemint','Distribution partner: advisor platform with B2B embedded arm',
+ [['Advisor platform with many insurer connections; B2B arm Turtlefin.','l']],
+ ['Large advisor base','Good technology'],
+ ['Commission-dependent'],
+ ['Embedded through Turtlefin'],
+ ['Commission rules'],
+ 'Good partner for advisor-led health and motor. Test API speed.',
+ ['How fast can they launch a new insurer on their platform?'],[]],
+['pt','IDfy and HyperVerge','Point solution: KYC and identity checks',
+ [['Leading Indian KYC, video KYC and face-match providers.','l']],
+ ['High accuracy at Indian scale','Ready APIs'],
+ ['Price competition'],
+ ['Claims fraud checks'],
+ ['KYC rule changes'],
+ 'Buy, do not build. Use one as primary and keep a fallback.',
+ ['What is the failure rate in rural areas?','Where is data stored?'],[]],
+['pt','AI motor damage assessment','Point solution: photo-based estimates (for example ClaimGenius)',
+ [['Several vendors offer AI damage estimates from photos.','l']],
+ ['Faster claims for small damage'],
+ ['Needs good photos and Indian parts data'],
+ ['Self-service claims'],
+ ['Fraud with edited images'],
+ 'Use for low-value own-damage claims with surveyor review above a set amount.',
+ ['What is the accuracy against surveyor estimates on Indian cars?'],[]]
+];
+const gf=document.getElementById('gf');gf.innerHTML+=Object.entries(G).map(([k,g])=>`<option value="${k}">${esc(g[0])}</option>`).join('');
+const li=a=>`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`;
+document.getElementById('prof').innerHTML=Object.entries(G).map(([g,[gn,gd]])=>`<div class="gs" data-g="${g}"><div class="grp" id="g-${g}">${esc(gn)}<small>${esc(gd)}</small></div>${P.filter(p=>p[0]===g).map(p=>`<article id="pr-${p[1].toLowerCase().replace(/[^a-z0-9]+/g,'-')}" data-t="${esc(JSON.stringify(p).toLowerCase())}"><header><h3>${esc(p[1])}</h3><span class="rel">${esc(p[2])}</span></header>
+<ul class="facts">${p[3].map(f=>`<li>${esc(f[0])} <span class="tag ${f[1]}">${TG[f[1]]}</span></li>`).join('')}</ul>
+<div class="sw4"><div><b>Strengths</b>${li(p[4])}</div><div><b>Weaknesses</b>${li(p[5])}</div><div><b>Opportunities</b>${li(p[6])}</div><div><b>Threats</b>${li(p[7])}</div></div>
+<div class="act"><b>What to do:</b> ${esc(p[8])}</div>
+<details><summary>Questions to ask (${p[9].length})</summary>${li(p[9])}</details>
+${p[10].length?`<p class="src">Sources: ${p[10].map(s=>`<a href="${esc(s[1])}">${esc(s[0])}</a>`).join(' · ')}</p>`:''}</article>`).join('')}</div>`).join('');
+document.getElementById('pgl').innerHTML='<thead><tr><th>Player</th><th>Group</th><th>Relationship to a new insurer</th><th>What to do</th></tr></thead><tbody>'+P.map(p=>`<tr><td><a href="#pr-${p[1].toLowerCase().replace(/[^a-z0-9]+/g,'-')}">${esc(p[1])}</a></td><td>${esc(G[p[0]][0])}</td><td>${esc(p[2])}</td><td>${esc(p[8].split(/(?<=\.)\s/)[0])}</td></tr>`).join('')+'</tbody>';
+const q=document.getElementById('q');
+function filt(){const s=q.value.trim().toLowerCase(),g=gf.value;document.querySelectorAll('.gs').forEach(d=>{let n=0;d.querySelectorAll('article').forEach(a=>{const ok=(!g||d.dataset.g===g)&&(!s||a.dataset.t.includes(s));a.classList.toggle('hide',!ok);if(ok)n++});d.classList.toggle('hide',!n)})}
+q.addEventListener('input',filt);gf.addEventListener('change',filt);
+}
+</script>
+<a class="totop" href="#top">↑ Top</a>
+<script>{const t=document.querySelector('.totop');const f=()=>t.hidden=scrollY<900;addEventListener('scroll',f,{passive:true});f()}</script>
+<script src="ui.js"></script>
+</body>
+</html>

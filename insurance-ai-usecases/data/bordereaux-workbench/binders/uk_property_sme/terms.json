@@ -1,0 +1,121 @@
+{
+  "note": "Machine-readable terms for the SPECIMEN UK Property SME binder. Every quote is verbatim from binder-schedule.pdf and is located in that document by code before any term is used — an unlocatable term is blocked, never applied. In Phase 7 Agent 1 produces this shape from the PDF; here it is the known-good target the breach detector is built and tested against.",
+  "binder": {
+    "programme_id": "uk_property_sme",
+    "umr": "B1234KES2026001",
+    "coverholder_name": "Kestrel Underwriting Limited",
+    "binder_reference": "B1234KES2026001",
+    "period_start": "2026-01-01",
+    "period_end": "2026-12-31",
+    "document_name": "binder-schedule.pdf",
+    "source": "seed"
+  },
+  "terms": [
+    {
+      "id": "T-PERIOD",
+      "kind": "period",
+      "value": { "from": "2026-01-01", "to": "2026-12-31" },
+      "clause_ref": "1.2",
+      "clause_quote": "Risks may only be bound with an inception date falling within the Period stated at 1.1.",
+      "page": 1
+    },
+    {
+      "id": "T-TERRITORY",
+      "kind": "territory",
+      "value": ["GB"],
+      "clause_ref": "2.2",
+      "clause_quote": "No risk situated outside the United Kingdom may be bound under this Agreement under any circumstances.",
+      "page": 1
+    },
+    {
+      "id": "T-CLASS",
+      "kind": "class_of_business",
+      "value": ["Commercial Property"],
+      "clause_ref": "3.1",
+      "clause_quote": "Commercial Property, comprising buildings, contents, stock and business interruption written for small and medium sized commercial enterprises.",
+      "page": 1
+    },
+    {
+      "id": "T-EXCLUDED-TRADES",
+      "kind": "excluded_trade",
+      "value": [
+        "waste and recycling",
+        "fireworks",
+        "nightclub",
+        "licensed premises",
+        "flammable liquids"
+      ],
+      "clause_ref": "3.2",
+      "clause_quote": "The following are excluded from this Agreement and may not be bound: waste and recycling operations, fireworks manufacture or storage, nightclubs, licensed premises where alcohol sales exceed 60 per cent of turnover",
+      "page": 1
+    },
+    {
+      "id": "T-SUM-INSURED",
+      "kind": "sum_insured_max",
+      "value": 5000000,
+      "value_number": 5000000,
+      "currency": "GBP",
+      "clause_ref": "4.1",
+      "clause_quote": "The Coverholder shall not bind any one risk where the total sum insured exceeds GBP 5,000,000.",
+      "page": 2
+    },
+    {
+      "id": "T-DEDUCTIBLE",
+      "kind": "deductible_min",
+      "value": 1000,
+      "value_number": 1000,
+      "currency": "GBP",
+      "clause_ref": "5.1",
+      "clause_quote": "A minimum deductible of GBP 1,000 each and every claim shall apply to every risk bound under this Agreement.",
+      "page": 2
+    },
+    {
+      "id": "T-AGGREGATE",
+      "kind": "aggregate_cap",
+      "value": 40000000,
+      "value_number": 40000000,
+      "currency": "GBP",
+      "clause_ref": "6.1",
+      "clause_quote": "The aggregate limit of liability of the Underwriters under this Agreement shall not exceed GBP 40,000,000 in respect of the Period.",
+      "page": 2
+    },
+    {
+      "id": "T-EPI",
+      "kind": "epi",
+      "value": 1200000,
+      "value_number": 1200000,
+      "currency": "GBP",
+      "clause_ref": "7.1",
+      "clause_quote": "The estimated premium income for the Period is GBP 1,200,000.",
+      "page": 2
+    },
+    {
+      "id": "T-GPIL",
+      "kind": "gpil",
+      "value": 1500000,
+      "value_number": 1500000,
+      "currency": "GBP",
+      "clause_ref": "7.2",
+      "clause_quote": "The Coverholder shall not bind risks producing gross written premium in excess of GBP 1,500,000 in the Period, being the gross premium income limit.",
+      "page": 2
+    },
+    {
+      "id": "T-COMMISSION",
+      "kind": "commission",
+      "value": 22.5,
+      "value_number": 22.5,
+      "clause_ref": "8.1",
+      "clause_quote": "The Coverholder shall be entitled to commission of 22.5 per cent of gross written premium in respect of all business bound under this Agreement.",
+      "page": 3
+    },
+    {
+      "id": "T-REPORTING",
+      "kind": "reporting_deadline",
+      "value": 15,
+      "value_number": 15,
+      "clause_ref": "10.1",
+      "clause_quote": "The Coverholder shall provide a risk and premium bordereau to the Underwriters within 15 business days of the end of each calendar month.",
+      "page": 3
+    }
+  ]
+}

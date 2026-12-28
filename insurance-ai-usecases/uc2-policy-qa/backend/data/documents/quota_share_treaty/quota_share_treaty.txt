@@ -1,0 +1,42 @@
+QUOTA SHARE REINSURANCE TREATY
+Cedant: Meridian General Insurance Co.
+Reinsurer: Consolidated Re SE
+Class of Business: Commercial Property & Casualty, all territories
+
+ARTICLE 1 — SCOPE
+This Treaty applies to all policies written by the Cedant within the classes of business defined in
+Schedule A, incepting during the Treaty Period, on a quota share basis.
+
+ARTICLE 2 — CESSION PERCENTAGE
+The Cedant shall cede, and the Reinsurer shall accept, 40% quota share of the Cedant's net retained
+liability on each risk within the scope of this Treaty. The Cedant's net retention is therefore 60% of
+each risk, before application of any XL Treaty protection incepting above the Cedant's retained line.
+
+ARTICLE 3 — CEDING COMMISSION
+The Reinsurer shall allow the Cedant a Ceding Commission of 32.5% of ceded gross written premium, to cover
+the Cedant's acquisition costs, overheads, and profit margin. Ceding Commission is subject to a sliding
+scale adjustment: increased to 35% if the ceded loss ratio for the Treaty Year is below 45%, reduced to
+28% if the ceded loss ratio exceeds 65%.
+
+ARTICLE 4 — ACCEPTANCE OF AUTHORITY (AOA)
+The Cedant's binding authority under this Treaty is limited to risks with a gross sum insured not
+exceeding USD 15,000,000 per risk. Risks above this threshold require prior facultative agreement from the
+Reinsurer before the quota share cession applies.
+
+ARTICLE 5 — PREMIUM AND LOSS REPORTING
+The Cedant shall submit quarterly bordereaux of premium and losses within 45 days of each quarter-end. The
+Reinsurer's share of premium, less Ceding Commission, is due within 30 days of receipt of each bordereau.
+
+ARTICLE 6 — FOLLOW THE FORTUNES
+The Reinsurer's liability under this Treaty follows the Cedant's liability under the original policies,
+provided the Cedant has acted in good faith and within the terms of the Treaty; the Reinsurer shall not
+be liable for losses arising from the Cedant's ex gratia payments made without the Reinsurer's consent.
+
+ARTICLE 7 — EXCLUSIONS
+This Treaty excludes: war and civil war risks (except as held back-to-back with the original policy's war
+extension), nuclear risks, and any business written outside the classes defined in Schedule A.
+
+ARTICLE 8 — ERRORS AND OMISSIONS
+An inadvertent error or omission in reporting shall not relieve either party of its obligations under this
+Treaty, provided the error is corrected promptly upon discovery and does not amount to a pattern of
+non-disclosure.

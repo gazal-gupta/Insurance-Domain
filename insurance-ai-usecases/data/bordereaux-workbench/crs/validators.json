@@ -1,0 +1,117 @@
+{
+  "note": "AUTHORED OVERLAY — not extracted from the standard. Lloyd's publishes field names and requirements as prose; it does not publish machine-readable types, patterns or header vocabularies. Everything here is ours, and it is what gives the row validator and the mapping validator their teeth. fields-v5.2.json is the extracted half; keep the two separate so it stays obvious which claims trace to Lloyd's and which are our engineering.",
+  "alias_rule": "Aliases are candidates, never proof. A proposed mapping is accepted only when the header matches AND the sample values pass the field's own validator — 'Premium' alone matches four different CRS fields, and 'Net' means net-of-commission to one coverholder and net-of-tax to another.",
+  "version": "1.0",
+  "fields": {
+    "CR0001": { "type": "date", "aliases": ["reporting period start", "period start", "bdx period from", "from date"] },
+    "CR0002": { "type": "date", "aliases": ["reporting period end", "period end", "bdx period to", "to date", "as at"] },
+    "CR0005": {
+      "type": "code",
+      "pattern": "^[A-Z]{1}[A-Z0-9]{5,19}$",
+      "example": "B0509MK1234567",
+      "aliases": ["umr", "unique market reference", "market reference", "slip reference"]
+    },
+    "CR0006": { "type": "code", "aliases": ["agreement no", "agreement number", "binder number", "binder ref", "contract number"] },
+    "CR0007": { "type": "code", "aliases": ["section no", "section number", "section", "binder section"] },
+    "CR0008": { "type": "date", "aliases": ["binder inception", "binding authority inception", "contract inception"] },
+    "CR0009": { "type": "date", "aliases": ["binder expiry", "binding authority expiry", "contract expiry"] },
+    "CR0013": { "type": "string", "aliases": ["coverholder name", "coverholder", "agent name", "producing agent"] },
+    "CR0014": {
+      "type": "code",
+      "pattern": "^\\d{6}[A-Z]{3}$",
+      "example": "123456XTD",
+      "aliases": ["coverholder pin", "pin", "atlas pin"],
+      "note": "Lloyd's states the format explicitly: Pin1 six digits numeric, Pin2 three characters text."
+    },
+    "CR0016": { "type": "code", "pattern": "^[A-Z0-9]{1,4}$", "aliases": ["risk code", "lloyd's risk code", "lloyds risk code"] },
+    "CR0017": { "type": "string", "aliases": ["class of business", "class", "cob", "product", "business class"] },
+    "CR0019": {
+      "type": "enum",
+      "allowedValues": ["Direct", "Facultative Reinsurance", "Treaty Reinsurance", "Excess of Loss"],
+      "aliases": ["type of insurance", "insurance type", "direct or reinsurance"],
+      "note": "Values are the four the standard lists."
+    },
+    "CR0020": { "type": "code", "pattern": "^[A-Z]{3}$", "aliases": ["original currency", "currency", "premium currency", "ccy"] },
+    "CR0021": {
+      "type": "currency_amount",
+      "aliases": ["total gross written premium", "gross written premium", "gwp", "gross premium", "total premium"],
+      "note": "Ambiguous against CR0059 (gross premium PAID this time) — the classic mapping trap. Distinguish on whether the file is a risk/written bordereau or a premium-paid one, and on whether the column reconciles to instalments."
+    },
+    "CR0022": {
+      "type": "enum",
+      "allowedValues": ["New", "Renewal", "Endorsement", "Cancellation", "Reinstatement"],
+      "aliases": ["transaction type", "risk transaction type", "trans type", "policy transaction"]
+    },
+    "CR0028": { "type": "number", "aliases": ["number of vehicles", "no of vehicles", "vehicle count", "fleet size"] },
+    "CR0026": { "type": "code", "aliases": ["policy or group ref", "group reference", "group ref", "master policy reference"] },
+    "CR0029": { "type": "code", "aliases": ["certificate reference", "certificate ref", "policy number", "policy ref", "risk reference", "cert no"] },
+    "CR0030": { "type": "date", "aliases": ["risk inception date", "inception", "inception date", "effective date", "start date"] },
+    "CR0031": { "type": "date", "aliases": ["risk expiry date", "expiry", "expiry date", "end date", "renewal date"] },
+    "CR0032": { "type": "string", "aliases": ["period of cover", "cover period"] },
+    "CR0033": { "type": "string", "aliases": ["registration no", "registration number", "vehicle registration", "vrn", "reg no"] },
+    "CR0034": { "type": "string", "aliases": ["insured first name", "first name", "forename"] },
+    "CR0035": {
+      "type": "string",
+      "aliases": ["insured name", "insured or reinsured name", "company name", "policyholder name", "policyholder", "name of insured", "assured"],
+      "note": "The name Agent 7 screens against the UK Sanctions List. Mandatory for premium and claims bordereaux. The bare alias \"insured\" was removed: it matched inside \"Total Sum Insured\" and, because a string field accepts any value, the validator could never eliminate it."
+    },
+    "CR0038": { "type": "string", "aliases": ["insured address", "correspondence address", "policyholder address"] },
+    "CR0040": { "type": "code", "aliases": ["insured postcode", "postcode", "post code", "zip"] },
+    "CR0041": { "type": "code", "pattern": "^[A-Z]{2}$", "aliases": ["insured country", "country of insured", "domicile"] },
+    "CR0046": { "type": "string", "aliases": ["location of risk address", "risk address", "situation address", "property address"] },
+    "CR0047": { "type": "string", "aliases": ["location of risk county", "county", "risk county"] },
+    "CR0049": {
+      "type": "code",
+      "pattern": "^[A-Z]{1,2}\\d[A-Z\\d]?\\s?\\d[A-Z]{2}$",
+      "example": "EC3M 7HR",
+      "patternAppliesWhen": "risk country is GB",
+      "aliases": ["location of risk postcode", "risk postcode", "situation postcode", "property postcode"],
+      "note": "The pattern is the UK format only. A non-GB risk must not be validated against it — that would be the over-broad-matching bug in a new place."
+    },
+    "CR0050": { "type": "code", "pattern": "^[A-Z]{2}$", "example": "GB", "aliases": ["location of risk country", "risk country", "country of risk", "territory"] },
+    "CR0051": { "type": "code", "pattern": "^[A-Z]{3}$", "aliases": ["sum insured currency", "si currency", "tsi currency"] },
+    "CR0052": { "type": "currency_amount", "aliases": ["total sum insured", "sum insured", "tsi", "si", "total sum insured amount", "declared value"] },
+    "CR0053": { "type": "code", "pattern": "^[A-Z]{3}$", "aliases": ["deductible currency", "excess currency"] },
+    "CR0054": { "type": "currency_amount", "aliases": ["deductible", "excess", "deductible amount", "excess amount", "xs"] },
+    "CR0055": { "type": "string", "aliases": ["deductible basis", "excess basis"] },
+    "CR0056": { "type": "enum", "allowedValues": ["New", "Renewal", "Endorsement", "Cancellation", "Reinstatement", "Instalment"], "aliases": ["transaction type", "premium transaction type"] },
+    "CR0058": { "type": "date", "aliases": ["expiry date of transaction", "transaction expiry"] },
+    "CR0059": {
+      "type": "currency_amount",
+      "aliases": ["gross premium paid", "gross premium paid this time", "premium paid", "paid premium"],
+      "note": "See CR0021. Never resolve 'Premium' to either of these without sample-value and file-type agreement."
+    },
+    "CR0061": { "type": "number", "aliases": ["commission %", "commission percent", "commission rate", "comm %"] },
+    "CR0062": { "type": "currency_amount", "aliases": ["commission amount", "commission", "coverholder commission"] },
+    "CR0064": { "type": "currency_amount", "aliases": ["total taxes and levies", "taxes and levies", "ipt", "tax amount", "premium tax"] },
+    "CR0065": { "type": "currency_amount", "aliases": ["net premium to london", "net premium", "net to underwriters", "net"] },
+    "CR0069": { "type": "number", "aliases": ["brokerage %", "brokerage percentage", "broker commission %"] },
+    "CR0070": { "type": "currency_amount", "aliases": ["brokerage amount", "brokerage", "broker commission"] },
+    "CR0077": { "type": "code", "pattern": "^[A-Z]{2}$", "aliases": ["tax jurisdiction", "tax country"] },
+    "CR0078": { "type": "string", "aliases": ["tax type", "type of tax"] },
+    "CR0079": { "type": "currency_amount", "aliases": ["amount of taxable premium", "taxable premium"] },
+    "CR0080": { "type": "number", "aliases": ["tax percentage", "tax rate", "tax %", "ipt rate"] },
+    "CR0104": { "type": "code", "aliases": ["claim reference", "claim ref", "claim number", "claim no"] },
+    "CR0105": { "type": "string", "aliases": ["claim status", "status", "claim state"] },
+    "CR0109": { "type": "code", "pattern": "^[A-Z]{3}$", "aliases": ["original currency", "claim currency", "settlement currency of claim"] },
+    "CR0110": { "type": "code", "pattern": "^[A-Z]{3}$", "aliases": ["settlement currency"] },
+    "CR0111": { "type": "number", "aliases": ["rate of exchange", "exchange rate", "fx rate", "roe"] },
+    "CR0117": { "type": "code", "aliases": ["cause of loss code", "cause of loss", "peril", "loss cause"] },
+    "CR0119": { "type": "date", "aliases": ["date of loss from", "date of loss", "loss date", "dol", "incident date"] },
+    "CR0120": { "type": "date", "aliases": ["date of loss to", "loss date to"] },
+    "CR0126": {
+      "type": "currency_amount",
+      "aliases": ["paid this month - indemnity", "paid this month indemnity", "paid indemnity", "indemnity paid"],
+      "note": "INCREMENTAL by definition — 'this month'. Do not reconcile it against a cumulative paid-to-date column, and never sum a cumulative column as if it were this one. See BordereauBasis."
+    },
+    "CR0127": { "type": "currency_amount", "aliases": ["paid this month - fees", "paid this month fees", "fees paid"] },
+    "CR0130": {
+      "type": "currency_amount",
+      "aliases": ["reserve - indemnity", "reserve indemnity", "outstanding reserve", "os reserve", "indemnity reserve"],
+      "note": "A reserve is a POSITION, not a movement: it is the value as at the period end, so it is never summed across periods."
+    },
+    "CR0131": { "type": "currency_amount", "aliases": ["reserve - fees", "reserve fees", "fee reserve"] },
+    "CR0315": { "type": "date", "aliases": ["policy issuance date", "issue date", "date issued"] },
+    "CR0356": { "type": "currency_amount", "aliases": ["limit of indemnity", "limit", "indemnity limit", "loi"] }
+  }
+}

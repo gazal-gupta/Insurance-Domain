@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Indian insurance ecosystem: players and SWOT</title>
+<meta name="claude:search" content="An interactive guide to the Indian insurance and insurtech ecosystem. It shows a layered architecture diagram of all player groups, a money, risk and data flow diagram, and one section per player group with each company's role, solution and SWOT analysis. It also lists errors and gaps found in a published ecosystem map. Similar to a market landscape or ecosystem map with analyst notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151311,#ece8e2);--pan:light-dark(#fff,#221f1c);--mut:light-dark(#5d5750,#a8a198);--rule:light-dark(#cfc9c1,#3a3531);--acc:light-dark(#c8371e,#ff6a4d);--soft:light-dark(#f4f1ec,#2a2622);--ok:light-dark(#1d6b3a,#6fd29a);--wn:light-dark(#8a5a00,#f2c063)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Overpass",system-ui,sans-serif;overflow-x:clip}
+pre,.scroll{overflow-x:auto}.scroll a{flex:none}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:40px 0 24px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 8px;font-weight:800}
+h3{font-size:18px;margin:18px 0 8px}
+.lead{font-size:18px;max-width:74ch;margin:0 0 10px}
+.mut{color:var(--mut)}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:2px;background:var(--rule);border:2px solid var(--ink);margin:22px 0 0}
+.figs div{background:var(--pan);padding:12px 14px}.figs b{display:block;font-size:34px;line-height:1;font-weight:800}.figs b.a{color:var(--acc)}
+nav.scroll{display:flex;gap:6px;padding:10px 0;white-space:nowrap}
+nav.scroll a{color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:6px 10px;font-size:14px;background:var(--pan)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ink);color:var(--bg)}
+@media(min-width:900px){.sticky{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}}
+section{padding:34px 0;border-top:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;vertical-align:1px;white-space:nowrap}
+.c{background:var(--ok);color:var(--pan)}.l{background:var(--wn);color:var(--pan)}.g{background:var(--acc);color:var(--pan)}
+/* architecture */
+.arch{border:2px solid var(--ink);background:var(--pan)}
+.band{display:grid;grid-template-columns:200px minmax(0,1fr);border-top:1px solid var(--rule)}
+.band:first-child{border-top:0}
+.bl{padding:14px;background:var(--soft);border-right:1px solid var(--rule)}
+.bl b{display:block;font-size:17px;line-height:1.2}.bl span{font-size:13px;color:var(--mut)}
+.bg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;padding:12px}
+.grp{border:1px solid var(--rule);padding:8px 10px 10px;background:var(--pan)}
+.grp a.gh{display:block;font-weight:700;font-size:14px;color:var(--ink);text-decoration:none;margin-bottom:6px;border-bottom:2px solid var(--acc);padding-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips a{font-size:13px;padding:2px 7px;border:1px solid var(--rule);color:var(--ink);text-decoration:none;background:var(--soft);line-height:1.5}
+.chips a:hover,.chips a:focus-visible{border-color:var(--acc);color:var(--acc)}
+.chips a.x{border-style:dashed;color:var(--mut)}
+.chips a.m{border-color:var(--acc)}
+.flow{padding:7px 14px;font-size:14px;font-weight:700;background:var(--ink);color:var(--bg);display:flex;gap:16px;flex-wrap:wrap}
+.flow span::before{content:"↓ ";color:var(--acc)}
+.miss{background:repeating-linear-gradient(135deg,transparent 0 6px,var(--soft) 6px 12px)}
+@media(max-width:700px){.band{grid-template-columns:1fr}.bl{border-right:0;border-bottom:1px solid var(--rule)}}
+.key{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;margin:10px 0 0;color:var(--mut)}
+.key i{display:inline-block;width:22px;height:12px;border:1px solid var(--rule);background:var(--soft);vertical-align:-1px;margin-right:4px}
+.key i.d{border-style:dashed}.key i.r{border-color:var(--acc)}
+figure{margin:0}figcaption{font-size:14px;color:var(--mut);margin-top:8px}
+svg.fl{min-width:860px;width:100%;height:auto;display:block;color:var(--ink);background:var(--pan);border:2px solid var(--ink)}
+/* sections */
+.cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:860px){.cols{grid-template-columns:1fr}}
+.newco{background:var(--pan);border-left:4px solid var(--acc);padding:12px 14px;margin:12px 0 0}
+.swot{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px;background:var(--rule);border:2px solid var(--ink)}
+.swot div{background:var(--pan);padding:10px 12px;font-size:14px}
+.swot b{display:block;font-size:13px;margin-bottom:4px}
+.swot ul{margin:0;padding-left:18px}
+.swot div:nth-child(2) b,.swot div:nth-child(4) b{color:var(--acc)}
+@media(max-width:520px){.swot{grid-template-columns:1fr}}
+table{border-collapse:collapse;width:100%;background:var(--pan);font-size:14px;margin-top:16px;border:2px solid var(--ink)}
+th{text-align:left;font-size:13px;background:var(--ink);color:var(--bg);padding:7px 9px;font-weight:700}
+td{border-top:1px solid var(--rule);padding:8px 9px;vertical-align:top}
+td:first-child{font-weight:700;width:14%}
+td.sw{width:13%}
+tr.hl td{background:color-mix(in srgb,var(--acc) 14%,var(--pan))}
+.note{display:block;font-weight:400;font-size:12px;color:var(--acc);margin-top:4px}
+.unr{font-size:14px;color:var(--mut);margin:10px 0 0}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 0}
+input,select,button{font:inherit;font-size:16px;min-height:44px;border:2px solid var(--ink);background:var(--pan);color:var(--ink);padding:6px 10px}
+input{flex:1 1 220px}button{cursor:pointer;font-weight:700}
+button:hover{background:var(--ink);color:var(--bg)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.hide{display:none}
+.lst{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px}
+.lst div{background:var(--pan);border:1px solid var(--rule);padding:10px 12px;font-size:14px}
+.lst b{display:block}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mut);border-top:2px solid var(--ink)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;width:auto!important}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;font-weight:700;color:var(--mut)}.stack td:empty{display:none}.stack td:first-child{padding-inline-start:0;font-size:15px}.stack td:first-child::before{display:none}}
+
+nav.scroll{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);padding-right:40px}
+.totop[hidden]{display:none}.totop{position:fixed;right:16px;bottom:16px;z-index:6;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:700;font-size:14px;padding:12px 14px;min-height:44px;border:2px solid var(--ink)}
+.totop:hover,.totop:focus-visible{background:var(--acc);border-color:var(--acc)}
+.glance{width:100%}.glance td:first-child{font-weight:700;white-space:nowrap}
+.lead2{border-left:5px solid var(--acc);background:var(--pan);padding:14px 16px;margin:16px 0 0;max-width:90ch}
+
+details.co{margin-top:14px;border:2px solid var(--ink);background:var(--pan)}
+details.co>summary{cursor:pointer;font-weight:700;padding:12px 14px;min-height:44px;list-style-position:inside}
+details.co>summary:hover{background:var(--soft)}
+details.co[open]>summary{border-bottom:2px solid var(--ink)}
+details.co table{border:0;margin:0}
+.hint{display:none;font-size:14px;color:var(--mut);margin:6px 0 0}
+@media(max-width:900px){.hint{display:block}}
+.take{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:2px;background:var(--rule);border:2px solid var(--ink)}
+.take div{background:var(--pan);padding:14px 16px;font-size:15px}
+.take b{display:block;font-size:17px;line-height:1.25;margin-bottom:4px}
+.take em{font-style:normal;color:var(--acc);font-weight:800;font-size:22px;display:block;line-height:1;margin-bottom:6px}
+</style>
+<link rel="stylesheet" href="theme.css">
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header class="w" id="top">
+<h1>India's insurance ecosystem: risk sits with about 70 carriers, change happens around them</h1>
+<p class="lead">This guide takes the Bharat Fintech Summit 2027 ecosystem map and turns it into an architecture of who does what. Each player group has its own section: its role in the value chain, a group SWOT, and each company's role, solution and SWOT.</p>
+<p class="lead"><b>Read this first:</b> the source map has errors. Several logos are unreadable, at least 12 players sit in the wrong box, six names are out of date, and it leaves out the two largest sales channels (banks and agents) and the surveyors a general insurer depends on. This guide corrects those points and marks them.</p>
+<p class="lead"><a href="deep.html" style="color:var(--acc);font-weight:700">Open the deep SWOTs and technology choice guide →</a> 23 shortlisted players, a core-platform scorecard, and a <a href="tools.html">module-by-module platform comparison with process flows</a>.</p>
+<div class="figs" id="figs"></div>
+</header>
+
+<div class="sticky"><div class="w"><nav class="scroll" id="nav" aria-label="Sections"><a href="https://claude.ai/artifact/GaT4Yy1vApYzyZsn1MjLhN#map" target="_blank" rel="noopener">Process flows ↗</a></nav></div></div>
+
+<main class="w">
+<section id="takeaways" style="border-top:0">
+<h2>Eight points for a new general insurer's leadership team</h2>
+<p class="mut" style="max-width:78ch">Read these before the detail. Each one changes a launch decision.</p>
+<div class="take">
+<div><em>1</em><b>Distribution is the constraint, not technology</b>Banks and agents carry most retail premium, yet the source map leaves them out. Plan bank and agency partnerships before choosing insurtech channels. <span class="tag l">likely</span></div>
+<div><em>2</em><b>Health claims depend on a concentrated TPA market</b>Medi Assist with Paramount handles about 36.6% of group health. Use at least two TPAs, and own the claims data and service levels in the contract. <span class="tag c">certain</span></div>
+<div><em>3</em><b>Shared industry rails are day-one work</b>NHCX, Bima Sugam, CKYC, Vahan and e-insurance repositories are integrations, not later phases. Budget them in the first release. <span class="tag l">likely</span></div>
+<div><em>4</em><b>Reinsurance now has a private Indian option</b>GIC Re still anchors capacity. Valueattics Re, licensed in March 2025, gives a second local counterparty for the treaty panel. <span class="tag c">certain</span></div>
+<div><em>5</em><b>Competition will rise after the 2025 law change</b>Parliament allowed 100% foreign ownership and a route to composite licences. Expect better-funded entrants and pressure on motor and health prices. <span class="tag c">certain</span></div>
+<div><em>6</em><b>Choose the core platform by operating model</b>A greenfield digital insurer and a large public insurer get different answers from the same scorecard. <a href="deep.html#glance">See the decision table</a>.</div>
+<div><em>7</em><b>A logo on the map is not a ready partner</b>Many insurtechs are early stage. Check funding, IRDAI registration, Indian references and data security before you integrate. <span class="tag l">likely</span></div>
+<div><em>8</em><b>Use the corrected map with clients</b>The source map has 14 errors. A CXO who spots one will doubt the rest, so present the corrected layers below. <span class="tag c">certain</span></div>
+</div>
+</section>
+<section id="architecture">
+<h2>Architecture: every player on the map, by layer</h2>
+<p class="mut" style="max-width:78ch">Read top to bottom. Capital funds the carriers and insurtechs; the regulator sets the rules; customers buy through channels; carriers hold the risk and pass part of it to reinsurers; operations and technology players run the work; shared infrastructure holds the records. Click a group name or a company to open its analysis.</p>
+<div class="arch" id="arch"></div>
+<div class="key"><span><i></i>Player on the map</span><span><i class="r"></i>Misplaced or renamed on the map</span><span><i class="d"></i>Missing from the map (added here)</span></div>
+</section>
+
+<section id="flows">
+<h2>How money, risk and data move between the groups</h2>
+<figure>
+<p class="hint">Swipe sideways to see the whole diagram →</p><div class="scroll"><svg class="fl" viewBox="0 0 1180 560" role="img" aria-label="Customers pay premium through channels to insurers; insurers cede risk to reinsurers; TPAs and surveyors handle claims; repositories and data utilities hold records; IRDAI regulates everyone and ombudsmen handle complaints.">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker>
+<marker id="ra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#c8371e"/></marker></defs>
+<g font-family="Overpass,system-ui,sans-serif" font-size="14" fill="currentColor" stroke-width="2">
+<rect x="20" y="20" width="1140" height="56" fill="none" stroke="currentColor"/>
+<text x="590" y="44" text-anchor="middle" font-weight="700" font-size="16">IRDAI: licences, product filing, solvency, conduct</text>
+<text x="590" y="64" text-anchor="middle" font-size="13">IIB (industry data, fraud)  ·  Life and General Insurance Councils  ·  Bima Sugam (planned marketplace)</text>
+<rect x="20" y="150" width="170" height="90" fill="none" stroke="currentColor"/>
+<text x="105" y="190" text-anchor="middle" font-weight="700">Customers</text><text x="105" y="210" text-anchor="middle" font-size="12">retail, SME, employers</text>
+<rect x="260" y="130" width="230" height="130" fill="none" stroke="currentColor"/>
+<text x="375" y="158" text-anchor="middle" font-weight="700">Channels</text>
+<text x="375" y="182" text-anchor="middle" font-size="12">banks and agents (largest)</text>
+<text x="375" y="200" text-anchor="middle" font-size="12">brokers, aggregators, POSP</text>
+<text x="375" y="218" text-anchor="middle" font-size="12">embedded, employee benefits</text>
+<text x="375" y="236" text-anchor="middle" font-size="12">insurer direct and digital</text>
+<rect x="570" y="130" width="250" height="130" fill="none" stroke="#c8371e" stroke-width="3"/>
+<text x="695" y="160" text-anchor="middle" font-weight="700" font-size="16">Insurers (risk carriers)</text>
+<text x="695" y="184" text-anchor="middle" font-size="12">public, private life, health,</text>
+<text x="695" y="202" text-anchor="middle" font-size="12">private general, digital</text>
+<text x="695" y="226" text-anchor="middle" font-size="12">core systems: PAS, underwriting,</text>
+<text x="695" y="244" text-anchor="middle" font-size="12">claims, billing, reinsurance</text>
+<rect x="920" y="150" width="240" height="90" fill="none" stroke="currentColor"/>
+<text x="1040" y="185" text-anchor="middle" font-weight="700">Reinsurers</text><text x="1040" y="205" text-anchor="middle" font-size="12">GIC Re, Valueattics Re, branches</text>
+<line x1="190" y1="180" x2="258" y2="180" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="224" y="170" text-anchor="middle" font-size="12">premium</text>
+<line x1="490" y1="180" x2="568" y2="180" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="529" y="170" text-anchor="middle" font-size="12">proposal, premium</text>
+<line x1="568" y1="222" x2="490" y2="222" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="529" y="214" text-anchor="middle" font-size="12">commission</text>
+<line x1="258" y1="222" x2="190" y2="222" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="224" y="214" text-anchor="middle" font-size="12">policy</text>
+<line x1="820" y1="180" x2="918" y2="180" stroke="#c8371e" marker-end="url(#ra)"/>
+<text x="869" y="170" text-anchor="middle" font-size="12">ceded premium</text>
+<line x1="918" y1="222" x2="820" y2="222" stroke="#c8371e" marker-end="url(#ra)"/>
+<text x="869" y="214" text-anchor="middle" font-size="12">recoveries</text>
+<line x1="695" y1="78" x2="695" y2="128" stroke="currentColor" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="705" y="106" font-size="12">rules, returns</text>
+<rect x="420" y="340" width="250" height="96" fill="none" stroke="currentColor"/>
+<text x="545" y="368" text-anchor="middle" font-weight="700">Claims handling</text>
+<text x="545" y="390" text-anchor="middle" font-size="12">TPAs (health), surveyors (general)</text>
+<text x="545" y="408" text-anchor="middle" font-size="12">NHCX health claims exchange</text>
+<text x="545" y="426" text-anchor="middle" font-size="12">hospitals and garages</text>
+<line x1="640" y1="262" x2="600" y2="338" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="632" y="304" font-size="12">assign claim</text>
+<line x1="420" y1="400" x2="150" y2="244" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="300" y="300" font-size="12">cashless or payout</text>
+<rect x="740" y="340" width="420" height="96" fill="none" stroke="currentColor"/>
+<text x="950" y="368" text-anchor="middle" font-weight="700">Operations and technology providers</text>
+<text x="950" y="390" text-anchor="middle" font-size="12">PAS, underwriting, claims software, KYC and APIs,</text>
+<text x="950" y="408" text-anchor="middle" font-size="12">data analytics and AI, consultants</text>
+<text x="950" y="426" text-anchor="middle" font-size="12">paid by insurers and channels</text>
+<line x1="800" y1="338" x2="760" y2="262" stroke="currentColor" marker-end="url(#ar)"/>
+<text x="790" y="304" font-size="12">systems, data</text>
+<rect x="20" y="480" width="560" height="60" fill="none" stroke="currentColor"/>
+<text x="300" y="506" text-anchor="middle" font-weight="700">Complaints and redress</text>
+<text x="300" y="526" text-anchor="middle" font-size="12">insurer grievance cell → Bima Bharosa → Insurance Ombudsman</text>
+<line x1="60" y1="244" x2="60" y2="478" stroke="currentColor" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="70" y="370" font-size="12">complaint</text>
+<rect x="620" y="480" width="540" height="60" fill="none" stroke="currentColor"/>
+<text x="890" y="506" text-anchor="middle" font-weight="700">Records and identity</text>
+<text x="890" y="526" text-anchor="middle" font-size="12">e-insurance repositories · DigiLocker · Aadhaar eKYC · CKYC</text>
+<line x1="705" y1="262" x2="705" y2="478" stroke="currentColor" stroke-dasharray="5 4" marker-end="url(#ar)"/>
+<text x="712" y="462" font-size="12">policy record</text>
+</g></svg></div>
+<figcaption>The red box is where the risk sits. Everything else either brings business to it, takes risk from it, does its work, or holds its records. Solid arrows carry money or service; dashed arrows carry rules, records and complaints.</figcaption>
+</figure>
+</section>
+
+<section id="corrections">
+<h2>Errors and gaps in the source map</h2>
+<p class="mut" style="max-width:78ch">Do not show the source map to a client without these corrections. A CXO who spots one error will doubt the rest of your material.</p>
+<h3>Misplaced, renamed or wrong</h3>
+<div class="lst" id="errs"></div>
+<h3>Missing from the map</h3>
+<div class="lst" id="gaps"></div>
+</section>
+
+<div class="tools" id="tools" role="search">
+<input id="q" type="search" placeholder="Search a company, solution or SWOT point" aria-label="Search players">
+<select id="cf" aria-label="Show player group"><option value="">All player groups</option></select>
+<button id="cp" type="button">Copy all as text</button>
+<span id="cnt" class="mut" aria-live="polite"></span>
+</div>
+<div id="cats"></div>
+</main>
+
+<footer class="w">
+<p><b>How to read the confidence tags.</b> <span class="tag c">certain</span> checked at a primary or reliable news source during this review. <span class="tag l">likely</span> well-known public information that I did not check again for this page. <span class="tag g">guessing</span> my reading of an unclear logo or an inference. Every SWOT point is analyst judgement from public information, not a verified fact about the company.</p>
+<p><b>Checked for this review (December 2026):</b> Bajaj Allianz renamed Bajaj General and Bajaj Life (Bajaj 100% owner); Kotak General renamed Zurich Kotak General; Parliament passed the Sabka Bima Sabki Raksha (Amendment of Insurance Laws) Bill, raising the FDI limit to 100% and creating a route to composite licences; Valueattics Re licensed in March 2025 as India's first private reinsurer; Medi Assist bought Paramount TPA, taking its group health share to about 36.6%; MDIndia integrated with the National Health Claims Exchange.</p>
+<p>Source map: Bharat Fintech Summit 2027 "Indian Insurtech Ecosystem" (The Digital Fifth), which states it is representative and not exhaustive.</p>
+</footer>
+
+<script>
+{
+/* conf: c certain, l likely, g guessing. Row: [name, conf, role and solution, S, W, O, T, note] */
+const L=[
+ {id:'capital',n:'Capital',d:'funds carriers and insurtechs',g:['inv']},
+ {id:'rules',n:'Rules, records and redress',d:'sets rules, holds records, settles complaints',g:['gov','griev','repo','db','infra']},
+ {id:'channels',n:'Channels to the customer',d:'brings business to insurers',g:['bank','brok','agg','emb','corp']},
+ {id:'carriers',n:'Risk carriers',d:'issue policies and hold the risk',g:['pub','life','sahi','gen','dig']},
+ {id:'re',n:"Carriers' carriers",d:'take part of the risk',g:['re']},
+ {id:'ops',n:'Operations and technology',d:'run the work for carriers and channels',g:['pas','uw','clm','tpa','surv','tech','data','cons']}
+];
+const FL={capital:['equity and venture debt'],rules:['licences, rules, records'],channels:['proposals and premium','commission back'],carriers:['ceded premium','recoveries back'],re:['systems, services, data']};
+const C={
+inv:{n:'Investors',role:'Venture capital, private equity and strategic funds that finance insurtechs and, after the 2025 law change, can own up to 100% of an insurer.',newco:'A greenfield insurer needs patient capital: solvency must stay above 150% while it grows at a loss. VC money suits distribution and software players, not carriers. Expect promoters to look to strategic and PE capital first.',
+ sw:[['Large pool of fintech-experienced funds in India','Proven exits in distribution (Policybazaar, Digit listings)'],['Few funds understand insurance capital and long payback','Late-stage money has been scarce since 2022'],['100% FDI lets foreign insurers and funds own carriers outright','B2B insurtech and AI for insurer operations'],['Insurer sales cycles are slow, so software revenue grows slowly','Commission caps and regulation can cut distribution margins']],
+ p:[['Elevation Capital','l','Early-stage VC, formerly SAIF Partners India. Was an early investor in ACKO.','Strong consumer internet playbook','Insurtech is a small part of the portfolio','Distribution and embedded models after 100% FDI','Long time to profit in insurance'],
+ ['Chiratae Ventures','l','Early-stage tech VC, formerly IDG Ventures India. Focus on fintech, B2B software and health tech.','Depth in B2B software','Few visible insurance bets [guessing]','Software for insurer operations','Slow insurer buying cycles'],
+ ['Blume Ventures','l','Seed and early-stage VC. An early backer of Turtlemint.','Strong seed network, early access to founders','Small cheques for capital-heavy models','Agent-tech and SME insurance platforms','Founders need large later rounds'],
+ ['Tiger Global','l','Global crossover fund. Earlier backer of Policybazaar and health-benefits insurtechs.','Can write large growth cheques','Has pulled back from Indian late-stage deals since 2022','Pre-IPO rounds in profitable insurtechs','Valuation resets hurt returns'],
+ ['MUFG','l','Japanese banking group. Invested in InsuranceDekho alongside other strategic investors.','Strategic patience, Japan-India corridor','Corporate approval is slow','Bank-led insurance distribution in India','Exchange-rate and policy changes'],
+ ['Prosus','l','Investment arm of Naspers. Large Indian fintech holdings, including PayU.','Payments reach through PayU','Little direct insurtech exposure [guessing]','Insurance embedded in payment and lending journeys','Portfolio exits reduce India focus'],
+ ['Peak XV Partners','c','Formerly Sequoia India and Southeast Asia; renamed in 2023. One of the largest early and growth investors in India.','Large funds, strong founder network','No clear insurtech thesis visible [guessing]','Insurtech AI and B2B platforms','Portfolio concentration in consumer tech','The map shows Sequoia logos twice next to Peak XV. The Sequoia India brand ended in 2023.'],
+ ['Transamerica Ventures','l','Corporate venture arm of Transamerica (Aegon group). Invests in insurtech worldwide.','Insurance know-how, strategic fit','US focus; Aegon exited its Indian life JV (now Bandhan Life)','Partnerships with Indian insurtechs that sell abroad','Group priorities can change'],
+ ['Titan Capital','l','Angel fund of the Snapdeal founders. Many small seed cheques.','Very early access to founders','Cannot fund later rounds alone','Seed-stage embedded and agent-tech startups','High failure rate at seed'],
+ ['Creaegis','l','Private equity firm focused on financial services and healthcare.','Sector focus fits insurance and health','Smaller fund size','Stakes in TPAs, brokers and health services','Competition from global PE'],
+ ['ICICI Venture','l','Private equity arm of the ICICI group.','Deep BFSI knowledge','Possible conflict with ICICI Lombard and ICICI Prudential','Insurance services and distribution deals','Group conflicts limit deal flow'],
+ ['360 ONE','l','Wealth and asset manager, formerly IIFL Wealth, with private equity and venture funds.','Access to wealthy clients and family offices','Not an insurance specialist','Insurance as part of wealth advice','Rules on bundling advice and products'],
+ ['Northern Arc','l','Debt platform and NBFC that funds financial institutions and fintechs.','Debt and venture debt to fintechs','Credit focus, not insurance','Credit-linked and embedded cover for borrowers','Credit cycle losses'],
+ ['B Capital','l','Global VC co-founded by Eduardo Saverin. Backs fintech and health tech.','Global network and growth capital','India is one of many markets','Health and benefits insurtech','Shift of capital to AI themes'],
+ ['Venture Catalysts','l','Angel network and incubator for early-stage startups.','Large angel base, fast decisions','Small cheques, light support','Seed rounds for agent and claims tech','Weak follow-on funding'],
+ ['Accel','l','Early-stage VC. An early investor in ACKO.','Strong record in Indian internet companies','Insurance is a small theme for them','Next wave of B2B insurtech','Long payback in carrier models'],
+ ['Nexus Venture Partners','l','India-US early-stage VC. An investor in Turtlemint.','Patient early capital, B2B focus','Fewer late-stage resources','Insurance software and distribution tech','Slow revenue from insurer clients'],
+ ['Amicus Capital','l','Private equity focused on financial services and healthcare.','Sector specialism','Small fund','Minority stakes in brokers and TPAs','Valuation competition'],
+ ['Lightspeed','l','Global VC with a large India team.','Strong fintech portfolio','Insurtech not a stated priority [guessing]','Embedded and B2B insurance infrastructure','Capital moving to AI'],
+ ['Trifecta Capital','l','Venture debt fund.','Gives growth money without dilution','Needs predictable revenue to repay','Debt for revenue-stage insurtechs','Defaults if growth slows'],
+ ['Wellfound','l','A hiring platform for startups, formerly AngelList Talent. It is not an investor.','','','','','Misplaced: shown under Investors.']],
+ un:'Integra, Beller, roosan, osei, Genea Capital, Paramount Capital, ON, Apricot, n+1, S2, and three logos with no readable name'},
+gov:{n:'Government bodies',role:'The regulator and the industry information bodies. IRDAI licenses insurers and intermediaries, approves products, sets solvency and conduct rules, and drives "Insurance for All by 2047".',newco:'IRDAI is the first stakeholder of a greenfield insurer: R1, R2 and R3 licence stages, product filing, and the rural, social and motor third-party duties. Build regulatory reporting into the design from day one.',
+ sw:[['Clear growth agenda and a reform-minded regulator','Fast product rules since "use and file" for most lines'],['Rules change often, and short notice strains insurers','Industry data is split across several bodies'],['Composite licences and 100% FDI from the 2025 law','Shared rails: Bima Sugam, repositories, NHCX'],['Policy changes can reset business models (commission caps, surrender values)','Insurance penetration stays low, about 4% of GDP [likely]']],
+ p:[['IRDAI','c','Insurance Regulatory and Development Authority of India. Licenses and supervises insurers, reinsurers and intermediaries.','Strong legal powers and a clear growth mission','Small staff for a fast-growing market [guessing]','Bima Sugam, Bima Trinity, risk-based capital','Pace of change can outrun insurer systems'],
+ ['Insurance Information Bureau (IIB)','l','Set up by IRDAI. Collects industry data on motor, health and fraud, and publishes analysis.','Only body with policy and claim data across insurers','Data comes late and quality varies by insurer','Fraud and motor-claims analytics for all insurers','Insurers delay or limit data sharing'],
+ ['Life Insurance Council','l','Industry body of life insurers. Coordinates common standards and public awareness.','Speaks for all life insurers','Members compete hard and do not always agree','Common data and fraud standards','Regulator acts without industry consensus'],
+ ['General Insurance Council','l','Industry body of general and health insurers. Coordinates common rules, including motor third-party pools and rural village allotment.','Runs important shared industry work','Slow consensus among members','Common claims and fraud platforms','Losing relevance if IRDAI acts directly']]},
+griev:{n:'Grievance and redress',role:'Where customers go when an insurer does not settle a complaint. The insurer must answer first; then IRDAI\'s Bima Bharosa system; then the Insurance Ombudsman.',newco:'Complaint volume per 10,000 policies is published and watched by IRDAI. Build the grievance cell, turnaround tracking and the ombudsman award process into the claims design.',
+ sw:[['Free and fast route for customers','Ombudsman awards bind the insurer'],['Many customers do not know the route','Backlog at some ombudsman offices [likely]'],['Data from complaints shows broken processes','Digital filing and video hearings'],['Rising claim rejections increase volume','Reputation damage from public complaint ratios']],
+ p:[['Bima Bharosa','l','IRDAI\'s complaint system. Customers register complaints; insurers must respond within set times. The map shows this logo garbled as "BIM Bharat insurance managers".','Single view of all complaints for the regulator','Insurers can close complaints with weak answers','Analytics on root causes','Customers go straight to social media','The map label appears garbled.'],
+ ['Council for Insurance Ombudsmen (CIO)','l','Runs the Insurance Ombudsman offices across India. Settles disputes free of charge, with binding awards up to a set limit.','Free, binding and quicker than courts','Limited offices for a large country','Online hearings and digital case files','Rising case volume']]},
+repo:{n:'Insurance repositories',role:'IRDAI-licensed companies that hold policies in electronic form in an e-insurance account for the customer. All new policies must be issued electronically since April 2024 [likely].',newco:'Integrate with at least one repository at launch. The e-insurance account is also how customers will see policies in Bima Sugam.',
+ sw:[['Regulator mandate gives steady volume','Strong data security from the depository world'],['Most customers do not open or use the account','Thin margins'],['Become the record layer for Bima Sugam','Nomination and claim support services'],['Bima Sugam could absorb the role','Insurer direct digital apps']],
+ p:[['CAMSRep','l','Insurance repository of CAMS, the mutual-fund registrar.','Large registrar base, strong operations','Low customer awareness','Policy servicing through one account','Fee pressure'],
+ ['KFintech Insurance Repository','l','Repository of KFin Technologies, formerly Karvy. Shown as "Karvy" on the map.','Registrar scale and technology','Old Karvy brand still on the map','Bundled registrar and repository services','Low engagement','Map uses the old Karvy name.'],
+ ['NSDL National Insurance Repository (NIR)','l','Repository of NSDL, the securities depository.','Trusted depository brand','Small share of insurer traffic [guessing]','Link with demat accounts for one financial view','Competition from Bima Sugam'],
+ ['Central Insurance Repository (CIRL)','l','Repository of CDSL. Shown as "Curico" on the map.','Large demat base through CDSL','Low use by customers','Cross-sell into investor base','Mandate changes','Map label appears garbled.']]},
+db:{n:'Identity and document databases',role:'Government identity and document systems that insurers use for KYC, onboarding and policy delivery.',newco:'Aadhaar eKYC, CKYC and DigiLocker integration are basic build items for onboarding and claims. The map\'s "Database" box mixes in a reinsurer and a product name that does not exist.',
+ sw:[['National scale and low cost per check','Government-backed trust'],['Consent and privacy rules (DPDP Act) add steps','Outages stop onboarding'],['Paperless onboarding and claims','Policy delivery to DigiLocker'],['Data protection breaches','Change of access rules for private firms']],
+ p:[['DigiLocker','l','Government document wallet. Insurers can push policy documents to it, and customers can share documents for KYC and claims.','Large user base, legally valid documents','Not every insurer is integrated','Claim documents pulled direct from DigiLocker','Outages and access changes'],
+ ['Aadhaar (UIDAI)','l','National identity system. Insurers use Aadhaar OTP and eKYC under set rules. The map shows "Aadhaar Bima by UIDAI": no such product exists [likely].','Near-universal coverage','Usage is restricted for private entities','Faster onboarding in rural areas','Legal limits and privacy concerns','"Aadhaar Bima" is not a real product.']],
+ un:'"National insurance database" logo (no such body identified; IIB is the industry data body)'},
+infra:{n:'Shared rails missing from the map',role:'Public platforms that change how the whole industry works. None of them appears on the source map.',newco:'Design for these from day one: NHCX for cashless health claims, Bima Sugam for distribution and servicing, CKYC for identity.',
+ sw:[['One connection serves the whole market','Lower cost per transaction'],['Uncertain timelines','Insurers must change systems to connect'],['Faster claims and cheaper distribution','Better data for pricing and fraud'],['Delays and changing specifications','Concentration risk if a platform fails']],
+ p:[['Bima Sugam','l','IRDAI-backed online marketplace for buying, servicing and claiming insurance, run by a non-profit company owned by insurers. Rollout has been slow.','Neutral, regulator-backed platform','Repeated delays','Low-cost distribution and one view of policies','Threat to aggregator and broker margins','Missing from the map.'],
+ ['National Health Claims Exchange (NHCX)','l','National Health Authority platform that carries cashless claims between hospitals, TPAs and insurers in a common format. Private hospitals are expected to connect by June 2026 [likely].','One standard for all health claims','Hospital readiness varies','Faster cashless approvals and less paper','Integration cost for small hospitals','Missing from the map.'],
+ ['CKYC registry (CERSAI)','l','Central KYC records registry used across banking, securities and insurance.','Reuse of KYC across institutions','Data quality issues','Instant onboarding with a CKYC number','Records out of date','Missing from the map.'],
+ ['Vahan and Parivahan','l','Government vehicle and driving licence databases used for motor quotes and claims.','Authoritative vehicle data','Access and API limits','Instant motor quotes and fraud checks','Changes to access rules','Missing from the map.']]},
+bank:{n:'Banks, agents and corporate agents',role:'The largest sales channels in India: bancassurance and individual agents bring most life and a large share of health and general business. The source map leaves them out.',newco:'A new general insurer without a bank partner will struggle to reach scale. Corporate agent tie-ups (banks, NBFCs) and a POSP or agent model are usually the first growth decisions.',
+ sw:[['Trust and reach into every district','Low acquisition cost through existing customers'],['Mis-selling risk and regulator focus on bank sales','Banks can tie up with up to nine insurers per line, so loyalty is weak'],['Credit-linked and group cover','Digital bank journeys'],['Rules on forced selling','Commission and expense caps']],
+ p:[['Bancassurance (bank corporate agents)','l','Banks sell insurance as corporate agents. Examples include SBI, HDFC Bank, ICICI Bank and Axis Bank.','Customer trust and huge branch reach','Mis-selling complaints','Embedded cover in loans and accounts','Rules limiting pressure selling','Missing from the map.'],
+ ['Individual agents and POSP','l','Licensed agents and Point of Sales Persons who sell simple products.','Personal advice and reach into small towns','High turnover and training cost','Digital tools for agents','Commission caps','Missing from the map.']]},
+brok:{n:'Brokers',role:'Licensed intermediaries who act for the customer, compare insurers and place risk. Corporate brokers also handle claims advocacy and reinsurance.',newco:'For commercial lines, brokers decide which insurer sees the risk. A greenfield insurer needs broker panel approval, fast quoting and clear claims service to be shown business.',
+ sw:[['Act for the client, so they win trust in commercial lines','Can place risk with many insurers'],['Thin margins in retail','Rely on a few insurer partners for most volume'],['SME and specialty lines are underserved','Composite licences may bring new products'],['Bima Sugam and insurer direct channels','Expense-of-management caps on insurers']],
+ p:[['InsuranceDekho','l','Insurance broker of the CarDekho group, with a large POSP agent network. The map shows it twice, as broker and aggregator.','Strong motor lead flow from CarDekho','Depends on motor, a price-led line','Health and life growth through agents','Commission pressure','Shown twice on the map.'],
+ ['PolicyX','l','Online comparison site holding a web aggregator licence [likely].','Content and search traffic','Small scale against leaders','Term and health comparison','Search-ad costs rising','More likely a web aggregator than a broker.'],
+ ['Probus Insurance Broker','l','Retail and corporate insurance broker.','Mixed retail and corporate book','Limited brand recall','SME bundles','Large digital competitors'],
+ ['SPA Insurance Broking','l','Broking arm of the SPA financial services group.','Cross-sell to investment clients','Small insurance share','Wealth-linked insurance advice','Competition from banks'],
+ ['Alliance Insurance Brokers','l','Corporate and retail insurance broker.','Corporate relationships','Mid-size scale','Employee benefits and SME','Price competition from large brokers'],
+ ['ACE Insurance Brokers','l','Corporate and retail insurance broker.','Long-standing corporate clients','Mid-size scale','Commercial lines and claims support','Large brokers like Marsh and Aon']],
+ un:'Sotfo, Policy Rocket(?), Policy Pulse(?), HETO, "Tata bus sanchay" (garbled). Missing: the large corporate brokers Marsh McLennan, Aon, Howden, Prudent, Global and Anand Rathi'},
+agg:{n:'Aggregators and digital marketplaces',role:'Online platforms that compare insurers and sell to retail customers. Most large ones now hold a broker licence, which lets them advise and handle claims.',newco:'Aggregators bring retail motor and health volume fast but at high cost and with high lapse. Price on their screen must be right first time: the insurer needs real-time rating APIs.',
+ sw:[['Huge online reach and brand','Price comparison builds trust'],['Price-led buyers switch at renewal','High customer acquisition cost'],['Health and term insurance growth','Claims support as a paid service'],['Bima Sugam as a free alternative','Insurers building direct digital sales']],
+ p:[['Policybazaar','l','Largest online insurance marketplace (PB Fintech). Converted to a broker licence in 2021 [likely].','Market leader in online term and health','Heavy dependence on a few products','Offline stores and claims service in cities','Bima Sugam and regulator scrutiny of sales'],
+ ['Paisabazaar','l','Credit marketplace of PB Fintech for loans and cards. Insurance is sold by its sister company Policybazaar.','Large credit customer base','Not an insurance aggregator','Credit-linked cover referrals','Credit cycle','Misplaced: it is a credit marketplace.'],
+ ['RenewBuy','l','Agent and POSP platform for motor, health and life, backed by Dai-ichi Life [likely].','Large agent network in small towns','Motor-heavy','Health and life through agents','Agent commission caps'],
+ ['PhonePe Insurance Broking','l','Insurance broking arm of the PhonePe payments app.','Huge payments user base','Insurance is a side product in the app','Small-ticket and embedded cover','Platform rules on financial products'],
+ ['Coverfox','l','Online insurance broker focused on motor and health.','Established brand','Lost scale to larger rivals','Niche products and renewals','Funding constraints'],
+ ['BankBazaar','l','Credit marketplace with an insurance broking arm.','Credit customer base','Small insurance share','Cross-sell to loan customers','Larger marketplaces'],
+ ['Turtlemint','l','Advisor platform that gives agents tools and access to many insurers. The map also wrongly places it under private health insurance.','Large advisor network and good technology','Revenue tied to agent commissions','Embedded and B2B through Turtlefin','Commission rule changes','Wrongly shown under Private sector health insurance.']]},
+emb:{n:'Embedded insurance platforms',role:'Software that lets non-insurance businesses (e-commerce, lending, travel, mobility) sell cover inside their own journeys.',newco:'Embedded is the cheapest way for a new general insurer to reach volume in travel, device, credit-linked and small-ticket cover. It needs fast APIs and automated claims.',
+ sw:[['Very low acquisition cost per policy','Sold at the moment of need'],['Low premium per policy','Mis-selling risk when cover is pre-ticked'],['Credit, travel, gig-worker and device cover','Parametric small-ticket products'],['Rules against forced bundling','Partners switch insurers quickly']],
+ p:[['Turtlefin','l','Business-to-business embedded insurance arm of Turtlemint. Shown as "turtlfin" on the map.','Turtlemint insurer connections','Young business','Lenders and fintech partners','Partner churn'],
+ ['Finology','g','Fintech known for investment research tools. Its insurance role is unclear from public information [guessing].','Retail investor audience','Unclear insurance offer','Insurance advice to its users','Competition from large platforms','Role unclear.']],
+ un:'Coverstack(?), Systao, zeeper, AntariTech, AV, effia, C2LBIZ (duplicate of the Underwriting box). Missing: Riskcovry, Toffee Insurance, Bajaj Markets'},
+corp:{n:'Employee benefits platforms',role:'Insurtechs that sell and service group health cover to employers, especially startups and SMEs, often bundled with wellness and care.',newco:'Group health (GMC) is a large, competitive line. These platforms choose the insurer, so a new insurer needs fast group quoting, member enrolment APIs and cashless claims through TPAs or NHCX.',
+ sw:[['Good employee experience and app-based claims','Fast onboarding of small employers'],['Group health is loss-making for many insurers','Price competition at renewal'],['SME employers with no cover today','Wellness and primary care add-ons'],['Insurers cutting group discounts','Consolidation among platforms']],
+ p:[['Pazcare','l','Employee benefits platform for group health, wellness and other benefits.','Bundle of benefits for HR teams','Depends on insurer partners for pricing','SME employers','Price competition'],
+ ['Healthysure','l','Employee health benefits platform and broker for SMEs.','SME focus','Small scale','Underinsured SME market','Large brokers moving into SME']],
+ un:'nlm, EnsureUlong(?), onzic, eazz. Missing: Plum, Loop Health, Onsurity, Nova Benefits'},
+pub:{n:'Public sector insurers',role:'Government-owned insurers. LIC dominates life; New India Assurance is the largest general insurer; AIC specialises in crop.',newco:'Public sector insurers set the price floor in commercial and group lines and lead most government schemes. A new insurer competes on service and speed, not on price, against them.',
+ sw:[['Trust and nationwide reach','Lead role in government schemes'],['Old core systems and slow decisions','Three PSU general insurers have needed capital support [likely]'],['Digital servicing and claims automation','Partnerships with insurtechs'],['Private market share gains each year','Staff and pension costs']],
+ p:[['LIC','l','Life Insurance Corporation of India, the largest life insurer. Listed in 2022 and still mostly government-owned.','Brand trust and the largest agent force','Old technology and slow product change','Entry into health insurance [likely]','Private insurers gaining new-business share'],
+ ['New India Assurance','l','Largest general insurer by premium, with international branches. Listed.','Scale and commercial lines expertise','Combined ratio above 100% [likely]','Specialty and commercial growth','Private competition in profitable lines','Logo on the map is unclear.'],
+ ['United India Insurance','l','Public sector general insurer.','National branch network','Weak solvency in past years [likely]','Restructuring and focus on profitable lines','Loss of market share'],
+ ['National Insurance','l','Public sector general insurer, based in Kolkata.','Strong in eastern India','Weak solvency in past years [likely]','Cost and product clean-up','Loss of market share'],
+ ['Oriental Insurance','g','Public sector general insurer. The map logo is unclear.','Large corporate and motor book','Weak solvency in past years [likely]','Digital servicing','Loss of market share','Logo on the map is unclear.'],
+ ['Agriculture Insurance Company (AIC)','l','Specialist crop and rural insurer that leads government crop schemes.','Crop expertise and state relationships','Concentrated in crop risk','Weather-index and parametric products','State scheme changes and losses in bad monsoons']]},
+life:{n:'Private sector life insurers',role:'Life insurers owned by Indian banks, conglomerates and foreign partners. Banks are the main sales channel for most of them.',newco:'Not direct competitors to a general insurer, but they compete for the same bank shelf space. Composite licences from the 2025 law may let them enter health and general lines.',
+ sw:[['Bank channels and strong brands','Protection and annuity growth'],['Dependent on bank partners','Surrender-value and commission rule changes cut margins'],['Composite licences, GST exemption on individual policies [likely]','Under-insured protection gap'],['LIC and new entrants','Interest-rate swings']],
+ p:[['SBI Life','l','Largest private life insurer, selling mainly through State Bank of India branches.','Unmatched bank reach','Reliance on one bank','Protection and rural growth','Rules on bank sales'],
+ ['HDFC Life','l','Large private life insurer; merged Exide Life in 2022.','Multi-channel, strong products','Margin pressure from new rules','Composite licence entry','Bank partner rules'],
+ ['Tata AIA Life','l','Tata group and AIA joint venture, strong in protection and unit-linked products.','Fast growth, strong agency','Unit-linked sales tied to markets','Protection gap','Market downturns'],
+ ['Aditya Birla Sun Life Insurance','l','Life insurer of the Aditya Birla group.','Group cross-sell','Mid-size share','Group health and life bundles','Larger rivals'],
+ ['Axis Max Life','l','Formerly Max Life; renamed after Axis Bank raised its stake [likely]. Shown as "Max Life" on the map.','Strong bank partner and agency','Brand change in progress','Protection and pensions','Bank channel concentration','Map shows the old name.'],
+ ['Kotak Life','l','Life insurer of the Kotak Mahindra group.','Bank and group distribution','Mid-size share','Group term and credit life','Larger rivals'],
+ ['PNB MetLife','l','Joint venture of MetLife and Punjab National Bank.','Bank reach in north India','Mid-size share','Protection sales through PNB','Bank partner churn'],
+ ['Canara HSBC Life','l','Joint venture of Canara Bank and HSBC, listed in 2025 [guessing].','Two bank partners','Mid-size share','Rural and semi-urban bank customers','Bank rule changes'],
+ ['Bharti Life','g','Formerly Bharti AXA Life. AXA has exited Indian life insurance [guessing]. Shown as "Bharti AXA" on the map.','Bharti group brand','Small market share','Telecom customer base','Scale disadvantage','Name may be out of date.'],
+ ['Bandhan Life','l','Formerly Aegon Life; renamed after Bandhan bought it in 2024. Shown as "Aegon Life" on the map.','Bandhan Bank customers','Rebuilding after ownership change','Microfinance and rural protection','Small scale','Map shows the old name.'],
+ ['Shriram Life','l','Life insurer of the Shriram group, strong in small towns.','Low-income market focus','Small policies, high cost per policy','Rural protection','Larger rivals moving down-market'],
+ ['Edelweiss Life','l','Formerly Edelweiss Tokio Life; Tokio Marine exited [likely].','Investment-linked expertise','Small scale','Affluent customers','Funding needs']],
+ un:'"Kesari Life" and one "Forward" logo (not identified)'},
+sahi:{n:'Standalone health insurers',role:'Insurers licensed to sell only health, personal accident and travel cover. Many settle claims in-house instead of using TPAs.',newco:'Retail health is the fastest-growing line. A general insurer competes with these specialists on hospital network, cashless speed and claims trust, not just price.',
+ sw:[['Health-only focus and own claims teams','Strong hospital networks'],['Medical inflation and high claim ratios','Hospital cost pressure'],['GST exemption on individual health cover [likely]','Senior citizen and OPD products'],['Composite licences let life insurers enter health','Hospital price inflation']],
+ p:[['Star Health','l','Largest standalone health insurer. Listed.','Market leader in retail health','Claim rejection complaints and regulator scrutiny','Senior and chronic illness products','New entrants and composite insurers'],
+ ['Care Health','l','Standalone health insurer, formerly Religare Health.','Strong retail growth','Ownership disputes in the past','Group and retail growth','Claim cost inflation'],
+ ['Niva Bupa','l','Standalone health insurer, majority-owned by True North with Bupa. Listed in November 2024 [likely].','Strong brand and digital sales','Losses in some years','Premium health products','Competition on price'],
+ ['Aditya Birla Health','l','Health insurer with a wellness-linked rewards model.','Health-rewards programme','Smaller scale','Chronic care and wellness','Cost of rewards'],
+ ['ManipalCigna','l','Joint venture of Manipal group and Cigna.','Hospital group partner','Mid-size scale','Hospital-integrated products','Partner strategy changes'],
+ ['Galaxy Health','l','New standalone health insurer licensed in 2024, founded by Star Health\'s founder [likely].','Experienced leadership','Start-up scale and losses','Retail health in underserved areas','Established rivals'],
+ ['Narayana Health Insurance','l','New health insurer licensed in 2024, linked to Narayana hospitals [likely].','Own hospitals control cost','Limited to its hospital network at first','Integrated care and insurance model','Scale and regulatory limits']]},
+gen:{n:'Private sector general insurers',role:'Private insurers that sell motor, health, fire, engineering, marine, liability and crop cover. They now hold the majority of general insurance premium [likely].',newco:'These are the direct competitors of a greenfield general insurer. Study their motor and health loss ratios, distribution mix and digital claims before setting your launch products.',
+ sw:[['Multi-line books and bank partners','Strong motor and health franchises'],['Motor third-party losses','Price wars in group health and fire'],['Composite licences, commercial and specialty lines','Telematics and usage-based motor'],['New digital entrants','Catastrophe losses and reinsurance costs']],
+ p:[['ICICI Lombard','l','Largest private general insurer; merged Bharti AXA General in 2021. Listed.','Scale, technology and claims capability','Exposed to motor pricing cycles','Commercial and specialty lines','Price-led digital rivals'],
+ ['HDFC ERGO','l','General insurer of HDFC group and ERGO (Munich Re group).','Bank channel and health strength','Group health losses','Retail health and SME','Bank partner rules'],
+ ['Bajaj General','c','Formerly Bajaj Allianz General; renamed after Bajaj Finserv bought out Allianz in 2025. Shown as "B" logo on the map.','Strong underwriting record','Brand change and loss of Allianz support','Bajaj Finance customer cross-sell','Competition for talent','Name changed in 2025.'],
+ ['SBI General','l','General insurer of State Bank of India.','SBI customer base','Dependence on one bank','Credit-linked and SME cover','Bank sales rules'],
+ ['Reliance General','l','General insurer of Reliance Capital, now under new owners after insolvency [likely].','Wide product range','Ownership change','Turnaround investment','Uncertainty for staff and partners'],
+ ['Chola MS','l','Joint venture of Murugappa group and Mitsui Sumitomo.','Strong in motor and rural','Mid-size scale','Commercial vehicle and rural lines','Motor price competition'],
+ ['Shriram General','l','General insurer of the Shriram group, strong in commercial vehicle motor.','Commercial vehicle expertise','Concentrated in motor','Truck and fleet products','Motor third-party losses'],
+ ['Zurich Kotak General','c','Formerly Kotak General; Zurich bought a majority stake in 2024 and renamed it.','Global group support','Small current share','Commercial lines with Zurich know-how','Integration risk','Name changed after Zurich deal.'],
+ ['Magma General','l','Formerly Magma HDI; Indian ownership now [likely].','Motor and rural focus','Small scale','Used-vehicle and rural cover','Funding needs','Map may show the old name.'],
+ ['Raheja QBE','l','Small general insurer, joint venture history with QBE [likely].','Commercial niche','Very small scale','Specialty commercial lines','Scale disadvantage'],
+ ['Kshema General','l','New general insurer licensed in 2023, focused on agriculture. Shown as "ishema" on the map.','Crop and rural focus with technology','Start-up scale','Weather and crop products for farmers','Crop scheme losses','Map label appears garbled.'],
+ ['IFFCO Tokio','g','Joint venture of IFFCO and Tokio Marine. The map logo is unclear.','Rural reach through cooperatives','Mid-size scale','Agriculture and rural lines','Price competition','Logo on the map is unclear.']],
+ un:'Two unclear logos (possibly Universal Sompo and Royal Sundaram)'},
+dig:{n:'Digital-first insurers',role:'General insurers built on cloud systems and digital channels. The map lists them separately, but they are licensed general insurers.',newco:'The closest model for a greenfield insurer. Their lesson: modern systems lower cost, but distribution partnerships drive growth, and motor alone does not make profit.',
+ sw:[['Modern core systems and low cost per policy','Fast product launch'],['Losses in early years','Heavy dependence on partners and motor'],['Embedded and health growth','Composite licences'],['Large insurers copying digital journeys','Price wars']],
+ p:[['Go Digit (Digit Insurance)','l','Digital general insurer backed by Fairfax. Listed in May 2024 [likely].','Partner APIs and fast growth','Motor-heavy book','Health and commercial lines','Motor price cycles'],
+ ['ACKO','l','Digital general insurer selling direct and embedded, strong in motor and health [likely].','Direct digital brand and tech','Losses and high acquisition cost','Health and embedded partnerships','Funding and profitability pressure']]},
+re:{n:'Reinsurers',role:'Insurers of insurers. They take part of each insurer\'s risk for a share of the premium. GIC Re is the national reinsurer and gets an obligatory share of every general policy (4% in FY2026-27 [likely]); foreign reinsurers work through branches in India.',newco:'A new insurer cannot write commercial risk without reinsurance. Treaty terms set how much risk it can keep and how fast it can grow. Indian reinsurers get first preference on cessions.',
+ sw:[['Capital and catastrophe expertise','Pricing data across markets'],['Few local reinsurers and slow growth of branches','Cession rules add complexity'],['Lower capital rules for foreign reinsurers under the 2025 law','Health and specialty growth'],['Catastrophe losses','Rate swings in global markets']],
+ p:[['GIC Re','l','General Insurance Corporation of India, the national reinsurer. Gets obligatory cessions.','Obligatory share and first preference','Old systems, mixed results','Life and health reinsurance growth','New private reinsurers'],
+ ['Valueattics Re','c','India\'s first private reinsurer, licensed March 2025, backed by Fairfax and Digit\'s founder. Placed in the "Database" box on the map.','Strong promoters and Indian status','New and unproven','Indian preference on cessions','Price competition','Misplaced under Database.'],
+ ['Swiss Re','l','Global reinsurer with an Indian branch. Also listed on the map under Underwriting for its Magnum rules engine.','Global data and capital','Branch scale limits','Life, health and parametric covers','Catastrophe losses'],
+ ['Munich Re','l','Global reinsurer with an Indian branch.','Largest global reinsurer','Branch capital rules','Specialty and health','Catastrophe losses'],
+ ['Hannover Re','l','Global reinsurer with an Indian branch.','Efficient, strong in life and property','Branch scale','Life and health growth','Price competition'],
+ ['SCOR','l','French reinsurer with an Indian branch.','Life and P&C expertise','Group results volatile','Life protection','Price competition'],
+ ['Gen Re','l','Berkshire Hathaway reinsurer with an Indian branch, strong in life and health.','Strong capital','Selective appetite','Health underwriting support','Competition'],
+ ['RGA','l','Life and health reinsurer with an Indian branch.','Life underwriting expertise','Life-only','Protection gap','Pricing pressure'],
+ ['AXA XL','l','AXA group\'s commercial insurance and reinsurance business.','Specialty and commercial','Branch scale','Specialty lines','Group strategy changes'],
+ ['Allianz','g','Allianz group. Its reinsurance and commercial arms work in India; its retail JVs with Bajaj ended in 2025.','Global brand and capital','Exited Indian retail JVs','Specialty and commercial cover','Strategic retreat'],
+ ['Markel','g','US specialty insurer. Its Indian role is unclear [guessing].','Specialty know-how','Small Indian presence','Specialty lines','Limited scale','Role in India unclear.'],
+ ['Lloyd\'s','l','A market of syndicates, not a single reinsurer. Lloyd\'s works in India through Lloyd\'s India reinsurance branches.','Specialty capacity','Not a single company','Specialty and complex risks','Local preference rules','Lloyd\'s is a market, not a reinsurer.'],
+ ['FM','g','Probably FM (formerly FM Global), a commercial property insurer, not a reinsurer.','Property risk engineering','Not a reinsurer','Commercial property','Limited Indian presence','Probably misplaced.'],
+ ['Thai Reinsurance','l','Thai reinsurer. Not known to operate an Indian branch.','','','','','Misplaced: not an Indian reinsurer.']]},
+pas:{n:'Policy administration systems',role:'Core software that holds products, policies, endorsements, renewals and billing. The PAS is the system of record for an insurer.',newco:'The biggest technology choice for a greenfield insurer. Choose for Indian regulatory fit (GST, IRDAI returns, four-section motor), configuration speed and partner APIs, not for brand.',
+ sw:[['Mature global products','Large implementation partner networks'],['Long and costly projects','Many global products lack Indian rules'],['Cloud, API-first and low-code PAS','Greenfield and composite insurers'],['In-house builds by large insurers','Implementation failures damage trust']],
+ p:[['Sapiens','l','Global insurance software for P&C and life. Has Indian customers [likely].','Broad suites and India presence','Heavy implementations','Mid-size Indian insurers','Cloud-native rivals'],
+ ['DXC Technology','l','Global IT services firm with insurance platforms (Assure, Integral).','Large legacy client base','Older platforms','Managed services','Cloud-native PAS'],
+ ['EXL','l','Analytics and operations company with LifePRO life PAS.','Operations plus software','US focus','AI-led operations','Pure software vendors'],
+ ['iNube','l','Indian insurtech platform for PAS, distribution and claims [likely].','Indian rules and low cost','Small scale','Greenfield insurers and brokers','Large global vendors'],
+ ['Insurity','l','US cloud P&C software.','Cloud P&C suite','No Indian rules','Specialty lines','Indian relevance low'],
+ ['Keylane','l','European insurance software.','Strong in Europe','No Indian presence [guessing]','None in India in the near term','Low relevance'],
+ ['KGiSL','g','Indian IT firm with financial services software. Shown with "NCSS" on the map.','Indian base','Unclear insurance offer','Mid-size insurers','Large vendors','Role unclear.'],
+ ['FAST','g','Probably FAST, a US life and annuity PAS vendor.','Modern life PAS','US-only','Life carriers abroad','Low relevance in India','Logo identity unclear.'],
+ ['Manulife','l','A Canadian life insurer, not a software vendor.','','','','','Misplaced: an insurer, not a PAS vendor.']],
+ un:'Missing: InsureMO (eBaoTech), Majesco, TCS BaNCS, Guidewire PolicyCenter, Duck Creek, Oracle OIPA, Infosys McCamish'},
+uw:{n:'Underwriting and onboarding technology',role:'Rules engines, workbenches and identity checks that help underwriters decide on risks and onboard customers.',newco:'Straight-through underwriting for retail lines and a referral workbench for commercial lines. KYC and fraud checks sit here too.',
+ sw:[['Rules engines speed up simple risks','Strong Indian KYC providers'],['Data quality limits automation','Integration effort with PAS'],['AI for document reading and risk scoring','Video KYC and fraud signals'],['Regulator rules on AI and data protection','Vendors replaced by PAS add-ons']],
+ p:[['Swiss Re Magnum','l','Swiss Re\'s automated underwriting rules engine, mainly for life and health. Shown as "Swiss Re" on the map.','Medical underwriting knowledge','Tied to a reinsurer','Health underwriting automation','Neutral vendor tools'],
+ ['Newgen Software','l','Indian low-code process automation software used for onboarding and underwriting workbenches.','Strong in Indian BFSI','Custom builds can grow complex','AI document reading','Global low-code rivals'],
+ ['HyperVerge','l','Identity verification: face match, liveness and document checks.','High accuracy at Indian scale','Price competition','Video KYC and fraud','Rule changes on KYC'],
+ ['C2LBIZ','g','Shown twice on the map (Underwriting and Embedded). Its insurance offer is unclear.','','','','','Shown twice; role unclear.']],
+ un:'N3i, XiRUS(?), Ganary'},
+clm:{n:'Claims management technology',role:'Software and services that capture, assess and settle claims, including AI damage assessment.',newco:'Claims is where customers judge an insurer. Plan for AI motor damage assessment, digital surveyor workflows and health claims through TPAs or NHCX.',
+ sw:[['AI photo and document assessment','Proven global claims suites'],['Integration with surveyors and TPAs','Fraud still needs human review'],['NHCX and digital surveys','Self-service claims'],['Regulator scrutiny on rejections','Fraud rings using fake images']],
+ p:[['Guidewire','l','Global P&C core suite; ClaimCenter is its claims system.','Market-leading claims product','High cost for a small insurer','Large Indian general insurers','Cloud-native rivals'],
+ ['OneShield','l','US P&C policy and claims platform.','Configurable suite','Limited India presence','Specialty lines','Low India relevance'],
+ ['ClaimGenius','l','AI motor damage assessment from photos.','Fast estimates','Needs good photos and local parts data','Motor own-damage claims','Insurer in-house AI'],
+ ['ClaimBuddy','l','Health claims support for patients and hospitals.','Helps hospitals and patients','Depends on insurer cooperation','NHCX-era claims support','Insurer in-house tools']],
+ un:'BESURE iNext (unclear)'},
+tpa:{n:'Third-party administrators (health)',role:'IRDAI-licensed firms that process health claims and run cashless approvals for insurers, especially for group health and government schemes.',newco:'A new insurer without its own health claims team will use TPAs. Choose two for resilience, and plan the move to NHCX.',
+ sw:[['Hospital networks and claim volumes','Group health expertise'],['Insurers may settle in-house','Fee pressure'],['NHCX, government schemes, fraud analytics','Consolidation for scale'],['In-house claims by standalone health insurers','Fraud and hospital disputes']],
+ p:[['Medi Assist','c','Largest health TPA, listed in 2024. Bought Paramount TPA, taking its group health share to about 36.6%.','Market leader with scale','Concentration risk for insurers','Technology and NHCX services','Insurers taking claims in-house'],
+ ['FHPL (Family Health Plan)','l','Large health TPA.','Long insurer relationships','Mid-scale','Government scheme work','Medi Assist scale'],
+ ['MDIndia','c','Health TPA, integrated with the National Health Claims Exchange.','Early NHCX integration','Mid-scale','Digital cashless','Consolidation'],
+ ['Vidal Health','l','Health TPA.','Insurer and government clients','Mid-scale','Group health','Consolidation'],
+ ['Health India TPA','l','Health TPA.','Regional strength','Smaller scale','Group health in its regions','Larger TPAs'],
+ ['Park Mediclaim','l','Health TPA.','Long-standing operation','Small scale','Niche corporate clients','Consolidation'],
+ ['MedSave','l','Health TPA.','Corporate relationships','Small scale','Corporate health','Larger TPAs'],
+ ['Ericson TPA','l','Health TPA.','Regional relationships','Small scale','Corporate group health','Larger TPAs'],
+ ['Volo Health','l','Health TPA.','Mid-size relationships','Small scale','Corporate health','Larger TPAs']],
+ un:'Anmol(?), red "S" logo, Raksha(?), and three other emblems'},
+surv:{n:'Surveyors and loss assessors (missing)',role:'IRDAI-licensed professionals who inspect and assess general insurance losses. The map leaves them out, although every motor, fire and engineering claim above set limits needs one.',newco:'Build a surveyor panel, digital survey app and allocation rules before launch. Survey delay is the main cause of slow motor claims.',
+ sw:[['Independent loss assessment','Technical expertise'],['Delays and manual reports','Fee disputes'],['Video and AI-assisted surveys','Catastrophe response capacity'],['AI replacing simple surveys','Shortage of qualified surveyors']],
+ p:[['Independent surveyors and loss assessors','l','Licensed individuals and firms appointed by insurers for claims assessment.','Required by regulation for larger claims','Capacity limits in catastrophes','Video surveys','AI assessment','Missing from the map.']]},
+tech:{n:'Technology solution providers',role:'APIs and platforms that insurers and channels plug into: KYC, payments, banking, and insurance middleware.',newco:'Buy, do not build, for KYC, payments and partner APIs. InsureMO is ProTec\'s chosen platform, so check how it connects to the KYC and payment providers here.',
+ sw:[['Ready APIs for fast integration','Indian KYC and payments depth'],['Many small vendors, uncertain survival','Security and data protection risk'],['Greenfield insurers and embedded partners','Bima Sugam integration'],['Price competition','Consolidation']],
+ p:[['InsureMO (eBaoTech)','l','Insurance middleware and API platform for product, policy and partner APIs. Chosen by ProTec.','Fast product and API launch','Needs strong local implementation','Greenfield and embedded insurers','Large core vendors'],
+ ['IDfy','l','KYC, video KYC and fraud checks.','Strong in Indian BFSI','Price competition','Claims fraud checks','Rule changes on KYC'],
+ ['Zoop','l','KYC and verification APIs. Shown twice on the map (Zoop and ZoopOne).','Easy APIs','Small scale','Insurer onboarding','Larger KYC players','Shown twice.'],
+ ['transBnk','l','Transaction banking APIs for collections, payouts and reconciliation.','Banking integration','Young company','Claim and commission payouts','Banks building their own APIs']],
+ un:'moneyverse, Tymoon, EzyTkt, KATSEN, eConnect, Gcalla, Kollton, Heph'},
+data:{n:'Data analytics and AI',role:'Analytics, AI and data providers that help insurers price, detect fraud, assess customers and automate work.',newco:'Start with fraud analytics in claims and income data in underwriting. Build a clean data model early; AI depends on it.',
+ sw:[['Deep AI and data science talent in India','Strong financial data sources'],['Insurer data quality and access','Long proof-of-concept cycles'],['Generative AI in claims and service','Account Aggregator data for underwriting'],['DPDP Act consent rules','Insurers building in-house']],
+ p:[['Perfios','l','Financial data analytics and Account Aggregator services.','Strong bank data analytics','Depends on data access rules','Income checks for underwriting','Consent rule changes'],
+ ['Fractal','l','AI and analytics company with insurance clients worldwide.','Large AI talent pool','Services model is hard to scale','Generative AI in claims','Big consulting firms'],
+ ['Quantiphi','l','AI and cloud services company.','Cloud AI partnerships','General, not insurance-specific','AI document and claims automation','Price competition'],
+ ['SAS','l','Analytics software, widely used for fraud detection and risk.','Proven fraud tools','High licence cost','Fraud and regulatory analytics','Open-source tools'],
+ ['Arya.ai','l','AI platform for banks and insurers; acquired by Aurionpro [likely].','BFSI AI focus','Small scale','Underwriting and claims AI','Large AI platforms'],
+ ['actyv.ai','l','Platform for embedded business finance and insurance for supply chains [likely].','Business-to-business focus','Young company','SME embedded cover','Funding']],
+ un:'sgsnco AIFirst, insurane, data9, one round logo'},
+cons:{n:'Consulting and research',role:'Advisers that help insurers and insurtechs with strategy, partnerships and research.',newco:'Use the map as a list of names, not as a source of truth.',
+ sw:[['Ecosystem network','Event reach'],['Map quality issues','Commercial ties to listed players'],['Advisory to greenfield insurers','Research products'],['Large consulting firms','Credibility if errors persist']],
+ p:[['The Digital Fifth','l','Fintech and insurtech consulting and research firm; publisher of the source map and linked to the Bharat Fintech Summit.','Strong fintech network','Map has many errors','Advisory to new entrants','Large consulting firms','Placed at the centre of its own map.']]}
+};
+const ERR=[['Turtlemint','Shown under Private sector health insurance. It is an intermediary (advisor platform and broker).'],['Manulife','Shown under Policy administration. It is a Canadian life insurer, not a software vendor.'],['Valueattics','Shown under Database. It is Valueattics Re, India\'s first private reinsurer.'],['Wellfound','Shown under Investors. It is a hiring platform.'],['Thai Reinsurance','Shown as a reinsurer in India. It has no known Indian branch.'],['FM','Shown as a reinsurer. Probably FM, a commercial property insurer [guessing].'],['Lloyd\'s','Shown as a reinsurer. It is a market of syndicates.'],['Paisabazaar','Shown under Aggregators. It is a credit marketplace; Policybazaar sells the insurance.'],['Aadhaar Bima by UIDAI','No such product exists [likely]. Aadhaar is used for eKYC.'],['Sequoia','Shown twice, beside Peak XV. Sequoia India became Peak XV in 2023.'],['InsuranceDekho, Zoop, C2LBIZ','Each shown twice in different boxes.'],['Swiss Re','Shown under Underwriting. That is its Magnum rules engine; Swiss Re itself is a reinsurer.'],['Old names','Aegon Life is now Bandhan Life; Max Life is Axis Max Life; Kotak General is Zurich Kotak General; Bajaj Allianz is Bajaj General; Edelweiss Tokio is Edelweiss Life; Karvy is KFintech.'],['The Digital Fifth','The publisher places itself at the centre of the map.']];
+const GAPS=[['Banks and agents','The largest sales channels for life, health and general insurance.'],['Surveyors and loss assessors','Required for general insurance claims above set limits.'],['NHCX','National Health Claims Exchange for cashless health claims.'],['Bima Sugam','The planned industry marketplace.'],['CKYC and Vahan','Identity and vehicle data used in every onboarding and motor claim.'],['Large corporate brokers','Marsh McLennan, Aon, Howden, Prudent, Global.'],['Major PAS vendors','InsureMO, Majesco, TCS BaNCS, Duck Creek.'],['Hospitals and garages','The networks where most claims are actually served.'],['Government schemes','PM-JAY and PMFBY, which shape health and crop volumes.']];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const TG={c:'certain',l:'likely',g:'guessing'};
+const missing=new Set(['infra','bank','surv']);
+const total=Object.values(C).reduce((a,c)=>a+c.p.length,0);
+const mis=Object.values(C).reduce((a,c)=>a+c.p.filter(p=>p[7]).length,0);
+const unrd=Object.values(C).reduce((a,c)=>a+(c.un?c.un.split(',').length:0),0);
+document.getElementById('figs').innerHTML=[[Object.keys(C).length,'player groups'],[total,'players analysed'],[mis,'flagged: misplaced, renamed or missing','a'],[ERR.length,'map errors listed','a']].map(f=>`<div><b class="${f[2]||''}">${f[0]}</b>${f[1]}</div>`).join('');
+
+document.getElementById('nav').innerHTML=[['takeaways','Eight points'],['architecture','Architecture'],['deep.html','Deep SWOTs and tech choice'],['tools.html','Platform comparison'],['calc.html','Scoring calculator'],['rfp.html','RFP question bank'],['flows','Money and risk flows'],['corrections','Map errors']].concat(Object.entries(C).map(([k,c])=>[k,c.n])).map(([h,t])=>`<a href="${h.includes('.')?h:'#'+h}">${esc(t)}</a>`).join('')+'<a href="https://claude.ai/artifact/GaT4Yy1vApYzyZsn1MjLhN#map" target="_blank" rel="noopener">Process flows ↗</a>';
+
+document.getElementById('arch').innerHTML=L.map(b=>`<div class="band"><div class="bl"><b>${esc(b.n)}</b><span>${esc(b.d)}</span></div><div class="bg">${b.g.map(k=>{const c=C[k];return `<div class="grp${missing.has(k)?' miss':''}"><a class="gh" href="#${k}">${esc(c.n)}</a><div class="chips">${c.p.map(p=>`<a class="${p[7]?(missing.has(k)||/Missing/.test(p[7])?'x':'m'):''}" href="#p-${slug(p[0])}" data-p="p-${slug(p[0])}">${esc(p[0])}</a>`).join('')}</div></div>`}).join('')}</div></div>${FL[b.id]?`<div class="flow">${FL[b.id].map(f=>`<span>${esc(f)}</span>`).join('')}</div>`:''}`).join('');
+
+document.getElementById('errs').innerHTML=ERR.map(e=>`<div><b>${esc(e[0])}</b>${esc(e[1])}</div>`).join('');
+document.getElementById('gaps').innerHTML=GAPS.map(e=>`<div><b>${esc(e[0])}</b>${esc(e[1])}</div>`).join('');
+
+const cf=document.getElementById('cf');
+cf.innerHTML+=Object.entries(C).map(([k,c])=>`<option value="${k}">${esc(c.n)}</option>`).join('');
+
+const sw=(t,a)=>`<div><b>${t}</b><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+document.getElementById('cats').innerHTML=Object.entries(C).map(([k,c])=>`<section id="${k}" data-c="${k}">
+<h2>${esc(c.n)}</h2>
+<div class="cols"><div><p style="margin:0">${esc(c.role)}</p><div class="newco"><b>For a new general insurer:</b> ${esc(c.newco)}</div></div>
+<div class="swot" aria-label="Group SWOT">${sw('Strengths',c.sw[0])}${sw('Weaknesses',c.sw[1])}${sw('Opportunities',c.sw[2])}${sw('Threats',c.sw[3])}</div></div>
+<details class="co"><summary>Show the ${c.p.length} companies: role, solution and SWOT</summary><table class="stack"><thead><tr><th>Player</th><th>Role and solution</th><th>Strength</th><th>Weakness</th><th>Opportunity</th><th>Threat</th></tr></thead><tbody>
+${c.p.map(p=>`<tr id="p-${slug(p[0])}" data-t="${esc((p.join(' ')+' '+c.n).toLowerCase())}"><td>${esc(p[0])}<br><span class="tag ${p[1]}">${TG[p[1]]}</span>${p[7]?`<span class="note">${esc(p[7])}</span>`:''}</td><td>${esc(p[2])}</td><td class="sw">${esc(p[3]||'Not assessed')}</td><td class="sw">${esc(p[4]||'Not assessed')}</td><td class="sw">${esc(p[5]||'Not assessed')}</td><td class="sw">${esc(p[6]||'Not assessed')}</td></tr>`).join('')}
+</tbody></table></details>
+${c.un?`<p class="unr"><b>Not analysed (unreadable or unverified on the map):</b> ${esc(c.un)}.</p>`:''}
+</section>`).join('');
+
+const q=document.getElementById('q'),cnt=document.getElementById('cnt');
+function filt(){const s=q.value.trim().toLowerCase(),k=cf.value;let n=0;
+ document.querySelectorAll('#cats section').forEach(sec=>{const on=!k||sec.dataset.c===k;let vis=0;
+  sec.querySelectorAll('tbody tr').forEach(r=>{const ok=on&&(!s||r.dataset.t.includes(s));r.classList.toggle('hide',!ok);if(ok)vis++});
+  sec.classList.toggle('hide',!on||(s&&!vis));const d=sec.querySelector('details.co');if(d)d.open=!!(s&&vis)||(!!k&&on);n+=vis});
+ cnt.textContent=(s||k)?n+' players shown':''}
+q.addEventListener('input',filt);cf.addEventListener('change',filt);
+
+function hl(){document.querySelectorAll('tr.hl').forEach(r=>r.classList.remove('hl'));const h=location.hash.slice(1);if(h.startsWith('p-')){const r=document.getElementById(h);if(r){if(r.classList.contains('hide')||r.closest('section').classList.contains('hide')){q.value='';cf.value='';filt();}const dd=r.closest('details');if(dd)dd.open=true;r.classList.add('hl');r.scrollIntoView({block:'center',behavior:'instant'})}}}
+addEventListener('hashchange',hl);hl();
+
+const rows=()=>Object.values(C).flatMap(c=>c.p.map(p=>({'Player group':c.n,'Player':p[0],'Confidence':TG[p[1]],'Role and solution':p[2],'Strength':p[3],'Weakness':p[4],'Opportunity':p[5],'Threat':p[6],'Map note':p[7]||''})));
+addEventListener('claude:export',e=>e.detail.setRows('#cats',rows()));
+document.getElementById('cp').addEventListener('click',async e=>{const t=Object.values(C).map(c=>`## ${c.n}\n${c.role}\nFor a new general insurer: ${c.newco}\nSWOT — S: ${c.sw[0].join('; ')} | W: ${c.sw[1].join('; ')} | O: ${c.sw[2].join('; ')} | T: ${c.sw[3].join('; ')}\n`+c.p.map(p=>`- ${p[0]} [${TG[p[1]]}]: ${p[2]} S: ${p[3]||'-'} W: ${p[4]||'-'} O: ${p[5]||'-'} T: ${p[6]||'-'}${p[7]?' Note: '+p[7]:''}`).join('\n')).join('\n\n');
+ try{await navigator.clipboard.writeText(t);e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy all as text',2000)});
+}
+</script>
+<a class="totop" href="#top">↑ Top</a>
+<script>{const t=document.querySelector('.totop');const f=()=>t.hidden=scrollY<900;addEventListener('scroll',f,{passive:true});f()}</script>
+<script src="ui.js"></script>
+</body>
+</html>

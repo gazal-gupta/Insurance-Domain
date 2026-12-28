@@ -1,0 +1,50 @@
+[
+  {
+    "id": "P-01",
+    "label": "Renovation / invoice inflation fraud",
+    "description": "A genuine but minor loss used to justify a wildly inflated contractor invoice for unrelated refurbishment work, often with a request to redirect payment.",
+    "signals": [
+      "no itemised breakdown",
+      "directly to the contractor's account",
+      "smoke remediation",
+      "single-page invoice",
+      "adjoining room"
+    ]
+  },
+  {
+    "id": "P-02",
+    "label": "Arson-for-profit property",
+    "description": "A property fire following a sum-insured increase or a failed sale, with an accelerant-consistent origin and a claimant account that conflicts with the fire investigator's findings.",
+    "signals": [
+      "sum insured",
+      "listed for sale",
+      "accelerant",
+      "point of origin",
+      "changed the described cause"
+    ]
+  },
+  {
+    "id": "P-03",
+    "label": "Water-damage staging",
+    "description": "Water damage introduced deliberately or exaggerated to cover pre-existing deterioration, often reported well after the claimed trigger event.",
+    "signals": [
+      "pre-existing damage",
+      "reported the loss",
+      "no receipts",
+      "withdrawn the week before",
+      "difficult to reach"
+    ]
+  },
+  {
+    "id": "P-04",
+    "label": "Contents-inventory inflation",
+    "description": "Contents losses claimed without receipts or valuations, at a value disproportionate to the property or the claimant's known circumstances.",
+    "signals": [
+      "no contents receipts",
+      "no itemised",
+      "financial distress",
+      "over-insurance",
+      "market rebuild cost"
+    ]
+  }
+]

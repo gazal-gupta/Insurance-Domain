@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application evaluation calculator</title>
+<meta name="claude:search" content="Interactive scoring calculator for an insurance enterprise to evaluate core platforms and other applications. Set weights and must-have gates, score each application, record the evidence level, and see ranked weighted scores, a category radar, a weight sensitivity chart and a value map. Prefilled with seven core platform options for an Indian general insurer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#151311,#ece8e2);--pan:light-dark(#fff,#221f1c);--mut:light-dark(#5d5750,#a8a198);--rule:light-dark(#cfc9c1,#3a3531);--acc:light-dark(#c8371e,#ff6a4d);--soft:light-dark(#f4f1ec,#2a2622);--ok:light-dark(#1d6b3a,#6fd29a);--wn:light-dark(#8a5a00,#f2c063);
+--grid:light-dark(#e7e7e7,#3a3531);--axis:light-dark(#c2c2c2,#57514b);
+--s1:light-dark(#257de0,#338ced);--s2:light-dark(#f47230,#e76624);--s3:light-dark(#00b894,#00a888);--s4:light-dark(#f2a600,#d28e05);--s5:light-dark(#ee7fac,#e24d8b);--s6:light-dark(#008a17,#0aac23);--s7:light-dark(#6a4ce2,#9887ef);--s8:light-dark(#ec4647,#eb6263)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Overpass",system-ui,sans-serif;overflow-x:clip}
+svg.ch,table,.kpi b,.status{font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:120px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+a{color:var(--acc)}
+.w{max-width:1240px;margin:0 auto;padding:0 20px}
+header{padding:28px 0 18px}
+.back{font-size:14px;display:inline-block;margin:0 14px 14px 0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;font-weight:800}
+h2{font-size:clamp(24px,3vw,32px);line-height:1.1;margin:0 0 10px;font-weight:800}
+h3{font-size:19px;margin:0 0 4px;line-height:1.25}
+.lead{font-size:18px;max-width:74ch;margin:0 0 10px}
+.mut{color:var(--mut)}.intro{max-width:78ch;margin-top:0}
+.sticky{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav.scroll{display:flex;gap:6px;padding:8px 40px 8px 0;white-space:nowrap;-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 48px),transparent)}
+nav.scroll a{color:var(--ink);text-decoration:none;border:1px solid var(--ink);padding:6px 10px;font-size:14px;background:var(--pan)}
+nav.scroll a:hover,nav.scroll a:focus-visible{background:var(--ink);color:var(--bg)}
+.status{font-size:14px;padding:6px 0 8px;display:flex;flex-wrap:wrap;gap:4px 16px}
+.status b{font-weight:800}
+section{padding:30px 0;border-top:2px solid var(--ink)}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+button,input,select{font:inherit;font-size:15px;min-height:40px;border:2px solid var(--ink);background:var(--pan);color:var(--ink);padding:5px 10px}
+button{cursor:pointer;font-weight:700}button:hover,button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button.sm{min-height:32px;font-size:13px;padding:2px 8px;border-width:1px}
+input[type=range]{border:0;padding:0;accent-color:var(--acc);background:transparent;width:100%}
+input[type=checkbox]{min-height:0;width:20px;height:20px;accent-color:var(--acc)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:8px 0}
+.row label{font-size:14px;font-weight:700}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:2px;background:var(--rule);border:2px solid var(--ink);margin:14px 0}
+.kpi div{background:var(--pan);padding:12px 14px}
+.kpi b{display:block;font-size:28px;line-height:1.1;font-weight:800}
+.kpi span{font-size:14px;color:var(--mut)}
+.kpi .bad b{color:var(--acc)}.kpi .good b{color:var(--ok)}
+.card{background:var(--pan);border:2px solid var(--ink);padding:14px 16px;margin:12px 0}
+.card .sub{font-size:14px;color:var(--mut);margin:0 0 8px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin:4px 0 8px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.legend i.ln{height:3px;border-radius:2px;width:16px;vertical-align:3px}
+svg.ch{display:block;width:100%;height:auto;overflow:visible}
+svg text{font-family:inherit}
+.tx{fill:var(--ink);font-size:13px}.tm{fill:var(--mut);font-size:12px}.tb{fill:var(--ink);font-size:13px;font-weight:700}
+.gl{stroke:var(--grid);stroke-width:1}.ax{stroke:var(--axis);stroke-width:1}
+.find{border-left:5px solid var(--acc);background:var(--soft);padding:8px 12px;font-size:15px;margin:10px 0 0}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media(max-width:980px){.two{grid-template-columns:1fr}}
+details.tv{margin-top:8px;font-size:14px}details.tv summary{cursor:pointer;font-weight:700;min-height:32px}
+table{border-collapse:collapse;width:100%;background:var(--pan);font-size:14px;border:2px solid var(--ink)}
+th{text-align:left;font-size:13px;background:var(--ink);color:var(--bg);padding:7px 8px;vertical-align:bottom}
+td{border-top:1px solid var(--rule);padding:6px 8px;vertical-align:middle}
+td.num,th.num{text-align:right}
+.grid select{min-height:36px;padding:2px 4px;width:58px}
+.grid td.cn{min-width:210px}.grid td.cn small{display:block;color:var(--mut);font-size:12px}
+.grid th input{width:130px;background:var(--bg);color:var(--ink);border-width:1px;min-height:32px;font-weight:700}
+.grid th select,.grid th .cost{width:130px;min-height:30px;font-size:13px;border-width:1px;margin-top:4px;display:block}
+.grid tr.cat td{background:var(--soft);font-weight:800;font-size:13px}
+.grid td.fail{background:color-mix(in srgb,var(--acc) 16%,var(--pan))}
+.wtab input[type=range]{min-width:120px}
+.wtab input.cname{width:100%;border-width:1px;min-height:32px}
+.wtab select{min-height:32px;font-size:13px;border-width:1px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#tip{position:fixed;z-index:20;pointer-events:none;background:var(--ink);color:var(--bg);font-size:13px;padding:6px 9px;max-width:280px;display:none;line-height:1.4}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips button{font-size:13px;min-height:34px;border-width:1px}
+.chips button[aria-pressed=true] .sw{outline:2px solid var(--bg)}
+footer{padding:30px 0 50px;font-size:14px;color:var(--mut);border-top:2px solid var(--ink)}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:1px 6px;border-radius:3px;white-space:nowrap;vertical-align:1px}
+.l{background:var(--wn);color:var(--pan)}
+@media(max-width:600px){table{font-size:13px}}
+</style>
+<link rel="stylesheet" href="theme.css">
+</head>
+<body>
+<header class="w" id="top">
+<a class="back" href="index.html">← Ecosystem map</a><a class="back" href="deep.html">← Deep SWOTs</a><a class="back" href="tools.html">← Platform comparison</a>
+<h1>Application evaluation calculator</h1>
+<p class="lead">Score any set of applications the way an insurance enterprise should: agree weights and must-have gates first, score each application against evidence, then test how sensitive the answer is before anyone signs. It opens with the seven core platform options for an Indian general insurer; switch to the blank template for claims, billing, CRM or any other system.</p>
+</header>
+
+<div class="sticky"><div class="w">
+<nav class="scroll" aria-label="Sections"><a href="#results">Results</a><a href="#setup">Set up</a><a href="#weights">Weights and gates</a><a href="#scores">Scores</a><a href="#profile">Category profile</a><a href="#sens">Sensitivity</a><a href="#value">Value map</a><a href="#method">Method</a><a href="rfp.html">RFP question bank →</a><a href="https://claude.ai/artifact/GaT4Yy1vApYzyZsn1MjLhN#map" target="_blank" rel="noopener">Process flows ↗</a></nav>
+<div class="status" id="status" aria-live="polite"></div>
+</div></div>
+
+<main class="w">
+<section id="results" style="border-top:0">
+<h2>Results</h2>
+<p class="mut intro">Everything below updates as you change weights or scores. The whisker on each bar is the evidence margin: a desk-research score can be 10 points out; a proof-of-concept score about 2.</p>
+<div class="kpi" id="kpi"></div>
+<div class="card">
+<h3>Weighted score out of 100, by category</h3>
+<p class="sub">Each bar is split into what each category contributed. Applications that fail a must-have are shown faded and marked.</p>
+<div class="legend" id="lgA"></div>
+<div id="chA"></div>
+<p class="find" id="fA"></p>
+<details class="tv"><summary>Show as table</summary><div class="scroll" id="tA"></div></details>
+</div>
+</section>
+
+<section id="setup">
+<h2>1. Set up</h2>
+<div class="row" role="group" aria-label="Template"><label>Template</label><button type="button" data-t="core" class="tpl">Core platform, Indian general insurer (prefilled)</button><button type="button" data-t="blank" class="tpl">Blank enterprise application template</button></div>
+<div class="row" id="presetRow" role="group" aria-label="Weight preset"><label>Weight preset</label><span id="presets" class="chips" style="margin:0"></span></div>
+<div class="row"><label for="newApp">Add application</label><input id="newApp" placeholder="Name, e.g. Vendor X" maxlength="40"><button type="button" id="addApp">Add</button>
+<label for="newCrit" style="margin-left:12px">Add criterion</label><input id="newCrit" placeholder="e.g. Data hosted in India" maxlength="60"><select id="newCat" aria-label="Category of new criterion"></select><button type="button" id="addCrit">Add</button></div>
+<div class="row"><button type="button" id="copy">Copy results as text</button><button type="button" id="reset">Reset this template</button><span class="mut" id="msg" style="font-size:14px"></span></div>
+</section>
+
+<section id="weights">
+<h2>2. Weights and must-have gates</h2>
+<p class="mut intro">Agree these with the steering committee before anyone scores, so the weights cannot be bent to favour a vendor. A must-have fails any application that scores below its minimum, whatever its total.</p>
+<div class="scroll"><table class="wtab" id="wt" style="min-width:820px"></table></div>
+</section>
+
+<section id="scores">
+<h2>3. Score each application</h2>
+<p class="mut intro">1 = weak, 3 = meets the need, 5 = strong. Leave a cell blank if you have no evidence yet; the total uses only scored criteria and shows coverage. Set the evidence level each application has reached, and the five-year cost once you have it.</p>
+<div class="scroll"><table class="grid" id="gr"></table></div>
+</section>
+
+<section id="profile">
+<h2>Category profile</h2>
+<div class="card">
+<h3>How each application scores in each category, out of 100</h3>
+<p class="sub">Pick up to three applications to compare. More than three shapes on one radar cannot be told apart.</p>
+<div class="chips" id="rSel" role="group" aria-label="Applications on the radar"></div>
+<div class="legend" id="lgB"></div>
+<div id="chB" style="max-width:620px;margin:0 auto"></div>
+<details class="tv"><summary>Show as table</summary><div class="scroll" id="tB"></div></details>
+</div>
+</section>
+
+<section id="sens">
+<h2>Sensitivity: would the winner change?</h2>
+<div class="card">
+<h3>Total score as one category's weight rises or falls</h3>
+<p class="sub">The dashed line is today's weighting. Where two lines cross, the ranking flips. If the winner flips within a small change, the scores do not decide: the evidence does.</p>
+<div class="row"><label for="sCat">Category to vary</label><select id="sCat"></select></div>
+<div class="legend" id="lgC"></div>
+<div id="chC"></div>
+<p class="find" id="fC"></p>
+<details class="tv"><summary>Show as table</summary><div class="scroll" id="tC"></div></details>
+</div>
+</section>
+
+<section id="value">
+<h2>Value map: capability against cost</h2>
+<div class="card">
+<h3 id="vTitle">Capability score against commercial score</h3>
+<p class="sub" id="vSub"></p>
+<div id="chD"></div>
+<details class="tv"><summary>Show as table</summary><div class="scroll" id="tD"></div></details>
+</div>
+</section>
+
+<section id="method">
+<h2>Method</h2>
+<div class="two">
+<div><h3>How the score works</h3><p>Weighted score = sum of (weight × score) ÷ sum of (weight × 5), as a percentage, over the criteria scored for that application. A category's contribution is its share of that sum, so the coloured parts add up to the total. A criterion with weight 0 is ignored.</p>
+<p>Evidence margin, in points: desk research ±10, request for information ±7, scripted demo ±5, reference calls ±4, proof of concept ±2. These margins are my rule of thumb, not a statistical result. <span class="tag l">likely</span></p></div>
+<div><h3>Where the prefilled scores come from</h3><p>The seven core platform scores are my analyst view from public information in December 2026, with the reasons on the <a href="deep.html#score">deep SWOT page</a>. They are desk research: replace them with your own RFI, demo, reference and proof-of-concept results.</p>
+<p>Your changes stay in this browser session only. Use "Copy results as text" to keep them.</p></div>
+</div>
+</section>
+</main>
+<footer class="w"><p>Built for workshop use with insurer leadership, architecture and procurement teams. Scores are judgement, not fact; the value of the tool is that it makes the judgement visible and testable.</p></footer>
+<div id="tip" role="status"></div>
+
+<script>
+{
+const DATA={"CR":[["reg","Indian regulatory fit","IRDAI returns, GST, motor sections, NHCX, Ind AS 117 feeds"],["spd","Speed to first products","Months to launch the first two products"],["cfg","Business-led configuration","Products and rules changed without code"],["api","Partner and API ecosystem","Embedded, aggregator and agent APIs"],["ref","Indian general insurance references","Live Indian insurers you can call"],["si","Implementation partners in India","Depth of skilled people and firms"],["scl","Scale at high volume","Motor and health peaks, renewals"],["tco","Five-year cost (higher = cheaper)","Licence, run and change cost"],["exit","Lock-in and exit (higher = easier)","Data ownership, standards, switching"],["com","Commercial and specialty depth","Fire, engineering, liability, marine"]],"OP":[{"k":"mo","n":"InsureMO","s":{"reg":[3,"SBI General and UOI logos on its site; ProTec chose it (checked). Which Indian rules are pre-built is not public"],"spd":[5,"API-first platform built for fast product launch"],"cfg":[4,"Configurable products; deep changes still need developers"],"api":[5,"Middleware design: partner APIs are its core purpose"],"ref":[3,"Indian users exist but public go-live detail is thin"],"si":[3,"Smaller pool of skilled implementers than TCS or Guidewire"],"scl":[3,"No public volume figures for Indian peaks: load-test in the proof of concept"],"tco":[4,"Platform-as-a-service pricing usually lower at small scale"],"exit":[3,"Proprietary platform; contract for data export"],"com":[2,"Retail lines strongest; commercial depth to prove"]}},{"k":"tcs","n":"TCS BaNCS","s":{"reg":[5,"Bajaj Allianz General moved core operations to BaNCS on cloud; Magma HDI since 2012 (both checked)"],"spd":[3,"Full suite takes longer to set up"],"cfg":[3,"Rules-driven, but changes often go through TCS"],"api":[3,"APIs available; ecosystem smaller than API-first platforms"],"ref":[5,"Bajaj General and Magma HDI (checked); GIC third-party motor earlier; New India claims (likely)"],"si":[5,"TCS itself is the largest Indian IT firm"],"scl":[5,"Proven in banks and insurers at very high volume"],"tco":[2,"Large implementation and run cost"],"exit":[2,"Deep vendor dependence once live"],"com":[3,"Covers P&C lines; specialty depth average"]}},{"k":"gw","n":"Guidewire","s":{"reg":[2,"Strong global content; Indian rules must be built"],"spd":[2,"Long programmes are typical for the full suite"],"cfg":[4,"Strong product designer"],"api":[4,"Large partner marketplace"],"ref":[2,"No named Indian general insurer go-live found in this review"],"si":[4,"Global firms in India have Guidewire teams"],"scl":[5,"Runs very large carriers worldwide"],"tco":[1,"Highest licence and implementation cost in this set"],"exit":[2,"Deep custom code creates lock-in"],"com":[5,"Best commercial and specialty depth"]}},{"k":"dc","n":"Duck Creek","s":{"reg":[4,"Indian subsidiary and India data centre since 2023; HDFC ERGO full suite (checked)"],"spd":[3,"SaaS with pre-built content; full suite still a multi-year programme"],"cfg":[4,"Low-code product and rating configuration"],"api":[4,"Open ecosystem and partner network"],"ref":[4,"HDFC ERGO, the second-largest private general insurer (checked)"],"si":[4,"About 1,000 staff in India plus partners such as Xceedance"],"scl":[4,"Runs large global P&C carriers"],"tco":[2,"Premium SaaS pricing"],"exit":[3,"SaaS contract; data export terms need care"],"com":[4,"Strong P&C and commercial lines; London market layer announced"]}},{"k":"maj","n":"Majesco","s":{"reg":[3,"Publishes an Indian general insurer case study (client not named)"],"spd":[3,"Cloud suite with pre-built content"],"cfg":[4,"Configurable products and rules"],"api":[4,"Cloud and API focus"],"ref":[3,"Indian reference exists; check name and scope"],"si":[3,"Indian roots and teams; fewer outside partners"],"scl":[4,"Mid to large carriers"],"tco":[3,"Mid-range cost"],"exit":[3,"Owned by Thoma Bravo since 2020: watch roadmap"],"com":[3,"P&C suite; specialty depth average"]}},{"k":"sap","n":"Sapiens","s":{"reg":[2,"Indian rules must be added"],"spd":[3,"IDIT Go is a pre-configured cloud version (checked)"],"cfg":[4,"Strong configuration tools"],"api":[3,"Good APIs, smaller India ecosystem"],"ref":[2,"No Indian general insurer go-live found in this review"],"si":[3,"Has Indian development centres"],"scl":[4,"Mid to large carriers"],"tco":[3,"Mid-range cost"],"exit":[3,"Ownership change in 2025 (likely): check roadmap"],"com":[3,"Commercial lines covered"]}},{"k":"own","n":"Build in-house","s":{"reg":[5,"Build exactly what Indian rules need"],"spd":[1,"Slowest route for a new insurer"],"cfg":[3,"Only as good as the tools you build"],"api":[5,"Design APIs for your partners from day one"],"ref":[3,"Digit and ACKO built their own (likely)"],"si":[2,"Needs a large engineering team you must hire"],"scl":[4,"Cloud-native if built well"],"tco":[2,"People cost high and permanent"],"exit":[5,"No vendor lock-in"],"com":[2,"Commercial lines take years to build"]}}],"PR":{"green":{"n":"Greenfield digital-first (like ProTec)","w":{"reg":5,"spd":5,"cfg":4,"api":5,"ref":3,"si":3,"scl":3,"tco":4,"exit":3,"com":2}},"mid":{"n":"Mid-size insurer replacing legacy","w":{"reg":5,"spd":3,"cfg":4,"api":3,"ref":5,"si":4,"scl":4,"tco":3,"exit":3,"com":3}},"big":{"n":"Large or public sector insurer","w":{"reg":5,"spd":2,"cfg":3,"api":3,"ref":5,"si":5,"scl":5,"tco":2,"exit":3,"com":4}},"spec":{"n":"Commercial and specialty-led, large budget","w":{"reg":4,"spd":2,"cfg":5,"api":3,"ref":3,"si":4,"scl":4,"tco":1,"exit":2,"com":5}}}};
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const CATS=[['biz','Business fit'],['ind','India and regulatory fit'],['tech','Technology'],['del','Delivery'],['com','Commercial and exit']];
+const CN=Object.fromEntries(CATS);
+const CC=k=>`var(--s${CATS.findIndex(c=>c[0]===k)+1})`;
+const AC=i=>i<8?`var(--s${i+1})`:'var(--mut)';
+const EV=[['desk','Desk research',10],['rfi','Request for information',7],['demo','Scripted demo',5],['ref','Reference calls',4],['poc','Proof of concept',2]];
+const EVM=Object.fromEntries(EV.map(e=>[e[0],e[2]]));
+const CATOF={reg:'ind',ref:'ind',spd:'biz',cfg:'biz',com:'biz',api:'tech',scl:'tech',si:'del',tco:'com',exit:'com'};
+let uid=100;
+function coreState(pk){const w=DATA.PR[pk||'green'].w;return{tpl:'core',preset:pk||'green',
+ crit:DATA.CR.map(([k,n,d])=>({id:k,n:n.replace(' (higher = cheaper)','').replace(' (higher = easier)',''),d:d+(k==='tco'?'. Higher score = cheaper':k==='exit'?'. Higher score = easier to leave':''),cat:CATOF[k],w:w[k],must:k==='reg',min:3})),
+ apps:DATA.OP.map(o=>({id:o.k,n:o.n,ev:'desk',cost:''})),
+ sc:Object.fromEntries(DATA.OP.map(o=>[o.k,Object.fromEntries(Object.entries(o.s).map(([k,v])=>[k,v[0]]))])),
+ sel:['mo','tcs','dc'],sens:'ind'}}
+function blankState(){const C=[['Functional coverage of our processes','biz'],['Business-led configuration','biz'],['User experience for staff and partners','biz'],['Indian regulatory and tax rules','ind'],['Live Indian insurance references','ind'],['Data hosted in India','ind'],['APIs and integration','tech'],['Security and access control','tech'],['Scale and performance','tech'],['Implementation partner strength','del'],['Time to go live','del'],['Five-year cost (higher score = cheaper)','com'],['Contract, exit and data export terms','com'],['Vendor financial strength','com']];
+ const crit=C.map(([n,c],i)=>({id:'c'+i,n,d:'',cat:c,w:3,must:i===3,min:3}));
+ const apps=['Application A','Application B','Application C'].map((n,i)=>({id:'a'+i,n,ev:'desk',cost:''}));
+ return{tpl:'blank',preset:'',crit,apps,sc:Object.fromEntries(apps.map(a=>[a.id,{}])),sel:apps.map(a=>a.id),sens:'biz'}}
+let S=coreState();
+/* ---------- maths ---------- */
+function calc(){
+ return S.apps.map((a,ai)=>{const sc=S.sc[a.id]||{};let num=0,den=0,tw=0,sw=0;const con={},cn={},cd={};CATS.forEach(([k])=>{con[k]=0;cn[k]=0;cd[k]=0});const fails=[];
+  S.crit.forEach(c=>{if(c.must){const v=sc[c.id];if(v==null||v<c.min)fails.push(c.n)}if(!(c.w>0))return;tw+=c.w;const v=sc[c.id];if(v==null)return;sw+=c.w;num+=c.w*v;den+=c.w*5;con[c.cat]+=c.w*v;cn[c.cat]+=c.w*v;cd[c.cat]+=c.w*5});
+  const tot=den?num/den*100:null;CATS.forEach(([k])=>{con[k]=den?con[k]/den*100:0});
+  const cat=Object.fromEntries(CATS.map(([k])=>[k,cd[k]?cn[k]/cd[k]*100:null]));
+  return{a,ai,tot,con,cat,cov:tw?sw/tw:0,fails,unc:EVM[a.ev]}})}
+function totalWith(r,catK,mult){const sc=S.sc[r.a.id]||{};let num=0,den=0;S.crit.forEach(c=>{const w=c.w*(c.cat===catK?mult:1);const v=sc[c.id];if(!(w>0)||v==null)return;num+=w*v;den+=w*5});return den?num/den*100:null}
+const f0=v=>v==null?'–':Math.round(v);
+/* ---------- tooltip ---------- */
+const tip=document.getElementById('tip');
+function tipOn(e,html){tip.innerHTML=html;tip.style.display='block';const x=Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8),y=Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8);tip.style.left=x+'px';tip.style.top=y+'px'}
+function tipOff(){tip.style.display='none'}
+document.addEventListener('pointermove',e=>{const t=e.target.closest('[data-tip]');if(t)tipOn(e,t.dataset.tip);else tipOff()});
+document.addEventListener('focusin',e=>{const t=e.target.closest('[data-tip]');if(t){const r=t.getBoundingClientRect();tipOn({clientX:r.right,clientY:r.top},t.dataset.tip)}});
+document.addEventListener('focusout',tipOff);
+const tbl=(head,rows)=>`<table><thead><tr>${head.map((h,i)=>`<th${i?' class="num"':''}>${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((c,i)=>`<td${i?' class="num"':''}>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+/* ---------- chart A: stacked ranked bars ---------- */
+function drawA(R){
+ const rows=[...R].filter(r=>r.tot!=null).sort((a,b)=>(a.fails.length>0)-(b.fails.length>0)||b.tot-a.tot);
+ const L=170,Wd=900,rh=40,top=26,H=top+rows.length*rh+30,x=v=>L+v/100*(Wd-L-70);
+ let s=`<svg class="ch" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Ranked weighted scores">`;
+ [0,25,50,75,100].forEach(t=>{s+=`<line class="gl" x1="${x(t)}" x2="${x(t)}" y1="${top-6}" y2="${H-24}"/><text class="tm" x="${x(t)}" y="${H-8}" text-anchor="middle">${t}</text>`});
+ rows.forEach((r,i)=>{const y=top+i*rh,bh=22,f=r.fails.length>0;let cx=x(0);
+  s+=`<text class="${f?'tm':'tb'}" x="${L-10}" y="${y+bh/2+4}" text-anchor="end">${esc(r.a.n.length>22?r.a.n.slice(0,21)+'…':r.a.n)}</text>`;
+  s+=`<g opacity="${f?0.4:1}">`;
+  CATS.forEach(([k,n])=>{const wv=r.con[k]/100*(Wd-L-70);if(wv<=0)return;const last=CATS.filter(([kk])=>r.con[kk]>0).slice(-1)[0][0]===k;
+   s+=`<rect x="${cx}" y="${y}" width="${Math.max(wv-(last?0:2),0.5)}" height="${bh}" fill="${CC(k)}" ${last?'rx="4"':''} tabindex="0" data-tip="${esc(`<b>${esc(r.a.n)}</b><br>${esc(n)}: ${r.con[k].toFixed(1)} points<br>Category score ${f0(r.cat[k])} of 100`)}"/>`;cx+=wv});
+  s+='</g>';
+  const lo=x(Math.max(0,r.tot-r.unc)),hi=x(Math.min(100,r.tot+r.unc)),cy=y+bh/2;
+  s+=`<line x1="${lo}" x2="${hi}" y1="${cy}" y2="${cy}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${lo}" x2="${lo}" y1="${cy-5}" y2="${cy+5}" stroke="var(--ink)" stroke-width="1.5"/><line x1="${hi}" x2="${hi}" y1="${cy-5}" y2="${cy+5}" stroke="var(--ink)" stroke-width="1.5"/>`;
+  s+=`<text class="tb" x="${hi+8}" y="${cy+4}">${Math.round(r.tot)}${f?'':''}</text>`;
+  if(f)s+=`<text class="tm" x="${L}" y="${y+bh+13}" fill="var(--acc)" style="fill:var(--acc)">Fails must-have: ${esc(r.fails.join(', '))}</text>`;
+  else if(r.cov<1)s+=`<text class="tm" x="${L}" y="${y+bh+13}">${Math.round(r.cov*100)}% of weight scored</text>`;
+ });
+ s+='</svg>';document.getElementById('chA').innerHTML=rows.length?s:'<p class="mut">Score at least one criterion to see results.</p>';
+ document.getElementById('lgA').innerHTML=CATS.map(([k,n])=>`<span><i style="background:${CC(k)}"></i>${esc(n)}</span>`).join('')+'<span>├─┤ evidence margin</span>';
+ document.getElementById('tA').innerHTML=tbl(['Application','Total',...CATS.map(c=>c[1]+' (points)'),'Evidence margin','Weight scored','Must-have failures'],rows.map(r=>[r.a.n,f0(r.tot),...CATS.map(([k])=>r.con[k].toFixed(1)),'±'+r.unc,Math.round(r.cov*100)+'%',r.fails.join(', ')||'None']));
+ return rows}
+/* ---------- chart B: radar ---------- */
+function drawB(R){
+ const sel=S.sel.filter(id=>S.apps.some(a=>a.id===id)).slice(0,3);
+ document.getElementById('rSel').innerHTML=S.apps.map((a,i)=>`<button type="button" data-id="${a.id}" aria-pressed="${sel.includes(a.id)}"><span class="sw" style="background:${AC(sel.indexOf(a.id)<0?99:sel.indexOf(a.id))}"></span>${esc(a.n)}</button>`).join('');
+ const Wd=560,H=460,cx=Wd/2,cy=H/2+6,rad=165,n=CATS.length,ang=i=>-Math.PI/2+i*2*Math.PI/n,pt=(i,v)=>[cx+Math.cos(ang(i))*rad*v/100,cy+Math.sin(ang(i))*rad*v/100];
+ let s=`<svg class="ch" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Category profile radar">`;
+ [25,50,75,100].forEach(t=>{s+=`<polygon points="${CATS.map((_,i)=>pt(i,t).join(',')).join(' ')}" fill="none" class="gl"/>`;s+=`<text class="tm" x="${cx+4}" y="${cy-rad*t/100+12}">${t}</text>`});
+ CATS.forEach(([k,nm],i)=>{const [x2,y2]=pt(i,100),[lx,ly]=pt(i,118);s+=`<line class="ax" x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}"/><text class="tx" x="${lx}" y="${ly+4}" text-anchor="${Math.abs(lx-cx)<10?'middle':lx>cx?'start':'end'}">${esc(nm)}</text>`});
+ sel.forEach((id,si)=>{const r=R.find(x=>x.a.id===id);if(!r)return;const col=AC(si);const ps=CATS.map(([k],i)=>pt(i,r.cat[k]??0));
+  s+=`<polygon points="${ps.map(p=>p.join(',')).join(' ')}" fill="${col}" fill-opacity="0.12" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+  ps.forEach((p,i)=>{s+=`<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="${col}" stroke="var(--pan)" stroke-width="2" tabindex="0" data-tip="${esc(`<b>${esc(r.a.n)}</b><br>${esc(CATS[i][1])}: ${f0(r.cat[CATS[i][0]])} of 100`)}"/>`})});
+ s+='</svg>';document.getElementById('chB').innerHTML=s;
+ document.getElementById('lgB').innerHTML=sel.map((id,si)=>`<span><i class="ln" style="background:${AC(si)}"></i>${esc(S.apps.find(a=>a.id===id).n)}</span>`).join('');
+ document.getElementById('tB').innerHTML=tbl(['Application',...CATS.map(c=>c[1])],R.map(r=>[r.a.n,...CATS.map(([k])=>f0(r.cat[k]))]));
+}
+/* ---------- chart C: sensitivity ---------- */
+function drawC(R){
+ const k=S.sens,M=[0,0.25,0.5,0.75,1,1.25,1.5,1.75,2,2.5,3],pass=R.filter(r=>!r.fails.length&&r.tot!=null);
+ const lines=R.filter(r=>r.tot!=null).map(r=>({r,v:M.map(m=>totalWith(r,k,m))}));
+ const vals=lines.flatMap(l=>l.v).filter(v=>v!=null),lo=Math.max(0,Math.floor((Math.min(...vals,100)-5)/10)*10),hi=Math.min(100,Math.ceil((Math.max(...vals,0)+5)/10)*10);
+ const L=48,Wd=900,Rp=170,H=380,T=14,B=40,x=m=>L+m/3*(Wd-L-Rp),y=v=>T+(1-(v-lo)/(hi-lo||1))*(H-T-B);
+ let s=`<svg class="ch" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Sensitivity of total score to ${esc(CN[k])} weight">`;
+ for(let t=lo;t<=hi;t+=10)s+=`<line class="gl" x1="${L}" x2="${Wd-Rp}" y1="${y(t)}" y2="${y(t)}"/><text class="tm" x="${L-8}" y="${y(t)+4}" text-anchor="end">${t}</text>`;
+ M.forEach(m=>{if([0,0.5,1,1.5,2,2.5,3].includes(m))s+=`<text class="tm" x="${x(m)}" y="${H-B+18}" text-anchor="middle">${m}×</text>`});
+ s+=`<text class="tm" x="${(L+Wd-Rp)/2}" y="${H-4}" text-anchor="middle">${esc(CN[k])} weight compared with today</text>`;
+ s+=`<line x1="${x(1)}" x2="${x(1)}" y1="${T}" y2="${H-B}" stroke="var(--ink)" stroke-dasharray="4 4"/><text class="tm" x="${x(1)+4}" y="${T+10}">today</text>`;
+ const ends=[];
+ lines.forEach(l=>{const col=AC(l.r.ai),f=l.r.fails.length>0;s+=`<polyline fill="none" stroke="${col}" stroke-width="2" ${f?'stroke-dasharray="2 4"':''} stroke-linejoin="round" points="${l.v.map((v,i)=>v==null?'':x(M[i])+','+y(v)).join(' ')}"/>`;ends.push({y:y(l.v[l.v.length-1]),n:l.r.a.n+(f?' (fails gate)':''),col})});
+ ends.sort((a,b)=>a.y-b.y);for(let i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;
+ ends.forEach(e=>{s+=`<text class="tx" x="${Wd-Rp+8}" y="${e.y+4}" style="fill:var(--ink)"><tspan style="fill:${e.col}">■ </tspan>${esc(e.n.length>24?e.n.slice(0,23)+'…':e.n)}</text>`});
+ s+=`<rect x="${L}" y="${T}" width="${Wd-Rp-L}" height="${H-T-B}" fill="transparent" id="sHit"/><line id="sX" y1="${T}" y2="${H-B}" stroke="var(--mut)" visibility="hidden"/>`;
+ s+='</svg>';const el=document.getElementById('chC');el.innerHTML=s;
+ const svg=el.querySelector('svg'),hit=svg.querySelector('#sHit'),xl=svg.querySelector('#sX');
+ hit.addEventListener('pointermove',e=>{const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;const q=p.matrixTransform(svg.getScreenCTM().inverse());let mi=0;M.forEach((m,i)=>{if(Math.abs(x(m)-q.x)<Math.abs(x(M[mi])-q.x))mi=i});xl.setAttribute('x1',x(M[mi]));xl.setAttribute('x2',x(M[mi]));xl.setAttribute('visibility','visible');
+  const lst=lines.map(l=>[l.r.a.n,l.v[mi]]).sort((a,b)=>b[1]-a[1]);tipOn(e,`<b>${esc(CN[k])} at ${M[mi]}×</b><br>`+lst.map(([n,v])=>`${esc(n)}: ${f0(v)}`).join('<br>'))});
+ hit.addEventListener('pointerleave',()=>{xl.setAttribute('visibility','hidden');tipOff()});
+ document.getElementById('lgC').innerHTML=lines.map(l=>`<span><i class="ln" style="background:${AC(l.r.ai)}"></i>${esc(l.r.a.n)}</span>`).join('')+'<span>dotted = fails a must-have</span>';
+ // finding
+ const pl=lines.filter(l=>!l.r.fails.length);let msg='';
+ if(pl.length>1){const lead=m=>{let b=null;pl.forEach(l=>{const v=l.v[M.indexOf(m)];if(v!=null&&(!b||v>b.v))b={n:l.r.a.n,v}});return b};const now=lead(1);
+  const flips=M.filter(m=>m!==1).map(m=>[m,lead(m)]).filter(([m,b])=>b&&b.n!==now.n);
+  const near=flips.sort((a,b)=>Math.abs(a[0]-1)-Math.abs(b[0]-1))[0];
+  msg=near?`<b>Fragile:</b> if ${esc(CN[k])} carried ${near[0]}× today's weight, ${esc(near[1].n)} would lead instead of ${esc(now.n)}.`:`<b>Robust on this category:</b> ${esc(now.n)} leads at every weight from 0× to 3×.`}
+ document.getElementById('fC').innerHTML=msg||'Add at least two applications that pass the must-haves.';
+ document.getElementById('tC').innerHTML=tbl(['Application',...M.map(m=>m+'×')],lines.map(l=>[l.r.a.n,...l.v.map(f0)]));
+}
+/* ---------- chart D: value map ---------- */
+function drawD(R){
+ const costAll=S.apps.length&&S.apps.every(a=>a.cost!==''&&!isNaN(+a.cost)&&+a.cost>0);
+ const pts=R.filter(r=>r.tot!=null).map(r=>{const sc=S.sc[r.a.id]||{};let n=0,d=0;S.crit.forEach(c=>{if(c.cat==='com'||!(c.w>0))return;const v=sc[c.id];if(v==null)return;n+=c.w*v;d+=c.w*5});return{r,cap:d?n/d*100:null,xv:costAll?+r.a.cost:r.cat.com}}).filter(p=>p.cap!=null&&p.xv!=null);
+ document.getElementById('vTitle').textContent=costAll?'Capability score against five-year cost':'Capability score against commercial score';
+ document.getElementById('vSub').textContent=costAll?'Capability excludes the commercial category. Cost axis runs from high on the left to low on the right, so better value is top right.':'Capability excludes the commercial category. Enter a five-year cost for every application in the score table to switch this axis to real money. Better value is top right.';
+ const L=56,Wd=900,H=420,T=16,B=44,Rr=20;
+ const xs=pts.map(p=>p.xv),xmin=Math.min(...xs),xmax=Math.max(...xs),pad=(xmax-xmin)*0.12||(costAll?10:10);
+ let x0=costAll?xmax+pad:Math.max(0,xmin-pad),x1=costAll?Math.max(0,xmin-pad):Math.min(100,xmax+pad);
+ const ys=pts.map(p=>p.cap),y0=Math.max(0,Math.min(...ys)-10),y1=Math.min(100,Math.max(...ys)+10);
+ const X=v=>L+(v-x0)/(x1-x0||1)*(Wd-L-Rr),Y=v=>T+(1-(v-y0)/(y1-y0||1))*(H-T-B);
+ const med=a=>{const s=[...a].sort((p,q)=>p-q);return s.length?s[Math.floor((s.length-1)/2)]:0};
+ let s=`<svg class="ch" viewBox="0 0 ${Wd} ${H}" role="img" aria-label="Value map">`;
+ if(pts.length){const mx=med(xs),my=med(ys);
+  s+=`<line class="ax" x1="${X(mx)}" x2="${X(mx)}" y1="${T}" y2="${H-B}" stroke-dasharray="4 4"/><line class="ax" x1="${L}" x2="${Wd-Rr}" y1="${Y(my)}" y2="${Y(my)}" stroke-dasharray="4 4"/>`;
+  s+=`<text class="tm" x="${Wd-Rr-4}" y="${T+12}" text-anchor="end">Strong and good value</text><text class="tm" x="${L+4}" y="${T+12}">Strong but costly</text><text class="tm" x="${Wd-Rr-4}" y="${H-B-8}" text-anchor="end">Cheap but weaker</text><text class="tm" x="${L+4}" y="${H-B-8}">Weaker and costly</text>`;
+  const ticks=5;for(let i=0;i<=ticks;i++){const v=x0+(x1-x0)*i/ticks;s+=`<text class="tm" x="${X(v)}" y="${H-B+18}" text-anchor="middle">${Math.round(v)}</text>`}
+  for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4;s+=`<line class="gl" x1="${L}" x2="${Wd-Rr}" y1="${Y(v)}" y2="${Y(v)}"/><text class="tm" x="${L-8}" y="${Y(v)+4}" text-anchor="end">${Math.round(v)}</text>`}
+  s+=`<text class="tm" x="${(L+Wd)/2}" y="${H-6}" text-anchor="middle">${costAll?'Five-year cost, ₹ crore (lower to the right)':'Commercial and exit score, out of 100 (cheaper and easier to leave to the right)'}</text>`;
+  s+=`<text class="tm" transform="translate(14 ${(T+H-B)/2}) rotate(-90)" text-anchor="middle">Capability score</text>`;
+  const lab=pts.map(p=>({p,x:X(p.xv),y:Y(p.cap)}));lab.sort((a,b)=>a.y-b.y);
+  lab.forEach((o,i)=>{const f=o.p.r.fails.length>0;s+=`<circle cx="${o.x}" cy="${o.y}" r="7" fill="${f?'var(--pan)':'var(--ink)'}" stroke="var(--ink)" stroke-width="2" tabindex="0" data-tip="${esc(`<b>${esc(o.p.r.a.n)}</b><br>Capability ${f0(o.p.cap)}<br>${costAll?'Five-year cost ₹'+o.p.xv+' crore':'Commercial score '+f0(o.p.xv)}${f?'<br>Fails a must-have':''}`)}"/>`;
+   const right=o.x<Wd-180;let ly=o.y+4;for(let j=0;j<i;j++){const q=lab[j];if(Math.abs(q.x-o.x)<150&&Math.abs((q.ly??q.y+4)-ly)<15)ly=(q.ly??q.y+4)+15}o.ly=ly;
+   s+=`<text class="tx" x="${o.x+(right?12:-12)}" y="${ly}" text-anchor="${right?'start':'end'}">${esc(o.p.r.a.n)}${f?' (fails gate)':''}</text>`})}
+ s+='</svg>';document.getElementById('chD').innerHTML=pts.length?s:'<p class="mut">Score capability and commercial criteria to see the map.</p>';
+ document.getElementById('tD').innerHTML=tbl(['Application','Capability',costAll?'Five-year cost (₹ crore)':'Commercial score'],pts.map(p=>[p.r.a.n,f0(p.cap),costAll?p.xv:f0(p.xv)]));
+}
+/* ---------- KPI and status ---------- */
+function drawK(R,ranked){
+ const ok=ranked.filter(r=>!r.fails.length),fl=R.filter(r=>r.fails.length&&r.tot!=null);
+ const a=ok[0],b=ok[1];const gap=a&&b?a.tot-b.tot:null,mar=a&&b?Math.max(a.unc,b.unc):null;
+ const st=!a?['No result','Score the applications','bad']:!b?['Single option','Only one application passes the must-haves','bad']:gap<mar?['Too close to call',`Gap of ${gap.toFixed(1)} points is inside the ±${mar} evidence margin`,'bad']:['Clear lead',`Gap of ${gap.toFixed(1)} points is outside the ±${mar} evidence margin`,'good'];
+ document.getElementById('kpi').innerHTML=`<div><span>Leader among those passing must-haves</span><b>${a?esc(a.a.n):'–'}</b><span>${a?Math.round(a.tot)+' of 100':''}</span></div><div><span>Runner-up</span><b>${b?esc(b.a.n):'–'}</b><span>${b?Math.round(b.tot)+' of 100':''}</span></div><div class="${st[2]}"><span>Decision status</span><b>${st[0]}</b><span>${esc(st[1])}</span></div><div class="${fl.length?'bad':''}"><span>Fail a must-have</span><b>${fl.length}</b><span>${fl.length?esc(fl.map(r=>r.a.n).join(', ')):'None'}</span></div>`;
+ document.getElementById('status').innerHTML=a?`<span>Leader <b>${esc(a.a.n)} ${Math.round(a.tot)}</b></span>${b?`<span>Runner-up <b>${esc(b.a.n)} ${Math.round(b.tot)}</b></span>`:''}<span><b>${st[0]}</b></span>`:'<span>No result yet</span>';
+ document.getElementById('fA').innerHTML=!a?'Score the applications to see a recommendation.':st[0]==='Clear lead'?`<b>${esc(a.a.n)} leads clearly</b> on these weights. Confirm it with a proof of concept on one product before contract, and keep ${esc(b.a.n)} warm as the fallback.`:st[0]==='Too close to call'?`<b>Do not decide on these scores.</b> ${esc(a.a.n)} and ${esc(b.a.n)} are within the evidence margin. Move both to the next evidence level (scripted demo or reference calls) and score again.`:`Only ${esc(a.a.n)} passes the must-haves. Check the gates are right, or add options: a one-horse race gives you no price leverage.`;
+}
+/* ---------- inputs ---------- */
+const catSel=(v,attr)=>`<select ${attr}>${CATS.map(([k,n])=>`<option value="${k}"${k===v?' selected':''}>${esc(n)}</option>`).join('')}</select>`;
+function drawW(){
+ document.getElementById('wt').innerHTML=`<thead><tr><th>Criterion</th><th>Category</th><th>Weight (0–5)</th><th>Must-have</th><th>Minimum score</th><th></th></tr></thead><tbody>${S.crit.map((c,i)=>`<tr data-i="${i}"><td><input class="cname" data-f="n" value="${esc(c.n)}" aria-label="Criterion name">${c.d?`<small class="mut">${esc(c.d)}</small>`:''}</td><td><span class="sw" style="background:${CC(c.cat)}"></span>${catSel(c.cat,'data-f="cat" aria-label="Category"')}</td><td><div style="display:flex;gap:8px;align-items:center"><input type="range" min="0" max="5" step="1" value="${c.w}" data-f="w" aria-label="Weight for ${esc(c.n)}"><output style="font-weight:800;width:14px">${c.w}</output></div></td><td><input type="checkbox" data-f="must" ${c.must?'checked':''} aria-label="Must-have: ${esc(c.n)}"></td><td><select data-f="min" aria-label="Minimum score" ${c.must?'':'disabled'}>${[1,2,3,4,5].map(v=>`<option${v===c.min?' selected':''}>${v}</option>`).join('')}</select></td><td><button type="button" class="sm" data-del="${i}" aria-label="Remove ${esc(c.n)}">Remove</button></td></tr>`).join('')}</tbody>`;
+ const tw=S.crit.reduce((a,c)=>a+c.w,0);
+ document.getElementById('wt').insertAdjacentHTML('beforeend',`<tfoot><tr><td colspan="6" class="mut" style="font-size:13px">Share of total weight: ${CATS.map(([k,n])=>`${esc(n)} ${tw?Math.round(S.crit.filter(c=>c.cat===k).reduce((a,c)=>a+c.w,0)/tw*100):0}%`).join(' · ')}</td></tr></tfoot>`);
+}
+function drawG(R){
+ const head=`<thead><tr><th>Criterion</th>${S.apps.map((a,i)=>`<th><span class="sw" style="background:${AC(i)}"></span><input data-a="${i}" data-f="n" value="${esc(a.n)}" aria-label="Application name"><select data-a="${i}" data-f="ev" aria-label="Evidence level for ${esc(a.n)}">${EV.map(e=>`<option value="${e[0]}"${e[0]===a.ev?' selected':''}>${esc(e[1])}</option>`).join('')}</select><input class="cost" data-a="${i}" data-f="cost" inputmode="decimal" placeholder="5-yr cost ₹ cr" value="${esc(a.cost)}" aria-label="Five-year cost in crore rupees for ${esc(a.n)}"><button type="button" class="sm" data-dela="${i}" style="margin-top:4px">Remove</button></th>`).join('')}</tr></thead>`;
+ let body='';CATS.forEach(([k,n])=>{const cs=S.crit.filter(c=>c.cat===k);if(!cs.length)return;body+=`<tr class="cat"><td colspan="${S.apps.length+1}"><span class="sw" style="background:${CC(k)}"></span>${esc(n)}</td></tr>`;
+  cs.forEach(c=>{body+=`<tr><td class="cn">${esc(c.n)}${c.must?` <small>Must-have: at least ${c.min}</small>`:''}${c.w===0?' <small>Weight 0: ignored</small>':''}</td>${S.apps.map(a=>{const v=(S.sc[a.id]||{})[c.id];const fail=c.must&&(v==null||v<c.min);return `<td class="${fail?'fail':''}"><select data-s="${a.id}|${c.id}" aria-label="${esc(a.n)}: ${esc(c.n)}"><option value="">–</option>${[1,2,3,4,5].map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('')}</select></td>`}).join('')}</tr>`})});
+ body+=`<tr class="cat"><td>Weighted total</td>${R.map(r=>`<td>${f0(r.tot)}</td>`).join('')}</tr>`;
+ document.getElementById('gr').innerHTML=head+'<tbody>'+body+'</tbody>';document.getElementById('gr').style.minWidth=(240+S.apps.length*150)+'px';
+}
+function drawP(){
+ document.querySelectorAll('.tpl').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.t===S.tpl)));
+ document.getElementById('presetRow').hidden=S.tpl!=='core';
+ document.getElementById('presets').innerHTML=Object.entries(DATA.PR).map(([k,p])=>`<button type="button" data-p="${k}" aria-pressed="${k===S.preset}">${esc(p.n)}</button>`).join('');
+ document.getElementById('newCat').innerHTML=CATS.map(([k,n])=>`<option value="${k}">${esc(n)}</option>`).join('');
+ const sc=document.getElementById('sCat');sc.innerHTML=CATS.map(([k,n])=>`<option value="${k}"${k===S.sens?' selected':''}>${esc(n)}</option>`).join('');
+}
+function render(full){const R=calc();if(full!==false){drawW();drawG(R);drawP()}else{const g=document.querySelectorAll('#gr tbody tr.cat:last-child td');R.forEach((r,i)=>{if(g[i+1])g[i+1].textContent=f0(r.tot)})}
+ const ranked=drawA(R);drawB(R);drawC(R);drawD(R);drawK(R,ranked);}
+/* events */
+document.getElementById('wt').addEventListener('input',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const c=S.crit[+tr.dataset.i],f=e.target.dataset.f;
+ if(f==='w'){c.w=+e.target.value;e.target.nextElementSibling.textContent=c.w;S.preset='';drawP();const R=calc();drawG(R);drawA(R);drawB(R);drawC(R);drawD(R);drawK(R,drawA(R));const tw=S.crit.reduce((a,c)=>a+c.w,0);document.querySelector('#wt tfoot td').innerHTML=`Share of total weight: ${CATS.map(([k,n])=>`${esc(n)} ${tw?Math.round(S.crit.filter(c=>c.cat===k).reduce((a,c)=>a+c.w,0)/tw*100):0}%`).join(' · ')}`;return}
+ if(f==='n'){c.n=e.target.value;const R=calc();drawG(R);drawA(R);drawK(R,drawA(R));return}});
+document.getElementById('wt').addEventListener('change',e=>{const tr=e.target.closest('tr[data-i]');if(!tr)return;const c=S.crit[+tr.dataset.i],f=e.target.dataset.f;
+ if(f==='cat')c.cat=e.target.value;else if(f==='must')c.must=e.target.checked;else if(f==='min')c.min=+e.target.value;else return;render()});
+document.getElementById('wt').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(!b)return;if(S.crit.length<=1)return;const c=S.crit.splice(+b.dataset.del,1)[0];Object.values(S.sc).forEach(o=>delete o[c.id]);render()});
+document.getElementById('gr').addEventListener('change',e=>{const t=e.target;if(t.dataset.s){const [a,c]=t.dataset.s.split('|');(S.sc[a]=S.sc[a]||{})[c]=t.value===''?null:+t.value;render();const n=document.querySelector(`[data-s="${CSS.escape(t.dataset.s)}"]`);n&&n.focus();return}
+ if(t.dataset.a!=null){const a=S.apps[+t.dataset.a];if(t.dataset.f==='ev')a.ev=t.value;else if(t.dataset.f==='cost')a.cost=t.value.trim();else if(t.dataset.f==='n')a.n=t.value.trim()||a.n;render()}});
+document.getElementById('gr').addEventListener('click',e=>{const b=e.target.closest('[data-dela]');if(!b)return;if(S.apps.length<=1)return;const a=S.apps.splice(+b.dataset.dela,1)[0];delete S.sc[a.id];S.sel=S.sel.filter(x=>x!==a.id);render()});
+document.getElementById('addApp').addEventListener('click',()=>{const i=document.getElementById('newApp'),n=i.value.trim();const m=document.getElementById('msg');if(!n){m.textContent='Type a name first.';return}if(S.apps.length>=8){m.textContent='Eight applications at most: more cannot be told apart on the charts. Remove one first.';return}const id='x'+(uid++);S.apps.push({id,n,ev:'desk',cost:''});S.sc[id]={};i.value='';m.textContent=n+' added: score it in step 3.';render()});
+document.getElementById('addCrit').addEventListener('click',()=>{const i=document.getElementById('newCrit'),n=i.value.trim();if(!n){document.getElementById('msg').textContent='Type a criterion first.';return}S.crit.push({id:'k'+(uid++),n,d:'',cat:document.getElementById('newCat').value,w:3,must:false,min:3});i.value='';document.getElementById('msg').textContent=n+' added with weight 3.';render()});
+document.querySelector('#setup').addEventListener('click',e=>{const t=e.target.closest('.tpl');if(t){S=t.dataset.t==='core'?coreState():blankState();render();return}
+ const p=e.target.closest('[data-p]');if(p){const w=DATA.PR[p.dataset.p].w;S.crit.forEach(c=>{if(c.id in w)c.w=w[c.id]});S.preset=p.dataset.p;render()}});
+document.getElementById('reset').addEventListener('click',()=>{S=S.tpl==='core'?coreState():blankState();document.getElementById('msg').textContent='Template reset.';render()});
+document.getElementById('rSel').addEventListener('click',e=>{const b=e.target.closest('[data-id]');if(!b)return;const id=b.dataset.id;if(S.sel.includes(id))S.sel=S.sel.filter(x=>x!==id);else{if(S.sel.length>=3)S.sel.shift();S.sel.push(id)}drawB(calc())});
+document.getElementById('sCat').addEventListener('change',e=>{S.sens=e.target.value;drawC(calc())});
+/* copy and export */
+function asText(){const R=calc(),rk=[...R].filter(r=>r.tot!=null).sort((a,b)=>b.tot-a.tot);
+ return ['Application evaluation results','',...rk.map((r,i)=>`${i+1}. ${r.a.n}: ${Math.round(r.tot)} of 100 (±${r.unc}, ${EV.find(e=>e[0]===r.a.ev)[1]})${r.fails.length?' FAILS must-have: '+r.fails.join(', '):''}`),'','Weights:',...S.crit.map(c=>`- ${c.n} [${CN[c.cat]}] weight ${c.w}${c.must?', must-have ≥'+c.min:''}`),'','Scores:',...S.apps.map(a=>`- ${a.n}: `+S.crit.map(c=>`${c.n} ${(S.sc[a.id]||{})[c.id]??'–'}`).join('; '))].join('\n')}
+document.getElementById('copy').addEventListener('click',async e=>{try{await navigator.clipboard.writeText(asText());e.target.textContent='Copied'}catch(_){e.target.textContent='Copy blocked'}setTimeout(()=>e.target.textContent='Copy results as text',2000)});
+addEventListener('claude:export',e=>e.detail.setRows('#results',calc().map(r=>({Application:r.a.n,'Total of 100':r.tot==null?'':Math.round(r.tot),...Object.fromEntries(CATS.map(([k,n])=>[n+' (of 100)',r.cat[k]==null?'':Math.round(r.cat[k])])),'Evidence level':EV.find(x=>x[0]===r.a.ev)[1],'Evidence margin':r.unc,'Five-year cost (₹ crore)':r.a.cost,'Must-have failures':r.fails.join(', ')}))));
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?.(d=>{if(d&&d.crit&&d.apps){S=d;render()}});
+try{const m=location.hash.match(/^#import=(.+)$/);if(m){const d=JSON.parse(decodeURIComponent(m[1]));S=coreState();const n=[];
+ Object.entries(d.s||{}).forEach(([k,v])=>{const a=S.apps.find(x=>x.id===k);if(!a)return;a.ev=EVM[d.ev]!=null?d.ev:'rfi';Object.entries(v).forEach(([c,x])=>{if(S.crit.some(z=>z.id===c)&&x>=1&&x<=5)S.sc[k][c]=Math.round(x)});n.push(a.n)});
+ history.replaceState(null,'',location.pathname+location.search);setTimeout(()=>{const g=document.getElementById('msg');if(g)g.textContent=n.length?'Imported RFP scores for '+n.join(', ')+'. Other criteria keep their desk-research scores.':'Nothing to import.'},0)}}catch(_){}
+render();
+}
+</script>
+<script src="ui.js"></script>
+</body>
+</html>

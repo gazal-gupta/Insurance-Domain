@@ -1,0 +1,261 @@
+<title>AI &amp; GenAI in Insurance — Mastery Roadmap</title>
+<style>
+  :root{
+    --ground:#FAF8F5; --panel:#FFFFFF; --ink:#191F2B; --muted:#5C6675;
+    --line:#E7E1D8; --accent:#0E7C86; --accent-soft:#0e7c8618; --amber:#B9722A;
+    --shadow:0 1px 2px rgba(20,25,35,.04),0 8px 24px rgba(20,25,35,.06);
+    --t1:#0E7C86;--t2:#2F6BB0;--t3:#6A5AB0;--t4:#B04A6E;--t5:#B9722A;--t6:#5C8A3A;--t7:#0E8A6E;--t8:#8A6A2E;
+    --maxw:1140px;
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      --ground:#0F1218; --panel:#171B24; --ink:#E9EBEF; --muted:#98A2B3;
+      --line:#282E3A; --accent:#3FB4BE; --accent-soft:#3fb4be1f; --amber:#E0A45C;
+      --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+      --t1:#3FB4BE;--t2:#6FA0DA;--t3:#9C8CE0;--t4:#DE7E9E;--t5:#E0A45C;--t6:#8FC062;--t7:#43C0A0;--t8:#C6A667;
+    }
+  }
+  :root[data-theme="light"]{
+    --ground:#FAF8F5; --panel:#FFFFFF; --ink:#191F2B; --muted:#5C6675; --line:#E7E1D8;
+    --accent:#0E7C86; --accent-soft:#0e7c8618; --amber:#B9722A;
+    --shadow:0 1px 2px rgba(20,25,35,.04),0 8px 24px rgba(20,25,35,.06);
+    --t1:#0E7C86;--t2:#2F6BB0;--t3:#6A5AB0;--t4:#B04A6E;--t5:#B9722A;--t6:#5C8A3A;--t7:#0E8A6E;--t8:#8A6A2E;
+  }
+  :root[data-theme="dark"]{
+    --ground:#0F1218; --panel:#171B24; --ink:#E9EBEF; --muted:#98A2B3; --line:#282E3A;
+    --accent:#3FB4BE; --accent-soft:#3fb4be1f; --amber:#E0A45C;
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+    --t1:#3FB4BE;--t2:#6FA0DA;--t3:#9C8CE0;--t4:#DE7E9E;--t5:#E0A45C;--t6:#8FC062;--t7:#43C0A0;--t8:#C6A667;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ground);color:var(--ink);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 20px}
+  /* top nav */
+  nav.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--ground) 88%,transparent);
+    backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  nav.top .wrap{display:flex;align-items:center;gap:14px;height:52px;overflow-x:auto;white-space:nowrap}
+  nav.top .brand{font-weight:700;letter-spacing:-.01em;margin-right:6px}
+  nav.top a{color:var(--muted);font-size:13px;font-weight:600;padding:5px 9px;border-radius:7px}
+  nav.top a:hover{color:var(--ink);background:var(--accent-soft)}
+  /* hero */
+  header.hero{padding:60px 0 34px;border-bottom:1px solid var(--line)}
+  .eyebrow{text-transform:uppercase;letter-spacing:.16em;font-size:12px;font-weight:700;color:var(--accent)}
+  h1{font-size:clamp(30px,5vw,52px);line-height:1.05;letter-spacing:-.02em;margin:.4em 0 .3em;text-wrap:balance;font-weight:800}
+  .lede{font-size:clamp(16px,2.1vw,20px);color:var(--muted);max-width:70ch}
+  .thesis{margin-top:18px;padding:14px 18px;border-left:3px solid var(--amber);background:var(--panel);
+    border-radius:0 10px 10px 0;box-shadow:var(--shadow);max-width:72ch;font-size:15px}
+  .stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:26px}
+  .stat .n{font-size:30px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--accent)}
+  .stat .l{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  /* mastery ladder */
+  section.pad{padding:40px 0}
+  h2.sec{font-size:13px;text-transform:uppercase;letter-spacing:.14em;color:var(--muted);font-weight:700;margin:0 0 16px}
+  .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+  .rung{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}
+  .rung b{display:block;font-size:15px}.rung span{color:var(--muted);font-size:13px}
+  .rung .lv{font-size:12px;font-weight:700;color:var(--accent);letter-spacing:.06em}
+  /* tiers */
+  .tier{padding:34px 0;border-top:1px solid var(--line)}
+  .tier-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:4px}
+  .tier-badge{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;color:#fff}
+  .tier-head h3{font-size:clamp(20px,2.6vw,26px);margin:0;letter-spacing:-.01em;font-weight:800}
+  .tier-head .span{color:var(--muted);font-size:13px;font-weight:600}
+  .tier-desc{color:var(--muted);font-size:14.5px;max-width:80ch;margin:8px 0 20px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+  .card{position:relative;background:var(--panel);border:1px solid var(--line);border-left-width:3px;
+    border-radius:12px;padding:16px 16px 15px;box-shadow:var(--shadow);transition:transform .12s ease,box-shadow .12s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(20,25,35,.06),0 14px 34px rgba(20,25,35,.1)}
+  .card .num{font-variant-numeric:tabular-nums;font-weight:800;font-size:13px;color:var(--muted);letter-spacing:.02em}
+  .card h4{margin:2px 0 7px;font-size:16px;line-height:1.25;letter-spacing:-.01em;font-weight:700}
+  .card p{margin:0;font-size:13.5px;color:var(--muted);line-height:1.5}
+  /* appendices */
+  .apx{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+  .apx .card h4{font-size:15px}
+  .pill{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;color:var(--accent);
+    background:var(--accent-soft);padding:3px 8px;border-radius:999px;margin-bottom:8px}
+  /* threads */
+  .threads{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .thread{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+  .thread b{color:var(--amber)}
+  footer{border-top:1px solid var(--line);padding:30px 0 60px;color:var(--muted);font-size:13px}
+  .note{color:var(--muted);font-size:13px;margin-top:10px}
+  code{background:var(--accent-soft);padding:1px 6px;border-radius:5px;font-size:.9em}
+  @media (max-width:560px){header.hero{padding:40px 0 26px}.stats{gap:18px}}
+</style>
+
+<nav class="top"><div class="wrap">
+  <span class="brand">AI in Insurance · Roadmap</span>
+  <a href="#p1">I</a><a href="#p2">II</a><a href="#p3">III</a><a href="#p4">IV</a>
+  <a href="#p5">V</a><a href="#p6">VI</a><a href="#p7">VII</a><a href="#p8">VIII</a>
+  <a href="#appendices">Appendices</a><a href="#os">How it works</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">A 12-month core → mastery program</div>
+  <h1>AI &amp; GenAI in Insurance — Mastery Roadmap</h1>
+  <p class="lede">From intermediate AI/ML knowledge to McKinsey/BCG-grade insurance AI consulting and solution engineering — engineered so you can <strong>defend any AI position and offer multiple solutions</strong>.</p>
+  <div class="thesis">The winning pattern, learned 39 times: <em>exploit GenAI for extraction, synthesis &amp; drafting; fence off decisions, arithmetic &amp; connections into deterministic code; gate consequential actions behind meaningful human review; prove value with controlled evaluation; and land it into the existing workflow.</em></div>
+  <div class="stats">
+    <div class="stat"><div class="n">39</div><div class="l">Modules</div></div>
+    <div class="stat"><div class="n">8</div><div class="l">Tiers</div></div>
+    <div class="stat"><div class="n">12</div><div class="l">Appendices</div></div>
+    <div class="stat"><div class="n">55</div><div class="l">Diagrams</div></div>
+    <div class="stat"><div class="n">1</div><div class="l">Defense drill / module</div></div>
+  </div>
+</div></header>
+
+<section class="pad"><div class="wrap">
+  <h2 class="sec">The four mastery levels — grade yourself every module</h2>
+  <div class="ladder">
+    <div class="rung"><div class="lv">L1</div><b>Explain</b><span>Teach it on a whiteboard, no jargon, in 3 minutes.</span></div>
+    <div class="rung"><div class="lv">L2</div><b>Apply</b><span>Build a working version and show it running.</span></div>
+    <div class="rung"><div class="lv">L3</div><b>Advise</b><span>Frame it for a client, size the value, recommend.</span></div>
+    <div class="rung"><div class="lv">L4</div><b>Defend</b><span>Survive a hostile challenge; offer 3 alternatives.</span></div>
+  </div>
+</div></section>
+
+<main>
+<!-- PART I -->
+<section class="tier" id="p1"><div class="wrap">
+  <div class="tier-head"><span class="tier-badge" style="background:var(--t1)">Part I</span><h3>Core — Foundations to Economics</h3><span class="span">Weeks 1–52 · the true 12-month program</span></div>
+  <p class="tier-desc">Intermediate → consulting-grade fundamentals. This alone makes you genuinely valuable.</p>
+  <div class="grid">
+    <div class="card" style="border-left-color:var(--t1)"><div class="num">Module 01</div><h4>What is AI, ML, DL, GenAI</h4><p>Draw the AI landscape from memory; place any use case; apply the "do you even need AI?" test.</p></div>
+    <div class="card" style="border-left-color:var(--t1)"><div class="num">Module 02</div><h4>How LLMs Work</h4><p>Tokens, embeddings, attention — and why hallucination is intrinsic, derived not memorized.</p></div>
+    <div class="card" style="border-left-color:var(--t1)"><div class="num">Module 03</div><h4>Prompt Engineering</h4><p>Structured, evaluated, guard-railed production prompts — and when prompting is <em>not</em> the answer.</p></div>
+    <div class="card" style="border-left-color:var(--t1)"><div class="num">Module 04</div><h4>RAG &amp; Vector Databases</h4><p>Build &amp; evaluate retrieval over insurance documents; diagnose <em>why</em> retrieval fails.</p></div>
+    <div class="card" style="border-left-color:var(--t1)"><div class="num">Module 05</div><h4>AI Agents &amp; Agentic Workflows</h4><p>Architect multi-agent pipelines — and know when <em>not</em> to use an agent.</p></div>
+    <div class="card" style="border-left-color:var(--t1)"><div class="num">Module 06</div><h4>AI Risk, Ethics &amp; the EU AI Act</h4><p>Classify any system; run a model-risk review; defend a design to a regulator.</p></div>
+    <div class="card" style="border-left-color:var(--t1)"><div class="num">Module 07</div><h4>GenAI Economics &amp; ROI</h4><p>Unit economics, TCO, value-at-stake — a business case tied to the combined ratio.</p></div>
+    <div class="card" style="border-left-color:var(--t1)"><div class="num">Module 08</div><h4>Synthesis &amp; First Publication</h4><p>Publish a flagship point-of-view; deliver a capstone pitch you can defend live.</p></div>
+  </div>
+</div></section>
+
+<!-- PART II -->
+<section class="tier" id="p2"><div class="wrap">
+  <div class="tier-head"><span class="tier-badge" style="background:var(--t2)">Part II</span><h3>Advanced &amp; Innovation</h3><span class="span">Innovation → the frontier</span></div>
+  <p class="tier-desc">Become a strategist and futurist: create new value, build the platform to scale it, and see around the corner.</p>
+  <div class="grid">
+    <div class="card" style="border-left-color:var(--t2)"><div class="num">Module 09</div><h4>Insurance Innovation &amp; New Value</h4><p>Move up the value ladder; embedded/parametric/UBI; new risk pools; ecosystems.</p></div>
+    <div class="card" style="border-left-color:var(--t2)"><div class="num">Module 10</div><h4>Data Strategy &amp; Foundations</h4><p>Data readiness, the moat, unstructured/alternative/synthetic data, the data operating model.</p></div>
+    <div class="card" style="border-left-color:var(--t2)"><div class="num">Module 11</div><h4>Scaling AI: Platforms &amp; LLMOps</h4><p>Cross the pilot-to-production chasm; platform, LLMOps, FinOps, a 3-year program.</p></div>
+    <div class="card" style="border-left-color:var(--t2)"><div class="num">Module 12</div><h4>The Frontier &amp; Future</h4><p>Read the frontier; reason about AGI soberly; how AI reshapes <em>risk itself</em>.</p></div>
+  </div>
+</div></section>
+
+<!-- PART III -->
+<section class="tier" id="p3"><div class="wrap">
+  <div class="tier-head"><span class="tier-badge" style="background:var(--t3)">Part III</span><h3>Domain Depth &amp; Transformation</h3></div>
+  <p class="tier-desc">Speak any insurer's language, think in technology convergence, and run the transformation.</p>
+  <div class="grid">
+    <div class="card" style="border-left-color:var(--t3)"><div class="num">Module 13</div><h4>Line-of-Business Deep Dives</h4><p>Economics, data, flagship play &amp; fatal landmine for every major line.</p></div>
+    <div class="card" style="border-left-color:var(--t3)"><div class="num">Module 14</div><h4>Emerging Technology Convergence</h4><p>AI + IoT/geospatial/blockchain/digital-twins/edge; deepfake defense; debunk the hype.</p></div>
+    <div class="card" style="border-left-color:var(--t3)"><div class="num">Module 15</div><h4>Transformation &amp; Consulting Playbook</h4><p>Future of work, change, and the diagnose→design→deliver engagement lifecycle.</p></div>
+  </div>
+</div></section>
+
+<!-- PART IV -->
+<section class="tier" id="p4"><div class="wrap">
+  <div class="tier-head"><span class="tier-badge" style="background:var(--t4)">Part IV</span><h3>Specialist Electives</h3><span class="span">Pull the one you need for the engagement</span></div>
+  <p class="tier-desc">The deep verticals a top-tier advisor is expected to command.</p>
+  <div class="grid">
+    <div class="card" style="border-left-color:var(--t4)"><div class="num">Module 16</div><h4>Actuarial Science × AI</h4><p>GLM→GBM pricing, ML reserving, price-optimization fairness; defend to a Chief Actuary.</p></div>
+    <div class="card" style="border-left-color:var(--t4)"><div class="num">Module 17</div><h4>Global AI Regulatory Landscape</h4><p>US/UK/APAC beyond the EU; a multinational compliance operating model.</p></div>
+    <div class="card" style="border-left-color:var(--t4)"><div class="num">Module 18</div><h4>AI Security &amp; MLSecOps</h4><p>Threat-model, adversarial ML, agent security, red-teaming; AI-risk underwriting.</p></div>
+    <div class="card" style="border-left-color:var(--t4)"><div class="num">Module 19</div><h4>Insurtech, Vendor &amp; Big-Tech Ecosystem</h4><p>The landscape; build/buy/partner; concentration risk; a sourcing strategy.</p></div>
+    <div class="card" style="border-left-color:var(--t4)"><div class="num">Module 20</div><h4>AI Product Management</h4><p>Discovery, metrics + guardrails, human-AI interaction, the AI PRD.</p></div>
+    <div class="card" style="border-left-color:var(--t4)"><div class="num">Module 21</div><h4>Conversational, Voice &amp; CX AI</h4><p>Assist vs automate; the voice stack; the conversation-safety layer.</p></div>
+  </div>
+</div></section>
+
+<!-- PART V -->
+<section class="tier" id="p5"><div class="wrap">
+  <div class="tier-head"><span class="tier-badge" style="background:var(--t5)">Part V</span><h3>Program Leadership</h3></div>
+  <p class="tier-desc">The discipline insurers actually gate AI investment on — proving value, not projecting it.</p>
+  <div class="grid">
+    <div class="card" style="border-left-color:var(--t5)"><div class="num">Module 22</div><h4>Program Lifecycle &amp; Value Realization</h4><p>Gated lifecycle, controlled impact evaluation (proving <em>the AI</em> caused it), outcome-based models.</p></div>
+  </div>
+</div></section>
+
+<!-- PART VI -->
+<section class="tier" id="p6"><div class="wrap">
+  <div class="tier-head"><span class="tier-badge" style="background:var(--t6)">Part VI</span><h3>Applied Consulting Playbooks</h3><span class="span">The field delivery kit</span></div>
+  <p class="tier-desc">The repeatable, artifact-driven instruments you run on every real engagement.</p>
+  <div class="grid">
+    <div class="card" style="border-left-color:var(--t6)"><div class="num">Module 23</div><h4>12-Step Discovery Playbook</h4><p>Charter, current-state, pain scan, MECE tree, the GenAI suitability screen, prioritization, roadmap.</p></div>
+    <div class="card" style="border-left-color:var(--t6)"><div class="num">Module 24</div><h4>Hypothesis &amp; Experiment Design</h4><p>Falsifiable hypotheses, the four experiment methods, the 8-element pilot spec, the debrief.</p></div>
+    <div class="card" style="border-left-color:var(--t6)"><div class="num">Module 25</div><h4>Solution Architecture &amp; Build</h4><p>The six-layer architecture, the build arc, model selection, data-readiness scorecard, gold set.</p></div>
+    <div class="card" style="border-left-color:var(--t6)"><div class="num">Module 26</div><h4>Business Case &amp; Value Engineering</h4><p>3-year NPV, the KPI scorecard, before/after flows, the 7-slide executive deck.</p></div>
+    <div class="card" style="border-left-color:var(--t6)"><div class="num">Module 27</div><h4>Risk, Compliance &amp; Deployment Governance</h4><p>Five UK/EU frameworks, the hard-gate checklist, the P0–P5 roadmap, the CXO demo.</p></div>
+  </div>
+</div></section>
+
+<!-- PART VII -->
+<section class="tier" id="p7"><div class="wrap">
+  <div class="tier-head"><span class="tier-badge" style="background:var(--t7)">Part VII</span><h3>Enterprise Architecture &amp; Solution Engineering</h3><span class="span">The ~80% that isn't the model</span></div>
+  <p class="tier-desc">How you actually architect, integrate, and future-proof AI inside a real, legacy-heavy insurer.</p>
+  <div class="grid">
+    <div class="card" style="border-left-color:var(--t7)"><div class="num">Module 28</div><h4>Enterprise &amp; Solution Architecture</h4><p>The layered reference architecture, non-functional requirements, wrap-vs-replace, ADRs.</p></div>
+    <div class="card" style="border-left-color:var(--t7)"><div class="num">Module 29</div><h4>Legacy Modernization &amp; Integration</h4><p>The core-system estate, data extraction, the last mile, the strangler-fig pattern.</p></div>
+    <div class="card" style="border-left-color:var(--t7)"><div class="num">Module 30</div><h4>Data Infrastructure &amp; Engineering</h4><p>Lakehouse/medallion, streaming/CDC, serving infra, MDM, governance as infrastructure.</p></div>
+    <div class="card" style="border-left-color:var(--t7)"><div class="num">Module 31</div><h4>Integration Architecture</h4><p>API-led, microservices, events, and insurance standards (ACORD/EDI/Open Insurance/FHIR).</p></div>
+    <div class="card" style="border-left-color:var(--t7)"><div class="num">Module 32</div><h4>Agentic AI Infrastructure &amp; Ecosystem</h4><p>Orchestration, MCP/A2A, agent identity &amp; memory, and future-proofing the architecture.</p></div>
+  </div>
+</div></section>
+
+<!-- PART VIII -->
+<section class="tier" id="p8"><div class="wrap">
+  <div class="tier-head"><span class="tier-badge" style="background:var(--t8)">Part VIII</span><h3>Advanced Practitioner Depth</h3></div>
+  <p class="tier-desc">The disciplines that make it trustworthy, provable, fair, adopted, commercial, and sustainable.</p>
+  <div class="grid">
+    <div class="card" style="border-left-color:var(--t8)"><div class="num">Module 33</div><h4>Responsible AI: Fairness &amp; Explainability Engineering</h4><p>Measure bias, mitigations, the fairness-accuracy frontier, faithful explanations.</p></div>
+    <div class="card" style="border-left-color:var(--t8)"><div class="num">Module 34</div><h4>AI Evaluation &amp; QA Engineering</h4><p>Golden sets, the metric taxonomy, LLM-as-judge, regression gates, the evidence pack.</p></div>
+    <div class="card" style="border-left-color:var(--t8)"><div class="num">Module 35</div><h4>Causal AI &amp; Advanced Analytics</h4><p>Correlation vs causation, confounders, causal methods, uplift modeling.</p></div>
+    <div class="card" style="border-left-color:var(--t8)"><div class="num">Module 36</div><h4>AI for the Insurer's Own Enterprise</h4><p>Back-office AI; internal quick wins that de-risk and fund the customer-facing roadmap.</p></div>
+    <div class="card" style="border-left-color:var(--t8)"><div class="num">Module 37</div><h4>Sustainability, Green AI &amp; AI for ESG</h4><p>Green AI = FinOps; AI-for-ESG; greenwashing risk; the board narrative.</p></div>
+    <div class="card" style="border-left-color:var(--t8)"><div class="num">Module 38</div><h4>AI Contracting, Procurement &amp; Commercials</h4><p>Pricing models, the AI-specific clauses, outcome-based/gain-share deals.</p></div>
+    <div class="card" style="border-left-color:var(--t8)"><div class="num">Module 39</div><h4>Human-AI Interaction, Trust &amp; UX</h4><p>Calibrated trust, the UX of uncertainty, meaningful review, the adoption patterns.</p></div>
+  </div>
+</div></section>
+
+<!-- APPENDICES -->
+<section class="tier" id="appendices"><div class="wrap">
+  <div class="tier-head"><span class="tier-badge" style="background:var(--muted)">Reference</span><h3>Appendices &amp; Tracker</h3></div>
+  <p class="tier-desc">Twelve reference libraries used throughout, plus a fillable progress tracker.</p>
+  <div class="apx">
+    <div class="card" style="border-left-color:var(--muted)"><span class="pill">A</span><h4>The Consulting Toolkit</h4><p>MECE, issue trees, Pyramid Principle, value driver trees, 2×2s, Three Horizons, the defense structure.</p></div>
+    <div class="card" style="border-left-color:var(--muted)"><span class="pill">B</span><h4>Insurance Value-Chain Case Library</h4><p>50+ mapped use cases, distribution → claims → reinsurance → finance.</p></div>
+    <div class="card" style="border-left-color:var(--muted)"><span class="pill">C</span><h4>Reading &amp; Resource Library</h4><p>Curated, sequenced, free-first — mapped to each module.</p></div>
+    <div class="card" style="border-left-color:var(--muted)"><span class="pill">D</span><h4>Defense Drills &amp; Assessment</h4><p>The full question bank (200+ challenges) + the scoring rubrics.</p></div>
+    <div class="card" style="border-left-color:var(--muted)"><span class="pill">E</span><h4>Glossary</h4><p>Every term, plain-English + technical.</p></div>
+    <div class="card" style="border-left-color:var(--muted)"><span class="pill">F</span><h4>Line-of-Business Cheat-Sheets</h4><p>One-glance pre-meeting cards per line.</p></div>
+    <div class="card" style="border-left-color:var(--muted)"><span class="pill">G</span><h4>The Failure Case Library</h4><p>Real AI disasters dissected → root cause → control → lesson.</p></div>
+    <div class="card" style="border-left-color:var(--muted)"><span class="pill">H</span><h4>Numbers Every Expert Knows</h4><p>Benchmark ranges + the sanity-check reflexes.</p></div>
+    <div class="card" style="border-left-color:var(--muted)"><span class="pill">I</span><h4>Deliverable Template Library</h4><p>Fill-in-the-blank skeletons for every recurring artifact.</p></div>
+    <div class="card" style="border-left-color:var(--amber)"><span class="pill">J</span><h4>End-to-End Worked Case Studies</h4><p>UC1–UC4 run through the whole roadmap: discovery → architecture → outcome.</p></div>
+    <div class="card" style="border-left-color:var(--amber)"><span class="pill">K</span><h4>Prompt &amp; Agent Library</h4><p>Concrete example insurance agent prompts with guardrail patterns.</p></div>
+    <div class="card" style="border-left-color:var(--amber)"><span class="pill">L</span><h4>Reference Architecture Patterns</h4><p>7 reusable insurance AI architectures + a selection cheat-sheet.</p></div>
+  </div>
+</div></section>
+
+<!-- OPERATING SYSTEM -->
+<section class="tier" id="os"><div class="wrap">
+  <div class="tier-head"><span class="tier-badge" style="background:var(--accent)">How it works</span><h3>The Operating System</h3></div>
+  <p class="tier-desc">~9 hrs/week: 3h concept · 3h hands-on lab · 2h insurance + consulting synthesis · 1–2h a teaching artifact. Every week ends with a <strong>defense drill</strong> and the <strong>three-solutions rule</strong> (never one answer — always three, with trade-offs).</p>
+  <h2 class="sec" style="margin-top:14px">Cross-cutting threads — run through every module</h2>
+  <div class="threads">
+    <div class="thread"><b>Red-team vs. blue-team.</b><br><span style="color:var(--muted);font-size:13.5px">Build it, then attack it — how would a fraudster, regulator, or competitor break it? Then design the defense.</span></div>
+    <div class="thread"><b>Post-mortem discipline.</b><br><span style="color:var(--muted);font-size:13.5px">After every capstone: "what would break this in production, and how would I know?" Trace it to a control.</span></div>
+    <div class="thread"><b>Steelman the alternatives.</b><br><span style="color:var(--muted);font-size:13.5px">Argue the strongest version of the options you're rejecting — including "do nothing" — then answer them.</span></div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <strong>AI &amp; GenAI in Insurance — Mastery Roadmap.</strong> 8 tiers · 39 modules · 12 appendices · a defense drill in every module.
+  Built around this repository's four use cases (Claims/FNOL, Policy Q&amp;A, Fraud, Underwriting) as a living lab.
+  <div class="note">Reason about AI → strategize &amp; scale → specialize → prove value → run the engagement → architect &amp; land it in production → master the practitioner disciplines. The full markdown roadmap, module by module, lives alongside this page in <code>docs/ai-genai-insurance-roadmap/</code>.</div>
+</div></footer>
