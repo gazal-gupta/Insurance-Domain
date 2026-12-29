@@ -41,7 +41,7 @@
 | **B** | Plan B — 10 domains, 6 months, 13 future topics | The 10-domain model, month-by-month syllabus, RAG/agentic depth, product metrics in 3 layers, the insurance AI masterclass with current vs next-generation, operating-model archetypes, the full future agenda, 5 portfolio projects, 10 frameworks, weekly cadence, 10-question job-readiness test, content themes and POV titles |
 | **C** | Plan C — 20 future domains + 30-topic tiering | Process mining, decision intelligence, AI-native operating model and workforce redesign, data monetisation, API→agent economy, digital identity, core modernisation 2.0, autonomous software engineering, compute strategy, vendor strategy, AI platform strategy, new business models, ecosystem strategy, the tier ranking and effort allocation |
 | **D** | [Strategy analysis](./ai-product-strategy-consultant-strategy.md) | Gap diagnosis, the **Deterministic Boundary** thesis, the **Allocation Model**, blast radius / reversibility / verifiable value, the delegated-authority wedge, the offer ladder, the five hostile objections |
-| **E** | [28-week program](./insurance-ai-product-strategy-program/README.md) + [39-module library](./ai-genai-insurance-roadmap/README.md) + UC1–UC5 | The phased schedule, framework specifications, autonomy ladder, probabilistic acceptance criteria, metric tree, evidence-based maturity, governance-as-design, verification discipline, and five working systems as the living lab |
+| **E** | [28-week program](./insurance-ai-product-strategy-program/README.md) + [39-module library](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/README.md) + UC1–UC5 | The phased schedule, framework specifications, autonomy ladder, probabilistic acceptance criteria, metric tree, evidence-based maturity, governance-as-design, verification discipline, and five working systems as the living lab |
 
 Topics below carry these tags so you can trace any item to its origin.
 
@@ -1941,7 +1941,7 @@ Blueprint Two / market modernisation · capacity vs cost release · autonomous s
 
 ## 15. Mapping to the 39-module reference library
 
-The [39-module library](./ai-genai-insurance-roadmap/README.md) is the **reference layer** — pull on demand, do not read linearly.
+The [39-module library](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/README.md) is the **reference layer** — pull on demand, do not read linearly.
 
 | Domain | Modules |
 |---|---|
@@ -2067,4 +2067,4 @@ This document is the register. The learning guide is the expansion. **Suggested 
 
 *All figures, benchmark ranges and regulatory dates in this document are indicative and must be verified against current primary sources before client use. Nothing here is legal, regulatory or actuarial advice.*
 
-**Related:** [Strategy analysis](./ai-product-strategy-consultant-strategy.md) · [28-week program](./insurance-ai-product-strategy-program/README.md) · [Frameworks](./insurance-ai-product-strategy-program/frameworks.md) · [Portfolio](./insurance-ai-product-strategy-program/portfolio.md) · [Job readiness](./insurance-ai-product-strategy-program/job-readiness.md) · [Addendum: 20 future domains](./insurance-ai-product-strategy-program/addendum-future-domains.md) · [39-module library](./ai-genai-insurance-roadmap/README.md)
+**Related:** [Strategy analysis](./ai-product-strategy-consultant-strategy.md) · [28-week program](./insurance-ai-product-strategy-program/README.md) · [Frameworks](./insurance-ai-product-strategy-program/frameworks.md) · [Portfolio](./insurance-ai-product-strategy-program/portfolio.md) · [Job readiness](./insurance-ai-product-strategy-program/job-readiness.md) · [Addendum: 20 future domains](./insurance-ai-product-strategy-program/addendum-future-domains.md) · [39-module library](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/README.md)

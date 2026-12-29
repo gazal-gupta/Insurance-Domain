@@ -374,7 +374,7 @@ documents → extract (§33) → chunk (§24.2) → embed → index → retrieve
 | [Section 17 §17.2](./17-ai-product-craft-what-changed.md#172-memory-and-state--including-the-erasure-problem) | The erasure problem this section's lineage requirement serves |
 | [Section 36 §36.3](./36-model-risk-management.md#363-the-twelve-questions-a-validator-asks) | The validator questions replay and lineage exist to answer |
 | [Section 38](./38-reference-technology-architecture.md) | Where these pipelines sit in the whole stack |
-| [Module 30 — Data Infrastructure, Pipelines &amp; Engineering](../ai-genai-insurance-roadmap/module-30-data-infrastructure-engineering.md) | The engineering treatment in full |
+| [Module 30 — Data Infrastructure, Pipelines &amp; Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-30-data-infrastructure-engineering.md) | The engineering treatment in full |
 
 ---
 

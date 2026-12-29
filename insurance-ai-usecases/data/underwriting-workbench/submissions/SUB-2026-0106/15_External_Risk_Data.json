@@ -1,0 +1,71 @@
+{
+  "_note": "SIMULATED enrichment data supplied with the sample pack. Not from the Environment Agency or any live hazard service.",
+  "source": "synthetic",
+  "simulated": true,
+  "locations": [
+    {
+      "location_id": "HR01",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "HR02",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "HR03",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "HR04",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "HR05",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "HR06",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "HR07",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "HR08",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    }
+  ]
+}

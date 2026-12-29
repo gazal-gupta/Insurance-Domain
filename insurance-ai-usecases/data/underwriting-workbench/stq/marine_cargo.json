@@ -1,0 +1,190 @@
+{
+  "lineId": "marine_cargo",
+  "_note": "Submission-to-Quote configuration for Marine Cargo (stock throughput). POC example settings, not any insurer's underwriting policy.",
+  "requiredDocuments": [
+    {
+      "kind": "cargo_declaration",
+      "label": "Cargo declaration (transits and sendings)",
+      "critical": true,
+      "why": "We need every regular transit lane, how it travels, the annual sendings and the most in any one conveyance, to test each lane against our limits and check its routing."
+    },
+    {
+      "kind": "acord_form",
+      "label": "Marine cargo proposal form",
+      "critical": true,
+      "why": "It confirms the insured, the goods, the cover asked for and the basis of valuation."
+    },
+    {
+      "kind": "loss_run",
+      "label": "Five years' cargo claims history",
+      "critical": true,
+      "why": "Theft, damage and shortage losses are the best guide to future ones, and two large theft losses change our appetite."
+    },
+    {
+      "kind": "sov_schedule",
+      "label": "Stock locations schedule",
+      "critical": false,
+      "why": "It tells us how much stock sits at each warehouse, so we can test accumulation at one location and flood exposure."
+    },
+    {
+      "kind": "survey_report",
+      "label": "Warehouse security survey",
+      "critical": false,
+      "why": "It confirms the alarms and security at the main stock locations."
+    },
+    {
+      "kind": "financial_statement",
+      "label": "Latest accounts",
+      "critical": false,
+      "why": "Annual turnover is the rating base for stock-throughput cover."
+    }
+  ],
+  "requiredFields": [
+    {
+      "field": "applicant_name",
+      "label": "insured name"
+    },
+    {
+      "field": "industry",
+      "label": "goods traded"
+    },
+    {
+      "field": "annual_revenue",
+      "label": "annual turnover"
+    }
+  ],
+  "validation": {
+    "totalTolerancePct": 0.5,
+    "revenueTolerancePct": 0.5,
+    "maxLossRunAgeYears": 6,
+    "maxSurveyAgeMonths": 36
+  },
+  "triage": {
+    "weights": {
+      "exposure": 0.25,
+      "geography": 0.1,
+      "loss": 0.2,
+      "coverage": 0.15,
+      "data_quality": 0.15,
+      "appetite": 0.15
+    },
+    "bands": {
+      "green": 30,
+      "amber": 60
+    },
+    "tivComplexityCeiling": 250000000,
+    "locationComplexityCeiling": 10
+  },
+  "baselineMinutes": [
+    {
+      "step": "intake",
+      "label": "Log submission, save attachments, create file",
+      "manualMinutes": 15,
+      "source": "assumption"
+    },
+    {
+      "step": "extraction",
+      "label": "Read the pack and key data into the system",
+      "manualMinutes": 75,
+      "source": "assumption"
+    },
+    {
+      "step": "validation",
+      "label": "Reconcile schedule, check totals, chase gaps",
+      "manualMinutes": 45,
+      "source": "assumption"
+    },
+    {
+      "step": "triage",
+      "label": "Assess complexity and prioritise",
+      "manualMinutes": 10,
+      "source": "assumption"
+    },
+    {
+      "step": "enrichment",
+      "label": "Check our own book for prior submissions and gather external context",
+      "manualMinutes": 20,
+      "source": "assumption"
+    },
+    {
+      "step": "compliance",
+      "label": "Sanctions screening, territory, authority and disclosure checks",
+      "manualMinutes": 25,
+      "source": "assumption"
+    },
+    {
+      "step": "exposure_analysis",
+      "label": "Build accumulation and CAT view from the schedule",
+      "manualMinutes": 60,
+      "source": "assumption"
+    },
+    {
+      "step": "loss_analysis",
+      "label": "Analyse the loss run for frequency, severity and trend",
+      "manualMinutes": 40,
+      "source": "assumption"
+    },
+    {
+      "step": "appetite",
+      "label": "Check the risk against appetite guidelines",
+      "manualMinutes": 25,
+      "source": "assumption"
+    },
+    {
+      "step": "pricing",
+      "label": "Prepare rating inputs and an indicative premium",
+      "manualMinutes": 35,
+      "source": "assumption"
+    },
+    {
+      "step": "dossier",
+      "label": "Write the underwriting file memo",
+      "manualMinutes": 45,
+      "source": "assumption"
+    }
+  ],
+  "compliance": {
+    "_note": "POC example controls. Cargo adds Russia and Belarus because China–Europe rail lanes are routed through them; the list is illustrative, not a licensing position. Sanctions screening uses the real OFSI list.",
+    "restrictedCountries": [
+      "Iran",
+      "North Korea",
+      "Syria",
+      "Cuba",
+      "Crimea",
+      "Russia",
+      "Belarus"
+    ],
+    "premiumAuthorityLimit": 120000,
+    "tivAuthorityLimit": 50000000
+  },
+  "renewal": {
+    "flagPct": 15
+  },
+  "cargo": {
+    "conveyanceLimits": {
+      "sea": 2500000,
+      "air": 750000,
+      "road": 500000,
+      "rail": 1500000,
+      "post": 25000
+    },
+    "locationLimit": 5000000,
+    "theftAttractive": [
+      "electronics",
+      "mobile phone",
+      "laptop",
+      "tablet",
+      "pharmaceutical",
+      "alcohol",
+      "spirits",
+      "tobacco",
+      "designer"
+    ],
+    "poorPacking": [
+      "loose",
+      "unpacked",
+      "bulk breakbulk",
+      "no packing"
+    ]
+  }
+}

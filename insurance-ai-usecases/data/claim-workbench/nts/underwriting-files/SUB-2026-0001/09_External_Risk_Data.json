@@ -1,0 +1,140 @@
+{
+  "_note": "SIMULATED ENRICHMENT DATA. These peril ratings are invented for the proof of concept and are not sourced from any hazard modelling service. Anything derived from this file is labelled as simulated wherever it is shown.",
+  "source": "synthetic",
+  "simulated": true,
+  "locations": [
+    {
+      "location_id": "LOC001",
+      "flood_risk": "HIGH",
+      "wind_risk": "HIGH",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC002",
+      "flood_risk": "HIGH",
+      "wind_risk": "HIGH",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC003",
+      "flood_risk": "LOW",
+      "wind_risk": "LOW",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC004",
+      "flood_risk": "MEDIUM",
+      "wind_risk": "MEDIUM",
+      "wildfire_risk": "LOW",
+      "hail_risk": "HIGH"
+    },
+    {
+      "location_id": "LOC005",
+      "flood_risk": "MEDIUM",
+      "wind_risk": "LOW",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC006",
+      "flood_risk": "HIGH",
+      "wind_risk": "HIGH",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC007",
+      "flood_risk": "VERY HIGH",
+      "wind_risk": "VERY HIGH",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC008",
+      "flood_risk": "LOW",
+      "wind_risk": "LOW",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC009",
+      "flood_risk": "MEDIUM",
+      "wind_risk": "MEDIUM",
+      "wildfire_risk": "LOW",
+      "hail_risk": "HIGH"
+    },
+    {
+      "location_id": "LOC010",
+      "flood_risk": "LOW",
+      "wind_risk": "LOW",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC011",
+      "flood_risk": "HIGH",
+      "wind_risk": "VERY HIGH",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC012",
+      "flood_risk": "LOW",
+      "wind_risk": "LOW",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC013",
+      "flood_risk": "HIGH",
+      "wind_risk": "HIGH",
+      "wildfire_risk": "LOW",
+      "hail_risk": "LOW"
+    },
+    {
+      "location_id": "LOC014",
+      "flood_risk": "MEDIUM",
+      "wind_risk": "MEDIUM",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC015",
+      "flood_risk": "LOW",
+      "wind_risk": "LOW",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC016",
+      "flood_risk": "HIGH",
+      "wind_risk": "HIGH",
+      "wildfire_risk": "LOW",
+      "hail_risk": "LOW"
+    },
+    {
+      "location_id": "LOC017",
+      "flood_risk": "LOW",
+      "wind_risk": "LOW",
+      "wildfire_risk": "LOW",
+      "hail_risk": "HIGH"
+    },
+    {
+      "location_id": "LOC018",
+      "flood_risk": "LOW",
+      "wind_risk": "LOW",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC019",
+      "flood_risk": "VERY HIGH",
+      "wind_risk": "VERY HIGH",
+      "wildfire_risk": "LOW",
+      "hail_risk": "MEDIUM"
+    }
+  ]
+}

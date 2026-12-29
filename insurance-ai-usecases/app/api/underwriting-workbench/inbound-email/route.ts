@@ -2,6 +2,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import { extractTextFromFile } from "@/lib/underwriting-workbench/utils/extract-text";
 import { guessProductLine } from "@/lib/underwriting-workbench/utils/guess-line";
+import { ingestSubmission } from "@/lib/underwriting-workbench/intake";
+import { evaluateIntakeChecklist, renderChecklistRequest } from "@/lib/underwriting-workbench/stq/intake-checklist";
+import { sendEmail } from "@/lib/underwriting-workbench/stq/email";
 
 export const maxDuration = 60;
 
@@ -113,12 +116,77 @@ function normalizeJson(body: Record<string, unknown>): NormalizedEmail {
   };
 }
 
+/**
+ * Checks the email's attachments against the line's required documents and,
+ * when something is outstanding, writes back to the sender.
+ *
+ * Deterministic end to end: attachments are classified by the intake parser,
+ * the gap is a difference of two lists, and the reply goes only to the
+ * address the email itself came from. Replying automatically is opt-in
+ * (UW_INTAKE_AUTO_REPLY=true) because this endpoint is a public URL and a
+ * mail relay that answers anyone who writes to it is an abuse vector.
+ * Failures are recorded on the row and never stop the email being queued.
+ */
+async function runIntakeChecklist(
+  inboundId: number,
+  email: NormalizedEmail,
+  line: string | null
+): Promise<{ complete: boolean | null; replySent: boolean }> {
+  try {
+    if (!line) return { complete: null, replySent: false };
+    const intake = await ingestSubmission(
+      email.attachments.map((a) => ({ fileName: a.name, buffer: a.buffer, mimeType: a.type || undefined }))
+    );
+    const checklist = await evaluateIntakeChecklist(line, intake.documents);
+    if (!checklist.available) return { complete: null, replySent: false };
+
+    let replySent = false;
+    let reason: string | null = null;
+    if (checklist.complete) {
+      reason = "Nothing outstanding, so no reply was needed.";
+    } else if (process.env.UW_INTAKE_AUTO_REPLY !== "true") {
+      reason = "Automatic replies are switched off (UW_INTAKE_AUTO_REPLY is not true).";
+    } else if (!email.from_email) {
+      reason = "The email carried no sender address to reply to.";
+    } else {
+      const { subject, text, html } = renderChecklistRequest(checklist.missing, {
+        reference: email.subject,
+        received: intake.documents.map((d) => ({ fileName: d.fileName, kind: d.kind })),
+      });
+      const result = await sendEmail({ to: email.from_email, subject: `Re: ${subject}`, text, html });
+      replySent = result.sent;
+      reason = result.sent ? null : result.reason;
+    }
+
+    await supabaseAdmin
+      .from("uw_inbound_submissions")
+      .update({
+        intake_checklist_complete: checklist.complete,
+        intake_checklist_missing: checklist.missing.map((m) => ({ kind: m.kind, label: m.label, critical: m.critical })),
+        intake_reply_sent: replySent,
+        intake_reply_reason: reason,
+        intake_reply_sent_at: replySent ? new Date().toISOString() : null,
+      })
+      .eq("id", inboundId);
+    return { complete: checklist.complete, replySent };
+  } catch (err) {
+    console.error("intake checklist failed:", err);
+    return { complete: null, replySent: false };
+  }
+}
+
 export async function POST(req: NextRequest) {
   // Shared-secret check. Inbound webhooks are public URLs, so without this
   // anyone who finds the endpoint can inject rows into the review queue.
   // Providers can't all send custom headers, so a ?token= query param is
   // accepted too.
   const expected = process.env.UW_INBOUND_EMAIL_TOKEN;
+  // This route is exempt from the demo password gate (a mail provider cannot
+  // answer a login prompt), so in production the token is its only protection.
+  // Without one it refuses everything rather than accepting mail from anyone.
+  if (!expected && process.env.NODE_ENV === "production") {
+    return NextResponse.json({ error: "inbound email is not configured" }, { status: 503 });
+  }
   if (expected) {
     const provided = req.headers.get("x-webhook-token") ?? req.nextUrl.searchParams.get("token");
     if (provided !== expected) {
@@ -194,9 +262,13 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ error: String(error.message) }, { status: 500 });
   }
 
+  const checklist = await runIntakeChecklist(data.id, email, suggestedLine);
+
   return NextResponse.json({
     status: "queued",
     inbound_id: data.id,
+    checklist_complete: checklist.complete,
+    reply_sent: checklist.replySent,
     suggested_line: suggestedLine,
     attachments_parsed: attachmentTexts.length,
     attachment_errors: attachmentErrors,

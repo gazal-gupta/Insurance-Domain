@@ -1,0 +1,32 @@
+RISK ENGINEERING SURVEY REPORT (synthetic sample)
+
+Property: Houston Manufacturing Facility (LOC001)
+Address: 100 Main St, Houston, TX, USA
+Inspection Date: 14 August 2026
+Surveyor: Sample Risk Engineering Services
+Occupancy: Industrial Manufacturing
+Construction: Steel Frame, built 1998
+
+Protection:
+- Automatic sprinklers present throughout the production hall
+- Fire alarm system installed and monitored centrally
+- Public fire brigade response time: 7 minutes
+- Hydrant coverage adequate
+
+Findings:
+The site is well managed and housekeeping standards are good. The February 2024
+fire originated in the main production hall electrical distribution equipment,
+which has been partially replaced. Replacement of the remaining ageing
+switchgear in Building B was recommended at the previous survey and remains
+outstanding.
+
+Recommendations:
+1. OUTSTANDING - Replace ageing electrical distribution equipment in Building B.
+   Priority: High. Originally raised August 2025.
+2. COMPLETED - Improve separation of combustible materials in the finishing area.
+3. OUTSTANDING - Review emergency power maintenance schedule.
+   Priority: Medium.
+
+Overall engineering risk grade: Moderate
+
+--- SYNTHETIC DEMONSTRATION DATA. Not a real engineering survey. ---

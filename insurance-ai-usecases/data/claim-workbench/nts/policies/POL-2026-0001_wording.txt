@@ -1,0 +1,58 @@
+COMMERCIAL PROPERTY POLICY WORDING (synthetic sample)
+Policy POL-2026-0001 - ABC Manufacturing Ltd
+This wording is invented for a proof of concept. It is not a market wording and must not be relied on.
+
+1 INSURING CLAUSE
+1.1 Insurers will indemnify the Insured against Damage to Property Insured at the Premises caused by an Insured Peril occurring during the Period of Insurance, subject to the terms, limits, conditions and exclusions of this Policy.
+1.2 The liability of Insurers shall not exceed the Limit of Liability any one loss stated in the Schedule, nor in respect of any item its Sum Insured or Sub-limit.
+
+2 DEFINITIONS
+2.1 Damage means physical loss, destruction or damage.
+2.2 Premises means the locations listed in the Statement of Values on which this Policy was written. A location not listed is not insured.
+2.3 Deductible means the amount stated in the Schedule which is deducted from each loss after the application of all other terms, including Average.
+2.4 Value at Risk means the full reinstatement value of the Property Insured at a Premises at the date of the Damage.
+
+3 INSURED PERILS
+3.1 Fire, lightning and explosion.
+3.2 Storm and flood, excluding Damage caused by frost, subsidence or landslip.
+3.3 Escape of water from any tank, apparatus or pipe.
+3.4 Impact by any vehicle or aircraft.
+3.5 Theft involving forcible and violent entry to or exit from the Premises.
+3.6 Sudden and unforeseen breakdown of machinery.
+
+4 EXCLUSIONS
+4.1 Wear and tear, gradual deterioration, corrosion, rust or any gradually operating cause. This exclusion does not apply to Damage by fire or explosion resulting from such a cause.
+4.2 Faulty or defective design, materials or workmanship. This exclusion does not apply to subsequent Damage resulting from an Insured Peril.
+4.3 War, invasion, civil war, rebellion or confiscation by any authority.
+4.4 Loss, damage, cost or expense caused by or arising from a cyber act or cyber incident.
+
+5 BASIS OF SETTLEMENT
+5.1 Buildings, plant and machinery are insured on a reinstatement basis: the cost of rebuilding or replacing to a condition equal to but not better than when new.
+5.2 Stock is insured for its cost to the Insured at the date of the Damage.
+5.3 Average. If at the time of Damage the Sum Insured on contents at a Premises is less than the Value at Risk, the Insured shall be considered its own insurer for the difference and shall bear a rateable share of the loss.
+5.4 Debris removal costs necessarily incurred with Insurers' consent are covered up to the Sub-limit stated in the Schedule.
+5.5 Payments on account. Insurers will make interim payments on account of an admitted loss where the Insured so requests and the amount is reasonably supported.
+
+6 BUSINESS INTERRUPTION
+6.1 Insurers will indemnify the Insured for loss of Gross Profit and Increased Cost of Working resulting from interruption of the Business in consequence of Damage for which liability is admitted under clause 1.
+6.2 The Maximum Indemnity Period is twelve months from the date of the Damage.
+6.3 Increased Cost of Working is covered only to the extent that it avoids or diminishes a reduction in Gross Profit that would otherwise be payable.
+
+7 GENERAL CONDITIONS
+7.1 Fair presentation. The Insured must make a fair presentation of the risk in accordance with the Insurance Act 2015. The remedies of Insurers for a breach are those set out in Schedule 1 to that Act.
+7.2 Notification. The Insured shall give notice of any event likely to give rise to a claim as soon as reasonably practicable and in any event within 30 days.
+7.3 Claims co-operation. The Insured shall provide such proofs, information and access as Insurers may reasonably require.
+7.4 Risk improvement conditions. The Insured shall comply with the risk improvement conditions PC-1 and PC-2 stated in the Schedule. Insurers may not rely on non-compliance with such a condition to exclude, limit or discharge liability if the Insured shows that the non-compliance could not have increased the risk of the loss which actually occurred in the circumstances in which it occurred.
+7.5 Fraudulent claims. If the Insured makes a fraudulent claim Insurers are not liable to pay it, may recover sums paid in respect of it and may treat the Policy as terminated from the time of the fraudulent act.
+7.6 Subrogation. Insurers shall be entitled to exercise the rights of the Insured against any third party, and the Insured shall do nothing to prejudice those rights.
+7.7 Sanctions. Insurers shall not provide cover or pay any claim to the extent that doing so would expose them to any sanction, prohibition or restriction under United Kingdom, European Union or United States law.
+
+8 SUBSCRIPTION AND CLAIMS HANDLING
+8.1 Several liability. The liability of each Insurer is several and not joint and is limited to the proportion of the loss stated against its name.
+8.2 The Slip Leader shall handle claims on behalf of all Insurers. A settlement above the agreement threshold stated in the Schedule requires the agreement of each following Insurer.
+
+9 LAW AND JURISDICTION
+9.1 This Policy is governed by the law of England and Wales and the courts of England and Wales have exclusive jurisdiction.
+9.2 Insurers will pay sums due in respect of a claim within a reasonable time, as required by section 13A of the Insurance Act 2015.
+
+--- SYNTHETIC DEMONSTRATION DATA. Not a real policy wording. ---

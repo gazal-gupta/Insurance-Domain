@@ -423,6 +423,9 @@ def render_doc(path, doc_id, checks_expected=None):
                 c.attrSet("title", "A file outside this page, in the repository")
 
     out = md.renderer.render(tokens, md.options, {})
+    # hand-drawn diagrams are inlined: the published page is one file, and inline SVG follows its theme
+    out = re.sub(r'<img src="(diagrams/[^"]+\.svg)"[^>]*>',
+                 lambda m: open(os.path.join(os.path.dirname(os.path.abspath(__file__)), m[1]), encoding="utf-8").read(), out)
     out = re.sub(
         r"<li>\u27e6chk:(\d+)\u27e7 (.*?)</li>",
         lambda m: f'<li class="task"><label><input type="checkbox" class="rc" data-s="{doc_id}" data-i="{m.group(1)}"> <span>{m.group(2)}</span></label></li>',
@@ -648,6 +651,20 @@ TEMPLATE = r"""<!doctype html>
   .stat .l{{font-size:12px;color:var(--muted)}}
 
   section.pad{{padding:38px 0}}
+  .intro{{margin:-8px 0 20px;max-width:64ch}}
+  .dg{{display:block;width:100%;max-width:480px;height:auto}}
+  .dg rect{{fill:var(--panel);stroke:var(--muted);stroke-width:1}}
+  .dg .focal rect{{fill:var(--ground);stroke:var(--accent);stroke-width:2}}
+  .dg .end rect{{fill:var(--ground)}}
+  .dg .ln{{fill:none;stroke:var(--muted);stroke-width:1}} .dg .back{{stroke-dasharray:4 3}} .dg .head{{fill:var(--muted)}}
+  .dg text{{fill:var(--ink);text-anchor:middle}}
+  .dg .t{{font-size:17px;font-weight:700}} .dg .d{{font-size:14px;fill:var(--muted)}}
+  .dg .tag{{font:12px ui-monospace,Menlo,monospace;fill:var(--muted);text-anchor:start}}
+  .chain{{list-style:none;counter-reset:c;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}}
+  .chain li{{counter-increment:c;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:14px 16px;display:flex;flex-direction:column;gap:4px}}
+  .chain li::before{{content:counter(c);font:12px ui-monospace,Menlo,monospace;color:var(--muted)}}
+  .chain span{{font-size:14px;color:var(--muted)}}
+  .chain .go{{display:flex;gap:4px;margin-top:auto}} .chain .go a{{padding:6px 8px 6px 0;min-width:32px}}
   h2.sec{{font-size:13px;color:var(--muted);font-weight:700;margin:0 0 16px}}
   .ladder{{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}}
   .rung{{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}}
@@ -747,13 +764,13 @@ TEMPLATE = r"""<!doctype html>
   .note{{color:var(--muted);font-size:13px;margin-top:10px}}
   code{{background:var(--accent-soft);padding:1px 6px;border-radius:5px;font-size:.9em}}
   @media (prefers-reduced-motion:reduce){{*{{transition:none!important}}}}
-  @media (max-width:620px){{header.hero{{padding:40px 0 26px}}.stats{{gap:18px}}.navprog .bar{{display:none}}nav.top .brand{{font-size:14px}}}}
+  @media (max-width:620px){{header.hero{{padding:40px 0 26px}}.stats{{gap:18px}}.navprog .bar{{display:none}}nav.top .brand{{display:none}}}}
 {embed_css}
 </style>
 
 <nav class="top"><div class="wrap">
   <span class="brand">Insurance AI · Product &amp; Strategy</span>
-  <a href="#tracker">Tracker</a><a href="#sections">Sections</a><a href="#paths">Paths</a>
+  <a href="#paths">Start here</a><a href="#chain">By process</a><a href="#tracker">Progress</a><a href="#sections">Sections</a>
   <a href="#offers">Engagements</a><a href="#grading">Grading</a>
   <span class="navprog" title="Your progress through the exit checklists">
     <span class="bar"><i id="navbar"></i></span><span class="pct" id="navpct">0%</span>
@@ -764,34 +781,94 @@ TEMPLATE = r"""<!doctype html>
 <div id="home">
 <header class="hero"><div class="wrap">
   <h1>Insurance AI Product &amp; Strategy Guide</h1>
-  <p class="lede">One reader, two roles. The <strong>AI Product Manager</strong> who can take a product from problem to production and own it on Day 2 — and the <strong>AI Strategic Leader</strong> who decides which products should exist at all, and can defend the ones that shouldn't.</p>
-  <div class="thesis">Every section runs one question through its domain: <em>what may the model propose here, and what may only code decide?</em> That is the <strong>deterministic boundary</strong>, and it is what makes {n_sections} sections a single argument rather than {n_sections} essays. Its one-line form, for a governance meeting: <em>the model proposes, code disposes, and a named human is accountable for what leaves the building.</em></div>
+  <p class="lede">Learn to run an AI product in insurance: build it, keep it working after launch, and decide which ones should never be built. Written for <strong>AI product managers</strong> and <strong>AI strategy leaders</strong>.</p>
   <div class="stats">
     <div class="stat"><div class="n">{n_sections}</div><div class="l">Sections</div></div>
     <div class="stat"><div class="n">{n_words}</div><div class="l">Words</div></div>
     <div class="stat"><div class="n">{n_diag}</div><div class="l">Diagrams</div></div>
-    <div class="stat"><div class="n">{n_instr}</div><div class="l">Indexed instruments</div></div>
-    <div class="stat"><div class="n">{n_drills}</div><div class="l">Defense drills</div></div>
+    <div class="stat"><div class="n">{n_instr}</div><div class="l">Tools and templates</div></div>
+    <div class="stat"><div class="n">{n_drills}</div><div class="l">Practice drills</div></div>
   </div>
 </div></header>
 
+<section class="pad" id="idea"><div class="wrap">
+  <h2 class="sec">The one idea behind every section</h2>
+  <p class="intro">Each section asks: <strong>what may the AI model suggest, and what may only code or a person decide?</strong></p>
+  <svg class="dg" viewBox="0 0 480 392" role="img" aria-labelledby="idea-title idea-desc">
+    <title id="idea-title">Who decides what</title>
+    <desc id="idea-desc">The model proposes, code checks it and returns failures to the model, a named person signs off, then the customer gets the answer.</desc>
+    <defs><marker id="dg-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="head" d="M0 0L8 4L0 8z"/></marker></defs>
+    <path class="ln" d="M216 72V112" marker-end="url(#dg-a)"/>
+    <path class="ln" d="M216 176V224" marker-end="url(#dg-a)"/>
+    <path class="ln" d="M216 288V320" marker-end="url(#dg-a)"/>
+    <path class="ln back" d="M376 144H416Q424 144 424 136V48Q424 40 416 40H376" marker-end="url(#dg-a)"/>
+    <text class="tag" x="436" y="96">FAILS</text>
+    <text class="tag" x="228" y="204">PASSES</text>
+    <g><rect x="56" y="8" width="320" height="64" rx="8"/><text class="t" x="216" y="36">The model proposes</text><text class="d" x="216" y="58">reads, drafts, scores, recommends</text></g>
+    <g class="focal"><rect x="56" y="112" width="320" height="64" rx="8"/><text class="t" x="216" y="140">Code checks and decides</text><text class="d" x="216" y="162">rules, limits, prices, payments</text></g>
+    <g><rect x="56" y="224" width="320" height="64" rx="8"/><text class="t" x="216" y="252">A named person signs off</text><text class="d" x="216" y="274">accountable for what is sent</text></g>
+    <g class="end"><rect x="56" y="320" width="320" height="64" rx="32"/><text class="t" x="216" y="348">The customer gets the answer</text><text class="d" x="216" y="370">and the record shows who decided</text></g>
+  </svg>
+</div></section>
+
+<section class="tier" id="paths"><div class="wrap">
+  <div class="tier-head"><span class="tier-badge" style="background:var(--accent)">Start here</span><h3>Pick your path</h3></div>
+  <p class="tier-desc">You don't need to read all of it. Choose the line that sounds like you and follow the section numbers.</p>
+  <div class="paths">
+    <div class="path">
+      <span class="pill">Path A</span><h4>The AI Product Manager</h4>
+      <p>You own a product, or you are about to. The question is <em>“how do we build this well, and own it on Day 2?”</em></p>
+      <div class="seq"><a href="#s06">06</a><i>→</i><a href="#s18">18</a><i>→</i><a href="#s20">20</a><i>→</i><a href="#s04">04</a><i>→</i><a href="#s01">01</a><i>→</i><a href="#s03">03</a><i>→</i><a href="#s14">14</a></div>
+      <p class="note">Then run <strong>27</strong> end to end. If you only have time for two sections, read 06 and 27.</p>
+    </div>
+    <div class="path">
+      <span class="pill">Path B</span><h4>The AI Strategic Leader</h4>
+      <p>You decide what gets built. The question is <em>“why build this one and not the others?”</em></p>
+      <div class="seq"><a href="#s01">01</a><i>→</i><a href="#s02">02</a><i>→</i><a href="#s05">05</a><i>→</i><a href="#s09">09</a><i>→</i><a href="#s07">07</a><i>→</i><a href="#s15">15</a></div>
+      <p class="note">Then 12 to convert it, 03 for why nothing moves, and 19 or 26 for the rules where you operate.</p>
+    </div>
+    <div class="path">
+      <span class="pill">Path C</span><h4>“I have a meeting tomorrow”</h4>
+      <p>Twenty-one meetings, each mapped to the two or three subsections that answer it — and the drill to rehearse.</p>
+      <div class="seq"><i>CFO · CRO · Chief Actuary · CIO · CDO · board · claims floor · security review · procurement · APAC entry · the launch gate</i></div>
+      <p class="note">Read the drill last. It is the version of the argument that survives someone pushing back.</p>
+    </div>
+  </div>
+</div></section>
+
+<section class="pad" id="chain"><div class="wrap">
+  <h2 class="sec">Find your part of the insurance process</h2>
+  <p class="intro">Follow a policy from first quote to reinsurance. Each step links to the sections that map it.</p>
+  <ol class="chain">
+    <li><b>Quote and sell</b><span>A customer or broker asks for cover.</span><span class="go"><a href="#s55">§55</a><a href="#s61">§61</a><a href="#s62">§62</a></span></li>
+    <li><b>Underwrite and price</b><span>Decide whether to take the risk, and at what price.</span><span class="go"><a href="#s55">§55</a><a href="#s50">§50</a></span></li>
+    <li><b>Look after the policy</b><span>Changes, documents, cancellations, renewal.</span><span class="go"><a href="#s55">§55</a><a href="#s34">§34</a></span></li>
+    <li><b>Handle the claim</b><span>From first notice to settlement.</span><span class="go"><a href="#s56">§56</a><a href="#s27">§27</a></span></li>
+    <li><b>Check for fraud</b><span>Spot it, then refer it to investigators.</span><span class="go"><a href="#s56">§56</a></span></li>
+    <li><b>Collect and reconcile</b><span>Premiums, bordereaux and recoveries.</span><span class="go"><a href="#s56">§56</a></span></li>
+    <li><b>Handle complaints</b><span>Including customers who are vulnerable.</span><span class="go"><a href="#s56">§56</a></span></li>
+    <li><b>Reinsure</b><span>Pass part of the risk on, then recover it.</span><span class="go"><a href="#s53">§53</a><a href="#s54">§54</a></span></li>
+  </ol>
+  <p class="note">Life, health and benefits work differently: see <a href="#s63">§63</a>.</p>
+</div></section>
+
 <section class="pad"><div class="wrap">
-  <h2 class="sec">The four mastery levels — every checkpoint is graded against them</h2>
+  <h2 class="sec">Four levels of knowing it (every checklist item is marked L1 to L4)</h2>
   <div class="ladder">
-    <div class="rung"><div class="lv">L1</div><b>Explain</b><span>Teach it on a whiteboard, no jargon, in three minutes.</span></div>
-    <div class="rung"><div class="lv">L2</div><b>Apply</b><span>Run the instrument on a real problem and show the output.</span></div>
-    <div class="rung"><div class="lv">L3</div><b>Advise</b><span>Frame it for a client, size the value, recommend with trade-offs.</span></div>
-    <div class="rung"><div class="lv">L4</div><b>Defend</b><span>Survive a hostile challenge; offer three ranked answers.</span></div>
+    <div class="rung"><div class="lv">L1</div><b>Explain</b><span>Explain it on a whiteboard in three minutes, without jargon.</span></div>
+    <div class="rung"><div class="lv">L2</div><b>Apply</b><span>Use the tool on a real problem and show the result.</span></div>
+    <div class="rung"><div class="lv">L3</div><b>Advise</b><span>Advise a client: what it is worth and what it costs.</span></div>
+    <div class="rung"><div class="lv">L4</div><b>Defend</b><span>Answer a hard challenge with three ranked options.</span></div>
   </div>
 </div></section>
 
 <section class="pad" id="tracker"><div class="wrap">
-  <h2 class="sec">Progress tracker</h2>
+  <h2 class="sec">Your progress</h2>
   <div class="dash">
     <div class="dash-top">
       <div class="dash-fig">
         <span class="big" id="bigpct">0%</span>
-        <span class="cap"><strong id="bigcount">0 of {n_checks}</strong> checkpoints ticked across <span id="bigsecs">0</span> of {n_sections} sections. Tick one only when you could do it in front of someone.</span>
+        <span class="cap"><strong id="bigcount">0 of {n_checks}</strong> checkpoints ticked across <span id="bigsecs">0</span> of {n_sections} sections. Tick a box only when you could do it in front of someone.</span>
       </div>
       <div class="dash-actions">
         <button class="btn" id="expandAll">Expand all</button>
@@ -807,7 +884,7 @@ TEMPLATE = r"""<!doctype html>
 <section class="pad" id="sections"><div class="wrap">
   <h2 class="sec">Every section, and what is in it</h2>
   {embed_note}
-  <p class="tier-desc" style="margin-top:-6px"><strong>These are not a sequence.</strong> They are grouped by what they are about, because at {words_long} words the guide's own predicted failure is that it gets <em>read rather than run</em>. Open any section to see its contents and tick off what you can already do.</p>
+  <p class="intro">Read in any order: open the section that matches your problem. Search also looks inside every section.</p>
   <div class="filter">
     <input type="search" id="q" placeholder="Search sections, contents, checkpoints…" aria-label="Search the guide">
     <button class="chip" data-g="all" aria-pressed="true">All</button>
@@ -824,31 +901,6 @@ TEMPLATE = r"""<!doctype html>
 
 <main>
 {groups}
-
-<section class="tier" id="paths"><div class="wrap">
-  <div class="tier-head"><span class="tier-badge" style="background:var(--accent)">How to use it</span><h3>Three reading paths</h3></div>
-  <p class="tier-desc">{words_long} words is not a document you read front to back. Pick the path that matches the job in front of you.</p>
-  <div class="paths">
-    <div class="path">
-      <span class="pill">Path A</span><h4>The AI Product Manager</h4>
-      <p>You own a product, or you are about to. The question is <em>“how do we build this well, and own it on Day 2?”</em></p>
-      <div class="seq"><a href="#s06">06</a><i>→</i><a href="#s18">18</a><i>→</i><a href="#s20">20</a><i>→</i><a href="#s04">04</a><i>→</i><a href="#s01">01</a><i>→</i><a href="#s03">03</a><i>→</i><a href="#s14">14</a></div>
-      <p class="note">Then run <strong>27</strong> end to end. If you only have time for two sections, read 06 and 27.</p>
-    </div>
-    <div class="path">
-      <span class="pill">Path B</span><h4>The AI Strategic Leader</h4>
-      <p>You decide what gets built. The question is <em>“why this and not the other thirty-nine?”</em></p>
-      <div class="seq"><a href="#s01">01</a><i>→</i><a href="#s02">02</a><i>→</i><a href="#s05">05</a><i>→</i><a href="#s09">09</a><i>→</i><a href="#s07">07</a><i>→</i><a href="#s15">15</a></div>
-      <p class="note">Then 12 to convert it, 03 for why nothing moves, and 19 or 26 for the rules where you operate.</p>
-    </div>
-    <div class="path">
-      <span class="pill">Path C</span><h4>“I have a meeting tomorrow”</h4>
-      <p>Twenty-one meetings, each mapped to the two or three subsections that answer it — and the drill to rehearse.</p>
-      <div class="seq"><i>CFO · CRO · Chief Actuary · CIO · CDO · board · claims floor · security review · procurement · APAC entry · the launch gate</i></div>
-      <p class="note">Read the drill last. It is the version of the argument that survives someone pushing back.</p>
-    </div>
-  </div>
-</div></section>
 
 <section class="tier" id="offers"><div class="wrap">
   <div class="tier-head"><span class="tier-badge" style="background:var(--t7)">Engagements</span><h3>Nine things this turns into</h3><span class="span">What a client buys, and what they keep</span></div>

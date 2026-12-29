@@ -1,0 +1,57 @@
+{
+  "_note": "AUTHORED gold set for the Submission-to-Quote deterministic layers, written against the synthetic SUB-2026-0001 pack. These figures measure whether the engine still does what it did before. They are NOT evidence of accuracy on real broker submissions and must never be reported as if they were.",
+  "source": "seed",
+  "cases": [
+    {
+      "id": "sub_2026_0001_as_received",
+      "label": "SUB-2026-0001 as received \u2014 seven seeded defects",
+      "packRef": "SUB-2026-0001",
+      "lineId": "property",
+      "includeLateArrival": false,
+      "expectedVerdict": "Needs human review",
+      "expectedFailedRules": [
+        "V001",
+        "V002",
+        "V003",
+        "V008",
+        "V-DOC-SURVEY-REPORT"
+      ],
+      "mustNotFail": [
+        "V004",
+        "V007"
+      ],
+      "expectedTriageBand": "RED",
+      "expectedTotalTiv": 478300000,
+      "expectedClaimCount": 6,
+      "expectedTotalIncurred": 7860000,
+      "minTopFiveConcentrationPct": 80,
+      "minCatRegionSharePct": 50
+    },
+    {
+      "id": "sub_2026_0001_with_survey",
+      "label": "SUB-2026-0001 after the engineering report arrives",
+      "packRef": "SUB-2026-0001",
+      "lineId": "property",
+      "includeLateArrival": true,
+      "expectedVerdict": "Needs human review",
+      "expectedFailedRules": [
+        "V001",
+        "V002",
+        "V003",
+        "V008"
+      ],
+      "mustNotFail": [
+        "V004",
+        "V007",
+        "V-DOC-SURVEY-REPORT"
+      ],
+      "expectedTriageBand": "RED",
+      "expectedTotalTiv": 478300000,
+      "expectedClaimCount": 6,
+      "expectedTotalIncurred": 7860000,
+      "minTopFiveConcentrationPct": 80,
+      "minCatRegionSharePct": 50,
+      "_note": "The survey report clears V-DOC-SURVEY-REPORT, but V001 (the TIV reconciliation gap) is critical and still fails \u2014 so the verdict stays \"Needs human review\" rather than dropping to \"Conflicting\". One document does not fix a pack that still contradicts itself."
+    }
+  ]
+}

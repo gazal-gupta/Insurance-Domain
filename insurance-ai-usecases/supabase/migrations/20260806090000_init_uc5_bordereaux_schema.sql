@@ -21,7 +21,7 @@
 -- Binders — ground truth for every breach
 -- ---------------------------------------------------------------------------
 
-create table dab_binders (
+create table if not exists dab_binders (
   id bigserial primary key,
   created_at timestamptz default now(),
   programme_id text not null,            -- BinderConfig.id
@@ -40,7 +40,7 @@ create table dab_binders (
 comment on column dab_binders.source is
   'real = parsed from a document supplied for processing; seed = synthetic specimen written to exercise the code, and excluded from any statistic.';
 
-create table dab_binder_terms (
+create table if not exists dab_binder_terms (
   id bigserial primary key,
   binder_id bigint not null references dab_binders(id) on delete cascade,
   kind text not null,
@@ -69,7 +69,7 @@ create table dab_binder_terms (
 -- Files — one row per bordereau submitted
 -- ---------------------------------------------------------------------------
 
-create table dab_files (
+create table if not exists dab_files (
   id bigserial primary key,
   created_at timestamptz default now(),
   binder_id bigint references dab_binders(id),
@@ -127,7 +127,7 @@ create table dab_files (
 -- Rows — the normalised bordereau
 -- ---------------------------------------------------------------------------
 
-create table dab_rows (
+create table if not exists dab_rows (
   id bigserial primary key,
   file_id bigint not null references dab_files(id) on delete cascade,
   -- 1-based, as the user sees it in Excel, not the 0-based array index.
@@ -145,13 +145,13 @@ create table dab_rows (
   valid boolean not null default true
 );
 
-create unique index idx_dab_rows_file_source_row on dab_rows (file_id, source_row);
+create unique index if not exists idx_dab_rows_file_source_row on dab_rows (file_id, source_row);
 
 -- ---------------------------------------------------------------------------
 -- Column mappings — learned per coverholder, reused next period
 -- ---------------------------------------------------------------------------
 
-create table dab_column_mappings (
+create table if not exists dab_column_mappings (
   id bigserial primary key,
   created_at timestamptz default now(),
   updated_at timestamptz default now(),
@@ -173,14 +173,14 @@ create table dab_column_mappings (
 
 -- One remembered mapping per header per coverholder per bordereau type: next
 -- period's file reuses it, and any divergence from it is itself reportable.
-create unique index idx_dab_column_mappings_key
+create unique index if not exists idx_dab_column_mappings_key
   on dab_column_mappings (coverholder_name, programme_id, bordereau_type, source_header);
 
 -- ---------------------------------------------------------------------------
 -- Findings
 -- ---------------------------------------------------------------------------
 
-create table dab_findings (
+create table if not exists dab_findings (
   id bigserial primary key,
   created_at timestamptz default now(),
   file_id bigint not null references dab_files(id) on delete cascade,
@@ -230,7 +230,7 @@ comment on constraint dab_findings_breach_term_chk on dab_findings is
 -- Audit log and copilot
 -- ---------------------------------------------------------------------------
 
-create table dab_audit_log (
+create table if not exists dab_audit_log (
   id bigserial primary key,
   created_at timestamptz default now(),
   -- null at write time: agents run before the file row exists. run_id is the
@@ -248,7 +248,7 @@ create table dab_audit_log (
   tokens integer
 );
 
-create table dab_chat_messages (
+create table if not exists dab_chat_messages (
   id bigserial primary key,
   created_at timestamptz default now(),
   file_id bigint references dab_files(id) on delete cascade,
@@ -260,19 +260,19 @@ create table dab_chat_messages (
 -- Indexes
 -- ---------------------------------------------------------------------------
 
-create index idx_dab_binders_programme on dab_binders (programme_id);
-create index idx_dab_binders_coverholder on dab_binders (coverholder_name);
-create index idx_dab_binder_terms_binder on dab_binder_terms (binder_id, kind);
-create index idx_dab_files_binder on dab_files (binder_id);
-create index idx_dab_files_created_at on dab_files (created_at desc);
-create index idx_dab_files_coverholder on dab_files (coverholder_name, period_start);
-create index idx_dab_files_source on dab_files (source);
-create index idx_dab_rows_file on dab_rows (file_id);
-create index idx_dab_rows_risk_reference on dab_rows (risk_reference);
-create index idx_dab_rows_claim_reference on dab_rows (claim_reference);
-create index idx_dab_findings_file on dab_findings (file_id, severity);
-create index idx_dab_findings_row on dab_findings (row_id);
-create index idx_dab_findings_term on dab_findings (binder_term_id);
-create index idx_dab_audit_log_run_id on dab_audit_log (run_id);
-create index idx_dab_audit_log_file_id on dab_audit_log (file_id);
-create index idx_dab_chat_messages_file_id on dab_chat_messages (file_id, created_at);
+create index if not exists idx_dab_binders_programme on dab_binders (programme_id);
+create index if not exists idx_dab_binders_coverholder on dab_binders (coverholder_name);
+create index if not exists idx_dab_binder_terms_binder on dab_binder_terms (binder_id, kind);
+create index if not exists idx_dab_files_binder on dab_files (binder_id);
+create index if not exists idx_dab_files_created_at on dab_files (created_at desc);
+create index if not exists idx_dab_files_coverholder on dab_files (coverholder_name, period_start);
+create index if not exists idx_dab_files_source on dab_files (source);
+create index if not exists idx_dab_rows_file on dab_rows (file_id);
+create index if not exists idx_dab_rows_risk_reference on dab_rows (risk_reference);
+create index if not exists idx_dab_rows_claim_reference on dab_rows (claim_reference);
+create index if not exists idx_dab_findings_file on dab_findings (file_id, severity);
+create index if not exists idx_dab_findings_row on dab_findings (row_id);
+create index if not exists idx_dab_findings_term on dab_findings (binder_term_id);
+create index if not exists idx_dab_audit_log_run_id on dab_audit_log (run_id);
+create index if not exists idx_dab_audit_log_file_id on dab_audit_log (file_id);
+create index if not exists idx_dab_chat_messages_file_id on dab_chat_messages (file_id, created_at);

@@ -562,8 +562,8 @@ flowchart TB
 | [Section 14](./14-ai-failure-exit-recovery.md) | Framework 11 and the degradation ladder |
 | [Section 16 §16.5](./16-reference-sections.md#165-fairness--bias-in-an-insurance-context--full-treatment) | What the fairness report must record |
 | [Section 17](./17-ai-product-craft-what-changed.md) | Deprecation, memory and erasure — Stage 7 material |
-| [Module 27 — Risk, Compliance & Deployment Governance](../ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md) | The pre-deployment hard-gate checklist |
-| [Appendix I — Deliverable Template Library](../ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md) | Fill-in-the-blank skeletons |
+| [Module 27 — Risk, Compliance & Deployment Governance](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md) | The pre-deployment hard-gate checklist |
+| [Appendix I — Deliverable Template Library](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md) | Fill-in-the-blank skeletons |
 
 ---
 

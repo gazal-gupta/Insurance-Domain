@@ -412,7 +412,7 @@ Handwriting recognition has improved considerably and **it is still the place to
 | [Section 22 §22.2.2](./22-agentic-ai-product-management.md#2222-compound-error--why-95-per-step-is-not-95) | The same compounding argument, one layer up |
 | [Section 06 §6.6](./06-ai-product-management.md#66-expansion--ai-ux--human-ai-interaction-design) | The assisted-review interface §33.6 depends on |
 | [Section 04 §4.16](./04-ai-evaluation-quality-assurance.md#416-the-worked-gold-set-specification) | The gold-set method this section specialises |
-| [Module 13 — Line of Business Deep Dives](../ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md) | Which documents matter in which line |
+| [Module 13 — Line of Business Deep Dives](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md) | Which documents matter in which line |
 
 ---
 

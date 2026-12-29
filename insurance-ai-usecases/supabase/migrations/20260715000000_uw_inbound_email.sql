@@ -9,7 +9,7 @@
 -- Once promoted, the resulting uw_submissions row is linked back here via
 -- submission_id so the audit trail records how the submission arrived.
 
-create table uw_inbound_submissions (
+create table if not exists uw_inbound_submissions (
   id bigserial primary key,
   created_at timestamptz default now(),
 
@@ -34,5 +34,5 @@ create table uw_inbound_submissions (
   processed_at timestamptz
 );
 
-create index idx_uw_inbound_status on uw_inbound_submissions (status, created_at desc);
-create index idx_uw_inbound_created_at on uw_inbound_submissions (created_at desc);
+create index if not exists idx_uw_inbound_status on uw_inbound_submissions (status, created_at desc);
+create index if not exists idx_uw_inbound_created_at on uw_inbound_submissions (created_at desc);

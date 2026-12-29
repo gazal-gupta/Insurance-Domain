@@ -5,7 +5,7 @@ import {
   parseAmount,
   type CrsContext,
 } from "../crs/dictionary";
-import { parseCellDate, resolveColumnDates, type Cell, type SheetGrid } from "../ingest/workbook";
+import { columnPositions, parseCellDate, resolveColumnDates, type Cell, type SheetGrid } from "../ingest/workbook";
 
 // Deterministic column mapping, and the normalisation that follows it.
 //
@@ -47,9 +47,11 @@ const SAMPLE_SIZE = 5;
 
 function sampleColumn(grid: SheetGrid, column: string, dataStartRow: number): string[] {
   const out: string[] = [];
+  const position = grid.columns.indexOf(column);
+  if (position < 0) return out;
   for (const row of grid.rows) {
     if (row.rowNumber < dataStartRow) continue;
-    const cell = row.cells.find((c) => c.column === column);
+    const cell = row.cells[position];
     const text = (cell?.text ?? "").trim();
     if (text) out.push(text);
     if (out.length >= SAMPLE_SIZE) break;
@@ -191,6 +193,13 @@ export function normaliseRows(
   const columnOf: Record<string, string> = {};
   for (const r of mapping.resolved) columnOf[r.crsFieldId] = r.column;
 
+  // Resolved once per column rather than once per cell: where each mapped
+  // column sits in a row, and what type its field is. The loop below runs
+  // rows × columns times — a million iterations on a 50,000-row file.
+  const positions = columnPositions(grid);
+  const resolvedPositions = mapping.resolved.map((r) => positions.get(r.column) ?? -1);
+  const resolvedTypes = mapping.resolved.map((r) => getField(r.crsFieldId)?.validator?.type);
+
   // Date format is decided once per column, from the whole column, before any
   // row is read. Deciding per cell lets one column hold two interpretations,
   // which is worse than being wrong consistently.
@@ -200,7 +209,7 @@ export function normaliseRows(
   for (const f of dateFields) {
     const cells = grid.rows
       .filter((r) => r.rowNumber >= dataStartRow)
-      .map((r) => r.cells.find((c) => c.column === f.column))
+      .map((r) => r.cells[positions.get(f.column) ?? -1])
       .filter((c): c is Cell => !!c);
     const decision = resolveColumnDates(cells);
     dayFirstByColumn[f.column] = decision.dayFirst;
@@ -214,11 +223,11 @@ export function normaliseRows(
     if (row.cells.every((c) => String(c.text).trim() === "")) continue;
 
     const values: Record<string, NormalisedValue> = {};
-    for (const r of mapping.resolved) {
-      const cell = row.cells.find((c) => c.column === r.column);
+    for (let ri = 0; ri < mapping.resolved.length; ri++) {
+      const r = mapping.resolved[ri];
+      const cell = row.cells[resolvedPositions[ri]];
       const raw = (cell?.text ?? "").toString();
-      const field = getField(r.crsFieldId);
-      const type = field?.validator?.type;
+      const type = resolvedTypes[ri];
 
       let value: string | number | null = null;
       let dateAmbiguous: boolean | undefined;

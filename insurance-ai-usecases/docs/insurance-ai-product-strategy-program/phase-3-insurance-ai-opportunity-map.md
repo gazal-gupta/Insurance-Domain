@@ -21,7 +21,7 @@ flowchart TD
 
 **Objective.** One artifact covering the whole value chain, in two generations, scored.
 
-**Pull from library.** [Appendix B](../ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md) (50+ use cases — the raw material), [M13 Line-of-Business Deep Dives](../ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md), [Appendix F](../ai-genai-insurance-roadmap/appendix-f-line-of-business-cheat-sheets.md).
+**Pull from library.** [Appendix B](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md) (50+ use cases — the raw material), [M13 Line-of-Business Deep Dives](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md), [Appendix F](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-f-line-of-business-cheat-sheets.md).
 
 **The six domains and their two generations.** Consolidated from both plans:
 
@@ -50,7 +50,7 @@ flowchart TD
 
 **Objective.** Build [Framework 7](./frameworks.md#framework-7--agentic-insurance-operating-model). Understand the shift from AI that *informs* to AI that *acts*, and where that changes the operating model rather than just the tooling.
 
-**Pull from library.** [M5 Agents & Agentic Workflows](../ai-genai-insurance-roadmap/module-5-ai-agents-agentic-workflows.md), [M32 Agentic AI Infrastructure](../ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md).
+**Pull from library.** [M5 Agents & Agentic Workflows](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-5-ai-agents-agentic-workflows.md), [M32 Agentic AI Infrastructure](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md).
 
 **The conceptual shift, stated precisely.**
 
@@ -88,7 +88,7 @@ Agentic underwriting: `submission → submission agent → extract → check app
 
 **Objective.** Build [Framework 9](./frameworks.md#framework-9--ai-product-factory) and [Portfolio 3](./portfolio.md#portfolio-3--ai-product-factory). This is one of only two net-new prototypes in the program, and it exists because it sits exactly on your InsureMO and product-platform experience — which, notably, the 39-module library mentions **nowhere**. That is a genuine hole in your own asset base.
 
-**Pull from library.** [M9](../ai-genai-insurance-roadmap/module-9-insurance-innovation-value-creation.md), [M31 Integration Architecture](../ai-genai-insurance-roadmap/module-31-integration-architecture-apis-events.md), and the [build-method skill](../../skills/insurance-ai-workbench/SKILL.md).
+**Pull from library.** [M9](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-9-insurance-innovation-value-creation.md), [M31 Integration Architecture](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-31-integration-architecture-apis-events.md), and the [build-method skill](../../skills/insurance-ai-workbench/SKILL.md).
 
 **The concept.** A business user says:
 

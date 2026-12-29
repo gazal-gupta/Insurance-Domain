@@ -810,7 +810,7 @@ Benefits, all of which are hard-blocked without it: the launch gate · the value
 | [Master roadmap §4.11](../insurance-ai-master-roadmap.md) | The register entry this expands |
 | [`docs/EVAL-layer-spec.md`](../EVAL-layer-spec.md) | This repo's eval layer — the worked implementation |
 | [`docs/UC5-bordereaux-spec.md`](../UC5-bordereaux-spec.md) | The gold set and both guardrails, specified |
-| [Module 34 — AI Evaluation & QA Engineering](../ai-genai-insurance-roadmap/module-34-ai-evaluation-qa-engineering.md) | The engineering treatment |
+| [Module 34 — AI Evaluation & QA Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-34-ai-evaluation-qa-engineering.md) | The engineering treatment |
 | [Framework 6 — AI Governance Framework](../insurance-ai-product-strategy-program/frameworks.md#framework-6--ai-governance-framework) | Governance as a design input |
 | [Section 03 — Trust & the Fear Barrier](./03-trust-adoption-fear-barrier.md) | The override rate as trust signal |
 | [Section 01 — Insurance Economics](./01-insurance-economics.md) | Why verifiable value needs evaluation designed before the build |

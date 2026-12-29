@@ -5,7 +5,7 @@
 -- lets a re-upload of the same survey be recognised without storing the file
 -- itself.
 
-create table uw_survey_analyses (
+create table if not exists uw_survey_analyses (
   id bigserial primary key,
   created_at timestamptz default now(),
   submission_id bigint references uw_submissions(id), -- nullable: a survey can be analysed before a submission exists
@@ -23,6 +23,6 @@ create table uw_survey_analyses (
   processing_time_ms integer
 );
 
-create index idx_uw_survey_analyses_submission on uw_survey_analyses (submission_id);
-create index idx_uw_survey_analyses_hash on uw_survey_analyses (document_hash);
-create index idx_uw_survey_analyses_created_at on uw_survey_analyses (created_at desc);
+create index if not exists idx_uw_survey_analyses_submission on uw_survey_analyses (submission_id);
+create index if not exists idx_uw_survey_analyses_hash on uw_survey_analyses (document_hash);
+create index if not exists idx_uw_survey_analyses_created_at on uw_survey_analyses (created_at desc);

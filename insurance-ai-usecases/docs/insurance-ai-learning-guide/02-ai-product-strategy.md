@@ -798,8 +798,8 @@ Grades per the [guide's source discipline](./README.md#source-discipline). Consu
 | [Strategy analysis](../ai-product-strategy-consultant-strategy.md) | The Deterministic Boundary, the wedge, the offer ladder |
 | [Section 01 — Insurance Economics](./01-insurance-economics.md) | The size-of-prize input this section consumes |
 | [Phase 2 of the program](../insurance-ai-product-strategy-program/phase-2-ai-product-management-strategy.md) | Week 7 — the Allocation Model as a working week |
-| [Module 23 — Discovery Playbook](../ai-genai-insurance-roadmap/module-23-discovery-playbook.md) | The 12-step discovery that feeds the portfolio |
-| [Appendix A — Consulting Toolkit](../ai-genai-insurance-roadmap/appendix-a-consulting-toolkit.md) | MECE, issue trees, Pyramid Principle, Three Horizons |
+| [Module 23 — Discovery Playbook](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-23-discovery-playbook.md) | The 12-step discovery that feeds the portfolio |
+| [Appendix A — Consulting Toolkit](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-a-consulting-toolkit.md) | MECE, issue trees, Pyramid Principle, Three Horizons |
 
 ---
 

@@ -41,3 +41,11 @@ next-env.d.ts
 data/bordereaux-workbench/screening/uk-sanctions-list.csv
 data/bordereaux-workbench/screening/uk-sanctions-list.fetch.json
 data/bordereaux-workbench/screening/ofsi-consolidated.csv
+
+# Brand assets dropped into public/ — a company logo is not ours to
+# redistribute from this repository, and the rail falls back to the wordmark
+# when none is there. See public/README.md for the names that are picked up.
+/public/*
+!/public/README.md
+# Local case store for the claims Notification-to-Settlement demo (cases, inbox, feedback).
+.data/

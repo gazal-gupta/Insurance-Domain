@@ -1,0 +1,95 @@
+{
+  "_note": "SIMULATED enrichment data supplied with the sample pack. Not from the Environment Agency or any live hazard service.",
+  "source": "synthetic",
+  "simulated": true,
+  "locations": [
+    {
+      "location_id": "OF01",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "OF02",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "OF03",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "OF04",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "OF05",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "OF06",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "OF07",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "OF08",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "OF09",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "OF10",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "OF10B",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    }
+  ]
+}

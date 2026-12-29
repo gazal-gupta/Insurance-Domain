@@ -22,7 +22,7 @@ This program consolidates four inputs into one executable plan:
 
 **The single most important design decision:** this program assumes you have already built five production-shaped insurance AI systems, because you have. It therefore spends almost no time on AI foundations and disproportionate time on the three things you cannot yet do — **product strategy as allocation, the frontier agenda, and going to market**.
 
-**What it explicitly is not:** a replacement for the [39-module library](../ai-genai-insurance-roadmap/README.md). That library is now the **reference layer**; this program is the **execution layer** on top of it. Each week names which module(s) to pull. You will read perhaps twelve of the thirty-nine. That is the intended usage, not a shortfall.
+**What it explicitly is not:** a replacement for the [39-module library](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/README.md). That library is now the **reference layer**; this program is the **execution layer** on top of it. Each week names which module(s) to pull. You will read perhaps twelve of the thirty-nine. That is the intended usage, not a shortfall.
 
 ---
 
@@ -140,20 +140,20 @@ Twelve modules are load-bearing. Read these properly:
 
 | Module | Pulled in | Why |
 |---|---|---|
-| [M20 AI Product Management](../ai-genai-insurance-roadmap/module-20-ai-product-management.md) | Phase 2 | Thinnest five-star pillar — expand it as you go |
-| [M23 Discovery Playbook](../ai-genai-insurance-roadmap/module-23-discovery-playbook.md) | Phase 2 | The 12-step framework |
-| [M24 Hypothesis & Experiment Design](../ai-genai-insurance-roadmap/module-24-hypothesis-experiment-design.md) | Phase 2 | Turns opinions into tests |
-| [M9 Innovation & Value Creation](../ai-genai-insurance-roadmap/module-9-insurance-innovation-value-creation.md) | Phase 3 | JTBD, new value |
-| [M13 Line-of-Business Deep Dives](../ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md) | Phase 3 | LOB specifics |
-| [M15 Transformation & Consulting Playbook](../ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | Phases 4, 7 | Engagement lifecycle, practice building |
-| [M22 Program Lifecycle & Value Realization](../ai-genai-insurance-roadmap/module-22-program-lifecycle-value-realization.md) | Phase 4 | Attribution, outcome-based models |
-| [M26 Business Case & Value Engineering](../ai-genai-insurance-roadmap/module-26-business-case-value-engineering.md) | Phase 4 | ROI/NPV/TCO mechanics |
-| [M28 Enterprise Solution Architecture](../ai-genai-insurance-roadmap/module-28-enterprise-solution-architecture.md) | Phase 5 | NFRs, reference patterns |
-| [M17 Global AI Regulatory Landscape](../ai-genai-insurance-roadmap/module-17-global-ai-regulatory-landscape.md) | Phase 5 | EU/UK/US/global map |
-| [M32 Agentic AI Infrastructure](../ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md) | Phase 6 | MCP/A2A, agent ecosystem |
-| [M12 The Frontier](../ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md) | Phase 6 | Forward view |
+| [M20 AI Product Management](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-20-ai-product-management.md) | Phase 2 | Thinnest five-star pillar — expand it as you go |
+| [M23 Discovery Playbook](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-23-discovery-playbook.md) | Phase 2 | The 12-step framework |
+| [M24 Hypothesis & Experiment Design](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-24-hypothesis-experiment-design.md) | Phase 2 | Turns opinions into tests |
+| [M9 Innovation & Value Creation](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-9-insurance-innovation-value-creation.md) | Phase 3 | JTBD, new value |
+| [M13 Line-of-Business Deep Dives](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md) | Phase 3 | LOB specifics |
+| [M15 Transformation & Consulting Playbook](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | Phases 4, 7 | Engagement lifecycle, practice building |
+| [M22 Program Lifecycle & Value Realization](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-22-program-lifecycle-value-realization.md) | Phase 4 | Attribution, outcome-based models |
+| [M26 Business Case & Value Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-26-business-case-value-engineering.md) | Phase 4 | ROI/NPV/TCO mechanics |
+| [M28 Enterprise Solution Architecture](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-28-enterprise-solution-architecture.md) | Phase 5 | NFRs, reference patterns |
+| [M17 Global AI Regulatory Landscape](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-17-global-ai-regulatory-landscape.md) | Phase 5 | EU/UK/US/global map |
+| [M32 Agentic AI Infrastructure](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md) | Phase 6 | MCP/A2A, agent ecosystem |
+| [M12 The Frontier](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md) | Phase 6 | Forward view |
 
-Appendices used throughout: **[B](../ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md)** (50+ use cases — the raw material for Phase 3), **[D](../ai-genai-insurance-roadmap/appendix-d-defense-drills-and-assessment.md)** (drills), **[H](../ai-genai-insurance-roadmap/appendix-h-numbers-every-expert-knows.md)** (benchmarks), **[I](../ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md)** (templates), **[J](../ai-genai-insurance-roadmap/appendix-j-end-to-end-case-studies.md)** (worked cases), **[L](../ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md)** (architecture patterns).
+Appendices used throughout: **[B](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md)** (50+ use cases — the raw material for Phase 3), **[D](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-d-defense-drills-and-assessment.md)** (drills), **[H](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-h-numbers-every-expert-knows.md)** (benchmarks), **[I](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md)** (templates), **[J](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-j-end-to-end-case-studies.md)** (worked cases), **[L](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md)** (architecture patterns).
 
 The remaining 27 modules are a handbook. Pull them when a live piece of work demands them — not on a schedule.
 
@@ -181,7 +181,7 @@ You are done when all five are true — not when 26 weeks have elapsed:
 4. **Three POV pieces are published** under your name, at least one on the frontier agenda (agentic insurance or insuring AI).
 5. **The offer ladder is priced and written** — four offers, each with a scope, a duration, a buyer and a deliverable.
 
-Progress is tracked in the existing [progress tracker](../ai-genai-insurance-roadmap/progress-tracker.md) or a private copy of it.
+Progress is tracked in the existing [progress tracker](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/progress-tracker.md) or a private copy of it.
 
 ---
 

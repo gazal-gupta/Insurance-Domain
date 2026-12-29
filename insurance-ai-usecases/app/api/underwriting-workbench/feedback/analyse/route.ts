@@ -7,7 +7,7 @@ import {
   FeedbackRow,
 } from "@/lib/underwriting-workbench/agents/feedback-loop";
 import { getLine } from "@/lib/underwriting-workbench/lines/registry";
-import { LLM_PROVIDER } from "@/lib/underwriting-workbench/llm";
+import { providerChainLabel } from "@/lib/underwriting-workbench/llm";
 import { supabaseAdmin } from "@/lib/supabase/server";
 
 export const maxDuration = 300;
@@ -61,12 +61,12 @@ export async function POST(req: NextRequest) {
       input_summary: `${stats.total} real underwriter decisions, ${stats.overrideCount} overrides (${line.id}); ${readiness.seededTotal} seeded row(s) excluded`,
       prompt_sent: "feedback loop calibration prompt (stats computed in code)",
       model_output: analysis,
-      provider: LLM_PROVIDER,
+      provider: providerChainLabel(),
       guardrail_triggered: false,
       tokens,
     });
 
-    return NextResponse.json({ stats, analysis, tokens, provider: LLM_PROVIDER });
+    return NextResponse.json({ stats, analysis, tokens, provider: providerChainLabel() });
   } catch (err) {
     console.error("feedback analyse failed:", err);
     return NextResponse.json({ error: String(err), stats }, { status: 500 });

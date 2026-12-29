@@ -22,7 +22,7 @@ flowchart LR
 
 **Objective.** Acquire the discovery vocabulary and immediately apply it to personas you already know better than any consultant you will compete with.
 
-**Pull from library.** [M23 Discovery Playbook](../ai-genai-insurance-roadmap/module-23-discovery-playbook.md) (the 12-step framework), [M9](../ai-genai-insurance-roadmap/module-9-insurance-innovation-value-creation.md) (JTBD), [M20](../ai-genai-insurance-roadmap/module-20-ai-product-management.md).
+**Pull from library.** [M23 Discovery Playbook](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-23-discovery-playbook.md) (the 12-step framework), [M9](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-9-insurance-innovation-value-creation.md) (JTBD), [M20](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-20-ai-product-management.md).
 
 **Concepts.** Problem discovery · user research · personas · jobs-to-be-done · user journey mapping · pain-point analysis · opportunity sizing · design thinking · problem statements.
 
@@ -62,7 +62,7 @@ Decision intelligence pairs with it: process mining asks *what actually happens*
 
 **Objective.** Build [Framework 2](./frameworks.md#framework-2--ai-product-canvas) — a one-page instrument that takes an AI idea from problem to scale decision. Both plans call for this; neither specifies it. The specification is the value.
 
-**Pull from library.** [M20](../ai-genai-insurance-roadmap/module-20-ai-product-management.md), [Appendix I](../ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md).
+**Pull from library.** [M20](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-20-ai-product-management.md), [Appendix I](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md).
 
 **Concepts.** The canvas spine both plans propose — user → problem → business outcome → AI opportunity → data → AI capability → human interaction → MVP → KPIs → risk → economics → scale.
 
@@ -88,7 +88,7 @@ Decision intelligence pairs with it: process mining asks *what actually happens*
 
 **Objective.** Learn to specify an AI product in a form an engineering team can build and a steering committee can approve.
 
-**Pull from library.** [M20](../ai-genai-insurance-roadmap/module-20-ai-product-management.md), [M25 Solution Architecture & Build](../ai-genai-insurance-roadmap/module-25-solution-architecture-build-playbook.md).
+**Pull from library.** [M20](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-20-ai-product-management.md), [M25 Solution Architecture & Build](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-25-solution-architecture-build-playbook.md).
 
 **Concepts.** MVP definition · epics and user stories · acceptance criteria under uncertainty · prioritisation (MoSCoW, RICE, value vs effort) · roadmap horizons · product-market fit.
 
@@ -117,7 +117,7 @@ Three properties: a measured threshold, a verifiable citation, and a defined beh
 
 **Objective.** Build the three-layer metric structure and — critically — connect the layers, which is what almost nobody does.
 
-**Pull from library.** [M22 Program Lifecycle & Value Realization](../ai-genai-insurance-roadmap/module-22-program-lifecycle-value-realization.md), [M34 AI Evaluation & QA](../ai-genai-insurance-roadmap/module-34-ai-evaluation-qa-engineering.md), [Appendix H](../ai-genai-insurance-roadmap/appendix-h-numbers-every-expert-knows.md).
+**Pull from library.** [M22 Program Lifecycle & Value Realization](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-22-program-lifecycle-value-realization.md), [M34 AI Evaluation & QA](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-34-ai-evaluation-qa-engineering.md), [Appendix H](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-h-numbers-every-expert-knows.md).
 
 **The three layers** (both plans list these; the value is in the arrows *between* them):
 
@@ -152,7 +152,7 @@ Every arrow is a claim that can be attacked, and each needs either a measurement
 
 **Objective.** Build [Framework 1](./frameworks.md#framework-1--the-insurance-ai-allocation-model) — the replacement for the value/feasibility/risk priority matrix. This is Domain 3, the one genuine capability gap.
 
-**Pull from library.** [M24 Hypothesis & Experiment Design](../ai-genai-insurance-roadmap/module-24-hypothesis-experiment-design.md), [M26 Business Case](../ai-genai-insurance-roadmap/module-26-business-case-value-engineering.md), [Appendix B](../ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md).
+**Pull from library.** [M24 Hypothesis & Experiment Design](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-24-hypothesis-experiment-design.md), [M26 Business Case](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-26-business-case-value-engineering.md), [Appendix B](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md).
 
 **Why the standard matrix fails.** Both plans propose a table scoring value, feasibility and risk to produce P1/P2/P3. Three defects:
 
@@ -175,7 +175,7 @@ Every arrow is a claim that can be attacked, and each needs either a measurement
 - **Build when a precondition clears** — with the precondition named and owned (usually a data or governance dependency, not a technology one)
 - **Do not build** — with the reason, in one sentence, that survives the sponsor
 
-**The build.** Run the model over the 50+ use cases in [Appendix B](../ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md) for a notional mid-size UK commercial insurer. Force at least eight into "do not build." If you cannot bring yourself to kill eight, the model is not yet working — that reluctance is exactly the muscle this week exists to build.
+**The build.** Run the model over the 50+ use cases in [Appendix B](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md) for a notional mid-size UK commercial insurer. Force at least eight into "do not build." If you cannot bring yourself to kill eight, the model is not yet working — that reluctance is exactly the muscle this week exists to build.
 
 **Consulting artifact.** The Allocation Model, specified in [frameworks.md](./frameworks.md#framework-1--the-insurance-ai-allocation-model), plus one worked portfolio with explicit kills.
 
@@ -189,7 +189,7 @@ Every arrow is a claim that can be attacked, and each needs either a measurement
 
 **Objective.** Convert UC4 from a working system into a boardroom-quality case study. First test of the translation from engineer form to buyer form.
 
-**Pull from library.** [Appendix J](../ai-genai-insurance-roadmap/appendix-j-end-to-end-case-studies.md) (structure), [Appendix I](../ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md) (templates).
+**Pull from library.** [Appendix J](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-j-end-to-end-case-studies.md) (structure), [Appendix I](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md) (templates).
 
 **The build.** Assemble [Portfolio 1](./portfolio.md#portfolio-1--ai-underwriting-copilot): problem · persona · journey · AI opportunity · product vision · canvas · MVP · architecture · data · boundary · KPIs (the Week 6 tree) · business case · governance · roadmap · risks.
 

@@ -32,6 +32,35 @@
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
   }
+  /* --- UC4: shadcn's variables, pointed at the workbench's own values -------
+     The workbench is built on the --wb-* role tokens, but shadcn primitives
+     (Button, Input, Card, Badge) read these instead. Left at the defaults, a
+     screen could satisfy every "no raw hex" rule and still put a navy button
+     on a warm canvas. Scoped to the route group because each use case here
+     carries its own accent: redefining these at :root would repaint UC1, UC3
+     and UC5 in UC4's colour. Values are the --wb-* hexes converted to HSL. */
+  [data-workbench="underwriting"] {
+    --background: 217 50% 97%;      /* --wb-canvas  #F3F6FB */
+    --foreground: 219 59% 14%;     /* --wb-ink     #0F1E3A */
+    --card: 0 0% 100%;             /* --wb-surface #FFFFFF */
+    --card-foreground: 219 59% 14%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 219 59% 14%;
+    --primary: 216 72% 44%;         /* --wb-accent  #1F5FBF */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217 50% 97%;
+    --secondary-foreground: 219 59% 14%;
+    --muted: 217 50% 97%;
+    --muted-foreground: 218 19% 44%;/* --wb-ink-muted #5B6B87 */
+    --accent: 215 70% 95%;          /* --wb-accent-surface #E8F0FB */
+    --accent-foreground: 216 74% 36%;
+    --destructive: 0 50% 46%;      /* --wb-alert   #B03A3A */
+    --destructive-foreground: 0 0% 100%;
+    --border: 218 37% 90%;          /* --wb-line    #DCE3EF */
+    --input: 218 37% 90%;
+    --ring: 216 72% 44%;
+  }
+
   .dark {
     --background: 0 0% 3.9%;
     --foreground: 0 0% 98%;
@@ -61,10 +90,107 @@
 }
 
 @layer base {
+  /* ------------------------------------------------------------------
+     Workbench palette — the "decision centre" surface.
+
+     Taken from the product concept mockup: a deep teal command rail, a warm
+     paper canvas rather than clinical grey, and a single terracotta accent
+     reserved for the one action the user is meant to take. Muted pastel
+     surfaces carry status, so a screen full of findings reads as information
+     rather than as an emergency.
+
+     Named by role, not by colour, so a rebrand is one block rather than a
+     search across every page. Do not introduce raw hex in a component.
+     ------------------------------------------------------------------ */
+  :root {
+    --wb-rail: #0A2150;          /* command rail */
+    --wb-rail-hover: #12316B;
+    --wb-rail-active: #1B4590;
+    --wb-rail-ink: #DCE6F7;
+    --wb-rail-muted: #8EA6CE;
+
+    --wb-canvas: #F3F6FB;        /* cool paper, not stark white */
+    --wb-surface: #FFFFFF;
+    --wb-line: #DCE3EF;
+    --wb-ink: #0F1E3A;
+    --wb-ink-muted: #5B6B87;
+
+    --wb-accent: #1F5FBF;        /* the single call to action */
+    --wb-accent-hover: #184E9E;
+    --wb-accent-ink: #FFFFFF;
+    /* A tint of the accent, for a panel that belongs to the call to action
+       without competing with it. A solid token rather than an opacity
+       modifier: Tailwind emits no rule at all for `bg-wb-accent/5` against a
+       var-defined colour, so the tint silently never applied. */
+    --wb-accent-surface: #E8F0FB;
+
+    /* Status surfaces. Deliberately low-saturation: the mockup's own rule is
+       that trust is a product behaviour, and shouting at the underwriter on
+       every row is the opposite of that. */
+    --wb-good: #1E7F5C;
+    --wb-good-surface: #E3F3EC;
+    --wb-warn: #9A6B1F;
+    --wb-warn-surface: #FBF0D6;
+    --wb-alert: #B03A3A;
+    --wb-alert-surface: #FBE4E4;
+    --wb-scrim: rgba(6, 22, 56, 0.6);
+    /* Chart series, in fixed order (validated for colour-blind separation; three sit
+       below 3:1 on white, so every chart carries visible value labels). */
+    --wb-series-1: #2a78d6;
+    --wb-series-2: #eb6834;
+    --wb-series-3: #1baf7a;
+    --wb-series-4: #eda100;
+    --wb-series-5: #e87ba4;
+    --wb-series-6: #4a3aa7;   /* behind a dialog */
+    --wb-info: #2A6FB0;
+    --wb-info-surface: #E3EEF8;
+    /* Used for anything the workbench could not establish. Grey on purpose:
+       "not run" must never borrow the visual language of "passed". */
+    --wb-unknown: #5B6679;
+    --wb-unknown-surface: #E9EDF4;
+
+    /* The submission hub: a deeper navy used by the Decision Centre's hero
+       and list header, so the screen an underwriter lives in reads as a
+       desk rather than a report. Named by role like the rest. */
+    --wb-hub: #0A2150;
+    --wb-hub-deep: #0F3F94;
+    --wb-hub-ink: #FFFFFF;
+    --wb-hub-muted: #A9BEE3;
+    --wb-hub-highlight: #5BD6B8;
+    --wb-hub-link: #1F5FBF;
+  }
+}
+
+@layer base {
   * {
     @apply border-border;
   }
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* The AI-thinking loader (components/workbench/ai-thinking.tsx): neurons fire
+   in turn and the links between them carry a travelling pulse. */
+@keyframes wb-neuron {
+  0%, 100% { opacity: 0.25; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+@keyframes wb-synapse {
+  from { stroke-dashoffset: 8; }
+  to { stroke-dashoffset: 0; }
+}
+.wb-ai-thinking .wb-ai-neuron {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wb-neuron 1.3s ease-in-out infinite;
+}
+.wb-ai-thinking .wb-ai-synapse {
+  stroke-dasharray: 2 2;
+  opacity: 0.6;
+  animation: wb-synapse 0.9s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .wb-ai-thinking .wb-ai-neuron,
+  .wb-ai-thinking .wb-ai-synapse { animation: none; opacity: 0.8; }
 }

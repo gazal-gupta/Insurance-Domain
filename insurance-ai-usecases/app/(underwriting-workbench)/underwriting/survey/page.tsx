@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { AiThinking } from "@/components/workbench/ai-thinking";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Upload, Loader2, FileSearch, ShieldAlert, ScanLine, ArrowRight } from "lucide-react";
+import { Upload, FileSearch, ShieldAlert, ScanLine, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AppHeader } from "@/components/underwriting-workbench/panels/app-header";
+import { WorkbenchShell, UNDERWRITING_SUBNAV } from "@/components/workbench/shell";
+import { useRequestSignal, isAbortError } from "@/components/underwriting-workbench/use-request-signal";
 import { StepTracker, StepState } from "@/components/underwriting-workbench/panels/step-tracker";
 import { SurveyFindings, SurveyFinding } from "@/components/underwriting-workbench/panels/survey-findings";
 
@@ -41,6 +43,7 @@ export default function SurveyAnalyserPage() {
   const [error, setError] = useState<string | null>(null);
   const [fileName, setFileName] = useState<string | null>(null);
   const fileInput = useRef<HTMLInputElement>(null);
+  const nextSignal = useRequestSignal();
   const resultsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -52,6 +55,7 @@ export default function SurveyAnalyserPage() {
 
   // Stages are dynamic (a scanned survey adds one per transcribed page), so
   // the tracker list is built as events arrive rather than pre-seeded.
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- stream events discriminated on `type`
   function applyEvent(event: any) {
     if (event.type === "stage_start" || event.type === "stage_complete" || event.type === "stage_error") {
       setSteps((prev) => {
@@ -75,6 +79,7 @@ export default function SurveyAnalyserPage() {
   }
 
   async function analyse(file: File) {
+    const signal = nextSignal();
     setRunning(true);
     setError(null);
     setAnalysis(null);
@@ -85,7 +90,7 @@ export default function SurveyAnalyserPage() {
       form.append("file", file);
       form.append("line", "property");
 
-      const res = await fetch("/api/underwriting-workbench/analyse-survey", { method: "POST", body: form });
+      const res = await fetch("/api/underwriting-workbench/analyse-survey", { method: "POST", body: form, signal });
       if (!res.ok || !res.body) {
         const msg = await res.text();
         throw new Error(msg || `HTTP ${res.status}`);
@@ -104,7 +109,7 @@ export default function SurveyAnalyserPage() {
       }
       if (buffer.trim()) applyEvent(JSON.parse(buffer));
     } catch (e) {
-      setError(String(e));
+      if (!isAbortError(e)) setError(String(e));
     } finally {
       setRunning(false);
     }
@@ -113,15 +118,21 @@ export default function SurveyAnalyserPage() {
   const deficiencies = analysis?.findings.filter((f) => f.severity === "deficiency").length ?? 0;
 
   return (
-    <>
-      <AppHeader active="survey" />
-      <main className="mx-auto max-w-6xl px-4 py-8">
+    <WorkbenchShell
+      active="underwriting"
+      breadcrumb={["Operations", "Survey analyser"]}
+      subnav={UNDERWRITING_SUBNAV}
+      subnavActive="survey"
+      workspace={{ name: "Underwriting", scope: "Commercial Property · Cyber" }}
+      user={{ name: "Gazal Gupta", role: "Underwriter · signed in locally" }}
+    >
+      <div className="mx-auto max-w-6xl">
         <div className="mb-6">
-          <h1 className="flex items-center gap-2 text-xl font-bold">
-            <FileSearch className="size-5 text-[#B45309]" aria-hidden />
-            Survey Report Analyser
+          <h1 className="flex items-center gap-2 text-[26px] font-semibold tracking-tight">
+            <FileSearch className="size-5 text-wb-accent" aria-hidden />
+            Survey analyser
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-wb-ink-muted">
             Commercial Property — reads an unstructured surveyor report and extracts construction, occupancy,
             fire, security, CAT exposure, and deficiencies. Every finding is cited to a page and section, and
             findings that cannot be evidenced from the document are withheld.
@@ -130,7 +141,7 @@ export default function SurveyAnalyserPage() {
 
         <div className="grid gap-6 lg:grid-cols-[400px,1fr]">
           <div className="space-y-4">
-            <section className="rounded-xl border bg-card p-4">
+            <section className="rounded-xl border bg-wb-surface p-4">
               <h2 className="mb-2 text-sm font-semibold">Upload survey report</h2>
               <div
                 onDragOver={(e) => e.preventDefault()}
@@ -140,11 +151,11 @@ export default function SurveyAnalyserPage() {
                   if (f && !running) analyse(f);
                 }}
                 onClick={() => !running && fileInput.current?.click()}
-                className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border border-dashed p-6 text-center text-xs text-muted-foreground hover:bg-muted/50"
+                className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-md border border-dashed p-6 text-center text-xs text-wb-ink-muted hover:bg-wb-canvas"
               >
                 {running ? (
                   <>
-                    <Loader2 className="size-5 animate-spin" aria-hidden />
+                    <AiThinking className="size-5" />
                     Analysing {fileName}…
                   </>
                 ) : (
@@ -168,7 +179,7 @@ export default function SurveyAnalyserPage() {
               </div>
 
               {error && (
-                <p className="mt-2 rounded-md border border-red-200 bg-red-50 p-2 text-xs text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+                <p className="mt-2 rounded-md border border-wb-alert bg-wb-alert-surface p-2 text-xs text-wb-alert">
                   {error}
                 </p>
               )}
@@ -179,7 +190,7 @@ export default function SurveyAnalyserPage() {
 
           <div ref={resultsRef}>
             {!analysis && !running && (
-              <div className="flex h-64 items-center justify-center rounded-xl border border-dashed text-center text-sm text-muted-foreground">
+              <div className="flex h-64 items-center justify-center rounded-xl border border-dashed text-center text-sm text-wb-ink-muted">
                 Upload a survey report to see the extracted risk summary here.
               </div>
             )}
@@ -189,12 +200,12 @@ export default function SurveyAnalyserPage() {
                 <motion.div
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
-                  className="rounded-xl border bg-card p-4"
+                  className="rounded-xl border bg-wb-surface p-4"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="min-w-0">
                       <p className="truncate text-sm font-semibold">{analysis.fileName}</p>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-xs text-wb-ink-muted">
                         {analysis.pageCount} page{analysis.pageCount === 1 ? "" : "s"} ·{" "}
                         {analysis.chunkCount} section{analysis.chunkCount === 1 ? "" : "s"} ·{" "}
                         {(analysis.processingTimeMs / 1000).toFixed(1)}s ·{" "}
@@ -203,12 +214,12 @@ export default function SurveyAnalyserPage() {
                     </div>
                     <div className="flex flex-wrap items-center gap-1.5">
                       {analysis.scanned && (
-                        <span className="inline-flex items-center gap-1 rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
+                        <span className="inline-flex items-center gap-1 rounded-full border border-wb-warn bg-wb-warn-surface px-2.5 py-0.5 text-xs font-semibold text-wb-warn">
                           <ScanLine className="size-3.5" aria-hidden />
                           Scanned — read by vision model
                         </span>
                       )}
-                      <span className="rounded-full border border-red-200 bg-red-50 px-2.5 py-0.5 text-xs font-semibold text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+                      <span className="rounded-full border border-wb-alert bg-wb-alert-surface px-2.5 py-0.5 text-xs font-semibold text-wb-alert">
                         {deficiencies} deficienc{deficiencies === 1 ? "y" : "ies"}
                       </span>
                       <span className="rounded-full border px-2.5 py-0.5 text-xs font-semibold">
@@ -217,13 +228,13 @@ export default function SurveyAnalyserPage() {
                     </div>
                   </div>
 
-                  <p className="mt-3 font-mono text-[10px] text-muted-foreground">
+                  <p className="mt-3 font-mono text-[10px] text-wb-ink-muted">
                     SHA-256 {analysis.documentHash.slice(0, 32)}…
                   </p>
 
                   {analysis.findings.length > 0 && (
-                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-[#B45309]/30 bg-[#B45309]/5 p-2.5">
-                      <p className="text-xs text-muted-foreground">
+                    <div className="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-md border border-wb-accent bg-wb-accent-surface p-2.5">
+                      <p className="text-xs text-wb-ink-muted">
                         Carry these {analysis.findings.length} verified finding
                         {analysis.findings.length === 1 ? "" : "s"} into a submission — the risk scorer will weigh them
                         as first-hand survey evidence.
@@ -238,7 +249,7 @@ export default function SurveyAnalyserPage() {
                   )}
 
                   {analysis.blockedCount > 0 && (
-                    <p className="mt-2 flex items-start gap-1.5 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
+                    <p className="mt-2 flex items-start gap-1.5 rounded-md border border-wb-warn bg-wb-warn-surface p-2 text-xs text-wb-warn">
                       <ShieldAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
                       <span>
                         <strong>{analysis.blockedCount}</strong> proposed finding
@@ -251,7 +262,7 @@ export default function SurveyAnalyserPage() {
                   {/* A different failure from a fabricated quote: the text was
                       real, but it did not say what the finding claimed. */}
                   {(analysis.unsupportedCount ?? 0) > 0 && (
-                    <p className="mt-2 flex items-start gap-1.5 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
+                    <p className="mt-2 flex items-start gap-1.5 rounded-md border border-wb-warn bg-wb-warn-surface p-2 text-xs text-wb-warn">
                       <ShieldAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
                       <span>
                         <strong>{analysis.unsupportedCount}</strong> further finding
@@ -263,7 +274,7 @@ export default function SurveyAnalyserPage() {
                   )}
 
                   {(analysis.weakCount ?? 0) > 0 && (
-                    <p className="mt-2 flex items-start gap-1.5 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
+                    <p className="mt-2 flex items-start gap-1.5 rounded-md border border-wb-warn bg-wb-warn-surface p-2 text-xs text-wb-warn">
                       <ShieldAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
                       <span>
                         <strong>{analysis.weakCount}</strong> finding
@@ -274,7 +285,7 @@ export default function SurveyAnalyserPage() {
                   )}
 
                   {analysis.supportCheckSkipped && (
-                    <p className="mt-2 flex items-start gap-1.5 rounded-md border border-red-200 bg-red-50 p-2 text-xs text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+                    <p className="mt-2 flex items-start gap-1.5 rounded-md border border-wb-alert bg-wb-alert-surface p-2 text-xs text-wb-alert">
                       <ShieldAlert className="mt-0.5 size-3.5 shrink-0" aria-hidden />
                       <span>
                         The independent support check could not run for part of this document, so some findings were
@@ -294,7 +305,7 @@ export default function SurveyAnalyserPage() {
             )}
           </div>
         </div>
-      </main>
-    </>
+      </div>
+    </WorkbenchShell>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { motion } from "framer-motion";
@@ -33,10 +33,16 @@ import { ClaimsTimeline } from "@/components/claim-workbench/panels/timeline";
 import { PerfStrip } from "@/components/claim-workbench/panels/perf-strip";
 import { CopilotChat } from "@/components/claim-workbench/panels/copilot-chat";
 import { AppHeader } from "@/components/claim-workbench/panels/app-header";
+import {
+  DispositionPanel,
+  DispositionResponse,
+  PaymentRequest,
+} from "@/components/claim-workbench/panels/disposition-panel";
 
 interface PipelineResponse {
   claim_id: number;
   claim_ref: string;
+  status: string;
   processing_time_ms: number;
   total_tokens: number;
   extraction: Record<string, unknown> & {
@@ -142,11 +148,28 @@ export default function WorkbenchPage() {
   const [chatOpen, setChatOpen] = useState(false);
   const [letterOverride, setLetterOverride] = useState(false);
   const [reviewStatus, setReviewStatus] = useState<"idle" | "requesting" | "done">("idle");
+  const [disposition, setDisposition] = useState<DispositionResponse | null>(null);
+  const [payments, setPayments] = useState<PaymentRequest[]>([]);
+  const [dispositionRunning, setDispositionRunning] = useState(false);
   const photoInput = useRef<HTMLInputElement>(null);
   const csvInput = useRef<HTMLInputElement>(null);
   const resultsRef = useRef<HTMLDivElement>(null);
 
   const hasPhotos = photos.some((p) => p.signedUrl);
+
+  // Preview URLs pin the whole image in memory until revoked. Track every one
+  // handed out so it is released when its photo goes away or the page unmounts.
+  const previewUrls = useRef(new Set<string>());
+  function releasePreview(url: string) {
+    if (previewUrls.current.delete(url)) URL.revokeObjectURL(url);
+  }
+  useEffect(() => {
+    const urls = previewUrls.current;
+    return () => {
+      urls.forEach((u) => URL.revokeObjectURL(u));
+      urls.clear();
+    };
+  }, []);
 
   async function uploadPhotos(files: FileList) {
     for (const file of Array.from(files)) {
@@ -156,6 +179,7 @@ export default function WorkbenchPage() {
         signedUrl: null,
         uploading: true,
       };
+      previewUrls.current.add(item.previewUrl);
       setPhotos((p) => [...p, item]);
       const form = new FormData();
       form.append("file", file);
@@ -172,6 +196,7 @@ export default function WorkbenchPage() {
         );
       } catch (e) {
         setPhotos((p) => p.filter((x) => x.previewUrl !== item.previewUrl));
+        releasePreview(item.previewUrl);
         setError(`Photo upload failed: ${String(e)}`);
       }
     }
@@ -196,6 +221,8 @@ export default function WorkbenchPage() {
     setAudit(null);
     setLetterOverride(false);
     setReviewStatus("idle");
+    setDisposition(null);
+    setPayments([]);
     try {
       const json = await processOne(
         fnolText,
@@ -273,6 +300,58 @@ export default function WorkbenchPage() {
     }
   }
 
+  async function refreshDispositionAudit(claimId: number) {
+    const auditRes = await fetch(`/api/claim-workbench/claims/${claimId}/audit`);
+    if (!auditRes.ok) return;
+    const { audit: rows } = await auditRes.json();
+    const map: Record<string, AuditEntry> = {};
+    for (const row of rows) map[row.agent_name] = row;
+    setAudit(map);
+  }
+
+  async function runDisposition() {
+    if (!result || dispositionRunning) return;
+    setDispositionRunning(true);
+    setError(null);
+    try {
+      const res = await fetch(`/api/claim-workbench/claims/${result.claim_id}/disposition`, {
+        method: "POST",
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.detail ?? json.error ?? `HTTP ${res.status}`);
+      setDisposition(json);
+
+      const stored = await fetch(`/api/claim-workbench/claims/${result.claim_id}/disposition`);
+      if (stored.ok) setPayments((await stored.json()).payment_requests ?? []);
+      await refreshDispositionAudit(result.claim_id);
+    } catch (e) {
+      setError(String(e));
+    } finally {
+      setDispositionRunning(false);
+    }
+  }
+
+  async function handlePaymentAction(
+    paymentId: number,
+    action: string,
+    rejectionReason?: string
+  ) {
+    if (!result) return;
+    try {
+      const res = await fetch(`/api/claim-workbench/payments/${paymentId}`, {
+        method: "PATCH",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action, rejectionReason }),
+      });
+      const json = await res.json();
+      if (!res.ok) throw new Error(json.error ?? `HTTP ${res.status}`);
+      const stored = await fetch(`/api/claim-workbench/claims/${result.claim_id}/disposition`);
+      if (stored.ok) setPayments((await stored.json()).payment_requests ?? []);
+    } catch (e) {
+      setError(String(e));
+    }
+  }
+
   function copyLetter() {
     if (!result || letterBlocked) return;
     navigator.clipboard.writeText(result.communication.customer_letter);
@@ -300,209 +379,13 @@ export default function WorkbenchPage() {
       4
     : 0;
 
-  return (
-    <>
-      <AppHeader
-        active="workbench"
-        right={
-          result && (
-            <Link
-              href={`/audit/${result.claim_id}`}
-              className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
-            >
-              Audit trail
-            </Link>
-          )
-        }
-      />
-      <main className="mx-auto max-w-6xl px-4 py-8">
-        <div className="mb-6">
-          <h1 className="text-xl font-bold">Claims Triage Workbench</h1>
-          <p className="text-sm text-muted-foreground">
-            FNOL to routed claim in one pass — every decision cited and audited.
-          </p>
-        </div>
-
-      <div className="grid gap-6 lg:grid-cols-[400px,1fr]">
-        {/* Panel A — intake */}
-        <div className="space-y-4">
-          <section className="rounded-xl border bg-card p-4">
-            <h2 className="mb-2 text-sm font-semibold">New claim (Panel A)</h2>
-            <textarea
-              value={fnolText}
-              onChange={(e) => setFnolText(e.target.value)}
-              placeholder="Paste the raw First Notice of Loss here…"
-              rows={9}
-              className="w-full resize-y rounded-md border bg-background p-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            />
-
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {DEMO_SCENARIOS.map((s) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  title={s.hint}
-                  onClick={() => setFnolText(s.fnolText)}
-                  className="rounded-full border px-2.5 py-1 text-xs hover:bg-muted"
-                >
-                  {s.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Photo dropzone */}
-            <div
-              onDragOver={(e) => e.preventDefault()}
-              onDrop={(e) => {
-                e.preventDefault();
-                if (e.dataTransfer.files.length) uploadPhotos(e.dataTransfer.files);
-              }}
-              onClick={() => photoInput.current?.click()}
-              className="mt-3 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed p-4 text-center text-xs text-muted-foreground hover:bg-muted/50"
-            >
-              <ImagePlus className="size-5" aria-hidden />
-              Drop damage photos here or click to browse
-              <input
-                ref={photoInput}
-                type="file"
-                accept="image/jpeg,image/png,image/webp,image/heic"
-                multiple
-                hidden
-                onChange={(e) => e.target.files && uploadPhotos(e.target.files)}
-              />
-            </div>
-            {photos.length > 0 && (
-              <ul className="mt-2 flex flex-wrap gap-2">
-                {photos.map((p) => (
-                  <li key={p.previewUrl} className="relative">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
-                      src={p.previewUrl}
-                      alt={p.name}
-                      className="size-14 rounded-md border object-cover"
-                    />
-                    {p.uploading && (
-                      <span className="absolute inset-0 flex items-center justify-center rounded-md bg-background/70">
-                        <Loader2 className="size-4 animate-spin" aria-hidden />
-                      </span>
-                    )}
-                    <button
-                      type="button"
-                      aria-label={`Remove ${p.name}`}
-                      onClick={() =>
-                        setPhotos((all) => all.filter((x) => x.previewUrl !== p.previewUrl))
-                      }
-                      className="absolute -right-1.5 -top-1.5 rounded-full border bg-background p-0.5 shadow"
-                    >
-                      <X className="size-3" aria-hidden />
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            )}
-
-            <div className="mt-3 flex gap-2">
-              <Button
-                onClick={run}
-                disabled={running || fnolText.trim().length < 20 || photos.some((p) => p.uploading)}
-                className="flex-1"
-              >
-                {running ? (
-                  <Loader2 className="size-4 animate-spin" aria-hidden />
-                ) : (
-                  <Play className="size-4" aria-hidden />
-                )}
-                {running ? "Processing…" : "Process claim"}
-              </Button>
-              <Button
-                variant="outline"
-                onClick={() => csvInput.current?.click()}
-                disabled={running || !!batchProgress}
-                title="One FNOL per line"
-              >
-                <FileSpreadsheet className="size-4" aria-hidden />
-                Batch CSV
-              </Button>
-              <input
-                ref={csvInput}
-                type="file"
-                accept=".csv,text/csv"
-                hidden
-                onChange={(e) => {
-                  const f = e.target.files?.[0];
-                  if (f) runBatch(f);
-                  e.target.value = "";
-                }}
-              />
-            </div>
-
-            {error && (
-              <p className="mt-2 rounded-md border border-red-200 bg-red-50 p-2 text-xs text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
-                {error}
-              </p>
-            )}
-          </section>
-
-          {(batchProgress || batch.length > 0) && (
-            <section className="rounded-xl border bg-card p-4">
-              <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold">
-                <Upload className="size-4" aria-hidden /> Batch worklist
-              </h2>
-              {batchProgress && (
-                <p className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
-                  <Loader2 className="size-3.5 animate-spin" aria-hidden />
-                  {batchProgress}
-                </p>
-              )}
-              <div className="overflow-x-auto">
-                <table className="w-full text-xs">
-                  <thead>
-                    <tr className="border-b text-left text-muted-foreground">
-                      <th className="py-1 pr-2 font-medium">Ref</th>
-                      <th className="py-1 pr-2 font-medium">Severity</th>
-                      <th className="py-1 pr-2 font-medium">Fraud</th>
-                      <th className="py-1 font-medium">STP</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {batch.map((row, i) => (
-                      <tr key={i} className="border-b last:border-0">
-                        <td className="py-1 pr-2 font-mono">{row.ref}</td>
-                        <td className="py-1 pr-2">{row.error ? `failed: ${row.error.slice(0, 40)}` : row.band}</td>
-                        <td className="py-1 pr-2">{row.fraud}</td>
-                        <td className="py-1">{row.stp ? "YES" : "NO"}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </section>
-          )}
-
-          {(running || result) && (
-            <PipelineProgress steps={pipelineSteps(hasPhotos)} running={running} done={!!result} />
-          )}
-
-          {/* Panel T — timeline */}
-          {result && (
-            <ClaimsTimeline
-              severityBand={result.severity.overall_band}
-              handlerTeam={result.routing.handler_team}
-              priority={result.routing.priority}
-              reinsurance={result.severity.overall_band === "LARGE LOSS"}
-            />
-          )}
-        </div>
-
-        {/* Panel B — agent result cards */}
-        <div ref={resultsRef} className="space-y-4">
-          {!result && !running && (
-            <div className="flex h-64 items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground">
-              Process a claim to see the agent-by-agent triage here.
-            </div>
-          )}
-
-          {result && (
+  // The agent result cards depend only on the pipeline state below — not on
+  // the FNOL text or photo list — so they are built once per change to that
+  // state instead of on every keystroke in the intake box. The handlers the
+  // cards call read only this same state, so the dependency list is complete.
+  const resultPanels = useMemo(() => {
+    if (!result) return null;
+    return (
             <>
               <motion.div
                 initial={{ opacity: 0 }}
@@ -838,8 +721,227 @@ export default function WorkbenchPage() {
                   {result.communication.customer_letter}
                 </div>
               </AgentCard>
+
+              {/* Post-triage disposition phase — agents 10-13 */}
+              <DispositionPanel
+                claimId={result.claim_id}
+                claimStatus={result.status}
+                audit={audit}
+                result={disposition}
+                payments={payments}
+                running={dispositionRunning}
+                onRun={runDisposition}
+                onPaymentAction={handlePaymentAction}
+              />
             </>
+    );
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [result, audit, disposition, payments, dispositionRunning, copied, letterOverride, reviewStatus]);
+
+  return (
+    <>
+      <AppHeader
+        active="workbench"
+        right={
+          result && (
+            <Link
+              href={`/audit/${result.claim_id}`}
+              className="rounded-md px-3 py-1.5 text-sm font-medium text-slate-300 transition-colors hover:bg-white/5 hover:text-white"
+            >
+              Audit trail
+            </Link>
+          )
+        }
+      />
+      <main className="mx-auto max-w-6xl px-4 py-8">
+        <div className="mb-6">
+          <h1 className="text-xl font-bold">Claims Triage Workbench</h1>
+          <p className="text-sm text-muted-foreground">
+            FNOL to routed claim in one pass — every decision cited and audited.
+          </p>
+        </div>
+
+      <div className="grid gap-6 lg:grid-cols-[400px,1fr]">
+        {/* Panel A — intake */}
+        <div className="space-y-4">
+          <section className="rounded-xl border bg-card p-4">
+            <h2 className="mb-2 text-sm font-semibold">New claim (Panel A)</h2>
+            <textarea
+              value={fnolText}
+              onChange={(e) => setFnolText(e.target.value)}
+              placeholder="Paste the raw First Notice of Loss here…"
+              rows={9}
+              className="w-full resize-y rounded-md border bg-background p-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
+
+            <div className="mt-2 flex flex-wrap gap-1.5">
+              {DEMO_SCENARIOS.map((s) => (
+                <button
+                  key={s.id}
+                  type="button"
+                  title={s.hint}
+                  onClick={() => setFnolText(s.fnolText)}
+                  className="rounded-full border px-2.5 py-1 text-xs hover:bg-muted"
+                >
+                  {s.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Photo dropzone */}
+            <div
+              onDragOver={(e) => e.preventDefault()}
+              onDrop={(e) => {
+                e.preventDefault();
+                if (e.dataTransfer.files.length) uploadPhotos(e.dataTransfer.files);
+              }}
+              onClick={() => photoInput.current?.click()}
+              className="mt-3 flex cursor-pointer flex-col items-center justify-center gap-1 rounded-md border border-dashed p-4 text-center text-xs text-muted-foreground hover:bg-muted/50"
+            >
+              <ImagePlus className="size-5" aria-hidden />
+              Drop damage photos here or click to browse
+              <input
+                ref={photoInput}
+                type="file"
+                accept="image/jpeg,image/png,image/webp,image/heic"
+                multiple
+                hidden
+                onChange={(e) => e.target.files && uploadPhotos(e.target.files)}
+              />
+            </div>
+            {photos.length > 0 && (
+              <ul className="mt-2 flex flex-wrap gap-2">
+                {photos.map((p) => (
+                  <li key={p.previewUrl} className="relative">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={p.previewUrl}
+                      alt={p.name}
+                      className="size-14 rounded-md border object-cover"
+                    />
+                    {p.uploading && (
+                      <span className="absolute inset-0 flex items-center justify-center rounded-md bg-background/70">
+                        <Loader2 className="size-4 animate-spin" aria-hidden />
+                      </span>
+                    )}
+                    <button
+                      type="button"
+                      aria-label={`Remove ${p.name}`}
+                      onClick={() => {
+                        setPhotos((all) => all.filter((x) => x.previewUrl !== p.previewUrl));
+                        releasePreview(p.previewUrl);
+                      }}
+                      className="absolute -right-1.5 -top-1.5 rounded-full border bg-background p-0.5 shadow"
+                    >
+                      <X className="size-3" aria-hidden />
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            )}
+
+            <div className="mt-3 flex gap-2">
+              <Button
+                onClick={run}
+                disabled={running || fnolText.trim().length < 20 || photos.some((p) => p.uploading)}
+                className="flex-1"
+              >
+                {running ? (
+                  <Loader2 className="size-4 animate-spin" aria-hidden />
+                ) : (
+                  <Play className="size-4" aria-hidden />
+                )}
+                {running ? "Processing…" : "Process claim"}
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => csvInput.current?.click()}
+                disabled={running || !!batchProgress}
+                title="One FNOL per line"
+              >
+                <FileSpreadsheet className="size-4" aria-hidden />
+                Batch CSV
+              </Button>
+              <input
+                ref={csvInput}
+                type="file"
+                accept=".csv,text/csv"
+                hidden
+                onChange={(e) => {
+                  const f = e.target.files?.[0];
+                  if (f) runBatch(f);
+                  e.target.value = "";
+                }}
+              />
+            </div>
+
+            {error && (
+              <p className="mt-2 rounded-md border border-red-200 bg-red-50 p-2 text-xs text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+                {error}
+              </p>
+            )}
+          </section>
+
+          {(batchProgress || batch.length > 0) && (
+            <section className="rounded-xl border bg-card p-4">
+              <h2 className="mb-2 flex items-center gap-2 text-sm font-semibold">
+                <Upload className="size-4" aria-hidden /> Batch worklist
+              </h2>
+              {batchProgress && (
+                <p className="mb-2 flex items-center gap-2 text-xs text-muted-foreground">
+                  <Loader2 className="size-3.5 animate-spin" aria-hidden />
+                  {batchProgress}
+                </p>
+              )}
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs">
+                  <thead>
+                    <tr className="border-b text-left text-muted-foreground">
+                      <th className="py-1 pr-2 font-medium">Ref</th>
+                      <th className="py-1 pr-2 font-medium">Severity</th>
+                      <th className="py-1 pr-2 font-medium">Fraud</th>
+                      <th className="py-1 font-medium">STP</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {batch.map((row, i) => (
+                      <tr key={i} className="border-b last:border-0">
+                        <td className="py-1 pr-2 font-mono">{row.ref}</td>
+                        <td className="py-1 pr-2">{row.error ? `failed: ${row.error.slice(0, 40)}` : row.band}</td>
+                        <td className="py-1 pr-2">{row.fraud}</td>
+                        <td className="py-1">{row.stp ? "YES" : "NO"}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </section>
           )}
+
+          {(running || result) && (
+            <PipelineProgress steps={pipelineSteps(hasPhotos)} running={running} done={!!result} />
+          )}
+
+          {/* Panel T — timeline */}
+          {result && (
+            <ClaimsTimeline
+              severityBand={result.severity.overall_band}
+              handlerTeam={result.routing.handler_team}
+              priority={result.routing.priority}
+              reinsurance={result.severity.overall_band === "LARGE LOSS"}
+            />
+          )}
+        </div>
+
+        {/* Panel B — agent result cards */}
+        <div ref={resultsRef} className="space-y-4">
+          {!result && !running && (
+            <div className="flex h-64 items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground">
+              Process a claim to see the agent-by-agent triage here.
+            </div>
+          )}
+
+          {resultPanels}
         </div>
       </div>
 

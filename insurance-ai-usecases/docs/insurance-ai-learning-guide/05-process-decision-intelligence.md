@@ -445,8 +445,8 @@ flowchart LR
 | [Section 01 — Insurance Economics](./01-insurance-economics.md) | The before-state the business case needs |
 | [Program Week 3A](../insurance-ai-product-strategy-program/phase-2-ai-product-management-strategy.md) | Process intelligence as a working week |
 | [Addendum — future domains](../insurance-ai-product-strategy-program/addendum-future-domains.md) | Why this was the best idea in Plan C |
-| [Module 23 — Discovery Playbook](../ai-genai-insurance-roadmap/module-23-discovery-playbook.md) | The 12-step discovery this evidences |
-| [Module 35 — Causal AI](../ai-genai-insurance-roadmap/module-35-causal-ai-advanced-analytics.md) | Attribution beyond before/after |
+| [Module 23 — Discovery Playbook](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-23-discovery-playbook.md) | The 12-step discovery this evidences |
+| [Module 35 — Causal AI](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-35-causal-ai-advanced-analytics.md) | Attribution beyond before/after |
 
 ---
 

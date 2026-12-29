@@ -3,6 +3,6 @@
 -- of only the in-memory pipeline response.
 
 alter table audit_log
-  add column duration_ms integer,
-  add column tokens integer,
-  add column cost_usd numeric default 0;
+  add column if not exists duration_ms integer,
+  add column if not exists tokens integer,
+  add column if not exists cost_usd numeric default 0;

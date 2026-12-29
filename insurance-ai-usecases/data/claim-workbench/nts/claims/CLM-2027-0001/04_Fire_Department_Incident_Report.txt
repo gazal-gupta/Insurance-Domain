@@ -1,0 +1,21 @@
+FIRE DEPARTMENT INCIDENT REPORT (synthetic sample)
+
+Incident Number: HFD-2027-031187
+Date of Incident: 9 March 2027
+Time of Call: 02:37
+Incident Address: 100 Main St, Houston, TX, USA
+Incident Type: Fire - industrial premises
+Area of Origin: Electrical switch room, Building B
+Supposed Cause: Accidental - electrical failure in distribution switchgear
+Sprinkler System: Operated - finishing area
+Fire Alarm: Activated - central station signal received 02:35
+Appliances Attending: 6
+Time Under Control: 04:10
+
+Narrative:
+Crews found a well-developed fire in the switch room of Building B with spread
+into an adjoining production area through a cable riser. Sprinklers in the
+adjoining area were operating on arrival and had limited the spread. Power to
+the building was isolated by the utility at 02:58.
+
+--- SYNTHETIC DEMONSTRATION DATA. Not a real incident report. ---

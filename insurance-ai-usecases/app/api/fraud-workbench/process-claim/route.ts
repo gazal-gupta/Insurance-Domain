@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { runFraudPipeline } from "@/lib/fraud-workbench/agents/pipeline";
+import { indexClaimEntities } from "@/lib/fraud-workbench/agents/entity-link";
 import { getLine } from "@/lib/fraud-workbench/lines/registry";
 import { supabaseAdmin } from "@/lib/supabase/server";
 
@@ -77,6 +78,10 @@ export async function POST(request: Request) {
     if (updateError) {
       return NextResponse.json({ error: updateError.message }, { status: 500 });
     }
+
+    // Make this claim linkable by later ones — the indexed equivalent of the
+    // extraction having just been saved above.
+    await indexClaimEntities(lineConfig.id, claim.id, result.extraction.entities);
 
     return NextResponse.json({
       claim_id: claim.id,

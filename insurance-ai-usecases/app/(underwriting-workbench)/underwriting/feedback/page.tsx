@@ -1,10 +1,12 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { RefreshCw, Loader2, TrendingUp, TrendingDown, Minus, Sparkles, AlertTriangle } from "lucide-react";
+import { AiThinking } from "@/components/workbench/ai-thinking";
+import { RefreshCw, TrendingUp, TrendingDown, Minus, Sparkles, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { AppHeader } from "@/components/underwriting-workbench/panels/app-header";
+import { WorkbenchShell, UNDERWRITING_SUBNAV } from "@/components/workbench/shell";
+import { useRequestSignal, isAbortError } from "@/components/underwriting-workbench/use-request-signal";
 
 interface LineMeta {
   id: string;
@@ -46,17 +48,17 @@ interface Calibration {
 }
 
 const CONFIDENCE_STYLES: Record<string, string> = {
-  high: "text-green-700 bg-green-50 border-green-200 dark:text-green-300 dark:bg-green-950 dark:border-green-900",
-  medium: "text-amber-700 bg-amber-50 border-amber-200 dark:text-amber-300 dark:bg-amber-950 dark:border-amber-900",
-  low: "text-slate-600 bg-slate-50 border-slate-200 dark:text-slate-300 dark:bg-slate-900 dark:border-slate-700",
+  high: "text-wb-good bg-wb-good-surface border-wb-good",
+  medium: "text-wb-warn bg-wb-warn-surface border-wb-warn",
+  low: "text-wb-ink-muted bg-wb-canvas border-wb-line",
 };
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-xl border bg-card p-3">
-      <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{label}</p>
-      <p className="text-xl font-bold">{value}</p>
-      {hint && <p className="text-[11px] text-muted-foreground">{hint}</p>}
+    <div className="rounded-xl border bg-wb-surface p-3">
+      <p className="text-[11px] uppercase tracking-wide text-wb-ink-muted">{label}</p>
+      <p className="text-[26px] font-semibold tracking-tight">{value}</p>
+      {hint && <p className="text-[11px] text-wb-ink-muted">{hint}</p>}
     </div>
   );
 }
@@ -66,7 +68,8 @@ export default function FeedbackPage() {
   const [lineId, setLineId] = useState("property");
   const [stats, setStats] = useState<Stats | null>(null);
   const [seedCount, setSeedCount] = useState(0);
-  const [readiness, setReadiness] = useState<Readiness | null>(null);
+  // The readiness object is kept for the API contract; its reason reaches the UI via `message`.
+  const [, setReadiness] = useState<Readiness | null>(null);
   const [calibration, setCalibration] = useState<Calibration | null>(null);
   const [message, setMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -80,17 +83,24 @@ export default function FeedbackPage() {
       .catch(() => setLines([]));
   }, []);
 
+  const nextSignal = useRequestSignal();
+
   const loadStats = useCallback(() => {
+    const signal = nextSignal();
     setLoading(true);
-    fetch(`/api/underwriting-workbench/feedback?line=${lineId}`)
+    fetch(`/api/underwriting-workbench/feedback?line=${lineId}`, { signal })
       .then((r) => r.json())
       .then((d) => {
         setStats(d.stats ?? null);
         setSeedCount(d.seedCount ?? 0);
       })
-      .catch(() => setStats(null))
-      .finally(() => setLoading(false));
-  }, [lineId]);
+      .catch((e) => {
+        if (!isAbortError(e)) setStats(null);
+      })
+      .finally(() => {
+        if (!signal.aborted) setLoading(false);
+      });
+  }, [lineId, nextSignal]);
 
   useEffect(() => {
     setCalibration(null);
@@ -130,15 +140,21 @@ export default function FeedbackPage() {
   const canCalibrate = !!stats && stats.total >= 10 && stats.overrideCount >= 3;
 
   return (
-    <>
-      <AppHeader active="feedback" />
-      <main className="mx-auto max-w-5xl px-4 py-8">
+    <WorkbenchShell
+      active="underwriting"
+      breadcrumb={["Operations", "Feedback loop"]}
+      subnav={UNDERWRITING_SUBNAV}
+      subnavActive="feedback"
+      workspace={{ name: "Underwriting", scope: "Commercial Property · Cyber" }}
+      user={{ name: "Gazal Gupta", role: "Underwriter · signed in locally" }}
+    >
+      <div className="mx-auto max-w-5xl">
         <div className="mb-4">
-          <h1 className="flex items-center gap-2 text-xl font-bold">
-            <RefreshCw className="size-5 text-[#0891B2]" aria-hidden />
-            Underwriting Feedback Loop
+          <h1 className="flex items-center gap-2 text-[26px] font-semibold tracking-tight">
+            <RefreshCw className="size-5 text-wb-accent" aria-hidden />
+            Feedback loop
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-wb-ink-muted">
             Where underwriters agreed with the workbench and where they overrode it. The statistics are computed from
             recorded decisions; the calibration analysis only interprets those figures — it never counts anything itself.
             Only decisions recorded by a real underwriter count: seeded test rows are excluded, because a calibration
@@ -155,9 +171,10 @@ export default function FeedbackPage() {
                 onClick={() => setLineId(l.id)}
                 className={cn(
                   "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
-                  lineId === l.id ? "text-white" : "hover:bg-muted"
+                  lineId === l.id
+                  ? "border-wb-accent bg-wb-accent text-wb-accent-ink"
+                  : "border-wb-line hover:bg-wb-canvas"
                 )}
-                style={lineId === l.id ? { backgroundColor: l.accentColor, borderColor: l.accentColor } : undefined}
               >
                 {l.shortLabel}
               </button>
@@ -173,15 +190,15 @@ export default function FeedbackPage() {
                 : "Needs at least 10 real underwriter decisions including 3 overrides"
             }
           >
-            {analysing ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Sparkles className="size-4" aria-hidden />}
+            {analysing ? <AiThinking className="size-4" /> : <Sparkles className="size-4" aria-hidden />}
             {analysing ? "Analysing…" : "Run calibration analysis"}
           </Button>
         </div>
 
-        {loading && <p className="text-sm text-muted-foreground">Loading…</p>}
+        {loading && <p className="text-sm text-wb-ink-muted">Loading…</p>}
 
         {!loading && seedCount > 0 && (
-          <p className="mb-3 flex items-start gap-1.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
+          <p className="mb-3 flex items-start gap-1.5 rounded-xl border border-wb-warn bg-wb-warn-surface p-3 text-xs text-wb-warn">
             <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
             <span>
               <span className="font-semibold">
@@ -194,7 +211,7 @@ export default function FeedbackPage() {
         )}
 
         {!loading && stats && stats.total === 0 && (
-          <div className="flex h-48 flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-4 text-center text-sm text-muted-foreground">
+          <div className="flex h-48 flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-4 text-center text-sm text-wb-ink-muted">
             <p>
               No real underwriter decisions recorded for {selectedLine?.label ?? "this line"} yet.
               {seedCount > 0 && " The rows in the table are seeded test data and do not count."}
@@ -224,8 +241,8 @@ export default function FeedbackPage() {
             </div>
 
             {!canCalibrate && (
-              <p className="rounded-xl border border-dashed p-3 text-xs text-muted-foreground">
-                <span className="font-semibold text-foreground">Calibration not yet available.</span> It needs at least
+              <p className="rounded-xl border border-dashed p-3 text-xs text-wb-ink-muted">
+                <span className="font-semibold text-wb-ink">Calibration not yet available.</span> It needs at least
                 10 real decisions ({stats.total} so far) including 3 overrides ({stats.overrideCount} so far). The
                 figures above are real but the sample is too small to separate a calibration pattern from noise, so no
                 analysis is offered rather than one hedged with caveats.
@@ -233,19 +250,19 @@ export default function FeedbackPage() {
             )}
 
             {d && stats.overrideCount > 0 && (
-              <section className="rounded-xl border bg-card p-4">
+              <section className="rounded-xl border bg-wb-surface p-4">
                 <h2 className="mb-2 text-sm font-semibold">Which way did underwriters move the decision?</h2>
                 <div className="flex flex-wrap gap-3 text-sm">
                   <span className="inline-flex items-center gap-1.5">
-                    <TrendingUp className="size-4 text-red-500" aria-hidden />
+                    <TrendingUp className="size-4 text-wb-alert" aria-hidden />
                     {d.harsher} harsher — AI was too lenient
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <TrendingDown className="size-4 text-amber-500" aria-hidden />
+                    <TrendingDown className="size-4 text-wb-warn" aria-hidden />
                     {d.softer} softer — AI was too harsh
                   </span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Minus className="size-4 text-muted-foreground" aria-hidden />
+                    <Minus className="size-4 text-wb-ink-muted" aria-hidden />
                     {d.lateral} lateral
                   </span>
                 </div>
@@ -253,13 +270,13 @@ export default function FeedbackPage() {
             )}
 
             <div className="grid gap-4 md:grid-cols-2">
-              <section className="rounded-xl border bg-card p-4">
+              <section className="rounded-xl border bg-wb-surface p-4">
                 <h2 className="mb-2 text-sm font-semibold">Override rate by recommendation</h2>
                 <ul className="space-y-1.5">
                   {Object.entries(stats.byAiDecision).map(([decision, b]) => (
                     <li key={decision} className="flex items-center justify-between text-xs">
                       <span className="font-medium">{decision}</span>
-                      <span className="text-muted-foreground">
+                      <span className="text-wb-ink-muted">
                         {b.overrides}/{b.total} overridden ({b.overrideRatePct}%)
                       </span>
                     </li>
@@ -267,16 +284,16 @@ export default function FeedbackPage() {
                 </ul>
               </section>
 
-              <section className="rounded-xl border bg-card p-4">
+              <section className="rounded-xl border bg-wb-surface p-4">
                 <h2 className="mb-2 text-sm font-semibold">Most disputed rules</h2>
                 {stats.disputedRules.length === 0 ? (
-                  <p className="text-xs text-muted-foreground">No specific rules have been flagged as misapplied.</p>
+                  <p className="text-xs text-wb-ink-muted">No specific rules have been flagged as misapplied.</p>
                 ) : (
                   <ul className="space-y-1.5">
                     {stats.disputedRules.slice(0, 8).map((r) => (
                       <li key={r.rule} className="flex items-center justify-between text-xs">
                         <span className="font-mono font-semibold">{r.rule}</span>
-                        <span className="text-muted-foreground">
+                        <span className="text-wb-ink-muted">
                           disputed {r.count} time{r.count === 1 ? "" : "s"}
                         </span>
                       </li>
@@ -287,29 +304,29 @@ export default function FeedbackPage() {
             </div>
 
             {message && (
-              <p className="flex items-start gap-1.5 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
+              <p className="flex items-start gap-1.5 rounded-xl border border-wb-warn bg-wb-warn-surface p-3 text-xs text-wb-warn">
                 <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
                 {message}
               </p>
             )}
 
             {error && (
-              <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-xs text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+              <p className="rounded-xl border border-wb-alert bg-wb-alert-surface p-3 text-xs text-wb-alert">
                 {error}
               </p>
             )}
 
             {calibration && (
-              <section className="rounded-xl border-2 border-[#0891B2]/40 bg-card p-4">
+              <section className="rounded-xl border-2 border-wb-accent bg-wb-surface p-4">
                 <h2 className="mb-1 flex items-center gap-2 text-sm font-semibold">
-                  <Sparkles className="size-4 text-[#0891B2]" aria-hidden />
+                  <Sparkles className="size-4 text-wb-accent" aria-hidden />
                   Calibration analysis
                 </h2>
                 <p className="mb-3 text-sm">{calibration.headline}</p>
 
                 <div className="space-y-3">
                   {calibration.patterns.map((p, i) => (
-                    <div key={i} className="rounded-md border bg-muted p-3">
+                    <div key={i} className="rounded-md border bg-wb-canvas p-3">
                       <div className="mb-1 flex flex-wrap items-start justify-between gap-2">
                         <p className="text-sm font-medium">{p.observation}</p>
                         <span
@@ -321,7 +338,7 @@ export default function FeedbackPage() {
                           {p.confidence} confidence
                         </span>
                       </div>
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-xs text-wb-ink-muted">
                         <span className="font-semibold">Evidence:</span> {p.evidence}
                       </p>
                       <p className="mt-1 text-xs">
@@ -331,17 +348,17 @@ export default function FeedbackPage() {
                   ))}
                 </div>
 
-                <p className="mt-3 rounded-md border border-dashed p-2 text-xs text-muted-foreground">
+                <p className="mt-3 rounded-md border border-dashed p-2 text-xs text-wb-ink-muted">
                   <span className="font-semibold">Data sufficiency:</span> {calibration.data_sufficiency}
                 </p>
-                <p className="mt-2 text-[11px] text-muted-foreground">
+                <p className="mt-2 text-[11px] text-wb-ink-muted">
                   Suggestions only — no rule, threshold, or weight is changed automatically.
                 </p>
               </section>
             )}
           </div>
         )}
-      </main>
-    </>
+      </div>
+    </WorkbenchShell>
   );
 }

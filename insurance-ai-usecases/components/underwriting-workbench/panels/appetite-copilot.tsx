@@ -17,9 +17,12 @@ interface Turn {
 
 const SUGGESTIONS: Record<string, string[]> = {
   property: [
-    "Is wood-frame construction in a wildfire zone within appetite?",
-    "What do we require for a property in FEMA Flood Zone A?",
-    "Which controls are mandatory for a habitational risk?",
+    // The questions a UK property underwriter actually asks. The three here
+    // before were wildfire, FEMA flood zones and habitational — the American
+    // set, and the first thing anybody in this market would have read.
+    "Is composite panel construction with an EPS core within appetite?",
+    "What do we require for a property in Environment Agency Flood Zone 3?",
+    "Which protections are mandatory where sprinklers are not to LPC rules?",
   ],
   cyber: [
     "Is a risk with no MFA on privileged accounts within appetite?",

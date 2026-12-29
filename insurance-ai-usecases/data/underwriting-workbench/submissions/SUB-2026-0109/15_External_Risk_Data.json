@@ -1,0 +1,23 @@
+{
+  "_note": "SIMULATED enrichment data supplied with the sample pack. Not from the Environment Agency or any live hazard service.",
+  "source": "synthetic",
+  "simulated": true,
+  "locations": [
+    {
+      "location_id": "N01",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "LOW"
+    },
+    {
+      "location_id": "N02",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "LOW"
+    }
+  ]
+}

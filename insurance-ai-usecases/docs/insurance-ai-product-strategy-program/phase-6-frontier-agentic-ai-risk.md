@@ -25,7 +25,7 @@ flowchart TD
 
 **Objective.** Move from "agents are coming" to a defensible position on *where*, *at which autonomy rung*, and *why not the next one*.
 
-**Pull from library.** [M5](../ai-genai-insurance-roadmap/module-5-ai-agents-agentic-workflows.md), [M32 Agentic AI Infrastructure](../ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md), [M12 The Frontier](../ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md).
+**Pull from library.** [M5](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-5-ai-agents-agentic-workflows.md), [M32 Agentic AI Infrastructure](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md), [M12 The Frontier](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md).
 
 **The four agentic domains.** Agentic underwriting · agentic claims · agentic distribution · agentic operations. Plus the emerging actors: AI broker · AI customer · AI risk engineer.
 
@@ -63,7 +63,7 @@ That is genuinely unsolved, it sits at the intersection of identity, security, r
 
 **Objective.** Build [Framework 8](./frameworks.md#framework-8--ai-risk--insurability-framework) and [Portfolio 4](./portfolio.md#portfolio-4--ai-risk--insurability). Turn from *applying* AI to *underwriting* it.
 
-**Pull from library.** [M18 AI Security & MLSecOps](../ai-genai-insurance-roadmap/module-18-ai-security-mlsecops.md), [M6](../ai-genai-insurance-roadmap/module-6-ai-risk-ethics-eu-ai-act.md), [M16 Actuarial Science × AI](../ai-genai-insurance-roadmap/module-16-actuarial-science-and-ai.md). External sources in [sources.md](./sources.md) — both key papers verified.
+**Pull from library.** [M18 AI Security & MLSecOps](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-18-ai-security-mlsecops.md), [M6](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-6-ai-risk-ethics-eu-ai-act.md), [M16 Actuarial Science × AI](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-16-actuarial-science-and-ai.md). External sources in [sources.md](./sources.md) — both key papers verified.
 
 **Why this is your best positioning bet.** It inverts the competitive dynamic. In "AI for insurance," you compete with every technology consultancy and your insurance background is context. In "insurance of AI," **the insurance expertise is the scarce input** — you are competing with AI people who do not understand accumulation risk, policy wordings, exclusions or reinsurance structure. Fourteen years of P&C and specialty experience is exactly the qualification, and it is not quickly acquired by a technologist.
 
@@ -106,7 +106,7 @@ Output: an **AI insurability score** feeding appetite, pricing loading, coverage
 
 **Objective.** The reinsurance-grade version of Week 20. Directly leverages a specialty and reinsurance background.
 
-**Pull from library.** [M16](../ai-genai-insurance-roadmap/module-16-actuarial-science-and-ai.md), [M18](../ai-genai-insurance-roadmap/module-18-ai-security-mlsecops.md), [M12](../ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md).
+**Pull from library.** [M16](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-16-actuarial-science-and-ai.md), [M18](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-18-ai-security-mlsecops.md), [M12](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md).
 
 **The accumulation scenario.**
 
@@ -147,7 +147,7 @@ Most firms are thinking about (1). Very few are quantifying (2). **A board-level
 
 **Objective.** Cover the remaining frontier topics, organised around one question: **which insurance products could not exist without AI?**
 
-**Pull from library.** [M14 Emerging Technology Convergence](../ai-genai-insurance-roadmap/module-14-emerging-tech-convergence.md), [M9](../ai-genai-insurance-roadmap/module-9-insurance-innovation-value-creation.md), [M37 Sustainability & Green AI](../ai-genai-insurance-roadmap/module-37-sustainability-green-ai-esg.md).
+**Pull from library.** [M14 Emerging Technology Convergence](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-14-emerging-tech-convergence.md), [M9](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-9-insurance-innovation-value-creation.md), [M37 Sustainability & Green AI](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-37-sustainability-green-ai-esg.md).
 
 **Five themes, each a POV in itself:**
 
@@ -179,7 +179,7 @@ This is the move from technology consultant to strategy consultant: the five the
 
 **Objective.** Consolidate the wedge. Deep, current, and correct on the one market where your background, UC5, and the frontier agenda all intersect.
 
-**Pull from library.** [M13](../ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md), [Appendix F](../ai-genai-insurance-roadmap/appendix-f-line-of-business-cheat-sheets.md), [UC5 spec](../UC5-bordereaux-spec.md).
+**Pull from library.** [M13](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md), [Appendix F](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-f-line-of-business-cheat-sheets.md), [UC5 spec](../UC5-bordereaux-spec.md).
 
 **Get the current narrative right — this is the week's most important content.** In March 2026 Lloyd's announced a new strategy and **transitioned away from Blueprint Two as a named initiative**, retaining focus on common data standards, process simplification and technology modernisation, with Velonetic refocused on incremental modernisation and operational resilience. The **London Market Core Platform (LMCP)** is the vehicle now discussed for replacing multiple legacy platforms across premiums, claims and settlements.[^3]
 

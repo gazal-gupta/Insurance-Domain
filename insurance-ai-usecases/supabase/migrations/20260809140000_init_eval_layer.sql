@@ -14,7 +14,7 @@
 -- a regression signal, not a measurement of accuracy, and the two must never be
 -- printed in the same voice.
 
-create table eval_runs (
+create table if not exists eval_runs (
   id bigserial primary key,
   created_at timestamptz default now(),
   finished_at timestamptz,
@@ -46,7 +46,7 @@ create table eval_runs (
 comment on column eval_runs.basis is
   'What the cases are made of. An aggregate computed from authored cases is a regression signal and must never be reported as accuracy.';
 
-create table eval_results (
+create table if not exists eval_results (
   id bigserial primary key,
   run_id bigint not null references eval_runs(id) on delete cascade,
   case_id text not null,
@@ -64,10 +64,10 @@ create table eval_results (
   detail text
 );
 
-create index idx_eval_runs_suite on eval_runs (suite_id, created_at desc);
-create index idx_eval_runs_use_case on eval_runs (use_case, created_at desc);
-create index idx_eval_results_run on eval_results (run_id);
-create index idx_eval_results_case on eval_results (case_id);
+create index if not exists idx_eval_runs_suite on eval_runs (suite_id, created_at desc);
+create index if not exists idx_eval_runs_use_case on eval_runs (use_case, created_at desc);
+create index if not exists idx_eval_results_run on eval_results (run_id);
+create index if not exists idx_eval_results_case on eval_results (case_id);
 
 -- ---------------------------------------------------------------------------
 -- Prompt and model versioning on the audit trails

@@ -50,6 +50,9 @@
   .prose pre.mermaid.nomermaid{text-align:left;max-height:none;font-family:ui-monospace,Menlo,monospace}
   .prose pre.mermaid.nomermaid::before{content:"Diagram source (the renderer could not load in this view)";display:block;font:700 11px system-ui,sans-serif;color:var(--amber);margin-bottom:6px}
   .prose pre.mermaid[data-processed]{overflow-x:auto;cursor:zoom-in}
+  .prose pre.mermaid[data-processed]{border:1px solid var(--line);border-radius:8px;padding:16px}
+  .prose pre.mermaid[data-processed]::after{content:"Scroll sideways if cut off. Click or press Enter for full size.";display:block;text-align:right;font:12px system-ui,sans-serif;color:var(--muted);margin-top:8px}
+  .prose pre.mermaid.zoom[data-processed]::after{content:"Click or press Enter for the smaller view."}
   .prose pre.mermaid.zoom{cursor:zoom-out;text-align:left}
   .prose pre.mermaid svg{max-width:100%;height:auto}
   .rnav{display:flex;gap:12px;justify-content:space-between;flex-wrap:wrap;margin:44px 0 0;padding-top:20px;border-top:1px solid var(--line)}

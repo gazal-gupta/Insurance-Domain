@@ -1,12 +1,13 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { AiThinking } from "@/components/workbench/ai-thinking";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Mail, Paperclip, AlertTriangle, ArrowRight, X, Loader2, Inbox as InboxIcon } from "lucide-react";
+import { Mail, Paperclip, AlertTriangle, ArrowRight, X, Inbox as InboxIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { AppHeader } from "@/components/underwriting-workbench/panels/app-header";
+import { WorkbenchShell, UNDERWRITING_SUBNAV } from "@/components/workbench/shell";
 
 interface InboundItem {
   id: number;
@@ -74,12 +75,18 @@ export default function UnderwritingInboxPage() {
   }
 
   return (
-    <>
-      <AppHeader active="inbox" />
-      <main className="mx-auto max-w-5xl px-4 py-8">
+    <WorkbenchShell
+      active="underwriting"
+      breadcrumb={["Operations", "Submission inbox"]}
+      subnav={UNDERWRITING_SUBNAV}
+      subnavActive="inbox"
+      workspace={{ name: "Underwriting", scope: "Commercial Property · Cyber" }}
+      user={{ name: "Gazal Gupta", role: "Underwriter · signed in locally" }}
+    >
+      <div className="mx-auto max-w-5xl">
         <div className="mb-4">
-          <h1 className="text-xl font-bold">Submission Inbox</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-[26px] font-semibold tracking-tight">Inbox</h1>
+          <p className="text-sm text-wb-ink-muted">
             Submissions received by email. Each one is queued for review — nothing is scored until you confirm the
             extracted text and product line in the workbench.
           </p>
@@ -93,7 +100,7 @@ export default function UnderwritingInboxPage() {
               onClick={() => setStatus(t.key)}
               className={cn(
                 "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
-                status === t.key ? "border-[#0891B2] bg-[#0891B2] text-white" : "hover:bg-muted"
+                status === t.key ? "border-wb-accent bg-wb-accent text-white" : "hover:bg-wb-canvas"
               )}
             >
               {t.label}
@@ -102,7 +109,7 @@ export default function UnderwritingInboxPage() {
         </div>
 
         {error && (
-          <p className="mb-4 rounded-md border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+          <p className="mb-4 rounded-md border border-wb-alert bg-wb-alert-surface p-3 text-sm text-wb-alert">
             {error}
             <span className="mt-1 block text-xs">
               If this mentions a missing table, apply the migration in{" "}
@@ -112,17 +119,17 @@ export default function UnderwritingInboxPage() {
         )}
 
         {loading ? (
-          <div className="flex h-48 items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground">
-            <Loader2 className="mr-2 size-4 animate-spin" aria-hidden />
+          <div className="flex h-48 items-center justify-center rounded-xl border border-dashed text-sm text-wb-ink-muted">
+            <AiThinking className="mr-2 size-4" />
             Loading inbox…
           </div>
         ) : items.length === 0 ? (
-          <div className="flex h-48 flex-col items-center justify-center gap-2 rounded-xl border border-dashed text-center text-sm text-muted-foreground">
+          <div className="flex h-48 flex-col items-center justify-center gap-2 rounded-xl border border-dashed text-center text-sm text-wb-ink-muted">
             <InboxIcon className="size-6" aria-hidden />
             <p>No {status === "all" ? "" : status} submissions.</p>
             <p className="max-w-md text-xs">
               Point your email provider&apos;s inbound webhook at{" "}
-              <code className="rounded bg-muted px-1">/api/underwriting-workbench/inbound-email</code> to receive
+              <code className="rounded bg-wb-canvas px-1">/api/underwriting-workbench/inbound-email</code> to receive
               broker submissions here.
             </p>
           </div>
@@ -137,15 +144,15 @@ export default function UnderwritingInboxPage() {
                   key={item.id}
                   initial={{ opacity: 0, y: 4 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="rounded-xl border bg-card p-4"
+                  className="rounded-xl border bg-wb-surface p-4"
                 >
                   <div className="flex flex-wrap items-start justify-between gap-3">
                     <div className="min-w-0 flex-1">
                       <p className="flex items-center gap-2 text-sm font-semibold">
-                        <Mail className="size-4 shrink-0 text-[#0891B2]" aria-hidden />
+                        <Mail className="size-4 shrink-0 text-wb-accent" aria-hidden />
                         <span className="truncate">{item.subject || "(no subject)"}</span>
                       </p>
-                      <p className="mt-0.5 text-xs text-muted-foreground">
+                      <p className="mt-0.5 text-xs text-wb-ink-muted">
                         {item.from_name ? `${item.from_name} · ` : ""}
                         {item.from_email ?? "unknown sender"} ·{" "}
                         {new Date(item.created_at).toLocaleString()}
@@ -154,28 +161,28 @@ export default function UnderwritingInboxPage() {
 
                       <div className="mt-2 flex flex-wrap items-center gap-1.5">
                         {item.suggested_line && (
-                          <span className="rounded-full border border-[#0891B2] px-2 py-0.5 text-[11px] font-medium text-[#0891B2]">
+                          <span className="rounded-full border border-wb-accent px-2 py-0.5 text-[11px] font-medium text-wb-accent">
                             suggested: {item.suggested_line}
                           </span>
                         )}
                         {attachments.map((name) => (
                           <span
                             key={name}
-                            className="inline-flex items-center gap-1 rounded-full bg-muted px-2 py-0.5 text-[11px]"
+                            className="inline-flex items-center gap-1 rounded-full bg-wb-canvas px-2 py-0.5 text-[11px]"
                           >
                             <Paperclip className="size-3" aria-hidden />
                             {name}
                           </span>
                         ))}
                         {item.status !== "pending" && (
-                          <span className="rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium capitalize">
+                          <span className="rounded-full bg-wb-canvas px-2 py-0.5 text-[11px] font-medium capitalize">
                             {item.status}
                           </span>
                         )}
                       </div>
 
                       {attachmentErrors.length > 0 && (
-                        <div className="mt-2 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
+                        <div className="mt-2 rounded-md border border-wb-warn bg-wb-warn-surface p-2 text-xs text-wb-warn">
                           <p className="flex items-center gap-1 font-semibold">
                             <AlertTriangle className="size-3.5" aria-hidden />
                             Some attachments could not be read:
@@ -213,7 +220,7 @@ export default function UnderwritingInboxPage() {
                               aria-label="Dismiss"
                             >
                               {busyId === item.id ? (
-                                <Loader2 className="size-3.5 animate-spin" aria-hidden />
+                                <AiThinking className="size-3.5" />
                               ) : (
                                 <X className="size-3.5" aria-hidden />
                               )}
@@ -227,12 +234,12 @@ export default function UnderwritingInboxPage() {
                   <button
                     type="button"
                     onClick={() => setExpanded(isOpen ? null : item.id)}
-                    className="mt-2 text-xs font-medium text-[#0891B2] hover:underline"
+                    className="mt-2 text-xs font-medium text-wb-accent hover:underline"
                   >
                     {isOpen ? "Hide" : "Preview"} extracted text
                   </button>
                   {isOpen && (
-                    <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-md border bg-muted/40 p-3 text-xs leading-relaxed">
+                    <pre className="mt-2 max-h-64 overflow-auto whitespace-pre-wrap rounded-md border bg-wb-canvas p-3 text-xs leading-relaxed">
                       {item.extracted_text || "(no text extracted)"}
                     </pre>
                   )}
@@ -241,7 +248,7 @@ export default function UnderwritingInboxPage() {
             })}
           </ul>
         )}
-      </main>
-    </>
+      </div>
+    </WorkbenchShell>
   );
 }

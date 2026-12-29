@@ -1,0 +1,14 @@
+FIRE PROTECTION INSPECTION CERTIFICATE (synthetic sample)
+
+Certificate Number: FPI-88213
+Premises: 100 Main St, Houston, TX, USA
+Systems Inspected: Automatic sprinkler system and central-station fire alarm
+Date of Inspection: 18 November 2026
+Next Inspection Due: 18 November 2027
+Inspected by: Lone Star Fire Protection Services
+Result: Satisfactory - no impairments recorded
+
+This certificate confirms that the automatic sprinkler system and the fire alarm
+system at the above premises were inspected and tested on the date shown.
+
+--- SYNTHETIC DEMONSTRATION DATA. Not a real certificate. ---

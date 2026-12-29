@@ -346,8 +346,8 @@ Inference consumes energy, and at scale it appears in three places an insurer ac
 | [Section 33 §33.5](./33-document-and-multimodal-ai.md#335-photographs-of-damage--a-different-problem-wearing-the-same-hat) | Why photographic evidence was already fragile |
 | [Section 16 §16.4](./16-reference-sections.md#164-ai-security--adversarial-robustness--full-treatment) | The adversarial treatment behind §39.4 |
 | [Section 01 §1.7](./01-insurance-economics.md#17-lines-of-business--and-what-makes-a-line-ai-friendly) | Which lines these convergences actually touch |
-| [Module 14 — Emerging Technology Convergence](../ai-genai-insurance-roadmap/module-14-emerging-tech-convergence.md) | The technology detail, at greater depth |
-| [Module 37 — Sustainability, Green AI & ESG](../ai-genai-insurance-roadmap/module-37-sustainability-green-ai-esg.md) | The sustainability treatment in full |
+| [Module 14 — Emerging Technology Convergence](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-14-emerging-tech-convergence.md) | The technology detail, at greater depth |
+| [Module 37 — Sustainability, Green AI & ESG](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-37-sustainability-green-ai-esg.md) | The sustainability treatment in full |
 
 ---
 

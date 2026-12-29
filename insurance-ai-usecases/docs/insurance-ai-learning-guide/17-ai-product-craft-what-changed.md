@@ -492,7 +492,7 @@ flowchart LR
 | [Section 14 — Failure & Recovery](./14-ai-failure-exit-recovery.md) | Provider withdrawal, switching cost, the audit trail |
 | [Section 16 §16.4](./16-reference-sections.md#164-ai-security--adversarial-robustness--full-treatment) | Permission scoping as the confused-deputy defence |
 | [Section 11 §11.2](./11-ai-evolution-anticipation.md#112-where-durable-advantage-sits-when-models-commoditise) | Why organisational memory is a data-rights question |
-| [Module 32 — Agentic AI Infrastructure](../ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md) | Orchestration, registry, identity, memory, observability |
+| [Module 32 — Agentic AI Infrastructure](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md) | Orchestration, registry, identity, memory, observability |
 
 ---
 

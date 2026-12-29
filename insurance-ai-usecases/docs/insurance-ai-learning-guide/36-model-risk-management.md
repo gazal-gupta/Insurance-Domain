@@ -419,8 +419,8 @@ Of [the 37 documents](./18-ai-product-process-documentation.md#182-the-documenta
 | [Section 14 §14.1](./14-ai-failure-exit-recovery.md#141-why-ai-failure-is-structurally-different) | Why AI failure is correlated, which is the ORSA argument |
 | [Section 27 §27.7](./27-end-to-end-agentic-claims.md#277-day-2--what-running-it-actually-looks-like) | The monitoring that is also a validation condition |
 | [Section 13 §13.5.2](./13-core-modernisation-platform-strategy.md#1352-the-supply-chain-you-cannot-see) | Why the registered model may not be the running model |
-| [Module 33 — Responsible AI &amp; Fairness Engineering](../ai-genai-insurance-roadmap/module-33-responsible-ai-fairness-explainability-engineering.md) | Explainability evidence a validator will ask for |
-| [Module 34 — AI Evaluation &amp; QA Engineering](../ai-genai-insurance-roadmap/module-34-ai-evaluation-qa-engineering.md) | The testing depth behind question 5 |
+| [Module 33 — Responsible AI &amp; Fairness Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-33-responsible-ai-fairness-explainability-engineering.md) | Explainability evidence a validator will ask for |
+| [Module 34 — AI Evaluation &amp; QA Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-34-ai-evaluation-qa-engineering.md) | The testing depth behind question 5 |
 
 ---
 

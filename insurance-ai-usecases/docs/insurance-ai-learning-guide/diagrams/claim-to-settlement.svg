@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="pd" viewBox="0 0 480 752" width="480" height="752" role="img" aria-labelledby="claim-to-settlement-title claim-to-settlement-desc">
+<title id="claim-to-settlement-title">Claims: first notice to payment</title>
+<desc id="claim-to-settlement-desc">Reports a loss. Takes details, finds policy. Is it covered?. Collects documents, assesses. Fraud or complexity?. Reserve within authority?. Pays the customer.</desc>
+<style>.pd{--i:var(--ink,#191F2B);--m:var(--muted,#5c6675);--p:var(--panel,#fff);--a:var(--accent,#0f7b83);display:block;width:100%;max-width:480px;height:auto;margin:16px auto;font-family:system-ui,sans-serif}
+@media (prefers-color-scheme:dark){.pd{--i:var(--ink,#E9EBEF);--m:var(--muted,#98A2B3);--p:var(--panel,#171b23);--a:var(--accent,#3fb4bd)}}
+.pd rect{fill:var(--p);stroke:var(--m)}.pd .focal{stroke:var(--a);stroke-width:2}.pd .side{stroke-dasharray:4 3}
+.pd .ln{fill:none;stroke:var(--m)}.pd .head{fill:var(--m)}.pd text{fill:var(--i);text-anchor:middle}
+.pd .t{font-size:15px;font-weight:700}.pd .s{font-size:14px}.pd .tag{font:12px ui-monospace,Menlo,monospace;fill:var(--m)}.pd .l{text-anchor:start}</style>
+<defs><marker id="claim-to-settlement-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto"><path class="head" d="M0 0L8 4L0 8z"/></marker></defs>
+<rect x="24" y="8" width="264" height="64" rx="8"/>
+<text class="tag" x="156" y="32">CUSTOMER</text>
+<text class="t" x="156" y="56">Reports a loss</text>
+<path class="ln" d="M156 72V120" marker-end="url(#claim-to-settlement-a)"/>
+<rect x="24" y="120" width="264" height="64" rx="8"/>
+<text class="tag" x="156" y="144">CLAIMS INTAKE</text>
+<text class="t" x="156" y="168">Takes details, finds policy</text>
+<path class="ln" d="M156 184V232" marker-end="url(#claim-to-settlement-a)"/>
+<rect class="focal" x="24" y="232" width="264" height="64" rx="8"/>
+<text class="tag" x="156" y="256">HANDLER</text>
+<text class="t" x="156" y="280">Is it covered?</text>
+<path class="ln" d="M288 264H344" marker-end="url(#claim-to-settlement-a)"/>
+<text class="tag" x="316" y="256">NO</text>
+<rect class="side" x="344" y="232" width="128" height="64" rx="8"/>
+<text class="s" x="408" y="260">Decline</text>
+<text class="s" x="408" y="280">letter</text>
+<path class="ln" d="M156 296V344" marker-end="url(#claim-to-settlement-a)"/>
+<text class="tag l" x="168" y="324">YES, THEN 3-14 DAYS</text>
+<rect x="24" y="344" width="264" height="64" rx="8"/>
+<text class="tag" x="156" y="368">HANDLER</text>
+<text class="t" x="156" y="392">Collects documents, assesses</text>
+<path class="ln" d="M156 408V456" marker-end="url(#claim-to-settlement-a)"/>
+<rect x="24" y="456" width="264" height="64" rx="8"/>
+<text class="tag" x="156" y="480">HANDLER</text>
+<text class="t" x="156" y="504">Fraud or complexity?</text>
+<path class="ln" d="M288 488H344" marker-end="url(#claim-to-settlement-a)"/>
+<text class="tag" x="316" y="480">YES</text>
+<rect class="side" x="344" y="456" width="128" height="64" rx="8"/>
+<text class="s" x="408" y="484">Fraud team</text>
+<text class="s" x="408" y="504">(see 56.2)</text>
+<path class="ln" d="M156 520V568" marker-end="url(#claim-to-settlement-a)"/>
+<text class="tag l" x="168" y="548">NO</text>
+<rect x="24" y="568" width="264" height="64" rx="8"/>
+<text class="tag" x="156" y="592">HANDLER</text>
+<text class="t" x="156" y="616">Reserve within authority?</text>
+<path class="ln" d="M288 600H344" marker-end="url(#claim-to-settlement-a)"/>
+<text class="tag" x="316" y="592">NO</text>
+<rect class="side" x="344" y="568" width="128" height="64" rx="8"/>
+<text class="s" x="408" y="596">Team leader</text>
+<text class="s" x="408" y="616">queue</text>
+<path class="ln" d="M408 632V704Q408 712 400 712H288" marker-end="url(#claim-to-settlement-a)"/>
+<path class="ln" d="M156 632V680" marker-end="url(#claim-to-settlement-a)"/>
+<text class="tag l" x="168" y="660">YES</text>
+<rect x="24" y="680" width="264" height="64" rx="32"/>
+<text class="tag" x="156" y="704">CODE</text>
+<text class="t" x="156" y="728">Pays the customer</text>
+</svg>

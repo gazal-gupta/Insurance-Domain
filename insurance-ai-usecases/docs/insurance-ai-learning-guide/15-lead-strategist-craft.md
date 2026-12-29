@@ -354,7 +354,7 @@ Fiduciary duty and AI oversight · **what a board actually needs to know vs. wha
 | [Section 12 — Consulting & Executive Craft](./12-consulting-gtm-executive-craft.md) | The conversion layer this builds on |
 | [Section 07 — Second-Order Effects](./07-second-order-effects.md) | Where the citable positions come from |
 | [Program exit criteria](../insurance-ai-product-strategy-program/README.md#7-exit-criteria) | Including *a named point of view others argue with* |
-| [Module 8 — Synthesis & First Publication](../ai-genai-insurance-roadmap/module-8-synthesis-first-publication.md) | Publishing a flagship POV |
+| [Module 8 — Synthesis & First Publication](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-8-synthesis-first-publication.md) | Publishing a flagship POV |
 
 ---
 

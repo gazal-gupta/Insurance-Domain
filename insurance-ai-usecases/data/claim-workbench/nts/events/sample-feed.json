@@ -1,0 +1,44 @@
+{
+  "_note": "SIMULATED EVENT FEED. These events are invented for the proof of concept and are not sourced from any weather, catastrophe or news service. Anything derived from this file is labelled as simulated wherever it is shown.",
+  "simulated": true,
+  "events": [
+    {
+      "id": "EVT-2027-014",
+      "name": "Hurricane Delta (simulated)",
+      "peril": "storm",
+      "date": "2027-08-28",
+      "severity": "Category 3 at landfall",
+      "areas": [
+        { "city": "New Orleans", "state": "LA" },
+        { "city": "Baton Rouge", "state": "LA" },
+        { "city": "Lake Charles", "state": "LA" },
+        { "city": "Mobile", "state": "AL" },
+        { "city": "Beaumont", "state": "TX" }
+      ]
+    },
+    {
+      "id": "EVT-2027-019",
+      "name": "North Texas hailstorm (simulated)",
+      "peril": "storm",
+      "date": "2027-09-14",
+      "severity": "Hail to 6cm reported",
+      "areas": [{ "city": "Dallas", "state": "TX" }]
+    },
+    {
+      "id": "EVT-2027-022",
+      "name": "Mississippi river flood crest (simulated)",
+      "peril": "flood",
+      "date": "2027-09-30",
+      "severity": "Major flood stage",
+      "areas": [{ "city": "Memphis", "state": "TN" }]
+    },
+    {
+      "id": "EVT-2027-025",
+      "name": "Southern California wildfire (simulated)",
+      "peril": "fire",
+      "date": "2027-10-06",
+      "severity": "Evacuation orders issued",
+      "areas": [{ "state": "CA" }]
+    }
+  ]
+}

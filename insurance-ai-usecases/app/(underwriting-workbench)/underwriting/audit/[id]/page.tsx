@@ -3,7 +3,7 @@
 import { useEffect, useState, use } from "react";
 import { ScrollText, ChevronRight, Cpu, Code2, AlertTriangle } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { AppHeader } from "@/components/underwriting-workbench/panels/app-header";
+import { WorkbenchShell, UNDERWRITING_SUBNAV } from "@/components/workbench/shell";
 
 interface TraceRow {
   id: number;
@@ -44,12 +44,12 @@ interface Submission {
 function Collapsible({ label, children, mono }: { label: string; children: string; mono?: boolean }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="rounded-md border bg-background">
+    <div className="rounded-md border bg-wb-canvas">
       <button
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="flex w-full items-center gap-1.5 p-2 text-left text-[11px] font-semibold text-muted-foreground hover:text-foreground"
+        className="flex w-full items-center gap-1.5 p-2 text-left text-[11px] font-semibold text-wb-ink-muted hover:text-wb-ink"
       >
         <ChevronRight className={cn("size-3 transition-transform", open && "rotate-90")} aria-hidden />
         {label}
@@ -91,34 +91,39 @@ export default function AuditTracePage({ params }: { params: Promise<{ id: strin
   }, [id]);
 
   return (
-    <>
-      <AppHeader active="audit" />
-      <main className="mx-auto max-w-5xl px-4 py-8">
+    <WorkbenchShell
+      active="underwriting"
+      breadcrumb={["Operations", "Audit trail"]}
+      subnav={UNDERWRITING_SUBNAV}
+      workspace={{ name: "Underwriting", scope: "Commercial Property · Cyber" }}
+      user={{ name: "Gazal Gupta", role: "Underwriter · signed in locally" }}
+    >
+      <div className="mx-auto max-w-5xl">
         <div className="mb-6">
-          <h1 className="flex items-center gap-2 text-xl font-bold">
-            <ScrollText className="size-5 text-[#0891B2]" aria-hidden />
+          <h1 className="flex items-center gap-2 text-[26px] font-semibold tracking-tight">
+            <ScrollText className="size-5 text-wb-accent" aria-hidden />
             Audit Trace — submission #{id}
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-wb-ink-muted">
             Every model call made for this decision, in order, with the exact prompt sent and the validated output
             returned. Deterministic steps make no model call and are listed separately with where their output is stored.
           </p>
         </div>
 
-        {loading && <p className="text-sm text-muted-foreground">Loading…</p>}
+        {loading && <p className="text-sm text-wb-ink-muted">Loading…</p>}
         {error && (
-          <p className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300">
+          <p className="rounded-xl border border-wb-alert bg-wb-alert-surface p-3 text-sm text-wb-alert">
             {error}
           </p>
         )}
 
         {submission && (
           <div className="space-y-4">
-            <section className="rounded-xl border bg-card p-4">
+            <section className="rounded-xl border bg-wb-surface p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="text-sm font-semibold">{submission.applicant_name ?? "Unknown applicant"}</p>
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-xs text-wb-ink-muted">
                     {submission.product_line} · {new Date(submission.created_at).toLocaleString()} ·{" "}
                     {submission.total_tokens?.toLocaleString() ?? "—"} tokens ·{" "}
                     {submission.processing_time_ms ? `${(submission.processing_time_ms / 1000).toFixed(1)}s` : "—"}
@@ -129,12 +134,12 @@ export default function AuditTracePage({ params }: { params: Promise<{ id: strin
                 </span>
               </div>
               {trace[0]?.run_id && (
-                <p className="mt-2 font-mono text-[10px] text-muted-foreground">run_id {trace[0].run_id}</p>
+                <p className="mt-2 font-mono text-[10px] text-wb-ink-muted">run_id {trace[0].run_id}</p>
               )}
             </section>
 
             {trace.length === 0 && (
-              <p className="flex items-start gap-2 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
+              <p className="flex items-start gap-2 rounded-xl border border-wb-warn bg-wb-warn-surface p-3 text-xs text-wb-warn">
                 <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
                 No audit rows are linked to this submission. Runs processed before audit correlation was added have
                 unlinked rows — they exist in <code>uw_audit_log</code> but cannot be joined to this decision.
@@ -142,20 +147,20 @@ export default function AuditTracePage({ params }: { params: Promise<{ id: strin
             )}
 
             {trace.map((row, i) => (
-              <section key={row.id} className="rounded-xl border bg-card p-4">
+              <section key={row.id} className="rounded-xl border bg-wb-surface p-4">
                 <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                   <h2 className="flex items-center gap-2 text-sm font-semibold">
                     <span className="flex size-5 items-center justify-center rounded-full border text-[10px]">
                       {i + 1}
                     </span>
-                    <Cpu className="size-3.5 text-violet-500" aria-hidden />
+                    <Cpu className="size-3.5 text-wb-info" aria-hidden />
                     <code className="font-mono text-xs">{row.agent_name}</code>
                   </h2>
-                  <span className="text-[11px] text-muted-foreground">
+                  <span className="text-[11px] text-wb-ink-muted">
                     {row.provider} · {row.duration_ms != null ? `${(row.duration_ms / 1000).toFixed(1)}s` : "—"} ·{" "}
                     {row.tokens?.toLocaleString() ?? "—"} tokens
                     {row.guardrail_triggered && (
-                      <span className="ml-2 rounded-full bg-red-100 px-1.5 py-0.5 font-semibold text-red-700 dark:bg-red-950 dark:text-red-300">
+                      <span className="ml-2 rounded-full bg-wb-alert-surface px-1.5 py-0.5 font-semibold text-wb-alert">
                         guardrail
                       </span>
                     )}
@@ -171,12 +176,12 @@ export default function AuditTracePage({ params }: { params: Promise<{ id: strin
               </section>
             ))}
 
-            <section className="rounded-xl border-2 border-emerald-300 bg-emerald-50 p-4 dark:border-emerald-800 dark:bg-emerald-950">
+            <section className="rounded-xl border-2 border-wb-good bg-wb-good-surface p-4">
               <h2 className="mb-1 flex items-center gap-2 text-sm font-semibold">
                 <Code2 className="size-4" aria-hidden />
                 Deterministic steps — no model call, no audit row
               </h2>
-              <p className="mb-2 text-xs text-muted-foreground">
+              <p className="mb-2 text-xs text-wb-ink-muted">
                 These ran in code. Their output is stored on the submission record itself, and re-running them on the
                 same inputs reproduces the same result exactly.
               </p>
@@ -184,7 +189,7 @@ export default function AuditTracePage({ params }: { params: Promise<{ id: strin
                 {deterministic.map((d) => (
                   <li key={d.agent} className="flex flex-wrap items-baseline gap-2 text-xs">
                     <code className="font-mono font-semibold">{d.agent}</code>
-                    <span className="text-muted-foreground">→ {d.storedOn}</span>
+                    <span className="text-wb-ink-muted">→ {d.storedOn}</span>
                   </li>
                 ))}
               </ul>
@@ -214,7 +219,7 @@ export default function AuditTracePage({ params }: { params: Promise<{ id: strin
             </section>
           </div>
         )}
-      </main>
-    </>
+      </div>
+    </WorkbenchShell>
   );
 }

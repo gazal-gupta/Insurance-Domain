@@ -705,10 +705,10 @@ Confidence grades per the [guide's source discipline](./README.md#source-discipl
 | [Master roadmap §4.12](../insurance-ai-master-roadmap.md) | The register entry this section expands |
 | [Master roadmap §4.6](../insurance-ai-master-roadmap.md) | AI economics & value realisation — the *next* economics layer, which depends on this one |
 | [Framework 5 — AI Business Case Calculator](../insurance-ai-product-strategy-program/frameworks.md#framework-5--ai-business-case-calculator) | The instrument that operationalises §1.3 |
-| [Module 16 — Actuarial Science × AI](../ai-genai-insurance-roadmap/module-16-actuarial-science-and-ai.md) | Deeper actuarial treatment; the GLM→GBM modernisation argument |
-| [Module 26 — Business Case & Value Engineering](../ai-genai-insurance-roadmap/module-26-business-case-value-engineering.md) | The 3-year NPV model, worked |
-| [Appendix F — Line-of-Business Cheat Sheets](../ai-genai-insurance-roadmap/appendix-f-line-of-business-cheat-sheets.md) | One-glance pre-meeting cards per line |
-| [Appendix H — Numbers Every Expert Knows](../ai-genai-insurance-roadmap/appendix-h-numbers-every-expert-knows.md) | Benchmark ranges and sanity-check reflexes |
+| [Module 16 — Actuarial Science × AI](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-16-actuarial-science-and-ai.md) | Deeper actuarial treatment; the GLM→GBM modernisation argument |
+| [Module 26 — Business Case & Value Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-26-business-case-value-engineering.md) | The 3-year NPV model, worked |
+| [Appendix F — Line-of-Business Cheat Sheets](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-f-line-of-business-cheat-sheets.md) | One-glance pre-meeting cards per line |
+| [Appendix H — Numbers Every Expert Knows](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-h-numbers-every-expert-knows.md) | Benchmark ranges and sanity-check reflexes |
 
 ---
 

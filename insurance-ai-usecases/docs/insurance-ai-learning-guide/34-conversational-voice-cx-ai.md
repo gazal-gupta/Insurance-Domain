@@ -355,7 +355,7 @@ Now the number the dashboard does not carry:
 | [Section 07](./07-second-order-effects.md) | Second-order effects, including the frontline workload shift |
 | [Section 03 §3.2](./03-trust-adoption-fear-barrier.md#32-the-accountability-architecture) | Why assist preserves accountability for free |
 | [Section 33](./33-document-and-multimodal-ai.md) | The other modality, and the same compounding argument |
-| [Module 21 — Conversational, Voice & CX AI](../ai-genai-insurance-roadmap/module-21-conversational-voice-cx-ai.md) | The technical stack in greater depth |
+| [Module 21 — Conversational, Voice & CX AI](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-21-conversational-voice-cx-ai.md) | The technical stack in greater depth |
 
 ---
 

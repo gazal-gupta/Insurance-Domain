@@ -1,4 +1,5 @@
 import { LineConfig, ExtractionOutput, MatchedEvidence } from "@/lib/underwriting-workbench/lines/types";
+import { lossHistoryAnchor, protectionAnchor, catExposureAnchor, constructionAnchor, occupancyAnchor } from "@/lib/underwriting-workbench/agents/anchored-scores";
 import { loadTextFile, loadJsonFile } from "@/lib/underwriting-workbench/rules";
 import { tokenize, anyTokenOverlap } from "@/lib/underwriting-workbench/utils/text-match";
 
@@ -63,11 +64,29 @@ function matchEvidence(extraction: ExtractionOutput, corpus: unknown[]): Matched
 // from free text across runs, so cross-check against the structured field
 // rather than relying solely on the model's own rule application.
 function sanitizeAdRules(extraction: ExtractionOutput, triggeredAdRules: string[]): string[] {
+  let rules = [...triggeredAdRules];
+
   const hasUnrepairedLoss = extraction.prior_losses.some((l) => l.remediated === false);
-  if (hasUnrepairedLoss && !triggeredAdRules.includes("AD-2")) {
-    return [...triggeredAdRules, "AD-2"];
-  }
-  return triggeredAdRules;
+  if (hasUnrepairedLoss && !rules.includes("AD-2")) rules.push("AD-2");
+
+  // AD-4 ("two or more prior property losses exceeding $250K in the last 5
+  // years") has a structured precondition, and the model applied it on one
+  // run and not the next against the same loss run — which flipped Decline to
+  // Refer. Code decides the precondition both ways: it adds AD-4 when the loss
+  // run meets it and removes it when the loss run does not, so the model's
+  // reading of a spreadsheet never decides an auto-decline.
+  const cutoff = new Date();
+  cutoff.setFullYear(cutoff.getFullYear() - 5);
+  const largeRecent = extraction.prior_losses.filter((l) => {
+    if ((l.amount_usd ?? 0) <= 250_000) return false;
+    if (!l.date) return true; // an undated loss counts; the burden is on the pack to date it
+    const d = new Date(l.date);
+    return Number.isNaN(d.getTime()) ? true : d >= cutoff;
+  }).length;
+  if (largeRecent >= 2 && !rules.includes("AD-4")) rules.push("AD-4");
+  if (largeRecent < 2) rules = rules.filter((r) => r !== "AD-4");
+
+  return rules;
 }
 
 function classifyOccupancy(industry: string | null): string {
@@ -87,9 +106,10 @@ export const propertyLine: LineConfig = {
   isFullyWired: true,
 
   extractionPromptGuidance: `Commercial property-specific guidance:
-- REQUIRED: always include one key_fact with label exactly "Property location" and value set to the city and state/region mentioned in the text (e.g. value "Malibu, California"). This is mandatory even if it means duplicating information from elsewhere in the text — it is the only way the catastrophe/hazard-zone matching step can work. If no location is stated at all, use value "Not stated".
-- Other key_facts: construction type, building age, roof age/condition, square footage, number of stories, protection systems (sprinklers, fire alarm, security).
-- risk_factors_present / absent / unknown: control names such as "automatic sprinkler system", "central-station fire alarm", "updated electrical (within 25 years)", "defensible space clearance", "flood insurance", "elevation certificate", "security monitoring", "boiler inspection current".`,
+- REQUIRED: always include one key_fact with label exactly "Property location" and value set to the town and county or postcode mentioned in the text (e.g. value "Slough, Berkshire SL1 4DX"). This is mandatory even if it means duplicating information from elsewhere in the text — it is the only way the catastrophe/hazard-zone matching step can work. If no location is stated at all, use value "Not stated".
+- Other key_facts: construction type (name composite panel and its core material where stated — it is the single largest UK property construction concern), building age, roof age/condition, floor area, number of storeys, sums insured, basis of settlement, BI indemnity period, protection systems (sprinklers and the standard they are installed to, fire alarm, intruder alarm and who monitors it).
+- risk_factors_present / absent / unknown: control names such as "automatic sprinkler protection to LPC rules", "LPS 1048 certification", "ARC-monitored fire alarm", "ARC-monitored intruder alarm", "fixed electrical installation inspected to BS 7671 (EICR within 5 years)", "composite panel with combustible core", "Environment Agency flood zone stated", "flood resilience measures", "subsidence history", "business continuity plan".
+- This is a UK and European book. The perils that matter are flood (tidal, fluvial and surface water), subsidence and heave, European windstorm, escape of water, fire and arson. Do not reason about hurricane, wildfire, tornado or hail unless the submission itself raises them.`,
 
   loadEvidenceCorpus: () => loadJsonFile<HazardZone[]>("property/hazard_zones.json"),
   matchEvidence,
@@ -104,6 +124,18 @@ export const propertyLine: LineConfig = {
   },
   loadAppetiteGuidelines: () => loadTextFile("property/appetite_guidelines.txt"),
   sanitizeAdRules,
+  // Every property dimension is a column on the schedule or a figure in the
+  // loss run, so every one is arithmetic. The model still writes each
+  // rationale; it no longer sets a number that reaches the price. Two live
+  // runs on the same pack had moved the premium £53,000 on construction and
+  // occupancy alone.
+  scoreAnchors: {
+    loss_history: lossHistoryAnchor,
+    protection_systems: protectionAnchor,
+    catastrophe_exposure: catExposureAnchor,
+    construction_risk: constructionAnchor,
+    occupancy_risk: occupancyAnchor,
+  },
 
   classifyIndustry: classifyOccupancy,
   stqAuthorityLimit: 35000,
@@ -121,65 +153,69 @@ export const propertyLine: LineConfig = {
       id: "sunridge-decline",
       label: "Sunridge Ridge Apartments (auto-decline)",
       expectedDecision: "Decline",
-      submissionText: `Company: Sunridge Ridge Apartments LLC
-Industry: Habitational — 120-unit apartment complex
+      submissionText: `Company: Sunridge Court Residential LLP
+Industry: Habitational — 120-unit residential block
 Employees: 8 (on-site management and maintenance)
-Annual revenue: $4.2M (rental income, total insured value approximately $22M)
+Annual turnover: GBP 4.2M (rental income, total sum insured approximately GBP 22M)
 
 Submission notes from broker:
-Sunridge Ridge is a wood-frame apartment complex located in the hills above Malibu, California,
-in a CAL FIRE Very High Fire Hazard Severity Zone rated Extreme for wildfire exposure. The
-property has no defensible space clearance — vegetation grows directly against several building
-exteriors — and the roofing is original wood shake, not fire-resistant. There is no automatic
-sprinkler system installed despite the building being a 4-story habitational occupancy over
-50,000 sq ft. A central-station monitored fire alarm is in place. The property suffered a
-significant fire loss 8 months ago affecting one of the four residential buildings; the damage
-remains unrepaired with no restoration timeline confirmed by ownership. Electrical systems have
-not been updated since the buildings were constructed 38 years ago and no recent electrical
-inspection has been conducted. Requesting $20M building limits.`,
+Sunridge Court is a 1980s residential block in Tewkesbury, Gloucestershire GL20 5NX, sitting in
+Environment Agency Flood Zone 3 at the confluence of the Severn and the Avon, with surface water
+risk rated high. The block flooded to ground-floor level in 2007 and again in 2024; no flood
+resilience measures have been installed since and no flood risk assessment has been produced.
+External wall construction includes composite panel with an expanded polystyrene core to the
+rear elevations. There is no automatic sprinkler protection despite the building being four
+storeys of habitational occupancy over 4,600 sq m. An ARC-monitored fire alarm is in place. A
+significant fire loss eight months ago affected one of the four cores; the damage remains
+unrepaired with no reinstatement timeline confirmed by the freeholder. The fixed electrical
+installation has not been inspected since the block was built 38 years ago and no EICR has been
+produced. Requesting GBP 20M buildings sum insured on a reinstatement basis.`,
     },
     {
       id: "meridian-tower-accept",
-      label: "Meridian Tower Office Park (clean Accept)",
+      label: "Meridian Tower offices, Milton Keynes (clean Accept)",
       expectedDecision: "Accept",
-      submissionText: `Company: Meridian Tower Office Park LP
+      submissionText: `Company: Meridian Tower Offices LLP
 Industry: General commercial office
 Employees: N/A (single-tenant investment property)
-Annual revenue: $6.8M (rental income, total insured value approximately $45M)
+Annual turnover: GBP 6.8M (rental income, total sum insured approximately GBP 45M)
 
 Submission notes from broker:
-Meridian Tower is a 12-story reinforced-concrete and steel-frame office building located in
-Columbus, Ohio — a low-catastrophe interior region with no material wildfire, flood, hurricane,
-or earthquake exposure. The building was fully renovated 6 years ago to current code, including
-a full electrical system replacement. An automatic sprinkler system covers 100% of the building
-and is inspected quarterly. A central-station monitored fire alarm is in place and tested monthly.
-Roof was replaced 4 years ago with a 30-year rated membrane system. No prior property losses in
-the last 10 years. Security includes 24/7 monitored access control and CCTV coverage of all
-common areas. Boiler equipment was installed 3 years ago and has a current inspection
-certificate. Business continuity plan is documented and reviewed annually with tenants.
-Requesting $40M building limits.`,
+Meridian Tower is a 12-storey reinforced-concrete and steel-frame office building in Milton
+Keynes MK9 1BP — Environment Agency Flood Zone 1, no history of surface water flooding, and no
+subsidence history on a gravel substrate. The building was fully refurbished six years ago to
+current Building Regulations, including complete rewiring; the latest EICR is dated last year
+with no C1 or C2 observations. Automatic sprinkler protection covers 100% of the building,
+installed to LPC rules and LPS 1048 certificated, inspected quarterly. An ARC-monitored fire
+alarm to BS 5839 is in place and tested monthly. The roof was replaced four years ago with a
+30-year rated single-ply membrane. No property losses in the last ten years, including no escape
+of water. Security includes 24/7 ARC-monitored access control and CCTV throughout the common
+parts. Boiler plant was installed three years ago with a current inspection certificate.
+Business continuity plan documented and reviewed annually with tenants. Requesting GBP 40M
+buildings sum insured, reinstatement with Day One uplift, 24-month indemnity period.`,
     },
     {
       id: "gulfview-refer",
-      label: "Gulfview Distribution Center (Refer)",
+      label: "Severnview Distribution Centre (Refer)",
       expectedDecision: "Refer",
-      submissionText: `Company: Gulfview Distribution Center Inc
+      submissionText: `Company: Severnview Distribution Ltd
 Industry: Warehouse and logistics distribution
 Employees: 65
-Annual revenue: $18M (total insured value approximately $30M)
+Annual turnover: GBP 18M (total sum insured approximately GBP 30M)
 
 Submission notes from broker:
-Gulfview operates a single warehouse/distribution facility near Houston, Texas, in a FEMA Flood
-Zone A area with undetermined base flood elevation, and within a NOAA hurricane-prone Gulf Coast
-county. The building is tilt-up concrete construction (favorable), approximately 180,000 sq ft,
-with high-piled combustible storage racking in roughly 40% of the floor area. An automatic
-sprinkler system is installed and was inspected 14 months ago (slightly overdue for the annual
-inspection cycle). Roof condition was last formally inspected 6 years ago; ownership reports no
-known issues but has not scheduled a follow-up inspection given the hurricane exposure. The
-facility does not currently carry flood insurance and has not obtained an elevation certificate.
-One prior loss 2 years ago — wind damage to a section of roofing, approximately $140K, fully
-repaired with contractor documentation on file. Central-station fire alarm is in place. Security
-is a monitored alarm system without on-site guard coverage. Requesting $28M building limits.`,
+Severnview operates a single warehouse and distribution facility at Avonmouth, Bristol BS11 8AZ,
+in Environment Agency Flood Zone 3 with a tidal defence to its west and no site-specific flood
+risk assessment. The building is precast concrete panel construction (favourable), approximately
+16,700 sq m, with high-bay combustible racked storage across roughly 40% of the floor area.
+Automatic sprinkler protection is installed and was last inspected 14 months ago, slightly
+overdue against the annual cycle, and LPS 1048 certification has not been produced. Roof
+condition was last formally inspected six years ago; the owner reports no known issues but has
+not scheduled a follow-up. No flood resilience measures are installed and no flood emergency plan
+exists. One prior loss two years ago — windstorm damage to a section of roofing, approximately
+GBP 140K, fully reinstated with contractor documentation on file. An ARC-monitored fire alarm is
+in place. Security is an ARC-monitored intruder alarm without on-site guarding. Requesting GBP
+28M buildings sum insured, 12-month indemnity period.`,
     },
   ],
 };

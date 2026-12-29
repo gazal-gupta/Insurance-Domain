@@ -363,8 +363,8 @@ Four components, all insurance-relevant, all routinely absent from vendor diagra
 | [Section 27](./27-end-to-end-agentic-claims.md) | Path C, worked as a whole product |
 | [Section 36](./36-model-risk-management.md) | What the control plane exists to satisfy |
 | [Section 04](./04-ai-evaluation-quality-assurance.md) | Layer 9, in full |
-| [Module 28 — Enterprise &amp; Solution Architecture](../ai-genai-insurance-roadmap/module-28-enterprise-solution-architecture.md) | NFRs and the architecture discipline |
-| [Appendix L — Reference Architecture Patterns](../ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md) | Seven reusable patterns, with a selection guide |
+| [Module 28 — Enterprise &amp; Solution Architecture](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-28-enterprise-solution-architecture.md) | NFRs and the architecture discipline |
+| [Appendix L — Reference Architecture Patterns](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md) | Seven reusable patterns, with a selection guide |
 
 ---
 

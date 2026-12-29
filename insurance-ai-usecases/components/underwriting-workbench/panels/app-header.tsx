@@ -11,14 +11,20 @@ import { cn } from "@/lib/utils";
  * from a result, so nothing in the nav should light up for it.
  */
 export type AppHeaderTab =
+  | "decisions"
   | "workbench"
+  | "stq"
+  | "stq-kpi"
+  | "runs"
   | "worklist"
   | "inbox"
+  | "intake"
   | "survey"
   | "appetite"
   | "portfolio"
   | "compare"
   | "feedback"
+  | "claims-feedback"
   | "architecture"
   | "audit";
 
@@ -27,18 +33,24 @@ export type AppHeaderTab =
 // nav scannable instead of a wall of equally-weighted links.
 const TAB_GROUPS: { key: AppHeaderTab; label: string; href: string }[][] = [
   [
+    { key: "decisions", label: "Decision centre", href: "/underwriting/decisions" },
     { key: "workbench", label: "Workbench", href: "/underwriting" },
+    { key: "stq", label: "Submission→Quote", href: "/underwriting/stq" },
+    { key: "runs", label: "Ledger", href: "/underwriting/runs" },
     { key: "worklist", label: "Worklist", href: "/underwriting/worklist" },
     { key: "inbox", label: "Inbox", href: "/underwriting/inbox" },
   ],
   [
+    { key: "intake", label: "Intake", href: "/underwriting/intake" },
     { key: "survey", label: "Survey", href: "/underwriting/survey" },
     { key: "appetite", label: "Appetite", href: "/underwriting/appetite" },
   ],
   [
+    { key: "stq-kpi", label: "Cycle time", href: "/underwriting/stq/kpi" },
     { key: "portfolio", label: "Portfolio", href: "/underwriting/portfolio" },
     { key: "compare", label: "Compare", href: "/underwriting/compare" },
     { key: "feedback", label: "Feedback", href: "/underwriting/feedback" },
+    { key: "claims-feedback", label: "From claims", href: "/underwriting/claims-feedback" },
   ],
   [{ key: "architecture", label: "Architecture", href: "/underwriting/architecture" }],
 ];
@@ -63,7 +75,7 @@ export function AppHeader({
             <p className="text-[11px] text-slate-300">ITC Infotech Insurance Practice · UC4</p>
           </div>
         </div>
-        {/* Nine tabs overflow on narrow viewports, so the nav scrolls rather
+        {/* The tabs overflow on narrow viewports, so the nav scrolls rather
             than wrapping under the brand and pushing the page down. */}
         <nav className="flex min-w-0 items-center gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {TAB_GROUPS.map((group, i) => (
