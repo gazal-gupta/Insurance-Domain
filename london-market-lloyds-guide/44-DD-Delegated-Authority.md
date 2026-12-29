@@ -43,26 +43,18 @@ About 40% of Lloyd's premium is written this way. Published estimates range from
 
 ## 3. The binder lifecycle: Lloyd's workflow by actor
 
-```mermaid
-sequenceDiagram
-  participant CH as Coverholder
-  participant BR as Sponsoring broker
-  participant LL as Lloyd's ATLAS
-  participant MA as Managing agent DA team
-  participant UW as Managing agent underwriting
-  CH->>BR: Wants Lloyd's capacity
-  BR->>LL: Coverholder application on ATLAS
-  LL->>LL: Checks fitness, finance, systems, compliance
-  LL-->>BR: Approval, binder must be registered within 12 months
-  BR->>MA: Proposes the binder
-  MA->>MA: Due diligence: people, controls, data, finance
-  UW->>MA: Appetite, rates, limits, guidelines
-  MA->>BR: Binder terms agreed and registered in DCOM
-  CH->>CH: Binds risks within the guidelines
-  CH->>BR: Monthly risk, premium and claims bordereaux
-  BR->>MA: Bordereaux and premium passed on
-  MA->>MA: Loads to DDM, checks against binder terms
-  MA->>CH: Audit, review, renewal or termination
+```swimlane
+title: A binder, from coverholder approval to renewal
+lanes: Coverholder | Sponsoring broker | Lloyd's (ATLAS) | Managing agent
+1 | Seek capacity | Wants Lloyd's backing | A coverholder asks a broker to sponsor it.
+2 | Apply for approval | On ATLAS | The broker submits the application on ATLAS, Lloyd's approval system. Each branch needs its own approval.
+3 | Approve coverholder | Fitness and controls | Lloyd's checks fitness, finance, systems and compliance. A binder must be registered within 12 months.
+2 | Propose the binder | To a managing agent | The broker proposes the binder to a managing agent.
+*4 | Do due diligence | People, data, finance | The delegated authority team checks people, controls, data and finance. Underwriting sets appetite, rates and limits.
+4 | Agree and register | Terms in DCOM | Binder terms are agreed and registered in DCOM, Lloyd's registration system, before inception.
+1 | Bind risks | Within the guidelines | The coverholder binds risks and issues documents within the agreed limits.
+*1 | Report every month | Bordereaux and premium | Risk, premium and claims bordereaux (data schedules) go through the broker to the managing agent.
+4 | Check, audit, renew | Or terminate | The managing agent loads data to DDM, checks it against the binder, audits, then renews or ends it.
 ```
 
 | Phase | Key steps | Key controls | Where it breaks |

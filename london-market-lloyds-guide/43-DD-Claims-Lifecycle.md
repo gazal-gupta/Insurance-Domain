@@ -134,29 +134,18 @@ flowchart TD
 
 ## 7. Lloyd's workflow: a complex claim, by actor
 
-```mermaid
-sequenceDiagram
-  participant IN as Insured
-  participant CB as Claims broker
-  participant LD as Lloyd's lead
-  participant SL as Second Lloyd's lead
-  participant ADJ as Loss adjuster
-  participant CO as Company-market lead
-  participant RI as Outwards reinsurance team
-  IN->>CB: Notifies the loss
-  CB->>LD: FNOL through CLASS and ECF with UMR
-  LD->>LD: Coverage and complex check under CLA
-  LD->>SL: Complex claim shared with second lead
-  LD->>ADJ: Appoints adjuster, agreed with second lead
-  ADJ->>LD: Preliminary report and reserve advice
-  LD->>CO: Shares findings with company-market lead
-  LD->>RI: Notifies reinsurers of the large loss
-  ADJ->>LD: Final report with quantum
-  LD->>SL: Joint agreement of the amount
-  SL->>LD: Agreed
-  LD->>CB: Settlement agreed for Lloyd's followers
-  RI->>RI: Collects recoveries and cash calls
-  CB->>IN: Claim paid
+```swimlane
+title: A complex claim, from loss to payment
+lanes: Insured and claims broker | Lloyd's lead | Second lead and company | Loss adjuster | Outwards reinsurance
+1 | Notify the loss | FNOL via CLASS and ECF | The insured tells the claims broker, who sends the first notification of loss (FNOL) with the UMR.
+*2 | Check cover | Complex under CLA? | The Lloyd's lead checks coverage and whether the claim is complex under the Claims Lead Arrangements (CLA).
+3 | Join as second lead | Complex claims only | The second Lloyd's lead receives the complex claim from the lead and reviews it with them.
+4 | Investigate | Preliminary report | The lead appoints the adjuster, agreed with the second lead. The adjuster reports and advises a reserve.
+2 | Inform the market | Followers and reinsurers | The lead shares findings with the company market lead. The reinsurance team is told of the large loss.
+4 | Report the amount | Final report | The adjuster sends the final report with the value of the loss.
+*3 | Agree settlement | Both Lloyd's leads | The two Lloyd's leads agree the amount. This binds the Lloyd's followers.
+1 | Pay the insured | Through the broker | The broker is told the settlement is agreed and the claim is paid to the insured.
+5 | Collect recoveries | Cash calls | The reinsurance team claims the reinsured share and makes cash calls.
 ```
 
 ---

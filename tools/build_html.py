@@ -7,6 +7,7 @@ Outputs:
   london-market-lloyds-guide/interactive/publish-body.html                (same page without document skeleton)
 """
 from split_diagrams import split
+from swimlane import render as swimlane
 import html
 import json
 import pathlib
@@ -234,6 +235,13 @@ def convert(mid, text):
         mermaids.append(mo.group(1))
         return f"\n\nMERMAIDBLOCK{len(mermaids)-1}\n\n"
 
+    swims = []
+
+    def swim(mo):
+        swims.append(swimlane(mo.group(1), f"sw-{mid}-{len(swims)}"))
+        return f"\n\nSWIMBLOCK{len(swims)-1}\n\n"
+
+    body = re.sub(r"```swimlane\n(.*?)```", swim, body, flags=re.S)
     body = re.sub(r"```mermaid\n(.*?)```", mer, body, flags=re.S)
     body = fix_blank_lines(body)
     # internal links
@@ -263,6 +271,8 @@ def convert(mid, text):
                           + ('<ul class="dlinks">' + "".join(f"<li>{html.escape(x)}</li>" for x in links) + '</ul>') * bool(links)
                           + '</div>')
         h = h.replace(f"<p>MERMAIDBLOCK{i}</p>", "".join(blocks))
+    for i, s in enumerate(swims):
+        h = h.replace(f"<p>SWIMBLOCK{i}</p>", s)
     h = h.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     h = re.sub(r'<a href="(https?://)', r'<a target="_blank" rel="noopener" href="\1', h)
     seen = set()

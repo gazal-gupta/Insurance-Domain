@@ -48,24 +48,16 @@ For Lloyd's and most subscription company business, Velonetic does this centrall
 
 ## 4. Lloyd's workflow: premium from bind to cash
 
-```mermaid
-sequenceDiagram
-  participant LB as Broker accounts
-  participant VN as Velonetic processing
-  participant LL as Lloyd's rules and tax
-  participant MA as Managing agent technical accounts
-  participant ST as Central settlement
-  LB->>VN: Premium advice: LPAN with documents, or ACORD EBOT message
-  VN->>LL: Applies tax, regulatory and coding rules
-  VN->>VN: Checks data against the contract
-  VN-->>LB: Query if data is wrong or missing
-  LB->>VN: Corrected submission
-  VN->>VN: Signs the premium: signing number and date given
-  VN->>MA: Underwriter signing message USM for each carrier share
-  VN->>LB: Broker signing message BSM
-  ST->>ST: Nets premiums, claims and other items by broker and carrier
-  ST->>MA: Net cash into each syndicate premium trust fund
-  MA->>MA: Reconciles USM to own booking, chases unpaid items
+```swimlane
+title: Premium from bind to syndicate cash
+lanes: Broker accounts | Velonetic and Lloyd's | Central settlement | Managing agent
+1 | Send premium advice | LPAN or ACORD EBOT | The broker sends the London Premium Advice Note with documents, or an ACORD EBOT message.
+2 | Apply tax and coding | Lloyd's rules | Tax, regulatory and risk coding rules are applied to the transaction.
+*2 | Check against contract | Query if wrong | Wrong or missing data goes back to the broker as a query. The broker corrects and resubmits. Queries drive most cost.
+2 | Sign the premium | Signing number and date | The signed transaction gets a signing number and date.
+2 | Send messages | USM and BSM | Each carrier gets an Underwriter Signing Message (USM). The broker gets a Broker Signing Message (BSM).
+*3 | Net and settle cash | By broker and carrier | Premiums, claims and other items are netted. Net cash goes into each syndicate's premium trust fund.
+4 | Reconcile and chase | Credit control | The managing agent matches each USM to its own booking and chases unpaid items.
 ```
 
 | Step | Actor | What happens | Output | Where it breaks |

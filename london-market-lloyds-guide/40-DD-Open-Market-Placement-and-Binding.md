@@ -45,6 +45,21 @@ flowchart LR
 
 ## 3. Step by step, Lloyd's specific
 
+```swimlane
+title: Open market placement, from client need to bound contract
+lanes: Client and retail broker | Placing broker | Lead underwriter | Following market
+1 | Share the risk | Values and loss history | The insured gives information to the retail broker, who builds the submission pack.
+2 | Screen and open file | Sanctions check, UMR | The placing broker screens the insured and its owners and creates the Unique Market Reference (UMR).
+2 | Draft the slip | Market Reform Contract | The broker drafts the MRC v3. Structured fields avoid retyping later.
+2 | Check the rules | Licence, tax, sanctions | Broker and managing agent check in Crystal+ whether Lloyd's can write this risk and which taxes apply.
+*3 | Assess and quote | Price, terms and line | The lead checks appetite, technical price and exposure, then quotes price, terms and its line.
+1 | Give a firm order | Instruction to bind | The client instructs the brokers in writing to bind on the quoted terms.
+4 | Write their lines | On the lead's terms | Followers write lines on PPL or Whitespace, at the box, or by automated smart follow.
+*2 | Bind and sign down | Lines total 100% | If lines exceed 100%, lines marked to stand are kept and the others are reduced equally.
+2 | Issue documents | Then send premium | The broker issues the contract and evidence of cover, then submits the premium to Velonetic.
+```
+
+
 ### Step 1 – Risk capture and submission
 
 ```mermaid
