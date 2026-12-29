@@ -74,7 +74,7 @@ flowchart TD
 
 **Failure modes:** using GenAI where a rule works (less testable, less explainable, more expensive) · agentic architecture chosen before failure is detectable · tuning generation against a retrieval defect · abandoning retrieval as context windows grow ([Section 11](./11-ai-evolution-anticipation.md#111-the-curves-that-matter)).
 
-**Further reading:** [Modules 1–5](../ai-genai-insurance-roadmap/README.md) cover this domain in full — foundations, LLMs, prompting, RAG, agents.
+**Further reading:** [Modules 1–5](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/README.md) cover this domain in full — foundations, LLMs, prompting, RAG, agents.
 
 ---
 
@@ -132,7 +132,7 @@ quotes / binds        █           the decision — human and code
 - **Claims leakage** — overpaying through missed recovery or wrong coverage reading. It is a loss-ratio failure that looks like an efficiency success.
 - **Pricing feedback loops** — you never observe the loss experience of risks you declined or priced out, so the model's world narrows over time. This is structural and does not fix itself.
 
-**Further reading:** [Module 13](../ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md) (line deep-dives) · [Appendix B](../ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md) (50+ mapped use cases) · [Appendix F](../ai-genai-insurance-roadmap/appendix-f-line-of-business-cheat-sheets.md).
+**Further reading:** [Module 13](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md) (line deep-dives) · [Appendix B](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md) (50+ mapped use cases) · [Appendix F](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-f-line-of-business-cheat-sheets.md).
 
 ---
 
@@ -204,7 +204,7 @@ Use cases divide three ways, and the division changes sequencing:
 
 **Failure modes:** no model gateway (provider lock-in, no cost attribution) · deterministic engines decommissioned (the [fallback rung](./14-ai-failure-exit-recovery.md#144-fallback-architecture--designed-not-improvised) disappears) · evaluation bolted on at the end · embedding staleness after source documents change · **a platform that serves one project** ([Section 09](./09-ai-transformation.md#94-the-transformation-roadmap--four-horizons), horizon 2).
 
-**Further reading:** [Modules 28, 30, 31, 32](../ai-genai-insurance-roadmap/README.md) · [Appendix L](../ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md).
+**Further reading:** [Modules 28, 30, 31, 32](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/README.md) · [Appendix L](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md).
 
 ---
 
@@ -319,7 +319,7 @@ flowchart TB
 
 **Failure modes:** retrieved content trusted as instruction · agent with write permissions it never needed · prompt-level defences only (evadable) · one-off penetration test treated as continuing assurance · tenant isolation assumed rather than tested.
 
-**Further reading:** [Module 18 — AI Security & MLSecOps](../ai-genai-insurance-roadmap/module-18-ai-security-mlsecops.md).
+**Further reading:** [Module 18 — AI Security & MLSecOps](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-18-ai-security-mlsecops.md).
 
 ### The lethal trifecta and the Rule of Two — a ten-minute design test
 
@@ -452,7 +452,7 @@ Several reasonable definitions exist — demographic parity, equalised odds, cal
 
 **Failure modes:** fairness tested once at launch · protected variables removed instead of measured · metric chosen by library default · post-processing applied without legal review · **an explanation generated for an adverse decision that does not reflect the actual decision factors** — which is worse than no explanation, because it is a false statement to a customer about why they were declined.
 
-**Further reading:** [Module 33 — Responsible AI: Fairness, Bias & Explainability Engineering](../ai-genai-insurance-roadmap/module-33-responsible-ai-fairness-explainability-engineering.md) · [Module 16 — Actuarial Science × AI](../ai-genai-insurance-roadmap/module-16-actuarial-science-and-ai.md).
+**Further reading:** [Module 33 — Responsible AI: Fairness, Bias & Explainability Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-33-responsible-ai-fairness-explainability-engineering.md) · [Module 16 — Actuarial Science × AI](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-16-actuarial-science-and-ai.md).
 
 ---
 
@@ -499,7 +499,7 @@ It produces human-review gates, citation requirements, audit trails and override
 
 **Failure modes:** governance applied at launch rather than at definition · oversight claimed without override evidence · model inventory absent (you cannot govern what you have not listed) · vendor models outside the risk framework · regulatory classification discovered after build.
 
-**Further reading:** [Module 6](../ai-genai-insurance-roadmap/module-6-ai-risk-ethics-eu-ai-act.md) · [Module 17](../ai-genai-insurance-roadmap/module-17-global-ai-regulatory-landscape.md) · [Module 27](../ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md).
+**Further reading:** [Module 6](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-6-ai-risk-ethics-eu-ai-act.md) · [Module 17](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-17-global-ai-regulatory-landscape.md) · [Module 27](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md).
 
 ### 16.6.1 The AI failure-mode library — thirty modes, where each is taught, how it is caught
 
@@ -625,10 +625,10 @@ The 39-module library covers these four domains in depth and is the correct dest
 
 | Domain | Modules |
 |---|---|
-| 1 — AI & GenAI Technology | [M1–M5](../ai-genai-insurance-roadmap/README.md) |
-| 4 — Insurance AI Use Cases | [M9](../ai-genai-insurance-roadmap/module-9-insurance-innovation-value-creation.md), [M13](../ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md), [Appendix B](../ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md), [Appendix F](../ai-genai-insurance-roadmap/appendix-f-line-of-business-cheat-sheets.md) |
-| 6 — Data & AI Architecture | [M28](../ai-genai-insurance-roadmap/module-28-enterprise-solution-architecture.md), [M30](../ai-genai-insurance-roadmap/module-30-data-infrastructure-engineering.md), [M31](../ai-genai-insurance-roadmap/module-31-integration-architecture-apis-events.md), [M32](../ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md), [Appendix L](../ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md) |
-| 8 — Responsible AI & Regulation | [M6](../ai-genai-insurance-roadmap/module-6-ai-risk-ethics-eu-ai-act.md), [M17](../ai-genai-insurance-roadmap/module-17-global-ai-regulatory-landscape.md), [M18](../ai-genai-insurance-roadmap/module-18-ai-security-mlsecops.md), [M27](../ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md), [M33](../ai-genai-insurance-roadmap/module-33-responsible-ai-fairness-explainability-engineering.md) |
+| 1 — AI & GenAI Technology | [M1–M5](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/README.md) |
+| 4 — Insurance AI Use Cases | [M9](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-9-insurance-innovation-value-creation.md), [M13](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md), [Appendix B](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md), [Appendix F](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-f-line-of-business-cheat-sheets.md) |
+| 6 — Data & AI Architecture | [M28](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-28-enterprise-solution-architecture.md), [M30](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-30-data-infrastructure-engineering.md), [M31](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-31-integration-architecture-apis-events.md), [M32](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md), [Appendix L](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md) |
+| 8 — Responsible AI & Regulation | [M6](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-6-ai-risk-ethics-eu-ai-act.md), [M17](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-17-global-ai-regulatory-landscape.md), [M18](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-18-ai-security-mlsecops.md), [M27](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md), [M33](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-33-responsible-ai-fairness-explainability-engineering.md) |
 
 ---
 

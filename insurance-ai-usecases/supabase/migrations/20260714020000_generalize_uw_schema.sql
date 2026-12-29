@@ -5,7 +5,7 @@
 -- than dropped, since dropping tables is a destructive, hard-to-reverse
 -- operation that wasn't explicitly requested.
 
-create table uw_submissions (
+create table if not exists uw_submissions (
   id bigserial primary key, created_at timestamptz default now(),
   product_line text not null, -- 'cyber' | 'property' | 'casualty' | 'lloyds_syndicate' | 'energy' | 'specialty'
   applicant_name text, industry text, employee_count integer, annual_revenue text,
@@ -22,7 +22,7 @@ create table uw_submissions (
   prior_submission_id bigint references uw_submissions(id) -- for renewals
 );
 
-create table uw_audit_log (
+create table if not exists uw_audit_log (
   id bigserial primary key, submission_id bigint references uw_submissions(id),
   agent_name text, input_summary text, prompt_sent text,
   model_output jsonb, provider text, guardrail_triggered boolean,
@@ -30,14 +30,14 @@ create table uw_audit_log (
   created_at timestamptz default now()
 );
 
-create table uw_chat_messages (
+create table if not exists uw_chat_messages (
   id bigserial primary key, submission_id bigint references uw_submissions(id),
   role text, content text, created_at timestamptz default now()
 );
 
-create index idx_uw_submissions_product_line on uw_submissions (product_line);
-create index idx_uw_submissions_created_at on uw_submissions (created_at desc);
-create index idx_uw_submissions_applicant on uw_submissions (applicant_name);
-create index idx_uw_submissions_prior on uw_submissions (prior_submission_id);
-create index idx_uw_audit_log_submission_id on uw_audit_log (submission_id);
-create index idx_uw_chat_messages_submission_id on uw_chat_messages (submission_id, created_at);
+create index if not exists idx_uw_submissions_product_line on uw_submissions (product_line);
+create index if not exists idx_uw_submissions_created_at on uw_submissions (created_at desc);
+create index if not exists idx_uw_submissions_applicant on uw_submissions (applicant_name);
+create index if not exists idx_uw_submissions_prior on uw_submissions (prior_submission_id);
+create index if not exists idx_uw_audit_log_submission_id on uw_audit_log (submission_id);
+create index if not exists idx_uw_chat_messages_submission_id on uw_chat_messages (submission_id, created_at);

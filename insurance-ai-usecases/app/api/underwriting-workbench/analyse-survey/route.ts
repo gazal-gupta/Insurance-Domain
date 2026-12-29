@@ -1,6 +1,6 @@
 import { NextRequest } from "next/server";
 import { analyseSurvey } from "@/lib/underwriting-workbench/survey/analyser";
-import { LLM_PROVIDER } from "@/lib/underwriting-workbench/llm";
+import { providerChainLabel } from "@/lib/underwriting-workbench/llm";
 import { supabaseAdmin } from "@/lib/supabase/server";
 
 export const maxDuration = 900;
@@ -73,7 +73,7 @@ export async function POST(req: NextRequest) {
             weak_count: analysis.weakCount,
             support_check_skipped: analysis.supportCheckSkipped,
             categories_with_no_content: analysis.categoriesWithNoContent,
-            provider: LLM_PROVIDER,
+            provider: providerChainLabel(),
             total_tokens: analysis.totalTokens,
             processing_time_ms: analysis.processingTimeMs,
           })
@@ -82,7 +82,7 @@ export async function POST(req: NextRequest) {
 
         if (error) throw error;
 
-        send({ type: "complete", data: { analysis_id: data.id, provider: LLM_PROVIDER, ...analysis } });
+        send({ type: "complete", data: { analysis_id: data.id, provider: providerChainLabel(), ...analysis } });
       } catch (err) {
         console.error("analyse-survey failed:", err);
         send({ type: "error", message: errorDetail(err) });

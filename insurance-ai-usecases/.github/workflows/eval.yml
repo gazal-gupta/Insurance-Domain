@@ -3,8 +3,13 @@ name: Evaluation
 # Runs the checks that need no database and no model quota, on every push and
 # pull request.
 #
-# The DB-backed gates (schema, runner, pipeline, API, eval persistence) are
-# deliberately NOT here: they need Supabase credentials, and a workflow that
+# Two gates do use a database: the migration bundle is applied twice against a
+# throwaway Postgres service, and the schema the code queries is checked against
+# it. Neither needs Supabase credentials — the bundle is plain SQL and the check
+# talks to it with psql.
+#
+# The gates that need a *hosted* Supabase (runner, pipeline, API, eval
+# persistence) are deliberately NOT here: they need secrets, and a workflow that
 # silently skips half the suite when a secret is absent is worse than one that
 # never claimed to run it. Those are listed at the bottom of this file and run
 # locally, or here once the secrets exist.
@@ -18,6 +23,24 @@ jobs:
   checks:
     runs-on: ubuntu-latest
     timeout-minutes: 20
+
+    # A throwaway Postgres, not Supabase. The migration bundle is plain SQL and
+    # the schema check talks to it with psql, so no credentials and no hosted
+    # project are needed — and this is the only way to catch a query naming a
+    # column no migration creates. Every read here is guarded to degrade rather
+    # than crash, so that mismatch does not fail loudly: it returns an empty
+    # panel. It reached main once already.
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_PASSWORD: postgres
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
 
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +60,225 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
+      # Migrations are applied as one bundle, so the first statement that cannot
+      # be re-run aborts the transaction and leaves a half-migrated database.
+      # Static check: no database needed, so it runs on every push.
+      - name: Migrations are re-appliable
+        run: npm run verify:migrations
+
+      # The Decision Centre's whole job is to say where each number came from.
+      # Runs with no database and no model, which is the configuration in which
+      # a tile is most tempted to invent something to fill itself.
+      - name: Decision Centre states its sources
+        run: npm run verify:decision-centre
+
+      - name: Status questions are answered from the record
+        run: npm run verify:ask
+
+      # A run is the unit an auditor backtracks. These assert it can answer
+      # what was decided, by which step, on what, at what cost — and that a run
+      # which was never saved says so instead of posing as a record.
+      - name: A transaction record can be backtracked
+        run: npm run verify:run-ledger
+
+      # The three ways an agreement rate gets quietly inflated: counting an
+      # unreviewed run as an acceptance, counting a sample-pack click as
+      # underwriting judgement, and publishing a percentage over a handful.
+      - name: An unreviewed run is never reported as accepted
+        run: npm run verify:decision-capture
+
+      # The turnaround a viewer watches must be the one the saved record keeps.
+      # Two stopwatches would drift silently, in the direction of whichever
+      # number gets quoted more often.
+      - name: Streamed turnaround equals the recorded turnaround
+        run: npm run verify:run-stream
+
+      # Applied twice on purpose. The bundle runs in one transaction, so a
+      # statement that cannot be re-run aborts everything and leaves a half
+      # migrated database — asserting that statically is not the same as
+      # watching Postgres accept it twice.
+      - name: The migration bundle applies, twice
+        env:
+          PGPASSWORD: postgres
+        run: |
+          psql -h localhost -U postgres -c "create database workbench;"
+          psql -h localhost -U postgres -d workbench -v ON_ERROR_STOP=1 -q -f supabase/bundle.sql
+          psql -h localhost -U postgres -d workbench -v ON_ERROR_STOP=1 -q -f supabase/bundle.sql
+
+      - name: The code and the migrations agree on the schema
+        env:
+          DATABASE_URL: postgres://postgres:postgres@localhost:5432/workbench
+        run: npm run verify:db-schema
+
+      # Every dimension score feeds a price multiplier. Two live runs on the
+      # same pack moved the premium £34k because the model's scores wobbled.
+      # The dimensions a spreadsheet can answer are now arithmetic; this pins
+      # that the same figures give the same score and the model's is kept
+      # beside it.
+      - name: Anchored scores are arithmetic, and reproducible
+        run: npm run verify:score-anchors
+
+      # The screen the people signing this off read. A call nothing answered
+      # must not disappear into a provider mix, a demo pack must not reach a
+      # real figure, and a disagreement must keep its direction — a model
+      # scoring a risk better than the documents support is a different
+      # finding from one scoring it worse.
+      - name: Assurance reports what happened, and separates what did not
+        run: npm run verify:assurance
+
+      # The ledger keeps both runs of a submission so that "what changed when
+      # the engineering report arrived" can be answered. These checks run the
+      # pack twice, once without the held-back document and once with it, and
+      # insist the comparison reports what actually moved — including that a
+      # figure neither run established is not a movement to zero.
+      - name: A re-run can be compared with the run it replaced
+        run: npm run verify:run-diff
+
+      # What each demo scenario asks of the model, measured rather than
+      # estimated: the runner's cards state a token cost so a presenter on a
+      # free tier can pick a scenario that will finish. The check spends
+      # nothing — it answers the pipeline from an in-process endpoint — and it
+      # also insists a scenario offered as a quick demo still runs all ten
+      # steps. A short demo that is short because half the pipeline was skipped
+      # is not a demo of this pipeline.
+      - name: The stated demo cost is the measured one, and a quick demo runs every agent
+        run: npm run verify:demo-cost
+
+      # Where the sums insured are stacked, by postcode sector. The checks are
+      # mostly about what would make the view dishonest rather than wrong: a
+      # row with no postcode is kept and labelled rather than dropped (dropping
+      # it shrinks the denominator and every share becomes a share of a total
+      # nobody stated), and a sector with no flood zone supplied says so rather
+      # than borrowing the look of Zone 1.
+      - name: Accumulation by postcode sector is grouped, labelled and adds up
+        run: npm run verify:accumulation
+
+      # The quote sheet is the artefact closest to a broker, so its checks are
+      # about the two ways it could lie: a term nobody stated appearing as a
+      # market default, and IPT folded into the premium rather than shown
+      # beside it.
+      - name: The quote sheet states what was established, and nothing else
+        run: npm run verify:quote-sheet
+
+      # One product, not two. A demo that clicks a navigation item and lands on
+      # something that looks like a different application loses more
+      # credibility in a second than the content wins back in five minutes.
+      - name: Every screen on the command bar wears the same shell
+        run: npm run verify:shell-consistency
+
+      # A conflicting source is never dropped, even once it loses — and a
+      # construction or occupancy type nobody stated is its own bucket, never
+      # coerced into whichever type has the most rows. Needs no database or
+      # model, same as the accumulation and quote-sheet checks above.
+      - name: Submission truth and COPE never pick a value silently
+        run: npm run verify:reconciliation-cope
+
+      # A zip or an .eml is a wrapper, not a document: wrapping a known-good
+      # pack must read the same as uploading it unwrapped. Needs no database
+      # or model.
+      - name: A zip or an .eml changes nothing about what the pipeline reads
+        run: npm run verify:zip-eml-intake
+
+      # The intake checklist: a complete pack continues, an incomplete one asks
+      # the broker for exactly what is missing. Needs no database, model or
+      # mail provider.
+      - name: The intake checklist asks for what is missing and nothing else
+        run: npm run verify:intake-checklist
+
+      # Every workflow state belongs to exactly one stage on the Decision
+      # Centre's list, so no submission disappears from every tab but "All".
+      - name: Every submission lands in exactly one stage
+        run: npm run verify:book-view
+
+      # Admin Studio: the shipped configurations are valid, a bad edit is
+      # refused with its reason, and a change that cannot be recorded is not
+      # made. Needs no database or model.
+      - name: A setting is valid, attributed and versioned, or it is not saved
+        run: npm run verify:config-store
+
+      # The run journey: the summary is sorted out of what the run recorded,
+      # the clean pack shows no anomaly, and a stored file stays in its run's
+      # folder. Needs no database or model.
+      - name: The journey shows what the run did, and only that
+        run: npm run verify:run-journey
+
+      # Document review: every detail beside a file was read by our parsers,
+      # and exactly one source per reconciled figure is marked as used.
+      - name: A detail shown beside a document is one the run read
+        run: npm run verify:document-review
+
+      # An underwriter override is attributed, a real change, applied at intake
+      # so every step reads it, and flagged beside the value it replaced.
+      - name: An override is recorded, applied everywhere and flagged
+        run: npm run verify:field-overrides
+
+      # The ontology tab: links join real entities, coverage is counted against
+      # the line's own requirements, and an absent input is not found, not zero.
+      - name: The ontology shows what the run established, and only that
+        run: npm run verify:ontology
+
+      # Business KPIs: one submission counts once, real and sample never
+      # combine, and absent is unavailable rather than zero.
+      - name: Every business figure counts each submission once
+        run: npm run verify:book-kpis
+
+      # The broker email: greeting, received, missing with why, FAQs last,
+      # and no rule code or field key ever reaches the broker.
+      - name: The broker email reads like one a broker expects
+        run: npm run verify:broker-email
+
+      # The missing-document API: a missing mandatory document emails the
+      # broker once (retries and concurrent calls included), nothing else
+      # does, every outcome is recorded, and the webhook is signed.
+      - name: A missing mandatory document emails the broker exactly once
+        run: npm run verify:broker-chase
+
+      # Samples A to E each show what their card says, and the renewal-pack
+      # reading they rely on (reference documents, correspondence, registers)
+      # keeps working.
+      - name: Every sample shows what its card says
+        run: npm run verify:demo-packs
+
+      # Renewal change is arithmetic over the prior-year schedule, policy
+      # schedule, loss run and survey; last year's schedule is never priced.
+      - name: What changed from last year is arithmetic
+        run: npm run verify:renewal
+
+      # Following a lead on an MRC slip: lines are read from the slip, our
+      # line is reached by the settings in Admin Studio, signing down and
+      # retention are arithmetic, and no model decides a line.
+      - name: Our line on a London-market slip is arithmetic over settings
+        run: npm run verify:london-market
+
+      # The book of slips adds up, counts a submission once, never mixes real
+      # and sample, and says when one event exhausts a treaty layer.
+      - name: The London-market book adds up and tests the treaty's event limits
+        run: npm run verify:london-book
+
+      # Marine cargo: every lane tested against its conveyance limit and the
+      # restricted-territory list, stock tested at each warehouse, H clean.
+      - name: Marine cargo lanes and warehouses are tested against the line's limits
+        run: npm run verify:marine-cargo
+
+      # Proved against a provider that actually refuses — an in-process server
+      # answering 429 with a stated delay, then serving. Reading the source
+      # establishes that the code mentions the delay, not that the run waits
+      # for it. It spends nothing and needs no key, so there was never a reason
+      # for it to sit outside CI.
+      - name: The trail records who served, and a rate limit's stated delay is honoured
+        run: npm run verify:provider-chain
+
+      # Document intake, including the scanned-document fixture: a PDF that is
+      # a photograph of paper is recorded as unreadable and deferred, never
+      # parsed as a form somebody submitted empty.
+      - name: UC4 document intake
+        run: npm run verify:uw-intake
+
+      # The assessment half of UC4. One section needs a database and skips
+      # without one; the rest is deterministic and runs here.
+      - name: UC4 worklist
+        run: npm run verify:uw-worklist
+
       - name: Fetch the UK Sanctions List
         # Not committed on purpose — a frozen sanctions list keeps passing its
         # own tests while going out of date. The loader runs two tests: the copy
@@ -44,6 +286,19 @@ jobs:
         # (the UK Sanctions List, which replaced the OFSI Consolidated List on
         # 28 Jan 2026). This must run before the screening agent does.
         run: npm run fetch:sanctions
+
+      # No database and no model quota: validation, triage, exposure, loss,
+      # the state machine and the cycle-time arithmetic are all deterministic,
+      # which is exactly why they can be asserted here. Each of the sample
+      # pack's seeded defects has a check that insists it is found.
+      - name: UC4 Submission-to-Quote deterministic layers
+        run: npm run verify:uw-stq
+
+      # The blueprint's quality targets, measured as rates rather than asserted.
+      # Exits non-zero when any falls below its threshold, so a regression in
+      # extraction accuracy or evidence coverage fails the build.
+      - name: UC4 Submission-to-Quote quality KPIs
+        run: npm run kpi:uw-stq
 
       - name: UC5 reference data
         run: npm run verify:uc5-reference

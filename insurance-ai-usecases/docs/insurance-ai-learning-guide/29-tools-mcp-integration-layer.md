@@ -434,9 +434,9 @@ Once tools are in production the operational surface is different from a model's
 | [Section 13 §13.5.2](./13-core-modernisation-platform-strategy.md#1352-the-supply-chain-you-cannot-see) | Where a vendor's server lands on the fourth-party register |
 | [Section 16 §16.4](./16-reference-sections.md#164-ai-security--adversarial-robustness--full-treatment) | The full adversarial treatment this section applies at the tool layer |
 | [Section 27 §27.2.2](./27-end-to-end-agentic-claims.md#2722-the-autonomy-ladder-for-a-claim) | The read/write split worked through one product |
-| [Module 31 — Integration Architecture](../ai-genai-insurance-roadmap/module-31-integration-architecture-apis-events.md) | ACORD, open insurance and agent-ready APIs |
-| [Module 32 — Agentic AI Infrastructure](../ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md) | The wider protocol and infrastructure ecosystem |
-| [Module 18 — AI Security & MLSecOps](../ai-genai-insurance-roadmap/module-18-ai-security-mlsecops.md) | Threat modelling and red-teaming for agent systems |
+| [Module 31 — Integration Architecture](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-31-integration-architecture-apis-events.md) | ACORD, open insurance and agent-ready APIs |
+| [Module 32 — Agentic AI Infrastructure](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md) | The wider protocol and infrastructure ecosystem |
+| [Module 18 — AI Security & MLSecOps](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-18-ai-security-mlsecops.md) | Threat modelling and red-teaming for agent systems |
 
 ---
 

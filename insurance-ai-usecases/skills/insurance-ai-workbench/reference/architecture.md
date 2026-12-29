@@ -6,7 +6,7 @@ Reference implementation: `C:\Users\Gazal\OneDrive\Documents\InsureMO Training\I
 (GitHub `gazal-gupta/InsuranceAI_UseCases`). Its own `README.md` is the authority — read it first.
 
 Shared infra stays at the top level: `app/layout.tsx`, `app/globals.css`, `lib/gemini.ts`, `lib/supabase/`,
-`lib/utils.ts`, `components/ui/`, root config, `Claude.md`.
+`lib/utils.ts`, `components/ui/`, root config, `docs/UC1-claims-fnol-spec.md`.
 
 Everything for one use case is namespaced by the same folder name in five places:
 

@@ -1,6 +1,6 @@
 -- UC1 Claims Triage & FNOL Workbench — initial schema (Claude.md section 6)
 
-create table fnol_claims (
+create table if not exists fnol_claims (
   id bigserial primary key,
   created_at timestamptz default now(),
   claim_ref text unique,
@@ -17,34 +17,34 @@ create table fnol_claims (
   processing_time_ms integer, total_tokens integer, total_cost_usd numeric
 );
 
-create table fnol_photos (
+create table if not exists fnol_photos (
   id bigserial primary key, claim_id bigint references fnol_claims(id),
   storage_path text, damage_severity_band text, damage_description text,
   estimated_repair_bracket text, confidence numeric
 );
 
-create table audit_log (
+create table if not exists audit_log (
   id bigserial primary key, claim_id bigint references fnol_claims(id),
   agent_name text, input_summary text, prompt_sent text,
   model_output jsonb, confidence numeric, guardrail_triggered boolean,
   created_at timestamptz default now()
 );
 
-create table human_review_requests (
+create table if not exists human_review_requests (
   id bigserial primary key, claim_id bigint references fnol_claims(id),
   reason text, requested_by text, status text default 'Open',
   created_at timestamptz default now()
 );
 
-create table chat_messages (
+create table if not exists chat_messages (
   id bigserial primary key, claim_id bigint references fnol_claims(id),
   role text, content text, created_at timestamptz default now()
 );
 
 -- Lookup indexes for the dashboard, audit trail, and copilot chat
-create index idx_fnol_claims_status on fnol_claims (status);
-create index idx_fnol_claims_created_at on fnol_claims (created_at desc);
-create index idx_fnol_photos_claim_id on fnol_photos (claim_id);
-create index idx_audit_log_claim_id on audit_log (claim_id);
-create index idx_human_review_requests_claim_id on human_review_requests (claim_id);
-create index idx_chat_messages_claim_id on chat_messages (claim_id, created_at);
+create index if not exists idx_fnol_claims_status on fnol_claims (status);
+create index if not exists idx_fnol_claims_created_at on fnol_claims (created_at desc);
+create index if not exists idx_fnol_photos_claim_id on fnol_photos (claim_id);
+create index if not exists idx_audit_log_claim_id on audit_log (claim_id);
+create index if not exists idx_human_review_requests_claim_id on human_review_requests (claim_id);
+create index if not exists idx_chat_messages_claim_id on chat_messages (claim_id, created_at);

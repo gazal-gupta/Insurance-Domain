@@ -1,0 +1,151 @@
+{
+  "_note": "SIMULATED enrichment data supplied with the sample pack. Not from the Environment Agency or any live hazard service.",
+  "source": "synthetic",
+  "simulated": true,
+  "locations": [
+    {
+      "location_id": "CW01",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW02",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW03",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW04",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW05",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW06",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW07",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW08",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW09",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW10",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW11",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW12",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW13",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW14",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW15",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW16",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW17",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "CW18",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    }
+  ]
+}

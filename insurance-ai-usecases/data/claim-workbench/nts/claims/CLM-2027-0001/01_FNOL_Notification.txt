@@ -1,0 +1,38 @@
+From: jane.miller@samplebroker.com
+To: property.claims@samplespecialty.co.uk
+Date: 11 March 2027
+Subject: New Claim Notification - ABC Manufacturing Ltd - POL-2026-0001 - Fire at Houston
+
+Dear Claims Team,
+
+We write to notify a loss under the above policy on behalf of our client.
+
+Claim details
+Insured: ABC Manufacturing Ltd
+Policy Number: POL-2026-0001
+Date of Loss: 9 March 2027
+Loss Location: 100 Main St, Houston, TX, USA
+Location ID: LOC001
+Cause of Loss: Fire
+Estimated Loss: USD 13 million
+
+A fire broke out in the early hours of 9 March 2027 at the Houston manufacturing
+facility. We understand it started in the Building B switch room and spread to
+the adjoining finishing area before it was brought under control. Production at
+the site has stopped and the insured expects to be out of operation for around
+ten weeks.
+
+The loss adjuster's preliminary report, an itemised estimate and the fire
+department incident report are attached. The fire protection inspection
+certificate will follow under separate cover.
+
+Our client is asking for an interim payment as soon as possible to fund
+temporary power and the outsourcing of production.
+
+Regards,
+Jane Miller
+Senior Broker
+Sample Broker
+
+--- SYNTHETIC DEMONSTRATION DATA. ABC Manufacturing Ltd, Sample Broker and
+Sample Specialty Insurance are invented for this proof of concept. ---

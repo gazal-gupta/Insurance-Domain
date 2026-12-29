@@ -386,7 +386,7 @@ Three ways in, all ending at [§46](./46-choosing-the-pattern.md)'s test — *wh
 | [Section 49](./49-what-insurers-have-actually-deployed.md) | The evidence that grades maturity |
 | [Section 50](./50-specialty-submission-to-quote-end-to-end.md) · [Section 27](./27-end-to-end-agentic-claims.md) | The two deep areas |
 | [`use-cases.csv`](./use-cases.csv) · [`build-atlas.py`](./build-atlas.py) | The source of truth and its renderer |
-| [39-module library, Appendix B](../ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md) | The long-form case library to link rather than repeat |
+| [39-module library, Appendix B](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-b-insurance-value-chain-case-library.md) | The long-form case library to link rather than repeat |
 
 ---
 

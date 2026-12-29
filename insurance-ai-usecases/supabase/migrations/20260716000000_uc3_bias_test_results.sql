@@ -3,4 +3,4 @@
 -- alongside every backtest run and stored with it.
 
 alter table fraud_backtest_runs
-  add column bias_test_results jsonb;
+  add column if not exists bias_test_results jsonb;

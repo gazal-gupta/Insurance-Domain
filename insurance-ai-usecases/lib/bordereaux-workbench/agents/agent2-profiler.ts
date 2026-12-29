@@ -42,7 +42,9 @@ function detectType(headers: Record<string, string>): BordereauType {
 export function profileWorkbook(data: Uint8Array, sheetHint?: string): ProfileResult {
   const wb = readWorkbook(data);
   const sheetName = sheetHint && wb.SheetNames.includes(sheetHint) ? sheetHint : pickDataSheet(wb);
-  const grid = readSheet(wb, sheetName);
+  // The workbook is not used again after this, so its rows are released as the
+  // grid is built rather than held alongside it.
+  const grid = readSheet(wb, sheetName, { consume: true });
 
   const detection = detectHeaderRow(grid, (t) => candidatesForHeader(t).length > 0);
   const basis = detectBasis(detection.headers);
@@ -54,9 +56,11 @@ export function profileWorkbook(data: Uint8Array, sheetHint?: string): ProfileRe
   const currencies = new Set<string>();
   for (const [column, header] of Object.entries(detection.headers)) {
     if (!candidatesForHeader(header).some((id) => ["CR0020", "CR0051", "CR0109", "CR0110"].includes(id))) continue;
+    const position = grid.columns.indexOf(column);
+    if (position < 0) continue;
     for (const row of grid.rows) {
       if (row.rowNumber < detection.dataStartRow) continue;
-      const v = (row.cells.find((c) => c.column === column)?.text ?? "").trim().toUpperCase();
+      const v = (row.cells[position]?.text ?? "").trim().toUpperCase();
       if (/^[A-Z]{3}$/.test(v)) currencies.add(v);
     }
   }

@@ -127,6 +127,26 @@ the first word.
 **Downstream, carry the verdict with the finding.** A weak finding must not drive a score below the midpoint,
 trigger a rule, or lead a referral briefing. Pass `support` into the prompt and filter on it in code.
 
+### 3. Prose the model drafts for a person
+
+Commentary, file notes and wording answers are not findings, so they carry no quote — but they still need
+guarding, and two cheap code checks catch most of what goes wrong. Reference:
+`lib/claim-workbench/nts/assessment.ts`, `wording.ts`.
+
+- **Figure guard.** Collect every figure of four or more digits (with `m`/`million`/`k` units resolved) from the
+  source documents and the computed results. Any figure in the drafted prose outside that set → withhold the
+  prose and say how many figures failed. A model asked to "summarise the quantum" will happily produce a
+  plausible reserve nobody computed.
+- **Outcome guard.** A regex for language that states the decision the human owns — "cover is declined", "the
+  claim will be paid", "insurers should repudiate". Withhold and point at the computed checks instead. The
+  prompt asks it not to; the regex is what makes that true.
+- **Held to the context it was given.** For retrieval answers, every citation must name a clause that was
+  actually retrieved, and its quote must be inside that clause. Retrieval stays in code and the clauses are
+  always shown, so a withheld answer still leaves the person with the evidence.
+- **A quote with no named source is not "found elsewhere".** If the schema lets the model omit the document, a
+  quote found anywhere in the pack is simply verified; labelling it a mis-citation tells the reader something
+  false.
+
 ## Marking data that isn't real signal
 
 Any table whose rows are later *counted* — feedback decisions, gold cases, backtest results — needs a `source`

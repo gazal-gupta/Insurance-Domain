@@ -11,6 +11,7 @@ ${line.extractionPromptGuidance}
 
 General extraction guidance:
 - key_facts: every distinct underwriting-relevant fact as a short label/value pair (e.g. label "Construction type", value "Reinforced concrete"; label "Building vendor", value "Fortinet FortiOS SSL-VPN 6.4"). Split cleanly — one fact per entry.
+- For each key_fact also give "source_quote": the exact run of text from the submission that states it, copied verbatim — at least a dozen characters, and never reworded, summarised or reconstructed. Give "source_document" where the text identifies which document a section came from. Every quote is checked against the submission before it is shown to anyone: a quote that cannot be found is discarded and the fact is marked unverified, so inventing one gains nothing and loses the fact its evidence. If you cannot quote the source exactly, set source_quote to null — that is the correct answer, not a failure.
 - risk_factors_present / risk_factors_absent / risk_factors_unknown: short control or mitigation names relevant to this line. A factor goes in risk_factors_unknown only if the text neither confirms nor denies it.
 - prior_losses: any past claims/incidents mentioned, with amount_usd if stated and whether remediation is described.
 - missing_info: field names important for underwriting that the text doesn't answer.
@@ -37,7 +38,13 @@ export type GenericAgent3Output = {
 export function buildAgent3Prompt(
   line: LineConfig,
   hasSurveyFindings = false,
-  hasInternalHistory = false
+  hasInternalHistory = false,
+  attachments: {
+    hasLossHistory?: boolean;
+    hasExposureSchedule?: boolean;
+    hasRiskSurvey?: boolean;
+    hasFinancials?: boolean;
+  } = {}
 ): string {
   const dimList = Object.entries(line.dimensions)
     .map(([key, cfg]) => `- "${key}" (${cfg.label}, weight ${Math.round(cfg.weight * 100)}%)`)
@@ -75,6 +82,28 @@ Internal history:
 - Never treat internal history as a reason to trigger an auto-decline rule. Rules are evaluated on this submission's own facts.`
     : "";
 
+  // Loss runs and schedules are parsed from the broker's spreadsheets and
+  // totalled in code. The model is given the answers, and told so, because the
+  // failure mode otherwise is a plausible re-derivation that disagrees with the
+  // figures shown next to it on screen.
+  const attachmentSection =
+    attachments.hasLossHistory ||
+    attachments.hasExposureSchedule ||
+    attachments.hasRiskSurvey ||
+    attachments.hasFinancials
+      ? `
+
+Structured attachments:
+- ${attachments.hasLossHistory ? `"loss_history" is the claims experience parsed from the loss run attached to this submission. Every figure in it was read from the spreadsheet and totalled in code.` : ""}
+- ${attachments.hasExposureSchedule ? `"exposure_schedule" is the schedule of values parsed from the attached spreadsheet, including location count, total TIV and concentration.` : ""}
+- ${attachments.hasRiskSurvey ? `"risk_survey" is the risk engineering report parsed into fields: protection features, outstanding recommendations and the surveyor's overall grade. Protection fields are TRI-STATE — true, false, or null. A null means the report did not mention it, which is NOT the same as the control being absent: do not trigger a mandatory-control rule on a null, raise it as information still required instead. An outstanding recommendation is the surveyor's own finding and is stronger evidence than anything in the broker's narrative.` : ""}
+- ${attachments.hasFinancials ? `"financials" is the financial summary parsed from the attached statement, with each figure's value and the string it was written as. Use it to size the risk and to sense-check declared business-interruption values.` : ""}
+- These figures are authoritative. Do NOT recompute, re-total or estimate them, and do not restate a number that differs from what is given — the same figures are shown to the underwriter, and a discrepancy destroys trust in the whole assessment.
+- Weigh them as hard evidence, above the broker's narrative description of the loss record or the size of the risk.
+- Where the narrative and the attachments disagree, prefer the attachments and say so in the rationale.
+- If a concentration figure is high, treat it as an accumulation concern for the relevant dimension and reference the actual percentage.`
+      : "";
+
   return `You are the Risk Scoring agent in a ${line.label} underwriting pipeline.
 Your job: given structured submission data, matched evidence, and the appetite guidelines document, score the submission across the dimensions below and identify whether any auto-decline or mandatory-control rule is triggered.
 ${GROUND_RULES}
@@ -86,7 +115,7 @@ Scoring guidance:
 - Every dimension's rationale must cite the specific rule ID(s) from the appetite guidelines that drove the score (e.g. "MC-1 not met: ...").
 - triggered_ad_rules: list every AD-* (auto-decline) rule ID from the guidelines whose condition is clearly met by this submission. Leave empty if none are met — never cite one that doesn't clearly apply.
 - triggered_mc_failures: list every MC-* (mandatory control) rule ID whose control is in risk_factors_absent.
-- overall_rationale: 2-4 sentences summarizing the risk picture, citing the rule IDs already used above.${surveySection}${historySection}` as const;
+- overall_rationale: 2-4 sentences summarizing the risk picture, citing the rule IDs already used above.${surveySection}${historySection}${attachmentSection}` as const;
 }
 
 export const AGENT5_SYSTEM_PROMPT = `You are the Broker Query Drafter agent in an insurance underwriting pipeline.

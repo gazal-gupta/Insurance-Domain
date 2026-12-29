@@ -429,7 +429,7 @@ An engagement takes **120 days** at £1,200/day — £144k, ~60% gross margin, ~
 | [Section 14 §14.6](./14-ai-failure-exit-recovery.md#146-recovery-mode--the-incident-lifecycle) | The incident lifecycle that outranks everything in triage |
 | [Section 30 §30.6](./30-the-pm-build-stack.md#306-the-client-site-play--and-the-governance-line-that-comes-first) | The day-one prototype, and the data rule before it |
 | [Section 09 §9.6](./09-ai-transformation.md#96-expansion--change-management-the-method) | Change management, for when the blocker is adoption |
-| [Module 15 — Transformation & Consulting Playbook](../ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | The diagnose → design → deliver engagement lifecycle |
+| [Module 15 — Transformation & Consulting Playbook](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | The diagnose → design → deliver engagement lifecycle |
 
 ---
 

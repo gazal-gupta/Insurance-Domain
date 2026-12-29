@@ -259,6 +259,38 @@ async function main() {
   const tooShort = locateQuote(doc, "the");
   record("refuses a quote too short to be evidence", tooShort === null);
 
+  // -- Scale-path equivalence -------------------------------------------------
+  //
+  // The reader opens workbooks in SheetJS dense mode because it is faster and
+  // lighter at 50,000 rows (scripts/bench-uc5.ts). A performance setting must
+  // not change what is read, so the same file is opened both ways and the grids
+  // compared cell for cell — value, displayed text and type.
+  const XLSX = await import("xlsx");
+  const { columnPositions } = await import("../lib/bordereaux-workbench/ingest/workbook");
+  const uglyBytes = new Uint8Array(fs.readFileSync(path.join(DEMO, "ugly-june-2026.xlsx")));
+  const sparseWb = XLSX.read(uglyBytes, { cellNF: true, cellText: true, cellStyles: true, raw: false });
+  const sparseGrid = readSheet(sparseWb, sheet);
+  record(
+    "a dense read and a sparse read produce the identical grid",
+    JSON.stringify(sparseGrid) === JSON.stringify(grid),
+    `${grid.rows.length} rows × ${grid.columns.length} columns compared`
+  );
+  // The profiler releases each workbook row as it copies it, to keep the parsed
+  // workbook and the grid from both being fully in memory at once. That must
+  // not change what is read either.
+  const consumedGrid = readSheet(readWorkbook(uglyBytes), sheet, { consume: true });
+  record(
+    "a read that releases workbook rows as it goes produces the identical grid",
+    JSON.stringify(consumedGrid) === JSON.stringify(grid)
+  );
+
+  const positions = columnPositions(grid);
+  record(
+    "every cell sits at its column's position, so lookup by index is lookup by column",
+    grid.rows.every((r) => r.cells.every((c, i) => positions.get(c.column) === i)),
+    `${positions.size} columns`
+  );
+
   const failed = checks.filter((c) => !c.ok);
   console.log(`\n${checks.length - failed.length}/${checks.length} checks passed`);
   if (failed.length) {

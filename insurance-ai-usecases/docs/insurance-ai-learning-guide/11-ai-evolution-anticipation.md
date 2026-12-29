@@ -376,8 +376,8 @@ The instrument above is only credible if its author uses it. These are the posit
 | [Section 08 — The Frontier](./08-frontier-future-agenda.md) | *What* is coming, and the 2030 ranking |
 | [Section 02 §2.5.5](./02-ai-product-strategy.md#255-real-options-thinking) | Real options — the logic anticipation runs on |
 | [Section 10 §10.3](./10-ai-economics-value-realisation.md#103-compute-strategy-and-ai-finops) | Model routing and the cost curve in the business case |
-| [Module 12 — The Frontier & Future of AI](../ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md) | Reading the technical frontier soberly |
-| [Module 32 — Agentic AI Infrastructure](../ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md) | Future-proofing architecture; abstracting the model |
+| [Module 12 — The Frontier & Future of AI](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md) | Reading the technical frontier soberly |
+| [Module 32 — Agentic AI Infrastructure](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md) | Future-proofing architecture; abstracting the model |
 
 ---
 

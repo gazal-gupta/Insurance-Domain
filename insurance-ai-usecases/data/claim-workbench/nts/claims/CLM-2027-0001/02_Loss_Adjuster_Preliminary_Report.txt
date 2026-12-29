@@ -1,0 +1,59 @@
+LOSS ADJUSTER'S PRELIMINARY REPORT (synthetic sample)
+
+Prepared by: Sample Loss Adjusters LLP
+Report Date: 16 March 2027
+Site Visit: 12 March 2027
+
+KEY FIGURES
+Insured: ABC Manufacturing Ltd
+Policy Number: POL-2026-0001
+Date of Loss: 9 March 2027
+Loss Location: 100 Main St, Houston, TX, USA
+Location ID: LOC001
+Cause of Loss: Fire
+Origin of Loss: Electrical distribution switchgear in the Building B switch room
+Contents value at risk: USD 46,000,000
+Adjuster's reserve recommendation: USD 12,000,000
+Switchgear replacement status: Not completed at date of loss
+Last electrical inspection: 11 June 2025
+Third party involved: Gulf Coast Electrical Contractors Inc
+
+CIRCUMSTANCES
+The fire was discovered at approximately 02:35 on 9 March 2027 when the central
+station received a fire alarm signal from Building B. The fire department
+attended within eight minutes. The fire originated in the main low-voltage
+switchgear in the Building B switch room and spread through a cable riser into
+the adjoining finishing area.
+
+The automatic sprinkler system in the finishing area operated and contained the
+fire to Building B. The switch room itself is not sprinkler protected.
+
+CAUSE
+Our forensic engineer's provisional view is that the fire was caused by the
+failure of an ageing bus-bar connection within the original 1998 switchgear.
+The remaining original switchgear in Building B had not been replaced at the
+date of loss. A purchase order for its replacement was raised on 22 February
+2027 with Gulf Coast Electrical Contractors Inc, and installation was scheduled
+for April 2027.
+
+Gulf Coast Electrical Contractors Inc carried out thermographic testing of the
+Building B switchgear on 4 February 2027 and reported no defects requiring
+immediate action. We recommend that their report and terms of engagement are
+obtained, as a recovery may be available if the testing was negligently
+performed.
+
+POLICY CONSIDERATIONS
+We draw underwriters' attention to policy condition PC-1, which required the
+Building B switchgear replacement to be completed within 90 days of inception.
+The works had not been completed when the loss occurred.
+
+The insured's site records show the last electrical inspection of Building B
+was carried out on 11 June 2025.
+
+QUANTUM
+The insured's estimate is attached. We have not yet verified individual items.
+The contents of Building B were valued by the insured's finance team at USD
+46,000,000 at the date of loss, against a declared contents value for the
+location of USD 37,800,000.
+
+--- SYNTHETIC DEMONSTRATION DATA. Not a real loss adjuster's report. ---

@@ -1,56 +1,55 @@
 import { NextResponse } from "next/server";
-import {
-  rankWorklist,
-  summariseWorklist,
-  WorklistRow,
-} from "@/lib/underwriting-workbench/agents/worklist";
-import { supabaseAdmin } from "@/lib/supabase/server";
+import { rankWorklist, summariseWorklist } from "@/lib/underwriting-workbench/agents/worklist";
+import { loadWorklist } from "@/lib/underwriting-workbench/agents/worklist-data";
+import { isSupabaseConfigured } from "@/lib/supabase/server";
 
 // The ranked queue. Ordering is computed in code from fields the pipeline
 // already produced — routing priority, appetite decision, auto-quote
 // eligibility, indicative premium and age — so a submission's position in the
 // queue is explainable and reproducible, not a model's opinion.
+//
+// Which rows are ranked is decided in worklist-data.ts: open work is read by an
+// indexed predicate, oldest first, rather than by taking the newest N and
+// hoping nothing important is older than that.
 export async function GET(request: Request) {
   const url = new URL(request.url);
   const productLine = url.searchParams.get("line");
   const includeActioned = url.searchParams.get("includeActioned") === "true";
 
-  let query = supabaseAdmin
-    .from("uw_submissions")
-    .select(
-      "id,created_at,product_line,applicant_name,industry,appetite_decision,composite_score,suggested_premium_expected,routing_priority,routing_target,stq_eligible"
-    )
-    .order("created_at", { ascending: false })
-    .limit(300);
+  // Returned before the query is built: constructing one touches the Supabase
+  // client, which throws without credentials. The worklist is a view over
+  // saved submissions, so with no database there is nothing to rank — that is
+  // an empty queue and a stated reason, not a 500.
+  if (!isSupabaseConfigured()) {
+    return NextResponse.json({
+      worklist: [],
+      summary: { open: 0, actioned: 0, referrals: 0, autoQuotable: 0, stale: 0, openPremium: 0 },
+      totalActioned: 0,
+      openTruncated: false,
+      unavailable: "No database is configured, so no submissions are saved and the worklist is empty.",
+    });
+  }
 
-  if (productLine) query = query.eq("product_line", productLine);
+  let data;
+  try {
+    data = await loadWorklist({ productLine, includeDecided: includeActioned });
+  } catch (err) {
+    return NextResponse.json({ error: err instanceof Error ? err.message : String(err) }, { status: 500 });
+  }
 
-  const { data, error } = await query;
-  if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-
-  // A submission counts as actioned once an underwriter has recorded a real
-  // decision against it. Seeded feedback rows are excluded for the same reason
-  // they are excluded from the calibration statistics — they are not signal,
-  // and treating them as "handled" would hide open work.
-  const { data: feedback } = await supabaseAdmin
-    .from("uw_decision_feedback")
-    .select("submission_id,source");
-
-  const actionedIds = new Set(
-    (feedback ?? []).filter((f) => f.source === "underwriter").map((f) => f.submission_id)
-  );
-
-  const rows: WorklistRow[] = (data ?? []).map((r) => ({
-    ...r,
-    actioned: actionedIds.has(r.id),
-  }));
-
-  const ranked = rankWorklist(rows);
+  const ranked = rankWorklist(data.rows);
   const visible = includeActioned ? ranked : ranked.filter((r) => !r.actioned);
 
   return NextResponse.json({
     worklist: visible,
-    summary: summariseWorklist(ranked),
-    totalActioned: ranked.length - ranked.filter((r) => !r.actioned).length,
+    // The decided count comes from the database, not from the rows on this
+    // page: the page holds at most a recent slice of decided work, and a count
+    // of the slice would understate what the team has actually cleared.
+    summary: { ...summariseWorklist(ranked), actioned: data.decidedTotal },
+    totalActioned: data.decidedTotal,
+    // Stated rather than hidden. If more open work exists than was ranked, the
+    // longest-waiting items are the ones included.
+    openTruncated: data.openTruncated,
+    source: data.source,
   });
 }

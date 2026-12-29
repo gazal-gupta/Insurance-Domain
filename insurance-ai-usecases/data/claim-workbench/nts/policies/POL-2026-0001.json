@@ -1,0 +1,137 @@
+{
+  "_note": "SYNTHETIC binding record for the demonstration. It represents the terms on which underwriting submission SUB-2026-0001 (ABC Manufacturing Ltd) was bound. Locations and declared values are NOT repeated here: the claim flow reads them from the underwriting Statement of Values itself. Each condition names the underwriting rule it gives effect to and where in the underwriting file it came from.",
+  "policyNumber": "POL-2026-0001",
+  "submissionRef": "SUB-2026-0001",
+  "lineId": "property",
+  "insurer": "Sample Specialty Insurance (UK) Ltd",
+  "market": "UK specialty — London market, open market placement",
+  "governingLaw": "England and Wales (Insurance Act 2015)",
+  "insuredName": "ABC Manufacturing Ltd",
+  "broker": "Sample Broker",
+  "currency": "USD",
+  "periodFrom": "2026-12-01",
+  "periodTo": "2027-11-30",
+  "limitAnyOneLoss": 100000000,
+  "deductible": 500000,
+  "perils": [
+    "Fire",
+    "Lightning",
+    "Explosion",
+    "Storm",
+    "Flood",
+    "Escape of water",
+    "Impact",
+    "Theft",
+    "Machinery breakdown"
+  ],
+  "exclusions": [
+    "Wear and tear",
+    "Gradual deterioration",
+    "Faulty design",
+    "War",
+    "Cyber"
+  ],
+  "sublimits": [
+    {
+      "key": "debris_removal",
+      "label": "Debris removal",
+      "limit": 2500000
+    }
+  ],
+  "averageApplies": [
+    "contents"
+  ],
+  "notificationDays": 30,
+  "conditions": [
+    {
+      "id": "PC-1",
+      "text": "Replacement of the ageing electrical distribution equipment in Building B at LOC001 to be completed within 90 days of inception, with the contractor's completion certificate provided to underwriters.",
+      "uwRules": [
+        "MC-4",
+        "RF-1"
+      ],
+      "origin": "Engineering report, recommendation 1 (outstanding, priority High) — imposed as a subjectivity at binding",
+      "mode": "completion",
+      "dueDate": "2027-03-01",
+      "statusLabels": [
+        "switchgear replacement status",
+        "electrical distribution replacement status"
+      ],
+      "satisfiedValues": [
+        "completed",
+        "complete"
+      ],
+      "breachValues": [
+        "not completed",
+        "not complete",
+        "outstanding",
+        "not carried out",
+        "not started"
+      ],
+      "evidenceMatch": [
+        "switchgear",
+        "electrical distribution"
+      ],
+      "dateLabels": [
+        "date of completion",
+        "completion date"
+      ],
+      "evidenceLabel": "contractor's completion certificate for the Building B switchgear replacement",
+      "appliesToLocation": "LOC001"
+    },
+    {
+      "id": "PC-2",
+      "text": "Automatic sprinkler and central-station fire alarm systems at sprinklered locations to be maintained under an annual inspection contract, with the current certificate available on request.",
+      "uwRules": [
+        "MC-1",
+        "MC-2"
+      ],
+      "origin": "Application form risk controls and Statement of Values sprinkler column — relied on in the Protection Systems score",
+      "mode": "certificate",
+      "maxAgeMonths": 12,
+      "evidenceMatch": [
+        "sprinkler",
+        "fire alarm"
+      ],
+      "dateLabels": [
+        "date of inspection",
+        "inspection date",
+        "date of service"
+      ],
+      "evidenceLabel": "current sprinkler and fire alarm inspection certificate"
+    }
+  ],
+  "umr": "B0000SAMPLE2026001",
+  "wordingFile": "POL-2026-0001_wording.txt",
+  "subscription": {
+    "ourSharePct": 40,
+    "lines": [
+      {
+        "insurer": "Sample Specialty Insurance (UK) Ltd",
+        "sharePct": 40,
+        "role": "lead"
+      },
+      {
+        "insurer": "Sample Syndicate 9001",
+        "sharePct": 35,
+        "role": "follower"
+      },
+      {
+        "insurer": "Sample Follow Insurance plc",
+        "sharePct": 25,
+        "role": "follower"
+      }
+    ],
+    "followerAgreementThreshold": 250000,
+    "note": "Subscription placement: each insurer is liable for its own share only. The lead handles the claim for the market; above the agreement threshold every follower must record its own agreement before a settlement or payment binds it."
+  },
+  "reinsurance": {
+    "treaty": "Property Per Risk Excess of Loss 2026",
+    "reinsurers": "Sample Reinsurance panel",
+    "retention": 1000000,
+    "limit": 4000000,
+    "basis": "on the insurer's own share of the loss",
+    "claimsCooperation": true
+  },
+  "synthetic": true
+}

@@ -343,7 +343,7 @@ Map it onto [Section 18's eight stages](./18-ai-product-process-documentation.md
 | [Section 06 §6.3](./06-ai-product-management.md#63-probabilistic-acceptance-criteria) | Acceptance criteria — the brief's grown-up form |
 | [Section 20](./20-tooling-and-the-steps-that-run-it.md) | The product's stack, as distinct from yours |
 | [Section 23 §23.6](./23-data-product-management.md#236-rights--the-constraint-nobody-models) | The rights question §30.6 applies to a prototype |
-| [Module 25 — Solution Architecture & Build](../ai-genai-insurance-roadmap/module-25-solution-architecture-build-playbook.md) | The engineering build arc in full |
+| [Module 25 — Solution Architecture & Build](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-25-solution-architecture-build-playbook.md) | The engineering build arc in full |
 
 ---
 

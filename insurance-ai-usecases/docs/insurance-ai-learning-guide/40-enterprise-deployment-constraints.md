@@ -325,7 +325,7 @@ flowchart LR
 | [Section 29 §29.6.2](./29-tools-mcp-integration-layer.md#2962-the-confused-deputy--the-one-that-actually-happens-in-insurance) | Why entitlement must follow the user |
 | [Section 36](./36-model-risk-management.md) | The other approval body, and how it differs from the ARB |
 | [Section 30 §30.6](./30-the-pm-build-stack.md#306-the-client-site-play--and-the-governance-line-that-comes-first) | Egress restrictions, arriving at your own laptop |
-| [Module 28 — Enterprise & Solution Architecture](../ai-genai-insurance-roadmap/module-28-enterprise-solution-architecture.md) | NFRs and enterprise architecture in depth |
+| [Module 28 — Enterprise & Solution Architecture](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-28-enterprise-solution-architecture.md) | NFRs and enterprise architecture in depth |
 
 ---
 

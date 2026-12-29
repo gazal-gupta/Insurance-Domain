@@ -465,10 +465,10 @@ So the bundled option's advantage is the size of one modest concession in a nego
 | [Section 26 §26.3](./26-regulatory-requirements-apac.md#263-australia--the-standards-that-never-say-ai) | CPS 230 — the obligation behind the fourth-party register |
 | [Section 23 §23.6](./23-data-product-management.md#236-rights--the-constraint-nobody-models) | Whether you *may* use the data; §13.5.2 asks *where* it goes |
 | [Section 20 §20.4](./20-tooling-and-the-steps-that-run-it.md#204-build-buy-or-neither--the-decision-rule) | The same buy decision one layer down, at tool level |
-| [Module 29 — Legacy Modernization & Core-System Integration](../ai-genai-insurance-roadmap/module-29-legacy-modernization-integration.md) | Guidewire/Duck Creek/mainframe, strangler-fig, anti-corruption layers |
-| [Module 31 — Integration Architecture](../ai-genai-insurance-roadmap/module-31-integration-architecture-apis-events.md) | ACORD, open insurance, agent-ready APIs |
-| [Module 19 — Insurtech & Vendor Ecosystem](../ai-genai-insurance-roadmap/module-19-insurtech-vendor-ecosystem.md) | Build/buy/partner and sourcing |
-| [Appendix L — Reference Architecture Patterns](../ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md) | Seven reusable patterns |
+| [Module 29 — Legacy Modernization & Core-System Integration](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-29-legacy-modernization-integration.md) | Guidewire/Duck Creek/mainframe, strangler-fig, anti-corruption layers |
+| [Module 31 — Integration Architecture](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-31-integration-architecture-apis-events.md) | ACORD, open insurance, agent-ready APIs |
+| [Module 19 — Insurtech & Vendor Ecosystem](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-19-insurtech-vendor-ecosystem.md) | Build/buy/partner and sourcing |
+| [Appendix L — Reference Architecture Patterns](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md) | Seven reusable patterns |
 
 ---
 

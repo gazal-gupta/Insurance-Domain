@@ -591,7 +591,7 @@ flowchart TB
 | [Section 04 — Evaluation](./04-ai-evaluation-quality-assurance.md) | Gold sets and the launch gate |
 | [Section 03 — Trust & the Fear Barrier](./03-trust-adoption-fear-barrier.md) | Adoption, override rate, the accountability architecture |
 | [Section 05 — Process & Decision Intelligence](./05-process-decision-intelligence.md) | The instrumentation the canvas assumes |
-| [Module 20 — AI Product Management](../ai-genai-insurance-roadmap/module-20-ai-product-management.md) | The reference-library treatment |
+| [Module 20 — AI Product Management](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-20-ai-product-management.md) | The reference-library treatment |
 | [`skills/insurance-ai-workbench/`](../../skills/insurance-ai-workbench/SKILL.md) | The build method: build order, deterministic/LLM split, citation patterns |
 
 ---

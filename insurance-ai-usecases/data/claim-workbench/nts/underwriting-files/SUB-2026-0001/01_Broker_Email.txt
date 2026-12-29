@@ -1,0 +1,33 @@
+From: jane.miller@samplebroker.com
+To: property.underwriting@sampleinsurer.com
+Date: 14 September 2026
+Subject: New Business Submission - ABC Manufacturing Ltd - 01 Dec 2026
+
+Hi Underwriting Team,
+
+Please find attached our new business submission for ABC Manufacturing Ltd.
+
+Broker: Sample Broker
+Requested effective date: 01 December 2026
+Quote deadline: 05 October 2026
+Requested limit: USD 100,000,000
+Target deductible: USD 500,000
+
+The submission includes:
+- Application form
+- Statement of Values
+- Five-year loss runs
+- Latest engineering report
+- Financial information
+
+The insured is keen to move quickly on this one - their incumbent has indicated
+a significant rate increase at renewal. Please let us know if any further
+information is required.
+
+Regards,
+Jane Miller
+Senior Broker
+Sample Broker
+
+--- SYNTHETIC DEMONSTRATION DATA. ABC Manufacturing Ltd, Sample Broker and
+Sample Insurer are invented for this proof of concept. ---

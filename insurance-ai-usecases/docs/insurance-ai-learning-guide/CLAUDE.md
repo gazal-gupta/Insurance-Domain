@@ -14,7 +14,7 @@ A **64-section, ~316,000-word teaching guide** for one target: **AI Product Mana
 
 **Where to start reading/learning:** [`curriculum.md` §0](./curriculum.md#0-start-here--and-how-to-keep-going) — track choice, day-by-day first five weeks, the log, the phase-closing questions and the re-entry rules. The published page's home links straight to it. **Entry point for reference:** [README.md](./README.md) — carries the build order, three reading paths, the instrument index, the drill index, the change log and the source-discipline warning.
 
-**Branch:** `claude/insurance-ai-pm-roadmap-wslp42` · **PR #5** (draft) on `gazal-gupta/InsuranceAI_UseCases`, stacked on `claude/ai-product-strategy-consultant-yqdwwf`.
+**Branch:** work on `claude/insurance-ai-pm-roadmap-wslp42`, restarted from `main`. PR #5 is merged; open a new PR for further work. The live page links to files on `main`.
 
 ---
 
@@ -25,7 +25,7 @@ A **64-section, ~316,000-word teaching guide** for one target: **AI Product Mana
 | **Register** | [`../insurance-ai-master-roadmap.md`](../insurance-ai-master-roadmap.md) | *What is in scope?* — 19 domains, ~400 topics. **Committed verbatim; corrections live in the README's errata table, never in the register** |
 | **Teaching** | **This directory** | *What must I understand to do it?* |
 | **Execution** | [`../insurance-ai-product-strategy-program/`](../insurance-ai-product-strategy-program/README.md) | *What do I do in week N?* |
-| **Reference** | [`../ai-genai-insurance-roadmap/`](../ai-genai-insurance-roadmap/README.md) | The 39-module library. **Link to it; do not repeat it** |
+| **Reference** | [`../ai-genai-insurance-roadmap/`](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/README.md) | The 39-module library. **Link to it; do not repeat it** |
 
 ---
 
@@ -164,7 +164,9 @@ It reads the section list, subsection headings and **exit checklists straight ou
 
 **When you add a section:** add its `META` entry and re-run. The hero counts update themselves.
 
-**Design constraint:** it deliberately mirrors [`../ai-genai-insurance-roadmap/roadmap.html`](../ai-genai-insurance-roadmap/roadmap.html) — same CSS tokens, same card/tier structure, theme-aware for light/dark/system. **Honour that existing system rather than inventing a new palette.** Since 28 Dec 2026 the page departs from it on type and edges (no uppercase labels, no coloured side bars, nothing under 12px, weight 700 at most), and the embed reader redraws diagrams from the page tokens: the dark `fill:` colours in the markdown are remapped to tints by the `HUE` table in `embed/embed.js`, so a new fill colour needs a row there.
+**Design constraint:** it deliberately mirrors [`../ai-genai-insurance-roadmap/roadmap.html`](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/roadmap.html) — same CSS tokens, same card/tier structure, theme-aware for light/dark/system. **Honour that existing system rather than inventing a new palette.** Since 28 Dec 2026 the page departs from it on type and edges (no uppercase labels, no coloured side bars, nothing under 12px, weight 700 at most), and the embed reader redraws diagrams from the page tokens: the dark `fill:` colours in the markdown are remapped to tints by the `HUE` table in `embed/embed.js`, so a new fill colour needs a row there.
+
+**Home page (29 Dec 2026):** the "one idea" diagram is hand-drawn SVG in the diagram-design style, and the "By process" list hard-codes section numbers; both live in `TEMPLATE`, so update them if those sections move. Rendered diagrams never shrink below 75% of natural size (`embed/embed.js`).
 
 **Published as a Claude Artifact:** `https://claude.ai/artifact/CMfxL9UQztMqeJ1jba38tA` (older form: `https://claude.ai/code/artifact/5bf7682a-48a4-4b2a-9914-f55b05e253b3` — same artifact). Pass it as `url` when publishing from a new session.
 
@@ -175,7 +177,7 @@ It reads the section list, subsection headings and **exit checklists straight ou
 ```bash
 pip install markdown-it-py            # only --embed needs it
 python3 build-guide-html.py --embed \
-  --link-base https://github.com/gazal-gupta/InsuranceAI_UseCases/blob/claude/insurance-ai-pm-roadmap-wslp42/docs/insurance-ai-learning-guide \
+  --link-base https://github.com/gazal-gupta/InsuranceAI_UseCases/blob/main/docs/insurance-ai-learning-guide \
   --out "$SCRATCHPAD/insurance-ai-guide-artifact.html"      # ~4.2 MB
 ```
 
@@ -199,7 +201,7 @@ Keep that file out of the repo and publish **it** with `url=`. What `--embed` do
 6. **Fix the navigation footers** — the chain must run `01 → … → NN → 01` unbroken. Script it; do not hand-edit 41 files.
 7. Add the `META` entry and re-run `build-guide-html.py` (regenerates `guide.html`; rebuild the embedded artifact copy too).
 8. **Run `python3 check-guide.py`** and update the **Current state** line it compares against.
-9. Commit with a structured body (see `git log` for tone), push to `claude/insurance-ai-pm-roadmap-wslp42`, and **update PR #5's description**.
+9. Commit with a structured body (see `git log` for tone), push to `claude/insurance-ai-pm-roadmap-wslp42`, and **open or update the PR**.
 10. Consider re-syncing the standalone repo (below) and rebuilding the Word export.
 11. If the section list changed, re-check `curriculum.md` (the checker will say which section is unscheduled) and the knowledge-base crosswalk in `asset-index.md`.
 

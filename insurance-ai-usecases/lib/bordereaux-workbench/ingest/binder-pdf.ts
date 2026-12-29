@@ -30,6 +30,7 @@ export async function readBinderPdf(data: Uint8Array, fileName: string): Promise
   const parser = new PDFParse({ data });
   const parsed = await parser.getText();
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any -- pdf-parse page objects are untyped
   const pages: BinderPage[] = parsed.pages.map((p: any, i: number) => ({
     page: i + 1,
     text: String(p.text ?? ""),

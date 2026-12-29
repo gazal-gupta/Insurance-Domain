@@ -20,9 +20,9 @@ flowchart LR
 
 **Objective.** Find out what you can actually explain, cold, to a non-technical executive. Fix only what fails.
 
-**Pull from library.** [M1](../ai-genai-insurance-roadmap/module-1-ai-ml-dl-genai.md), [M2](../ai-genai-insurance-roadmap/module-2-how-llms-work.md), [M4](../ai-genai-insurance-roadmap/module-4-rag-vector-databases.md), [M5](../ai-genai-insurance-roadmap/module-5-ai-agents-agentic-workflows.md) — **as reference only, consulted after a failed item**, not read front to back.
+**Pull from library.** [M1](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-1-ai-ml-dl-genai.md), [M2](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-2-how-llms-work.md), [M4](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-4-rag-vector-databases.md), [M5](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-5-ai-agents-agentic-workflows.md) — **as reference only, consulted after a failed item**, not read front to back.
 
-**The audit.** Set a 3-minute timer. Explain each item aloud, no jargon, as if to a claims director. Score L1–L4 ([the mastery scale](../ai-genai-insurance-roadmap/progress-tracker.md)). Anything below L3 is a hole.
+**The audit.** Set a 3-minute timer. Explain each item aloud, no jargon, as if to a claims director. Score L1–L4 ([the mastery scale](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/progress-tracker.md)). Anything below L3 is a hole.
 
 | Cluster | Items |
 |---|---|
@@ -52,7 +52,7 @@ flowchart LR
 
 **Objective.** Convert the design principle every one of your five builds independently arrived at into a written, defensible point of view — your signature IP.
 
-**Pull from library.** [`skills/insurance-ai-workbench/SKILL.md`](../../skills/insurance-ai-workbench/SKILL.md) (the packaged method), [Appendix J](../ai-genai-insurance-roadmap/appendix-j-end-to-end-case-studies.md) (the meta-lesson), [Appendix G](../ai-genai-insurance-roadmap/appendix-g-failure-case-library.md) (why others failed).
+**Pull from library.** [`skills/insurance-ai-workbench/SKILL.md`](../../skills/insurance-ai-workbench/SKILL.md) (the packaged method), [Appendix J](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-j-end-to-end-case-studies.md) (the meta-lesson), [Appendix G](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-g-failure-case-library.md) (why others failed).
 
 **The thesis.**
 

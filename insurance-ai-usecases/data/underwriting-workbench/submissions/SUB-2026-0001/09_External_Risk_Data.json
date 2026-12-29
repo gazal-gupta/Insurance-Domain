@@ -1,0 +1,159 @@
+{
+  "_note": "SIMULATED ENRICHMENT DATA. These peril ratings are invented for the proof of concept and are not sourced from the Environment Agency, the British Geological Survey or any hazard modelling service. Anything derived from this file is labelled as simulated wherever it is shown.",
+  "source": "synthetic",
+  "simulated": true,
+  "locations": [
+    {
+      "location_id": "LOC001",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "MEDIUM",
+      "windstorm_risk": "MEDIUM",
+      "escape_of_water_risk": "HIGH"
+    },
+    {
+      "location_id": "LOC002",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "MEDIUM",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC003",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "HIGH",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC004",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "MEDIUM",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC005",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC006",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "HIGH",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC007",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "HIGH",
+      "escape_of_water_risk": "LOW"
+    },
+    {
+      "location_id": "LOC008",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "MEDIUM",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC009",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "MEDIUM",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC010",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "MEDIUM",
+      "escape_of_water_risk": "HIGH"
+    },
+    {
+      "location_id": "LOC011",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "MEDIUM",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC012",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "LOW"
+    },
+    {
+      "location_id": "LOC013",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "HIGH",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC014",
+      "flood_zone": "NOT ESTABLISHED",
+      "surface_water_risk": "NOT ESTABLISHED",
+      "subsidence_risk": "NOT ESTABLISHED",
+      "windstorm_risk": "NOT ESTABLISHED",
+      "escape_of_water_risk": "NOT ESTABLISHED"
+    },
+    {
+      "location_id": "LOC015",
+      "flood_zone": "ZONE 2 (MEDIUM)",
+      "surface_water_risk": "MEDIUM",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "MEDIUM",
+      "escape_of_water_risk": "LOW"
+    },
+    {
+      "location_id": "LOC016",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "MEDIUM",
+      "escape_of_water_risk": "LOW"
+    },
+    {
+      "location_id": "LOC017",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "MEDIUM",
+      "escape_of_water_risk": "MEDIUM"
+    },
+    {
+      "location_id": "LOC018",
+      "flood_zone": "ZONE 1 (LOW)",
+      "surface_water_risk": "LOW",
+      "subsidence_risk": "MEDIUM",
+      "windstorm_risk": "LOW",
+      "escape_of_water_risk": "LOW"
+    },
+    {
+      "location_id": "LOC019",
+      "flood_zone": "ZONE 3 (HIGH)",
+      "surface_water_risk": "HIGH",
+      "subsidence_risk": "LOW",
+      "windstorm_risk": "HIGH",
+      "escape_of_water_risk": "LOW"
+    }
+  ]
+}

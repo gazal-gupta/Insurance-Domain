@@ -5,12 +5,12 @@
 -- it to — rather than the appetite decision alone.
 
 alter table uw_submissions
-  add column stq_eligible boolean,
-  add column stq_failed_criteria jsonb,
-  add column routing_target text,
-  add column routing_priority text,
-  add column routing_reasons jsonb,
-  add column routing_briefing jsonb;
+  add column if not exists stq_eligible boolean,
+  add column if not exists stq_failed_criteria jsonb,
+  add column if not exists routing_target text,
+  add column if not exists routing_priority text,
+  add column if not exists routing_reasons jsonb,
+  add column if not exists routing_briefing jsonb;
 
-create index idx_uw_submissions_routing_target on uw_submissions (routing_target);
-create index idx_uw_submissions_stq_eligible on uw_submissions (stq_eligible);
+create index if not exists idx_uw_submissions_routing_target on uw_submissions (routing_target);
+create index if not exists idx_uw_submissions_stq_eligible on uw_submissions (stq_eligible);

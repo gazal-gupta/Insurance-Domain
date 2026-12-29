@@ -125,6 +125,7 @@ export async function runPipeline(args: PipelineArgs): Promise<PipelineResult> {
     claimsFilePath: args.claimsFilePath,
     terms,
     additionalMandatoryFields: args.additionalMandatoryFields,
+    keepParsed: true,
   });
 
   emit({
@@ -164,6 +165,12 @@ export async function runPipeline(args: PipelineArgs): Promise<PipelineResult> {
       reason: "code resolved every column with a candidate; no model call needed",
     });
   }
+
+  // The mapping is final from here on, so nothing will recompute. Drop the
+  // parsed grids now rather than holding the run's largest objects alive
+  // through the model calls that follow.
+  deterministic = { ...deterministic, parsed: undefined };
+  deterministicFirstPass.parsed = undefined;
 
   // -- Guardrail 2 -----------------------------------------------------------
   //
@@ -299,7 +306,10 @@ function recompute(
   // same thing on every run of the same file.
   resetFindingIds();
 
-  const risk = profileWorkbook(new Uint8Array(fs.readFileSync(args.riskFilePath)));
+  // Reuse the first pass's parse. Re-reading the workbook here doubled the
+  // most expensive step in the pipeline for no change in the result.
+  const risk =
+    first.parsed?.risk ?? profileWorkbook(new Uint8Array(fs.readFileSync(args.riskFilePath)));
   const context: CrsContext =
     risk.profile.detectedType === "claims"
       ? "claims"
@@ -325,7 +335,8 @@ function recompute(
   // would collide with the reset one.
   const reconciliation = args.claimsFilePath
     ? (() => {
-        const claims = profileWorkbook(new Uint8Array(fs.readFileSync(args.claimsFilePath!)));
+        const claims =
+          first.parsed?.claims ?? profileWorkbook(new Uint8Array(fs.readFileSync(args.claimsFilePath!)));
         const claimsMapping = mapColumns(claims.grid, claims.headers, claims.profile.dataStartRowIndex, "claims");
         const claimsTable = normaliseRows(claims.grid, claimsMapping, claims.profile.dataStartRowIndex);
         return reconcile(claimsTable, table, claims.profile.basis, claims.profile.sheet);

@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { callLlmChatWithRetry, LLM_PROVIDER } from "@/lib/underwriting-workbench/llm";
+import { callLlmChatWithRetry, providerChainLabel } from "@/lib/underwriting-workbench/llm";
 import { getLine } from "@/lib/underwriting-workbench/lines/registry";
 import { parseGuidelineRules } from "@/lib/underwriting-workbench/utils/parse-guidelines";
 import { supabaseAdmin } from "@/lib/supabase/server";
@@ -82,7 +82,7 @@ ${guidelines}`;
     input_summary: message.slice(0, 500),
     prompt_sent: `appetite copilot system prompt (${line.id} guidelines, source-restricted)`,
     model_output: { reply, citedRules, unknownRules },
-    provider: LLM_PROVIDER,
+    provider: providerChainLabel(),
     guardrail_triggered: unknownRules.length > 0,
   });
 

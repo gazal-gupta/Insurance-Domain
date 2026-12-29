@@ -1,0 +1,215 @@
+{
+  "lineId": "property",
+  "_note": "Submission-to-Quote configuration for Commercial Property. Thresholds, weights and baseline minutes are editable here so an underwriting manager can retune triage without a code change. These are POC example settings, not any insurer's underwriting policy. The London-market syndicate name and number are fictional.",
+  "requiredDocuments": [
+    {
+      "kind": "sov_schedule",
+      "label": "schedule of values",
+      "critical": true,
+      "why": "Location-level values are the only basis for assessing accumulation and catastrophe exposure; the risk cannot be rated from a single total."
+    },
+    {
+      "kind": "loss_run",
+      "label": "loss run",
+      "critical": true,
+      "why": "A five-year claims record is needed to assess frequency and severity; prior losses described in narrative cannot be verified or trended."
+    },
+    {
+      "kind": "acord_form",
+      "label": "completed application form",
+      "critical": false,
+      "why": "The application carries the occupancy, risk controls and declarations the schedule does not."
+    },
+    {
+      "kind": "survey_report",
+      "label": "engineering or risk survey report",
+      "critical": false,
+      "why": "Outstanding engineering recommendations are a referral trigger, and cannot be assessed without the report."
+    }
+  ],
+  "requiredFields": [
+    {
+      "field": "applicant_name",
+      "label": "insured name"
+    },
+    {
+      "field": "industry",
+      "label": "occupancy or industry"
+    },
+    {
+      "field": "annual_revenue",
+      "label": "annual revenue"
+    }
+  ],
+  "validation": {
+    "totalTolerancePct": 0.5,
+    "revenueTolerancePct": 0.5,
+    "maxLossRunAgeYears": 6,
+    "maxSurveyAgeMonths": 36
+  },
+  "triage": {
+    "weights": {
+      "exposure": 0.2,
+      "geography": 0.2,
+      "loss": 0.2,
+      "coverage": 0.15,
+      "data_quality": 0.15,
+      "appetite": 0.1
+    },
+    "bands": {
+      "green": 20,
+      "amber": 60
+    },
+    "tivComplexityCeiling": 500000000,
+    "locationComplexityCeiling": 40
+  },
+  "baselineMinutes": [
+    {
+      "step": "intake",
+      "label": "Log submission, save attachments, create file",
+      "manualMinutes": 15,
+      "source": "assumption"
+    },
+    {
+      "step": "extraction",
+      "label": "Read the pack and key data into the system",
+      "manualMinutes": 75,
+      "source": "assumption"
+    },
+    {
+      "step": "validation",
+      "label": "Reconcile schedule, check totals, chase gaps",
+      "manualMinutes": 45,
+      "source": "assumption"
+    },
+    {
+      "step": "triage",
+      "label": "Assess complexity and prioritise",
+      "manualMinutes": 10,
+      "source": "assumption"
+    },
+    {
+      "step": "enrichment",
+      "label": "Check our own book for prior submissions and gather external context",
+      "manualMinutes": 20,
+      "source": "assumption"
+    },
+    {
+      "step": "compliance",
+      "label": "Sanctions screening, territory, authority and disclosure checks",
+      "manualMinutes": 25,
+      "source": "assumption"
+    },
+    {
+      "step": "exposure_analysis",
+      "label": "Build accumulation and CAT view from the schedule",
+      "manualMinutes": 60,
+      "source": "assumption"
+    },
+    {
+      "step": "loss_analysis",
+      "label": "Analyse the loss run for frequency, severity and trend",
+      "manualMinutes": 40,
+      "source": "assumption"
+    },
+    {
+      "step": "appetite",
+      "label": "Check the risk against appetite guidelines",
+      "manualMinutes": 25,
+      "source": "assumption"
+    },
+    {
+      "step": "pricing",
+      "label": "Prepare rating inputs and an indicative premium",
+      "manualMinutes": 35,
+      "source": "assumption"
+    },
+    {
+      "step": "dossier",
+      "label": "Write the underwriting file memo",
+      "manualMinutes": 45,
+      "source": "assumption"
+    }
+  ],
+  "compliance": {
+    "_note": "POC example controls. The restricted-territory list and authority limits are illustrative, NOT any insurer's licensing position or delegation. Sanctions screening uses the real OFSI UK consolidated list.",
+    "restrictedCountries": [
+      "Iran",
+      "North Korea",
+      "Syria",
+      "Cuba",
+      "Crimea"
+    ],
+    "premiumAuthorityLimit": 250000,
+    "tivAuthorityLimit": 500000000
+  },
+  "londonMarket": {
+    "ourMarket": "Syndicate 9907 (Harbourline)",
+    "maxLinePct": 25,
+    "maxGrossLineAmount": 40000000,
+    "floodExposedSharePct": 40,
+    "minRateAdequacy": 0.85,
+    "fullLineRateAdequacy": 1.0,
+    "maxBrokeragePct": 20,
+    "minDeductible": 100000,
+    "requiredClauses": [
+      {
+        "code": "LMA3100",
+        "name": "Sanctions Limitation and Exclusion Clause"
+      },
+      {
+        "code": "LMA5400",
+        "name": "Property Cyber and Data Exclusion"
+      },
+      {
+        "code": "NMA2918",
+        "name": "War and Terrorism Exclusion Endorsement"
+      }
+    ],
+    "reinsurance": {
+      "quotaSharePct": 30,
+      "xolRetention": 5000000,
+      "xolLimit": 20000000
+    },
+    "facultative": {
+      "minCedantRetentionPct": 10
+    },
+    "lineOptionsPct": [
+      5,
+      10,
+      15,
+      20,
+      25
+    ],
+    "floodEventDamagePct": 25,
+    "treaty": {
+      "name": "2027 Property per risk excess of loss (fictional)",
+      "appliesTo": [
+        "open_market"
+      ],
+      "quotaSharePct": 30,
+      "layers": [
+        {
+          "name": "Layer 1",
+          "attachment": 5000000,
+          "limit": 10000000,
+          "eventLimit": 20000000,
+          "reinstatements": 2
+        },
+        {
+          "name": "Layer 2",
+          "attachment": 15000000,
+          "limit": 20000000,
+          "eventLimit": 30000000,
+          "reinstatements": 1
+        }
+      ]
+    }
+  },
+  "renewal": {
+    "flagPct": 15
+  },
+  "service": {
+    "tatTargetDays": 7
+  }
+}

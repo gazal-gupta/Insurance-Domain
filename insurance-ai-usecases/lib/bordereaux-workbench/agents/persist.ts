@@ -13,6 +13,30 @@ import type { PipelineResult } from "./pipeline";
 // Nothing here is best-effort. A run that half-saved would produce a findings
 // page that looks complete and is not.
 
+/** Rows per insert request. Small enough to stay well under gateway body limits, large enough that 50,000 rows is 50 round trips. */
+export const INSERT_BATCH_SIZE = 1000;
+
+/** Splits a list into consecutive batches. Order is preserved; an empty list yields nothing. */
+export function inBatches<T>(items: T[], size: number): T[][] {
+  if (size < 1) throw new Error("batch size must be at least 1");
+  const out: T[][] = [];
+  for (let i = 0; i < items.length; i += size) out.push(items.slice(i, i + size));
+  return out;
+}
+
+/**
+ * Removes a file whose rows or findings only partly saved.
+ *
+ * Batching means a failure can now land between batches. The rule this module
+ * states at the top — nothing here is best-effort, a half-saved run looks
+ * complete and is not — is kept by deleting the file row, which cascades to
+ * whatever rows, findings and audit links were already written.
+ */
+async function discardFile(fileId: number): Promise<void> {
+  const { error } = await supabaseAdmin.from("dab_files").delete().eq("id", fileId);
+  if (error) console.error(`[uc5] could not discard partly-saved file ${fileId}: ${error.message}`);
+}
+
 export interface PersistArgs {
   result: PipelineResult;
   programmeId: string;
@@ -132,8 +156,14 @@ export async function persistRun(args: PersistArgs): Promise<PersistResult> {
   // -- Rows ------------------------------------------------------------------
 
   const rowIdBySourceRow = new Map<number, number>();
-  if (r.deterministic.table.rows.length > 0) {
-    const payload = r.deterministic.table.rows.map((row) => ({
+  // Rows go in batches. A 50,000-row bordereau serialises to 34MB of JSON
+  // (measured, scripts/bench-uc5.ts), and a single insert of that size is one request the gateway can
+  // reject or time out — taking the whole run with it after the expensive work
+  // is already done. Each batch's payload is built just before it is sent, so
+  // the full serialised file never exists in memory at once.
+  const tableRows = r.deterministic.table.rows;
+  for (let start = 0; start < tableRows.length; start += INSERT_BATCH_SIZE) {
+    const payload = tableRows.slice(start, start + INSERT_BATCH_SIZE).map((row) => ({
       file_id: fileId,
       source_row: row.sourceRow,
       risk_reference: asText(row.values["CR0029"]?.value),
@@ -146,7 +176,10 @@ export async function persistRun(args: PersistArgs): Promise<PersistResult> {
       valid: true,
     }));
     const { data: rows, error: rowErr } = await db.from("dab_rows").insert(payload).select("id, source_row");
-    if (rowErr) throw new Error(`rows insert failed: ${rowErr.message}`);
+    if (rowErr) {
+      await discardFile(fileId);
+      throw new Error(`rows insert failed at row ${start + 1}: ${rowErr.message}`);
+    }
     for (const row of rows as { id: number; source_row: number }[]) {
       rowIdBySourceRow.set(row.source_row, row.id);
     }
@@ -184,9 +217,12 @@ export async function persistRun(args: PersistArgs): Promise<PersistResult> {
     });
   }
 
-  if (findingPayload.length > 0) {
-    const { error: findingErr } = await db.from("dab_findings").insert(findingPayload);
-    if (findingErr) throw new Error(`findings insert failed: ${findingErr.message}`);
+  for (const batch of inBatches(findingPayload, INSERT_BATCH_SIZE)) {
+    const { error: findingErr } = await db.from("dab_findings").insert(batch);
+    if (findingErr) {
+      await discardFile(fileId);
+      throw new Error(`findings insert failed: ${findingErr.message}`);
+    }
   }
 
   // -- Audit -----------------------------------------------------------------

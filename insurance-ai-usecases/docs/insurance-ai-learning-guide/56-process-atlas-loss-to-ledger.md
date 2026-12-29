@@ -66,6 +66,12 @@ stateDiagram-v2
 
 ### As-is — L2 map (motor or household)
 
+**At a glance.** Who does each step, where it waits, and where it can stop. The highlighted box is the key decision.
+
+![Claim from first notice to payment, at a glance](diagrams/claim-to-settlement.svg)
+
+**The detailed map:**
+
 ```mermaid
 flowchart LR
     subgraph CU["Customer"]

@@ -1,0 +1,33 @@
+From: jane.miller@samplebroker.com
+To: property.claims@samplespecialty.co.uk
+Date: 31 August 2027
+Subject: New Claim Notification - ABC Manufacturing Ltd - POL-2026-0001 - Storm damage at New Orleans
+
+Dear Claims Team,
+
+We write to notify a loss under the above policy on behalf of our client.
+
+Claim details
+Insured: ABC Manufacturing Ltd
+Policy Number: POL-2026-0001
+Date of Loss: 28 August 2027
+Loss Location: 200 Industrial Rd, New Orleans, LA, USA
+Location ID: LOC002
+Cause of Loss: Storm
+Estimated Loss: USD 2.8 million
+
+Hurricane-force winds on 28 August 2027 lifted part of the roof of the main
+production hall and removed cladding from the east elevation. Rainwater entered
+the building and damaged control equipment and finished goods. Production
+restarted at reduced output on 6 September 2027.
+
+The loss adjuster's preliminary report, an itemised estimate and the current
+fire protection inspection certificate are attached.
+
+Regards,
+Jane Miller
+Senior Broker
+Sample Broker
+
+--- SYNTHETIC DEMONSTRATION DATA. ABC Manufacturing Ltd, Sample Broker and
+Sample Specialty Insurance are invented for this proof of concept. ---

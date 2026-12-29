@@ -117,7 +117,7 @@
   function diagrams(){
     var nodes = Array.prototype.slice.call(body.querySelectorAll("pre.mermaid"));
     if (!nodes.length) return;
-    nodes.forEach(function(n){ n.title = "Click to enlarge or fit"; });
+    nodes.forEach(function(n){ n.title = "Click to enlarge or fit"; n.tabIndex = 0; });
     // the sources fill nodes with dark saturated colours that carry a meaning (human, code, model, risk);
     // keep each hue, but as a pale tint with a hue border and ink text, per theme
     var dk = isDark(), ink = getComputedStyle(document.documentElement).getPropertyValue("--ink").trim();
@@ -139,7 +139,8 @@
       // diagrams draw from the page's own tokens: neutral nodes, muted lines, accent only on edges' labels
       var cs = getComputedStyle(document.documentElement), v = function(k){ return cs.getPropertyValue(k).trim(); };
       var ink = v("--ink"), muted = v("--muted"), line = v("--line"), panel = v("--panel"), ground = v("--ground");
-      m.initialize({startOnLoad: false, securityLevel: "strict", theme: "base", darkMode: isDark(),
+      m.initialize({startOnLoad: false, flowchart: {curve: "linear"},
+        themeCSS: ".node rect{rx:6px;ry:6px}.node rect,.node polygon,.node circle{stroke-width:1px}.cluster rect{rx:8px;ry:8px;stroke-dasharray:4 3}", securityLevel: "strict", theme: "base", darkMode: isDark(),
         themeVariables: {fontFamily: getComputedStyle(document.body).fontFamily, fontSize: "14px",
           background: ground, primaryColor: panel, primaryTextColor: ink, primaryBorderColor: muted,
           secondaryColor: ground, secondaryTextColor: ink, secondaryBorderColor: line,
@@ -150,11 +151,21 @@
           signalTextColor: ink, labelBoxBkgColor: panel, labelBoxBorderColor: muted, labelTextColor: ink,
           loopTextColor: ink, activationBkgColor: v("--accent-soft"), activationBorderColor: v("--accent"),
           sequenceNumberColor: panel, stateLabelColor: ink, transitionColor: muted, specialStateColor: ink}});
-      return m.run({nodes: nodes.filter(function(n){ return document.contains(n); }), suppressErrors: true});
+      return m.run({nodes: nodes.filter(function(n){ return document.contains(n); }), suppressErrors: true}).then(function(){
+        // never shrink a wide process below readable size: scroll it sideways instead
+        nodes.forEach(function(n){
+          var svg = n.querySelector("svg"), vb = svg && svg.viewBox && svg.viewBox.baseVal;
+          if (vb) svg.style.minWidth = Math.round(vb.width * 0.75) + "px";
+        });
+      });
     }).catch(function(){
       nodes.forEach(function(n){ if (!n.getAttribute("data-processed")) n.classList.add("nomermaid"); });
     });
   }
+
+  body.addEventListener("keydown", function(e){
+    if ((e.key === "Enter" || e.key === " ") && e.target.matches("pre.mermaid")) { e.preventDefault(); e.target.click(); }
+  });
 
   // a wide diagram is scaled to fit; click to show it at natural size, click again to fit
   body.addEventListener("click", function(e){

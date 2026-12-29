@@ -1,0 +1,42 @@
+RISK SURVEY REPORT (synthetic sample)
+
+Property: Brackenfield Distribution Ltd - Rugby Distribution Centre (LOC001)
+Address: Unit 4, Swift Valley Industrial Estate, Rugby CV21 1QH, United Kingdom
+Inspection Date: 22 July 2026
+Surveyor: R. Okafor, Sample Risk Engineering (CFPA-E registered)
+Occupancy: Distribution warehouse - packaged consumer goods
+Construction: Steel frame with brick and block elevations, built 2016,
+single storey, 8,900 sq m. No composite panel construction.
+Roof: Single-ply membrane, installed 2016, inspected July 2026 - good condition
+
+Protection:
+- Automatic sprinkler protection throughout, ESFR heads, installed to LPC
+  rules and LPS 1048 certificated, inspected quarterly
+- Fire alarm to BS 5839, ARC monitored
+- Intruder alarm to BS EN 50131 and CCTV, ARC monitored, NSI Gold installer
+- Hydrant within 60 metres
+- Fire and Rescue Service attendance time: 6 minutes (Warwickshire FRS)
+
+Electrical: Fixed installation inspected to BS 7671, last EICR May 2026 - no C1
+or C2 observations
+Boiler and machinery: No boilers on site; forklift charging area segregated
+and sprinklered
+Flood: Environment Agency Flood Zone 1 (low probability). No history of
+flooding at the site.
+Subsidence: No evidence of movement. No trees within influencing distance of
+the foundations.
+Escape of water: Wet systems and sprinkler valves inspected quarterly; isolation
+valves labelled; no incidents recorded.
+Housekeeping: Good. No hazardous material storage.
+Business continuity: Documented plan in place, last reviewed March 2026
+
+Recommendations:
+No recommendations are outstanding. The two recommendations raised at the
+2023 survey (extend racking sprinkler coverage; add second emergency exit
+signage) were both completed in 2024. Racking layout re-certificated to
+SEMA guidance in 2024; no changes to layout since.
+
+Overall risk grade: Good
+
+(A well-managed, single-occupancy distribution risk with no outstanding
+recommendations at any of the three sites.)

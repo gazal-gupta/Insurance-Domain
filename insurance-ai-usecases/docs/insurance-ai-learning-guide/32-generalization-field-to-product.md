@@ -326,7 +326,7 @@ Reusable output is not one thing. It is five rungs, each roughly **three to five
 | [Section 21](./21-life-health-economics.md) | Why line of business is a real difference, not a habit |
 | [Section 02 §2.3](./02-ai-product-strategy.md#23-the-allocation-model) | The portfolio view that funding decisions land in |
 | [Section 09 §9.6](./09-ai-transformation.md#96-expansion--change-management-the-method) | Why break 5 happens, and what actually closes it |
-| [Module 15 — Transformation & Consulting Playbook](../ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | The engagement lifecycle this feeds back into |
+| [Module 15 — Transformation & Consulting Playbook](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | The engagement lifecycle this feeds back into |
 
 ---
 

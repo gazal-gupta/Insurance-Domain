@@ -12,7 +12,7 @@
 
 **Objective.** Be able to draw the full stack from memory, defend every layer, and say what you would remove.
 
-**Pull from library.** [M28 Enterprise Solution Architecture](../ai-genai-insurance-roadmap/module-28-enterprise-solution-architecture.md), [Appendix L Reference Architecture Patterns](../ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md), [M31 Integration Architecture](../ai-genai-insurance-roadmap/module-31-integration-architecture-apis-events.md).
+**Pull from library.** [M28 Enterprise Solution Architecture](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-28-enterprise-solution-architecture.md), [Appendix L Reference Architecture Patterns](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-l-reference-architecture-patterns.md), [M31 Integration Architecture](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-31-integration-architecture-apis-events.md).
 
 **The stack.**
 
@@ -45,7 +45,7 @@ flowchart TD
 2. **The model gateway** — provider abstraction, cost attribution per use case, fallback. The layer that decides whether "swap the model" is a config change or a six-month project. UC4's provider switch (Ollama locally, Gemini on Vercel) is your lived example.
 3. **Observability and evaluation drawn as cross-cutting**, not as a box at the side. Your eval layer is the proof, and almost no competitor architecture diagram includes evaluation at all.
 
-**Also cover:** cloud · lakehouse · microservices · event-driven patterns · vector DB selection · agent frameworks · MCP/A2A ([M32](../ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md)) · NFRs (latency, availability, scalability, cost ceilings, data residency) · and where vendor platforms — core PAS, InsureMO-style product platforms, data platforms, AI platforms — actually sit.
+**Also cover:** cloud · lakehouse · microservices · event-driven patterns · vector DB selection · agent frameworks · MCP/A2A ([M32](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-32-agentic-ai-infrastructure-ecosystem.md)) · NFRs (latency, availability, scalability, cost ceilings, data residency) · and where vendor platforms — core PAS, InsureMO-style product platforms, data platforms, AI platforms — actually sit.
 
 **Consulting artifact.** The reference architecture, presentable, plus a one-page "where your existing platforms fit" overlay for a notional insurer.
 
@@ -59,7 +59,7 @@ flowchart TD
 
 **Objective.** Be able to answer *"is our data ready?"* with something more useful than "no."
 
-**Pull from library.** [M10 Data Strategy & Foundations](../ai-genai-insurance-roadmap/module-10-data-strategy-foundations.md), [M30 Data Infrastructure Engineering](../ai-genai-insurance-roadmap/module-30-data-infrastructure-engineering.md).
+**Pull from library.** [M10 Data Strategy & Foundations](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-10-data-strategy-foundations.md), [M30 Data Infrastructure Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-30-data-infrastructure-engineering.md).
 
 **Concepts.** Data quality · lineage · master data · metadata · data governance · **synthetic data** · unstructured data · data products · data mesh · feature stores · real-time data.
 
@@ -87,7 +87,7 @@ Generalise it: use cases divide into those that *require* data quality, those th
 
 Three topics, all sitting on your existing background:
 
-- **Core Modernisation 2.0** — *does AI reduce the business case for replacing legacy systems, or can AI agents make legacy systems programmable?* The best fit to your CV in either source plan, and a question almost nobody asks well. Pull [M29](../ai-genai-insurance-roadmap/module-29-legacy-modernization-integration.md).
+- **Core Modernisation 2.0** — *does AI reduce the business case for replacing legacy systems, or can AI agents make legacy systems programmable?* The best fit to your CV in either source plan, and a question almost nobody asks well. Pull [M29](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-29-legacy-modernization-integration.md).
 - **Data products & monetisation** — Week 17 covered data *for* AI; this covers data *as* the product, including the rights and cannibalisation questions that decide whether it is real.
 - **AI economics & compute strategy** — model routing, small-vs-large selection, AI FinOps. *"Frontier model on every claim, or a small model on 90% with the frontier reserved for exceptions?"* is a product decision, not an engineering one.
 
@@ -99,7 +99,7 @@ Three topics, all sitting on your existing background:
 
 **Objective.** Build [Framework 6](./frameworks.md#framework-6--ai-governance-framework) and a regulatory map you can navigate in front of a CRO.
 
-**Pull from library.** [M6 AI Risk, Ethics & the EU AI Act](../ai-genai-insurance-roadmap/module-6-ai-risk-ethics-eu-ai-act.md), [M17 Global AI Regulatory Landscape](../ai-genai-insurance-roadmap/module-17-global-ai-regulatory-landscape.md), [M27 Risk, Compliance & Deployment Governance](../ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md), [M33 Responsible AI & Fairness Engineering](../ai-genai-insurance-roadmap/module-33-responsible-ai-fairness-explainability-engineering.md).
+**Pull from library.** [M6 AI Risk, Ethics & the EU AI Act](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-6-ai-risk-ethics-eu-ai-act.md), [M17 Global AI Regulatory Landscape](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-17-global-ai-regulatory-landscape.md), [M27 Risk, Compliance & Deployment Governance](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md), [M33 Responsible AI & Fairness Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-33-responsible-ai-fairness-explainability-engineering.md).
 
 **Concepts.** Bias · fairness · explainability · transparency · privacy · security · human oversight · model governance · auditability · monitoring · **third-party and vendor model risk** · data lineage · AI risk management.
 

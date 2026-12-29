@@ -3,7 +3,7 @@ import type { BinderTerm, FileDecision, Finding, FileProfile } from "../binders/
 import type { CrsContext } from "../crs/dictionary";
 import { accumulate, type AccumulationResult } from "./agent6-accumulation";
 import { checkBinderCompliance, screenExcludedTrades } from "./agent5-binder-compliance";
-import { profileWorkbook } from "./agent2-profiler";
+import { profileWorkbook, type ProfileResult } from "./agent2-profiler";
 import { reconcile, type ReconciliationResult } from "./agent8-reconciliation";
 import { resetFindingIds, countBySeverity } from "./findings";
 import { mapColumns, normaliseRows, type MappingResult, type NormalisedTable } from "./mapping";
@@ -34,6 +34,16 @@ export interface DeterministicRunResult {
   decisionReasons: string[];
   /** Everything the run could not assess, gathered in one place. */
   notAssessed: string[];
+  /**
+   * The parsed workbooks, kept so a recompute after Agent 3 does not parse the
+   * same files again. Parsing is ~80% of this pipeline's time — about 4s for a
+   * 50,000-row file — and the first version paid it twice.
+   *
+   * Optional, and the orchestrator drops it once the mapping is final: the grid
+   * is the largest object in the run and must not stay alive through minutes of
+   * model calls.
+   */
+  parsed?: { risk: ProfileResult; claims: ProfileResult | null };
 }
 
 export interface DeterministicRunArgs {
@@ -46,6 +56,8 @@ export interface DeterministicRunArgs {
   /** From the programme's BinderConfig — fields this class must report beyond the core set. */
   additionalMandatoryFields?: string[];
   currency?: string;
+  /** Hand the parsed workbooks back on the result, for a caller that may recompute. */
+  keepParsed?: boolean;
 }
 
 /**
@@ -109,8 +121,9 @@ export function runDeterministicPipeline(args: DeterministicRunArgs): Determinis
 
   // -- Agent 8, only when a claims file was supplied -------------------------
   let reconciliation: ReconciliationResult | null = null;
+  let claims: ProfileResult | null = null;
   if (args.claimsFilePath) {
-    const claims = profileWorkbook(new Uint8Array(fs.readFileSync(args.claimsFilePath)));
+    claims = profileWorkbook(new Uint8Array(fs.readFileSync(args.claimsFilePath)));
     const claimsMapping = mapColumns(claims.grid, claims.headers, claims.profile.dataStartRowIndex, "claims");
     const claimsTable = normaliseRows(claims.grid, claimsMapping, claims.profile.dataStartRowIndex);
     reconciliation = reconcile(claimsTable, table, claims.profile.basis, claims.profile.sheet);
@@ -172,6 +185,7 @@ export function runDeterministicPipeline(args: DeterministicRunArgs): Determinis
     citationChecks: citation.checks,
     decision,
     decisionReasons,
+    parsed: args.keepParsed ? { risk, claims } : undefined,
     notAssessed: [
       ...notAssessed,
       ...(citation.blocked > 0

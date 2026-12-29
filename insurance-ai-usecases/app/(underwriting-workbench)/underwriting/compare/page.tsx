@@ -1,9 +1,10 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Link2, Loader2 } from "lucide-react";
+import { AiThinking } from "@/components/workbench/ai-thinking";
+import { Link2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { AppHeader } from "@/components/underwriting-workbench/panels/app-header";
+import { WorkbenchShell, UNDERWRITING_SUBNAV } from "@/components/workbench/shell";
 import { DecisionChip } from "@/components/underwriting-workbench/panels/status";
 
 interface SubmissionSummary {
@@ -37,10 +38,10 @@ function fmtDate(iso: string) {
 }
 
 function DeltaBadge({ delta, higherIsBetter = true }: { delta: number; higherIsBetter?: boolean }) {
-  if (delta === 0) return <span className="text-xs text-muted-foreground">no change</span>;
+  if (delta === 0) return <span className="text-xs text-wb-ink-muted">no change</span>;
   const good = higherIsBetter ? delta > 0 : delta < 0;
   return (
-    <span className={good ? "text-xs font-semibold text-green-600" : "text-xs font-semibold text-red-600"}>
+    <span className={good ? "text-xs font-semibold text-wb-good" : "text-xs font-semibold text-wb-alert"}>
       {delta > 0 ? "+" : ""}
       {delta}
     </span>
@@ -60,11 +61,11 @@ function SubmissionPicker({
 }) {
   return (
     <div>
-      <label className="mb-1 block text-xs font-semibold text-muted-foreground">{label}</label>
+      <label className="mb-1 block text-xs font-semibold text-wb-ink-muted">{label}</label>
       <select
         value={value ?? ""}
         onChange={(e) => onChange(e.target.value ? Number(e.target.value) : null)}
-        className="w-full rounded-md border bg-background p-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="w-full rounded-md border bg-wb-canvas p-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <option value="">Select a submission…</option>
         {submissions.map((s) => (
@@ -135,12 +136,18 @@ export default function ComparePage() {
   );
 
   return (
-    <>
-      <AppHeader active="compare" />
-      <main className="mx-auto max-w-6xl px-4 py-8">
+    <WorkbenchShell
+      active="underwriting"
+      breadcrumb={["Operations", "Comparison"]}
+      subnav={UNDERWRITING_SUBNAV}
+      subnavActive="compare"
+      workspace={{ name: "Underwriting", scope: "Commercial Property · Cyber" }}
+      user={{ name: "Gazal Gupta", role: "Underwriter · signed in locally" }}
+    >
+      <div className="mx-auto max-w-6xl">
         <div className="mb-6">
-          <h1 className="text-xl font-bold">Comparison / Renewal View</h1>
-          <p className="text-sm text-muted-foreground">
+          <h1 className="text-[26px] font-semibold tracking-tight">Comparison</h1>
+          <p className="text-sm text-wb-ink-muted">
             Pick any two processed submissions — or a company&apos;s prior-year submission vs. this year&apos;s — to see dimension scores, decision, and premium side by side.
           </p>
         </div>
@@ -151,30 +158,30 @@ export default function ComparePage() {
         </div>
 
         {!prior && !current && (
-          <div className="flex h-48 items-center justify-center rounded-xl border border-dashed text-sm text-muted-foreground">
+          <div className="flex h-48 items-center justify-center rounded-xl border border-dashed text-sm text-wb-ink-muted">
             Select two submissions to compare.
           </div>
         )}
 
         {prior && current && (
           <div className="space-y-4">
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-card p-4">
-              <p className="text-sm text-muted-foreground">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border bg-wb-surface p-4">
+              <p className="text-sm text-wb-ink-muted">
                 {current.prior_submission_id === prior.id
                   ? "This current submission is already linked to the selected prior submission."
                   : "Not yet linked as a renewal pair."}
               </p>
               <Button size="sm" onClick={linkAsRenewal} disabled={linking || current.prior_submission_id === prior.id}>
-                {linking ? <Loader2 className="size-4 animate-spin" aria-hidden /> : <Link2 className="size-4" aria-hidden />}
+                {linking ? <AiThinking className="size-4" /> : <Link2 className="size-4" aria-hidden />}
                 Link current as renewal of prior
               </Button>
             </div>
-            {linkMessage && <p className="text-xs text-muted-foreground">{linkMessage}</p>}
+            {linkMessage && <p className="text-xs text-wb-ink-muted">{linkMessage}</p>}
 
-            <div className="overflow-x-auto rounded-xl border bg-card">
+            <div className="overflow-x-auto rounded-xl border bg-wb-surface">
               <table className="w-full text-sm">
                 <thead>
-                  <tr className="border-b text-left text-xs text-muted-foreground">
+                  <tr className="border-b text-left text-xs text-wb-ink-muted">
                     <th className="p-3 font-medium"></th>
                     <th className="p-3 font-medium">{prior.applicant_name} ({fmtDate(prior.created_at)})</th>
                     <th className="p-3 font-medium">{current.applicant_name} ({fmtDate(current.created_at)})</th>
@@ -224,7 +231,7 @@ export default function ComparePage() {
             </div>
           </div>
         )}
-      </main>
-    </>
+      </div>
+    </WorkbenchShell>
   );
 }

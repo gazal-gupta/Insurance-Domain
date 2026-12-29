@@ -402,9 +402,9 @@ It is the highest-value, lowest-cost move available to an AI PM facing a permiss
 | [Master roadmap §4.4.2](../insurance-ai-master-roadmap.md) | Change management method — resistance diagnosis |
 | [Section 02 — AI Product Strategy](./02-ai-product-strategy.md) | Sequencing to build permission; precedent as a strategic asset |
 | [Framework 6 — AI Governance Framework](../insurance-ai-product-strategy-program/frameworks.md#framework-6--ai-governance-framework) | Governance as a design input |
-| [Module 39 — Human-AI Interaction, Trust & UX](../ai-genai-insurance-roadmap/module-39-human-ai-interaction-trust-ux.md) | Calibrated trust, automation bias, the UX of uncertainty |
-| [Module 15 — Transformation & Consulting Playbook](../ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | The organisational change craft |
-| [Appendix G — Failure Case Library](../ai-genai-insurance-roadmap/appendix-g-failure-case-library.md) | Real disasters, root causes, controls |
+| [Module 39 — Human-AI Interaction, Trust & UX](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-39-human-ai-interaction-trust-ux.md) | Calibrated trust, automation bias, the UX of uncertainty |
+| [Module 15 — Transformation & Consulting Playbook](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | The organisational change craft |
+| [Appendix G — Failure Case Library](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-g-failure-case-library.md) | Real disasters, root causes, controls |
 
 ---
 

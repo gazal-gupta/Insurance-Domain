@@ -462,8 +462,8 @@ Every stakeholder who has bought software before brings one assumption: **the sa
 | [Section 22 §22.10](./22-agentic-ai-product-management.md#2210-metrics) | Where ReAct becomes a product with a cost distribution |
 | [Section 16 §16.1](./16-reference-sections.md#161-domain-1--ai--genai-technology-compressed--45-at-target) | The compressed technology domain this section expands |
 | [Section 11 §11.2](./11-ai-evolution-anticipation.md#112-where-durable-advantage-sits-when-models-commoditise) | Why commoditisation follows from scaling |
-| [Module 2 — How LLMs Work](../ai-genai-insurance-roadmap/module-2-how-llms-work.md) | The engine-room treatment, at greater technical depth |
-| [Module 3 — Prompt Engineering](../ai-genai-insurance-roadmap/module-3-prompt-engineering.md) | The applied prompting craft, with worked patterns |
+| [Module 2 — How LLMs Work](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-2-how-llms-work.md) | The engine-room treatment, at greater technical depth |
+| [Module 3 — Prompt Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-3-prompt-engineering.md) | The applied prompting craft, with worked patterns |
 
 ---
 

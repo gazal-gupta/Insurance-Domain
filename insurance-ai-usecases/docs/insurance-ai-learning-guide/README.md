@@ -14,7 +14,7 @@
 
 There are now two learning assets in this repo and they do different jobs. Confusing them wastes months.
 
-| | [39-module library](../ai-genai-insurance-roadmap/README.md) | **This guide** |
+| | [39-module library](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/README.md) | **This guide** |
 |---|---|---|
 | **Question it answers** | *What do I need to know about AI in insurance?* | *How do I run AI products and AI change, and decide what to build?* |
 | **Shape** | 8 tiers, 39 modules, weekly cadence, 52+ weeks | 19 domains, expanded on demand in a stated build order |
