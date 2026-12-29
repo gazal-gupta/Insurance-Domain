@@ -70,23 +70,16 @@ flowchart TD
 
 ## 4. Lloyd's workflow: approving a GenAI triage tool
 
-```mermaid
-sequenceDiagram
-  participant BU as Underwriting sponsor
-  participant AIC as AI committee
-  participant RISK as Risk and compliance
-  participant DP as Data protection
-  participant VAL as Validation team
-  participant SMF as Accountable SMF
-  BU->>AIC: Use case: extraction and triage, no binding
-  AIC->>RISK: Risk tiering
-  RISK-->>AIC: Medium tier, human review needed
-  AIC->>DP: DPIA and data transfer check
-  DP-->>AIC: Approved with controls
-  AIC->>VAL: Test on 500 labelled submissions
-  VAL-->>AIC: 96% field accuracy, all errors flagged by confidence
-  AIC->>SMF: Recommends go-live with monitoring
-  SMF->>BU: Approved for pilot, with monthly reporting
+```swimlane
+title: Approving a GenAI triage tool (illustrative example)
+lanes: Sponsor and SMF | AI committee | Risk and compliance | Data protection | Validation team
+1 | Propose the use case | Triage only, no binding | The underwriting sponsor asks to use AI to extract and sort submissions. The tool cannot bind.
+2 | Ask for risk rating | Committee intake | The AI committee asks risk and compliance to rate the use case.
+3 | Set the risk tier | Medium, human review | Risk rates it medium. A person must review the output.
+4 | Check data use | DPIA and transfers | Data protection completes a Data Protection Impact Assessment (DPIA) and approves with controls.
+*5 | Test the tool | 500 labelled examples | Validation reports 96% field accuracy, with errors flagged by a confidence score.
+2 | Recommend go-live | With monitoring | The committee recommends go-live to the accountable Senior Manager (SMF).
+*1 | Approve the pilot | Monthly reporting | The SMF approves a pilot with monthly reporting.
 ```
 
 ---

@@ -90,23 +90,18 @@ Two supporting roles:
 
 ### 4.3 Workflow: the annual business planning and capital cycle
 
-```mermaid
-sequenceDiagram
-  participant UW as Managing agent underwriting
-  participant ACT as Managing agent actuarial
-  participant BRD as Managing agent board
-  participant LLY as Lloyd's oversight
-  participant MEM as Members and members' agents
-  UW->>ACT: Class plans: premium, rate change, loss ratio
-  ACT->>ACT: Internal model gives SCR and uSCR
-  ACT->>BRD: Business plan and capital papers
-  BRD->>LLY: Submit Syndicate Business Forecast and Lloyd's Capital Return
-  LLY->>BRD: Review, challenge and questions
-  BRD->>LLY: Revised plan if needed
-  LLY->>BRD: Plan and capital approved, ECA set at uSCR x 1.35
-  BRD->>MEM: Capacity offered for next year of account
-  MEM->>LLY: Funds at Lloyd's lodged by Coming into Line
-  LLY->>BRD: Syndicate may trade from 1 January
+```swimlane
+title: Annual business plan and capital cycle
+lanes: MA underwriting | MA actuarial | MA board | Lloyd's | Members
+1 | Build class plans | Premium, rate, loss ratio | Summer: underwriters plan each class of business from the bottom up.
+2 | Run capital model | SCR and uSCR | Late summer: actuaries calculate the capital needed for one year (SCR) and to final run-off (ultimate SCR, uSCR).
+3 | Approve and submit | Plan and capital | Autumn: the board submits the Syndicate Business Forecast and Lloyd's Capital Return.
+*4 | Challenge the plan | Questions and changes | Autumn: Lloyd's reviews and challenges. Growth classes get close attention.
+3 | Revise the plan | If needed | The board sends a revised plan where Lloyd's asks for one.
+*4 | Approve | ECA = uSCR x 1.35 | Late autumn: Lloyd's approves capacity and sets the Economic Capital Assessment (ECA) at uSCR plus 35%.
+3 | Offer capacity | Next year of account | The managing agent offers capacity to members and members' agents.
+5 | Lodge the funds | Coming into Line | Late November: members place Funds at Lloyd's to support their share.
+4 | Permit to trade | From 1 January | The syndicate may start underwriting the new year of account.
 ```
 
 | Step | Actor | What happens | Output | Typical timing [likely] | Where it breaks |

@@ -44,26 +44,18 @@ Under the non-marine schedule there are three parts [certain, checked against th
 
 ## 3. Lloyd's workflow: an endorsement from request to cash
 
-```mermaid
-sequenceDiagram
-  participant CL as Client and retail broker
-  participant LB as Placing broker
-  participant PLT as Placing platform
-  participant LD as Slip leader
-  participant AP as Agreement parties
-  participant FL as Followers
-  participant VN as Velonetic
-  CL->>LB: Requests the change
-  LB->>LB: Decides the GUA part from the slip and schedule
-  LB->>PLT: Raises the endorsement with AP or RP
-  PLT->>LD: Leader reviews and agrees
-  LD->>AP: Part 2 change goes to agreement parties
-  AP->>PLT: Agree
-  PLT->>FL: Part 3 change goes to all followers, Part 1 and 2 are notified
-  FL->>PLT: Agree their shares where needed
-  LB->>VN: Submits AP or RP for processing
-  VN->>LD: Signing messages updated for all carriers
-  LB->>CL: Endorsement issued
+```swimlane
+title: An endorsement, from change request to cash
+lanes: Client and retail broker | Placing broker | Slip leader | Other markets | Velonetic
+1 | Request a change | Mid-term | The client asks to change the contract after it starts.
+2 | Classify the change | Which GUA part? | The broker reads the General Underwriters Agreement (GUA) schedule and slip to decide who must agree.
+2 | Raise the endorsement | With any premium change | The broker raises it on the placing platform with any additional premium (AP) or return premium (RP).
+*3 | Review and agree | Leader decides | The slip leader reviews and agrees. Email agreement that is never recorded on the platform causes problems later.
+4 | Agreement parties | Only for Part 2 changes | Part 2 changes also need the named agreement parties.
+4 | Followers | Only for Part 3 changes | Part 3 changes need every follower. For Part 1 and 2 changes, followers are only notified.
+*2 | Submit AP or RP | For processing | The broker submits the premium change to Velonetic. Additional premium must be collected and return premium paid.
+5 | Send messages | All carriers updated | Velonetic sends updated signing messages. Each carrier must update its own policy system.
+2 | Issue to client | Endorsement document | The broker issues the endorsement to the client.
 ```
 
 | Step | Actor | Control | Where it breaks |

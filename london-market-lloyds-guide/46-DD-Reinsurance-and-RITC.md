@@ -89,25 +89,17 @@ Cat treaties define **one event**, for example "all losses from windstorm within
 
 ## 3. Lloyd's workflow: placing a cat XL treaty at the 1 January renewal
 
-```mermaid
-sequenceDiagram
-  participant CED as Cedant
-  participant RB as Reinsurance broker
-  participant MOD as Broker analytics
-  participant LD as Lead reinsurer at Lloyd's
-  participant FL as Following reinsurers
-  CED->>RB: Exposure data, loss history, programme needs
-  RB->>MOD: Cat modelling of the portfolio
-  MOD-->>RB: Loss estimates by return period
-  RB->>LD: Submission with modelled losses and proposed structure
-  LD->>LD: Own modelling, price, capacity check
-  LD->>RB: Quote by layer
-  RB->>CED: Recommended structure and price
-  CED->>RB: Firm order
-  RB->>FL: Followers fill each layer
-  FL->>RB: Written lines by layer
-  RB->>CED: Final placement and security
-  RB->>LD: Contract wording and signing, CDR v3.3 data for treaty
+```swimlane
+title: Cat XL treaty renewal, from exposure data to signed contract
+lanes: Cedant | Reinsurance broker | Broker analytics | Lead reinsurer | Following reinsurers
+1 | Send exposure data | Loss history and needs | The cedant (the insurer buying cover) sends exposure data, loss history and what it wants the programme to do.
+3 | Model the portfolio | Loss by return period | The broker's analytics team models catastrophe losses, for example at 1 in 100 and 1 in 250 years.
+2 | Submit to the lead | Losses and structure | The broker sends the modelled losses and a proposed layer structure to a lead reinsurer at Lloyd's.
+*4 | Model and quote | Price for each layer | The lead runs its own model, checks capacity and quotes each layer: expected loss, capital load and margin.
+2 | Recommend | Structure and price | The broker recommends a structure and price to the cedant.
+*1 | Give a firm order | Accept the terms | The cedant instructs the broker to place on the agreed terms.
+5 | Fill each layer | Written lines | Followers write lines layer by layer. Each layer is a separate subscription, and signing down applies to each.
+2 | Confirm and sign | Contract and data | The broker confirms the final placement and security to the cedant, then completes wording, signing and treaty data.
 ```
 
 | Step | Expert detail |
