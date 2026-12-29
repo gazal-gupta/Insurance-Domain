@@ -6,7 +6,7 @@
 | **Use it for** | Explaining the IT landscape to executives; current-state walkthroughs; requirements; integration design; target architecture |
 | **Prerequisites** | [Module 23](23-Lloyds-Process-Catalogue.md) (process steps) and [Module 24](24-Lloyds-Systems-Documents-Data-Flow.md) (applications, documents, data) |
 
-**How to read the swimlanes.** Each diagram is a swimlane: every vertical lane is **a party and the system it works in** (for example "Lloyd's broker – placing system"). Arrows are hand-offs, labelled with the document or data that moves. Notes show controls. Below each diagram, a table explains how each system is used at that stage, with its data in and data out.
+**How to read the swimlanes.** Each column is a party. Read the numbered boxes downwards. The second line of a box names the system, document or control used. The list under each drawing explains every step. Below it, a table shows how each system is used at that stage, with its data in and data out.
 
 **Tags.** Lloyd's systems CMR, MDC and ATLAS are confirmed on Lloyd's pages **[certain]**. Bureau component names (IMR, ECF, CLASS), Crystal+, BEEDS and RegData are **[likely]**. Product names for firm-level systems are examples of the type only **[likely]**.
 
@@ -46,24 +46,17 @@ flowchart LR
 
 ## Stage 1 – Plan and capital
 
-```mermaid
-sequenceDiagram
-  participant BRD as MA board<br/>Board papers
-  participant CUO as CUO and class UW<br/>Planning models
-  participant ACT as Actuarial<br/>Capital model and reserving tools
-  participant FIN as Finance<br/>Ledger and data platform
-  participant LLY as Lloyd's<br/>CMR and MDC
-  participant MEM as Members<br/>Members' agent systems
-  CUO->>FIN: Class plans - premium, rate, loss ratio
-  FIN->>ACT: Draft plan data for capital modelling
-  ACT->>ACT: Run model - SCR and uSCR
-  FIN->>BRD: Plan and capital papers
-  BRD-->>FIN: Approval
-  FIN->>LLY: SBF and Lloyd's Capital Return
-  Note over LLY: Lloyd's reviews plan and capital, may cap growth or add loadings
-  LLY-->>FIN: Plan approval and capacity
-  LLY->>MEM: Member capital requirement - ECA = uSCR x 1.35
-  MEM->>LLY: Funds at Lloyd's - Coming into Line
+```swimlane
+title: Stage 1: Plan and capital
+lanes: MA underwriting | MA finance | MA actuarial | MA board | Lloyd's and members
+1 | Build class plans | Planning models | The CUO and class underwriters send Finance their plans: premium, rate change and loss ratio.
+2 | Prepare plan data | Ledger and data platform | Finance sends draft plan data to Actuarial for capital modelling.
+3 | Run capital model | SCR and uSCR | Actuarial runs the model and produces the capital requirement (SCR) and ultimate capital requirement (uSCR).
+4 | Approve the plan | Board papers | Finance sends the plan and capital papers to the board, which approves them.
+2 | Submit returns | SBF and capital return | Finance submits the Syndicate Business Forecast and Lloyd's Capital Return through CMR and MDC.
+*5 | Review and approve | May cap growth | Lloyd's reviews plan and capital, may cap growth or add loadings, then approves the plan and capacity.
+5 | Set member capital | ECA = uSCR x 1.35 | Lloyd's tells members their capital requirement, the Economic Capital Assessment (ECA).
+5 | Lodge funds | Coming into Line | Members place Funds at Lloyd's to support their share.
 ```
 
 | Lane | System | How it is used | Data in | Data out |
@@ -80,23 +73,16 @@ sequenceDiagram
 
 ## Stage 2 – Onboard client and place the risk
 
-```mermaid
-sequenceDiagram
-  participant CL as Client and retail broker<br/>Client files
-  participant LB as Lloyd's broker<br/>Placing system and DMS
-  participant SAN as Broker compliance<br/>Sanctions and KYC screening
-  participant PLT as Placing platform<br/>PPL Next Gen or Whitespace
-  participant ING as MA operations<br/>Submission ingestion
-  participant WB as Lead underwriter<br/>Underwriting workbench
-  CL->>LB: Instructions, SOV, loss runs
-  LB->>SAN: Screen client and owners
-  SAN-->>LB: KYC and sanctions cleared
-  LB->>LB: Create UMR and draft MRC
-  LB->>ING: Submission pack by email or platform
-  ING->>WB: Structured risk data
-  LB->>PLT: Electronic MRC for presentation
-  PLT->>WB: Risk presented to lead
-  Note over WB: Underwriting decision - see Stage 3
+```swimlane
+title: Stage 2: Onboard the client and place the risk
+lanes: Client and retail broker | Lloyd's broker | Broker compliance | Placing platform | MA ops and lead
+1 | Send instructions | SOV and loss runs | The client and retail broker send instructions, the schedule of values and loss history.
+3 | Screen the client | Sanctions and KYC tool | Broker compliance screens the client and its owners and clears them.
+2 | Open file and draft | UMR and MRC | The Lloyd's broker creates the Unique Market Reference and drafts the contract in its placing system.
+2 | Send submission | Email or platform | The broker sends the submission pack to the managing agent.
+*5 | Ingest the data | Structured risk data | MA operations turns the pack into structured data for the underwriting workbench.
+4 | Present the risk | Electronic MRC | The broker sends the electronic contract to PPL Next Gen or Whitespace.
+5 | Receive at the lead | Underwriting workbench | The lead underwriter receives the risk. The underwriting decision follows in Stage 3.
 ```
 
 | Lane | System | How it is used | Data in | Data out |
@@ -114,24 +100,15 @@ sequenceDiagram
 
 ## Stage 3 – Underwrite
 
-```mermaid
-sequenceDiagram
-  participant WB as Lead underwriter<br/>Workbench
-  participant CMP as Compliance<br/>Sanctions screening and Crystal+
-  participant EXP as Exposure team<br/>Cat models
-  participant PRC as Pricing<br/>Pricing models
-  participant CUO as CUO<br/>Referral workflow
-  participant PLT as Placing platform
-  WB->>CMP: Parties, territory, class
-  CMP-->>WB: Sanctions result and licensing and tax rules
-  WB->>EXP: Locations and values
-  EXP-->>WB: Modelled losses and aggregate headroom
-  WB->>PRC: Rating factors and exposure
-  PRC-->>WB: Technical price and rate adequacy
-  WB->>CUO: Referral if outside authority
-  CUO-->>WB: Approval with conditions
-  WB->>PLT: Quote - terms, rate, line, subjectivities
-  Note over WB: Decision and rationale saved as file note
+```swimlane
+title: Stage 3: Underwrite
+lanes: Lead underwriter | Compliance | Exposure and pricing | CUO | Placing platform
+2 | Check the rules | Crystal+ and screening | The workbench sends parties, territory and class. Compliance returns the sanctions result and licensing and tax rules.
+3 | Model the exposure | Cat models | The exposure team receives locations and values and returns modelled losses and remaining aggregate capacity.
+*3 | Price the risk | Pricing models | Pricing returns the technical price and whether the rate is adequate.
+4 | Approve referral | If outside authority | The CUO reviews referrals and approves with conditions.
+1 | Decide and record | File note | The lead underwriter saves the decision and the reason for it.
+*5 | Send the quote | Terms, rate and line | The quote goes to the placing platform with terms, rate, line and subjectivities (conditions).
 ```
 
 | Lane | System | How it is used | Data in | Data out |
@@ -149,24 +126,18 @@ sequenceDiagram
 
 ## Stage 4 – Bind, document and change
 
-```mermaid
-sequenceDiagram
-  participant CL as Client
-  participant LB as Lloyd's broker<br/>Placing system
-  participant PLT as Placing platform
-  participant LUW as Lead underwriter<br/>Workbench
-  participant FUW as Follow underwriters<br/>Own workbenches
-  participant PAS as MA operations<br/>Policy administration
-  CL->>LB: Firm order
-  LB->>PLT: Request lead line
-  LUW->>PLT: Write and stamp lead line
-  LB->>PLT: Show led MRC to followers
-  FUW->>PLT: Write follow lines
-  LB->>PLT: Sign down to 100 percent
-  PLT->>PAS: Final MRC, signed lines, UMR
-  PLT->>FUW: Final MRC, signed lines
-  LB->>CL: Evidence of cover and contract documents
-  Note over PAS: Mid-term change - MRC endorsement agreed under GUA, AP or RP processed
+```swimlane
+title: Stage 4: Bind, document and change
+lanes: Client | Lloyd's broker | Placing platform | Underwriters | MA operations
+1 | Give firm order | Instruction to bind | The client gives the broker a firm order.
+2 | Request lead line | Placing system | The broker asks the lead underwriter for its line on the platform.
+*4 | Stamp the lead line | Lead workbench | The lead writes and stamps its line.
+2 | Show the followers | Led MRC | The broker shows the led contract to the followers.
+4 | Write follow lines | Follower workbenches | Followers write their lines.
+*2 | Sign down | Total 100% | The broker signs the lines down to 100%.
+3 | Distribute final MRC | Signed lines and UMR | The platform sends the final contract and signed lines to MA policy administration and to followers.
+2 | Issue evidence | Contract documents | The broker sends evidence of cover and contract documents to the client.
+5 | Handle changes | Endorsement under GUA | A mid-term change is agreed under the General Underwriters Agreement. Any added or returned premium is processed.
 ```
 
 | Lane | System | How it is used | Data in | Data out |
@@ -182,26 +153,18 @@ sequenceDiagram
 
 ## Stage 5 – Premium accounting and central settlement
 
-```mermaid
-sequenceDiagram
-  participant CL as Client
-  participant LB as Lloyd's broker<br/>Broker accounting
-  participant IMR as Velonetic<br/>Insurers' Market Repository
-  participant PREM as Velonetic<br/>Premium processing and signing
-  participant SET as Velonetic<br/>Central settlement
-  participant TA as MA technical accounting<br/>Accounting and reconciliation
-  participant GL as MA finance<br/>General ledger
-  CL->>LB: Pays gross premium
-  LB->>IMR: Upload MRC and supporting documents
-  LB->>PREM: Premium advice - premium, tax, brokerage, lines
-  PREM->>PREM: Validate against MRC
-  PREM-->>LB: Query if data error
-  PREM->>TA: Signed entries with SND
-  LB->>SET: Net premium in settlement cycle
-  SET->>TA: Settlement statement by syndicate
-  TA->>TA: Three-way reconciliation - PAS, bureau, cash
-  TA->>GL: Postings
-  Note over TA: Aged debt chased - premium payment clause enforced
+```swimlane
+title: Stage 5: Premium accounting and central settlement
+lanes: Client | Lloyd's broker | Velonetic | MA accounting | MA finance
+1 | Pay gross premium | To the broker | The client pays the gross premium.
+2 | Upload documents | Repository (IMR) | The broker uploads the contract and supporting documents to the Insurers' Market Repository.
+2 | Send premium advice | Premium, tax, brokerage | The broker sends premium, tax, brokerage and lines to premium processing.
+*3 | Validate and query | Checked against MRC | Velonetic checks the advice against the contract and queries the broker if data is wrong.
+3 | Sign the entries | Signing number and date | Signed entries with the signing number and date (SND) go to MA technical accounting.
+2 | Pay net premium | Settlement cycle | The broker pays net premium in the central settlement cycle.
+3 | Send statement | By syndicate | Central settlement sends each syndicate its settlement statement.
+*4 | Reconcile three ways | Policy, bureau, cash | Technical accounting matches the policy system, bureau entries and cash. Aged debt is chased and the premium payment clause enforced.
+5 | Post to ledger | General ledger | The entries are posted to the general ledger.
 ```
 
 | Lane | System | How it is used | Data in | Data out |
@@ -219,25 +182,18 @@ sequenceDiagram
 
 ## Stage 6 – Coverholder approval and binding authority set-up
 
-```mermaid
-sequenceDiagram
-  participant CH as Coverholder<br/>Own systems
-  participant LB as Lloyd's broker<br/>Placing system
-  participant DA as MA DA team<br/>DA platform
-  participant ATL as Lloyd's<br/>ATLAS
-  participant PLT as Placing platform
-  participant LUW as Lead underwriter<br/>Workbench
-  LB->>DA: Introduce prospective coverholder
-  DA->>CH: Due diligence request
-  CH-->>DA: Financials, systems, staff, compliance
-  DA->>ATL: Coverholder application
-  Note over ATL: Referral criteria review where required
-  CH->>ATL: Coverholder Undertaking
-  ATL-->>DA: Approval - each location, deregistered if no binder within 12 months
-  LB->>PLT: Binding authority on MRC format
-  LUW->>PLT: Lead and follow lines on binder
-  DA->>ATL: Register binder before inception
-  DA->>DA: Load structured binder terms into contract register
+```swimlane
+title: Stage 6: Coverholder approval and binder set-up
+lanes: Coverholder | Lloyd's broker | MA DA team | Lloyd's (ATLAS) | Platform and lead
+2 | Introduce coverholder | Prospective partner | The broker introduces the coverholder to the delegated authority (DA) team.
+3 | Request due diligence | DA platform | The DA team asks for financials, systems, staff and compliance information.
+1 | Send the evidence | Own systems | The coverholder returns the information.
+3 | Apply for approval | On ATLAS | The DA team submits the coverholder application. Some applications are referred for extra review.
+1 | Sign the undertaking | Coverholder Undertaking | The coverholder gives its undertaking to Lloyd's.
+*4 | Approve coverholder | Each location | Lloyd's approves each location. A coverholder with no binder within 12 months is deregistered.
+5 | Place the binder | MRC format, lines | The broker puts the binding authority on the platform, and the lead and followers write lines.
+*3 | Register the binder | Before inception | The DA team registers the binder on ATLAS before it starts.
+3 | Load the terms | Contract register | The DA team loads the binder terms as structured data.
 ```
 
 | Lane | System | How it is used | Data in | Data out |
@@ -254,28 +210,18 @@ sequenceDiagram
 
 ## Stage 7 – Delegated binding, bordereaux and oversight
 
-```mermaid
-sequenceDiagram
-  participant CL as Insured and retail agent
-  participant CH as Coverholder<br/>Rating and policy system
-  participant LB as Lloyd's broker<br/>Broker accounting
-  participant DA as MA DA team<br/>DA and bordereaux platform
-  participant EXP as MA exposure<br/>Cat models
-  participant TA as MA technical accounting
-  participant AUD as Auditor<br/>Audit tools
-  CL->>CH: Request cover
-  CH->>CH: Rate and bind within authority, issue certificate
-  CH->>DA: Monthly risk and premium bordereaux
-  DA->>DA: Map to standard model and validate against binder terms
-  DA-->>CH: Queries on exceptions
-  DA->>EXP: Validated locations and values
-  DA->>TA: Premium rows by binder
-  CH->>LB: Net premium remittance
-  LB->>TA: Settlement via bureau
-  TA->>TA: Match premium rows to cash
-  AUD->>CH: Risk-based audit
-  AUD-->>DA: Findings and rating
-  Note over DA: Oversight MI - timeliness, data quality, GPI use, loss ratio, breaches
+```swimlane
+title: Stage 7: Delegated binding, bordereaux and oversight
+lanes: Coverholder | Lloyd's broker | MA DA team | MA exposure and TA | Auditor
+1 | Rate and bind | Rating and policy system | The insured asks for cover through a retail agent. The coverholder rates, binds within authority and issues a certificate.
+1 | Send bordereaux | Monthly risk and premium | The coverholder sends monthly risk and premium data schedules.
+*3 | Validate the data | Against binder terms | The DA team maps the data to a standard model, checks it and sends queries back to the coverholder.
+4 | Load exposure | Cat models and premium | Checked locations and values go to exposure models. Premium rows go to technical accounting (TA) by binder.
+1 | Remit net premium | To the broker | The coverholder sends net premium to the Lloyd's broker.
+2 | Settle via bureau | Broker accounting | The broker settles with the syndicate through the bureau.
+4 | Match rows to cash | Technical accounting | Technical accounting matches premium rows to cash received.
+5 | Audit coverholder | Risk-based audit | The auditor audits the coverholder and gives findings and a rating to the DA team.
+*3 | Oversee performance | Management information | The DA team tracks timeliness, data quality, gross premium income (GPI) used against the limit, loss ratio and breaches.
 ```
 
 | Lane | System | How it is used | Data in | Data out |
@@ -292,28 +238,18 @@ sequenceDiagram
 
 ## Stage 8 – Open market claims
 
-```mermaid
-sequenceDiagram
-  participant CL as Insured
-  participant LB as Lloyd's broker<br/>Broker claims system
-  participant ECF as Velonetic<br/>ECF and CLASS
-  participant LEAD as Lead claims handler<br/>MA claims system
-  participant SEC as Second lead<br/>Own claims system
-  participant EXPT as Adjusters and lawyers
-  participant TA as MA accounting
-  CL->>LB: Notify loss
-  LB->>ECF: Claim advice linked to UMR - UCR created
-  ECF->>LEAD: Claim available for review
-  LEAD->>LEAD: Triage standard or complex, check coverage and sanctions
-  LEAD->>EXPT: Appoint adjuster and experts
-  EXPT-->>LEAD: Reports
-  LEAD->>SEC: Agreement needed if complex
-  SEC-->>ECF: Agree
-  LEAD->>ECF: Agree claim and reserve
-  LB->>ECF: Settlement request
-  ECF->>TA: Claim payment entries by syndicate
-  ECF-->>LB: Funds via settlement
-  LB->>CL: Pay claim
+```swimlane
+title: Stage 8: Open market claims
+lanes: Insured and broker | Velonetic claims | Lead handler | Second lead, experts | MA accounting
+1 | Notify the loss | Broker claims system | The insured tells the Lloyd's broker about the loss.
+2 | Create claim record | ECF and CLASS, UCR | The broker sends claim advice linked to the UMR. A Unique Claims Reference (UCR) is created and the lead can see it.
+*3 | Triage and check | Cover and sanctions | The lead decides whether the claim is standard or complex and checks cover and sanctions.
+4 | Investigate | Adjusters and lawyers | The lead appoints experts, who send their reports.
+4 | Agree if complex | Second lead | The second lead's agreement is needed for complex claims.
+*3 | Agree claim | Claim and reserve | The lead records the agreed claim and reserve.
+1 | Request settlement | From the broker | The broker sends a settlement request.
+5 | Book the payment | Entries by syndicate | Claim payment entries go to each syndicate, and funds reach the broker through settlement.
+1 | Pay the claim | To the insured | The broker pays the insured.
 ```
 
 | Lane | System | How it is used | Data in | Data out |
@@ -330,24 +266,16 @@ sequenceDiagram
 
 ## Stage 9 – Delegated and catastrophe claims
 
-```mermaid
-sequenceDiagram
-  participant CL as Insured
-  participant DCA as DCA or TPA<br/>DCA claims system
-  participant DA as MA DA platform
-  participant CLM as MA claims<br/>Claims system
-  participant EXP as MA exposure<br/>Cat models
-  participant RI as MA reinsurance<br/>RI system
-  participant LLY as Lloyd's<br/>Major loss reporting
-  CL->>DCA: Report claim
-  DCA->>DCA: Handle and pay within authority from loss fund
-  DCA->>CLM: Refer large or complex claims
-  DCA->>DA: Monthly claims bordereau
-  DA->>CLM: Validated claims rows with event code
-  Note over EXP: Catastrophe event - event code assigned
-  EXP->>CLM: Modelled loss estimate
-  CLM->>LLY: Initial loss estimates
-  CLM->>RI: Event-coded claims for recoveries
+```swimlane
+title: Stage 9: Delegated and catastrophe claims
+lanes: Insured | DCA or TPA | MA DA and claims | Exposure and RI | Lloyd's
+1 | Report the claim | To the claims firm | The insured reports the claim to the delegated claims administrator (DCA or TPA).
+2 | Handle within authority | Paid from loss fund | The DCA handles and pays claims within its authority.
+2 | Refer and report | Monthly bordereau | The DCA refers large or complex claims to the managing agent and sends a monthly claims schedule.
+3 | Validate the rows | With event code | The DA platform checks claim rows, adds the catastrophe event code and passes them to the claims system.
+*4 | Estimate event loss | Cat models | When a catastrophe happens, an event code is assigned and the exposure team sends a modelled loss estimate to claims.
+*5 | Receive estimates | Major loss reporting | The claims team reports initial loss estimates to Lloyd's.
+4 | Recover from RI | RI system | Claims coded to the event go to the reinsurance (RI) system for recoveries.
 ```
 
 | Lane | System | How it is used | Data in | Data out |
@@ -363,25 +291,18 @@ sequenceDiagram
 
 ## Stage 10 – Reinsurance
 
-```mermaid
-sequenceDiagram
-  participant ACT as MA actuarial<br/>Capital model
-  participant RI as MA reinsurance<br/>RI system
-  participant RIB as Reinsurance broker<br/>Broker systems
-  participant PLT as Placing platform
-  participant RIN as Reinsurers<br/>Own systems
-  participant PAS as MA policy admin
-  participant TA as MA accounting
-  ACT->>RI: Capital and RDS results
-  RI->>RIB: Programme design
-  RIB->>PLT: Reinsurance MRCs
-  RIN->>PLT: Lines written
-  PLT->>RI: Bound treaties
-  PAS->>RI: Inwards risks for cessions
-  RI->>TA: Ceded premium accounting
-  RI->>RIB: Collection notes for recoverable claims
-  RIB->>RIN: Collections
-  RIN-->>TA: Recoveries paid
+```swimlane
+title: Stage 10: Reinsurance
+lanes: MA actuarial and admin | MA reinsurance | RI broker | Platform and RI firms | MA accounting
+1 | Share model results | Capital and RDS | Actuarial sends capital results and Realistic Disaster Scenario (RDS) results to the reinsurance team.
+2 | Design programme | RI system | The team designs the reinsurance programme and sends it to the reinsurance broker.
+3 | Draft contracts | Reinsurance MRCs | The broker puts the contracts on the placing platform.
+*4 | Write lines | Bound treaties | Reinsurers write lines. The bound treaties go to the RI system.
+1 | Send inwards risks | Policy administration | Policy administration sends the insured risks so that cessions can be calculated.
+5 | Book ceded premium | Accounting | The RI system sends ceded premium to accounting.
+2 | Raise collections | Recoverable claims | The team sends collection notes for claims the reinsurers must pay.
+*3 | Collect from RI | Broker systems | The broker collects from the reinsurers.
+5 | Receive recoveries | Cash in | Reinsurers pay the recoveries to the managing agent.
 ```
 
 | Lane | System | How it is used | Data in | Data out |
@@ -396,26 +317,17 @@ sequenceDiagram
 
 ## Stage 11 – Reserve, close the year and report
 
-```mermaid
-sequenceDiagram
-  participant CLM as MA claims<br/>Claims system
-  participant ACT as MA actuarial<br/>Reserving tools
-  participant SA as Signing actuary
-  participant FIN as MA finance<br/>Ledger, IFRS 17 and UK GAAP
-  participant DP as MA data<br/>Data platform
-  participant LLY as Lloyd's<br/>CMR, MDC, SecureShare
-  participant REG as Regulators<br/>BEEDS and RegData
-  participant MEM as Members
-  CLM->>ACT: Paid and outstanding by YOA and class
-  ACT->>ACT: IBNR and ultimates
-  ACT->>SA: Reserve analysis
-  SA-->>LLY: Statement of Actuarial Opinion
-  ACT->>FIN: Booked reserves
-  FIN->>FIN: Close year of account by RITC at 36 months
-  FIN->>MEM: Results, distributions or cash calls
-  DP->>FIN: Reporting data
-  FIN->>LLY: Quarterly and annual returns
-  FIN->>REG: Solvency and regulatory returns
+```swimlane
+title: Stage 11: Reserve, close the year and report
+lanes: MA claims and actuarial | Signing actuary | MA finance and data | Lloyd's | Members, regulators
+1 | Estimate reserves | Claims and reserving | Claims gives paid and outstanding amounts by year of account and class. Actuarial estimates claims not yet reported (IBNR) and final totals.
+*2 | Give actuarial opinion | Reserve analysis | The signing actuary reviews the analysis and sends the Statement of Actuarial Opinion to Lloyd's.
+3 | Book the reserves | IFRS 17 and UK GAAP | Finance receives the booked reserves from Actuarial.
+*3 | Close the year | RITC at 36 months | Finance closes the year of account by reinsurance to close (RITC).
+5 | Receive results | Distribution or cash call | Members receive profit distributions or are asked for more cash.
+3 | Prepare returns | Data platform | The data team supplies reporting data to Finance.
+4 | Receive returns | CMR, MDC, SecureShare | Finance files quarterly and annual returns with Lloyd's.
+5 | Receive filings | BEEDS and RegData | Finance files solvency and regulatory returns with the regulators.
 ```
 
 | Lane | System | How it is used | Data in | Data out |
