@@ -339,6 +339,11 @@ table.ukm{border-collapse:collapse;font-size:13.5px;min-width:1250px}.ukm th,.uk
 .rml .rmfl{font-weight:600}@media(max-width:600px){.rmrow{grid-template-columns:132px 1fr}.rml{font-size:12px;padding:8px}}
 .rmtipb{position:absolute;z-index:20;max-width:300px;padding:8px 10px;border-radius:10px;background:var(--ink);color:var(--card);font-size:12px;box-shadow:var(--sh);pointer-events:none}
 td,th,.ctr,.gsv,.rmy{font-variant-numeric:tabular-nums}::selection{background:color-mix(in srgb,var(--teal) 22%,transparent)}
+.gl1{display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;margin:10px 0 4px}.gl1 div{display:flex;gap:6px;align-items:baseline}.gl1 b{font-size:22px;color:var(--teal);font-variant-numeric:tabular-nums}.gl1 p{flex-basis:100%;margin:0;font-size:14px;color:var(--mut)}
+.vt{display:inline-flex;border:1px solid var(--rule);border-radius:10px;overflow:hidden}.vt button{display:inline-flex;gap:6px;align-items:center;min-height:36px;padding:0 12px;border:0;background:var(--card);color:var(--ink);font:600 14px Overpass,sans-serif;cursor:pointer}.vt button[aria-pressed=true]{background:var(--ink);color:var(--card)}
+.sl{display:none;list-style:none;margin:0;padding:8px 12px;max-height:64vh;overflow:auto}.sl li{border-bottom:1px solid var(--rule)}.sl summary{display:flex;gap:12px;align-items:center;padding:10px 0;min-height:44px;cursor:pointer;list-style:none}.sl summary::-webkit-details-marker{display:none}.sl summary b{display:block;font-weight:600}.sl small{color:var(--mut);font-size:13px}.sl .bdg{flex:none;background:light-dark(hsl(var(--h) 55% 36%),hsl(var(--h) 55% 45%))}.sl p{margin:0 0 10px 42px;max-width:70ch}
+.board[data-v=l] .sl{display:block}.board[data-v=l] :is(.bw,.lg,.ctr,#bp,#bn,#zo,#zr,#zi){display:none}.board[data-v=l]~.dp{display:none}.work:has(.board[data-v=l]){grid-template-columns:minmax(0,1fr)}
+.tabs{flex-wrap:nowrap;overflow-x:auto}.tabs button{flex:0 0 auto;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -396,7 +401,7 @@ prev:'<path d="M15 6l-6 6 6 6"/>',next:'<path d="M9 6l6 6-6 6"/>',minus:'<path d
 const ic=(n,s=18)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[n]||''}</svg>`;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-let LANES={CU:['Customer','Customer',199,'user'],CC:['Customer care and GRO','Customer care',190,'users'],AG:['Agent / intermediary','Agent',265,'brief'],DS:['Distribution and channel team','Distribution',250,'net'],OP:['Operations / branch','Operations',28,'bldg'],UW:['Underwriter','Underwriter',340,'shield'],AP:['Approver','Approver',45,'check'],SV:['Surveyor / investigator','Surveyor',165,'search'],CL:['Claims team','Claims',8,'clip'],FI:['Finance (BCP)','Finance',125,'wallet'],RI:['Reinsurance','Reinsurance',228,'layers'],RN:['Reinsurers, GIC Re and pools','Reinsurers',218,'globe'],PR:['Product and actuarial','Product',300,'calc'],CO:['Compliance','Compliance',90,'scale'],SY:['PAS system','PAS system',210,'cpu'],EX:['External parties','External',280,'globe']};
+let LANES={CU:['Customer','Customer',199,'user'],CC:['Customer care and GRO','Customer care',190,'users'],AG:['Agent / intermediary','Agent',265,'brief'],DS:['Distribution and channel team','Distribution',250,'net'],OP:['Operations / branch','Operations',28,'bldg'],UW:['Underwriter','Underwriter',340,'shield'],AP:['Approver','Approver',45,'check'],SV:['Surveyor / investigator','Surveyor',165,'search'],CL:['Claims team','Claims',8,'clip'],FI:['Finance (BCP)','Finance',125,'wallet'],RI:['Reinsurance','Reinsurance',228,'layers'],RN:['Reinsurers, GIC Re and pools','Reinsurers',218,'globe'],PR:['Product and actuarial','Product',300,'calc'],CO:['Compliance','Compliance',90,'scale'],SY:['Core system','Core system',210,'cpu'],EX:['External parties','External',280,'globe']};
 let LORD=Object.keys(LANES);
 let MODS={PF:'Product Factory',CM:'Channel Management',RE:'Quote and Rating Engine',PA:'Policy Administration',UR:'Underwriting Rules and Workbench',KY:'Party and KYC',DO:'Document and Output',BCP:'BCP (Billing, Collections, Payments)',FA:'Finance and Accounting',CLM:'Claims',RI:'Reinsurance',RD:'Reporting and Data',IL:'Integration Layer',CRM:'CRM and complaints (CMS)',EXT:'Outside the PAS'};
 let PRODS=[['P1','Private car','car','Personal'],['P2','Two-wheeler','bike','Personal'],['P3','Retail health','heart','Personal'],['P4','Travel (scope to confirm)','plane','Personal'],['C1','Goods carrying vehicle (GCV)','truck','Commercial'],['C2','Passenger carrying vehicle (PCV)','bus','Commercial'],['C3','Standard Fire and Special Perils (SFSP)','flame','Commercial'],['C4','Universal Cover / IAR','factory','Commercial'],['C5','Group Medical Cover (GMC)','users','Commercial'],['C6','Marine cargo and open policy (scope to confirm)','ship','Commercial'],['C7','Engineering CAR, EAR, machinery (scope to confirm)','cog','Commercial']];
@@ -914,7 +919,7 @@ s:`1|CU|s|Customer raises a complaint|App, web, email, call centre, branch, agen
 e:'1>2;2>3;3>4:Yes;3>5:No;4>9;5>6;6>7:Upheld;6>8:Not upheld;7>8;8>9;9>10:Yes;9>11:No',
 r:['Insurers must acknowledge complaints immediately and resolve them within 14 days; complaint systems are integrated with Bima Bharosa (PIB, 14 August 2026)'],
 w:['Complaints handled in a call-centre spreadsheet outside the CMS']},
-{id:'motor-od-claim',st:'cl',p:'P1 P2 C1 C2',t:'Motor own damage claim',d:'Playbook claims 4.1: FNOL to settlement with cashless or reimbursement, total-loss and fraud branches.',tr:'Vehicle damaged',out:'Garage or insured paid; claim closed or reopened',
+{id:'motor-od-claim',st:'cl',p:'P1 P2 C1 C2',t:'Motor own damage claim',d:'FNOL to settlement with cashless or reimbursement, total-loss and fraud branches.',tr:'Vehicle damaged',out:'Garage or insured paid; claim closed or reopened',
 s:`1|CU|s|First notice of loss|App, call centre, WhatsApp or intermediary. FNOL to registration within 1 working day.|CLM
 2|SY|p|Register claim|Policy, 64VB and duplicate checks; one sub-claim per damaged object; default reserve.|CLM
 3|CU|d|Vehicle at a repairer?|If yes, workshop details are mandatory.|CLM
@@ -932,7 +937,7 @@ s:`1|CU|s|First notice of loss|App, call centre, WhatsApp or intermediary. FNOL 
 15|CL|x|Go to total-loss flow|See total loss and CTL.|CLM`,
 e:'1>2;2>3;3>4:Yes;3>5:No;4>5;5>6;6>7;7>15:Yes;7>8:No;8>14:Yes;8>9:No;9>11:Yes;9>10:No;10>11;11>12;12>13',
 r:['Overall target: 30 days for partial loss, 45 days for total loss (ProTec FRS)','Repudiation uses the decline-reason table and repudiation letter (see repudiation flow)','Source: Indian Insurance Playbook, claims 4.1']},
-{id:'motor-total-loss',st:'cl',p:'P1 P2 C1 C2',t:'Motor total loss and CTL',d:'Playbook claims 4.2: loss % test, salvage choice, approvals, legal pack and IIB total-loss flag.',tr:'Loss % reaches threshold, vehicle destroyed, or stolen vehicle not recovered',out:'Settled on IDV; IIB flagged; policy not renewable',
+{id:'motor-total-loss',st:'cl',p:'P1 P2 C1 C2',t:'Motor total loss and CTL',d:'Loss % test, salvage choice, approvals, legal pack and IIB total-loss flag.',tr:'Loss % reaches threshold, vehicle destroyed, or stolen vehicle not recovered',out:'Settled on IDV; IIB flagged; policy not renewable',
 s:`1|SV|s|Appraisal submitted|Repair cost, pre-accident IDV, surveyor recommendation, salvage value.|CLM
 2|SY|p|Compute loss % against IDV|Loss % = total repair cost ÷ IDV × 100, recomputed when costs change.|CLM
 3|SY|d|At or above total-loss threshold?|Thresholds configurable; ProTec documents conflict on whether 75% means TL or CTL.|CLM
@@ -950,7 +955,7 @@ s:`1|SV|s|Appraisal submitted|Repair cost, pre-accident IDV, surveyor recommenda
 15|CL|x|Back to repair claim|Below thresholds.|CLM`,
 e:'1>2;2>3;3>5:Yes;3>4:No;4>6:Yes;4>15:No;5>7;6>7;7>8;8>9;9>10:Yes;9>11:No;10>12;11>12;12>13;13>14',
 r:['Settlement = IDV − deductibles − depreciation − salvage − betterment − NCB recovery − loan (paid to financier first)','Pre-settlement checklist must be all green: approval, salvage, RC, documents, penny drop, KYC, NOC','Source: Indian Insurance Playbook, claims 4.2']},
-{id:'motor-theft',st:'cl',p:'P1 P2 C1 C2',t:'Motor theft claim',d:'Playbook claims 4.3: FIR, IIB check, investigation, 90-day no-trace wait and IDV settlement.',tr:'Insured reports theft',out:'Theft settled on IDV, or closed on recovery',
+{id:'motor-theft',st:'cl',p:'P1 P2 C1 C2',t:'Motor theft claim',d:'FIR, IIB check, investigation, 90-day no-trace wait and IDV settlement.',tr:'Insured reports theft',out:'Theft settled on IDV, or closed on recovery',
 s:`1|CU|s|Theft reported with FIR|FIR within 24 hours of discovery; FIR date and time mandatory.|CLM
 2|EX|d|IIB total-loss flag exists?|A flag halts FNOL.|IL
 3|CL|p|Hypothecation check; reserve at IDV|Invoice value if return-to-invoice cover applies.|CLM
@@ -968,7 +973,7 @@ s:`1|CU|s|Theft reported with FIR|FIR within 24 hours of discovery; FIR date and
 15|CL|x|Halt and escalate|IIB flag found.|CLM`,
 e:'1>2;2>15:Yes;2>3:No;3>4;4>5;5>14:Yes;5>6:No;6>7;7>13:Yes;7>8:No;8>9;9>10;10>11;11>12',
 r:['Overall theft TAT: 120 to 150 days (ProTec FRS)','Close-proximity flag: theft within 30 days of inception or before expiry','Source: Indian Insurance Playbook, claims 4.3']},
-{id:'motor-tp-claim',st:'cl',p:'P1 P2 C1 C2',t:'Motor third party claim (MACT or out of court)',d:'Playbook claims 4.4: registration, breach check, victim profile, route, award, approval, payment and recovery.',tr:'Notice, summons or intimation from insured, claimant, advocate or police',out:'Claimants paid; recovery from insured where policy was breached',
+{id:'motor-tp-claim',st:'cl',p:'P1 P2 C1 C2',t:'Motor third party claim (MACT or out of court)',d:'Registration, breach check, victim profile, route, award, approval, payment and recovery.',tr:'Notice, summons or intimation from insured, claimant, advocate or police',out:'Claimants paid; recovery from insured where policy was breached',
 s:`1|EX|s|Notice, summons or intimation|A summons can create an orphan claim before any policy link.|CLM
 2|CL|p|Register with minimal data|Policy or vehicle number, accident date, district and state, claim type, intimator.|CLM
 3|SY|d|Policy valid on accident date?|64VB, inception, expiry and cancellation checks.|CLM
@@ -989,7 +994,7 @@ s:`1|EX|s|Notice, summons or intimation|A summons can create an orphan claim bef
 18|CL|x|Manual review or reject|Policy not valid on the accident date.|CLM`,
 e:'1>2;2>3;3>4:Yes;3>18:No;4>5:Yes;4>6:No;5>6;6>7;7>8;8>9:Out of court;8>10:MACT;10>11;11>12:Yes;11>13:No;12>13;9>13;13>14;14>15;15>16:Yes;15>17:No;16>17',
 r:['Out-of-court benchmark TAT: TP property 90 days, injury 180 days, fatal 365 days','Never auto-reject for a missing FIR','Source: Indian Insurance Playbook, claims 4.4']},
-{id:'rsa-claim',st:'cl',p:'P1 P2',t:'Roadside assistance service and claim',d:'Playbook claims 4.5: entitlement, provider dispatch, service, invoice and fast claim.',tr:'Customer distress call',out:'Vendor paid; claim closed',
+{id:'rsa-claim',st:'cl',p:'P1 P2',t:'Roadside assistance service and claim',d:'Entitlement, provider dispatch, service, invoice and fast claim.',tr:'Customer distress call',out:'Vendor paid; claim closed',
 s:`1|CU|s|Distress call|Helpline, IVR, app or WhatsApp.|CLM
 2|EX|d|RSA entitlement valid?|Policy active, RSA cover, vehicle match, limits, within 24 hours; vendor checks by API.|IL
 3|EX|p|RSA request number|Generated in 30 seconds; SMS within 2 minutes.|IL
@@ -1027,7 +1032,7 @@ s:`1|CU|s|Intimate and submit documents|Bills, discharge summary, reports.|CLM
 8|CU|x|Repudiation letter with clause|Customer can go to grievance and ombudsman.|DO`,
 e:'1>2;2>3;3>4:Yes;3>5:No;4>5;5>7:Yes;5>6:No;6>7:Overturn;6>8:Uphold',
 r:['Multiple policies: customer picks the primary insurer, which coordinates the balance']},
-{id:'property-claim',st:'cl',p:'C3',t:'SFSP property claim',d:'Playbook claims 4.6: FNOL, reserve, documents, survey route, parallel fraud track, assessment, approval and recoveries.',tr:'Fire or allied peril loss',out:'Insured paid; reinsurance and co-insurers recovered',
+{id:'property-claim',st:'cl',p:'C3',t:'SFSP property claim',d:'FNOL, reserve, documents, survey route, parallel fraud track, assessment, approval and recoveries.',tr:'Fire or allied peril loss',out:'Insured paid; reinsurance and co-insurers recovered',
 s:`1|CU|s|FNOL any channel|OTP identity check; letter of authority for representatives within 48 hours.|CLM
 2|SY|p|Watchlist check; claim number|Number in 60 seconds; duplicate rule: policy + date of loss + peril.|CLM
 3|SY|p|Acknowledgement with TATs|Document list, grievance path, IRDAI helpline 155255.|DO
@@ -1044,7 +1049,7 @@ s:`1|CU|s|FNOL any channel|OTP identity check; letter of authority for represent
 14|RI|e|Reinsurance and co-insurer recovery|Cannot close until co-insurers pay; RI advice in 30 days, GIC Re first.|RI`,
 e:'1>2;2>3;3>4;4>5;5>6;5>9;6>7:Yes;6>8:No;7>10;8>10;9>10;10>11;11>13:Yes;11>12:No;12>13;13>14',
 r:['Rejection uses the IRDAI template by email and registered post; grievance system updated in 24 hours','Source: Indian Insurance Playbook, claims 4.6']},
-{id:'uc-claim',st:'cl',p:'C4',t:'Universal Cover claim',d:'Playbook claims 4.7: intimation, registration, reserve, UC surveyor, calculation and settlement.',tr:'Loss under a Universal Cover policy',out:'Payout through BCP; claim closed',
+{id:'uc-claim',st:'cl',p:'C4',t:'Universal Cover claim',d:'Intimation, registration, reserve, UC surveyor, calculation and settlement.',tr:'Loss under a Universal Cover policy',out:'Payout through BCP; claim closed',
 s:`1|CU|s|Intimation (IRN)|64VB and date checks; alert if within 7 days of inception.|CLM
 2|SY|p|Duplicate check|Same policy and date of loss: non-blocking warning.|CLM
 3|CL|p|Registration (CRN)|Status registered, pending reserve.|CLM
@@ -1072,7 +1077,7 @@ s:`1|CU|s|Emergency or loss abroad|Traveller, family or hospital calls the assis
 e:'1>2;2>3;3>4:Yes;3>7:No;4>5;5>9:Approved;5>6:Not approved;5>11:Not covered;6>8;7>8;8>9;9>10',
 r:['Scope to confirm: assistance network and multi-currency settlement are decision D06 in your blueprint'],
 w:['Assistance invoices not reconciled to claim records']},
-{id:'claim-repudiation',st:'cl',p:'ALL',t:'Repudiation, withdrawal and reopen',d:'Playbook claims 4.8: recommendation, legal opinion, manager decision, letter, reserve release and reopen.',tr:'Grounds for rejection found',out:'Closed as repudiated, or reopened and settled',
+{id:'claim-repudiation',st:'cl',p:'ALL',t:'Repudiation, withdrawal and reopen',d:'Recommendation, legal opinion, manager decision, letter, reserve release and reopen.',tr:'Grounds for rejection found',out:'Closed as repudiated, or reopened and settled',
 s:`1|CL|s|Grounds identified|At documents, survey or investigation.|CLM
 2|CL|p|Officer recommendation|Evidence and policy clause.|CLM
 3|CL|d|High value or complex?|Legal opinion above ₹5 lakh (configurable); TP needs FIR, driver check and legal opinion first.|CLM
@@ -1088,7 +1093,7 @@ s:`1|CL|s|Grounds identified|At documents, survey or investigation.|CLM
 13|SY|e|Closed – repudiated|No appeal received.|CLM`,
 e:'1>2;2>3;3>4:Yes;3>5:No;4>5;5>6:Reject;5>7:Approve;7>8;8>9;9>10;10>11:Yes;10>13:No;11>12',
 r:['Withdrawal: cancel reason pop-up, cancel letter, status closed-withdrawn','Auto-closure: 90 days after repudiation with no appeal','Source: Indian Insurance Playbook, claims 4.8']},
-{id:'reserve-update',st:'cl',p:'ALL',t:'Reserve update and approval',d:'Playbook claims 4.9: authority check, auto-routed approval, audit and GL posting.',tr:'Reserve change entered',out:'Reserve updated and posted, or unchanged',
+{id:'reserve-update',st:'cl',p:'ALL',t:'Reserve update and approval',d:'Authority check, auto-routed approval, audit and GL posting.',tr:'Reserve change entered',out:'Reserve updated and posted, or unchanged',
 s:`1|CL|s|Reserve update entered|Reserve created at registration from the claim matrix.|CLM||||
 2|CL|p|Record reason and basis|Handler records why the reserve moves: survey report, legal advice, hospital bill or court award.|CLM|Claims reserving guidelines||Survey report, legal opinion|Reason code mandatory
 3|SY|d|Within user limit?|For example claims officer ₹50,000.|CLM||||
@@ -5037,7 +5042,7 @@ w:['Exemption rules change and are not updated in the product']}
 );
 
 const REGS={
- in:{k:'in',name:'India',full:'India general insurance',map:'map',pl:'product',plc:'Product',ml:'PAS modules',m1:'PAS module',LANES,MODS,PRODS,STAGES,FLOWS,
+ in:{k:'in',name:'India',full:'India general insurance',map:'map',pl:'product',plc:'Product',ml:'Core system areas',m1:'Core system area',LANES,MODS,PRODS,STAGES,FLOWS,
   lede:(n,st,pr)=>`${n} swimlane flows across ${st} value chain stages and ${pr} products for ProTec, a new Indian general insurer, written for a generic policy administration system. They combine ProTec’s requirement summaries from your Indian Insurance Playbook with your ProTec process blueprint. Products marked “scope to confirm” come from the blueprint’s working assumptions, not ProTec’s requirement documents.`,
   note:'Platform-neutral: steps name generic PAS modules, not a vendor product. Sources: the Indian Insurance Playbook (ProTec requirement summaries, early December 2026) and your ProTec process blueprint v1.0 (16 December 2026). Where they differ, the Playbook reflects ProTec’s requirements and the blueprint reflects regulation and market practice; confirm each against signed design documents and current IRDAI instruments before build. Second pass, 17 December 2026: the facts marked [likely] were checked at source; the fact-check log on the research page lists what was corrected, confirmed or left open.'},
  ll:{k:'ll',name:'Lloyd’s',full:'Lloyd’s commercial and specialty',map:'map-ll',pl:'line of business',plc:'Line',ml:'Systems and platforms',m1:'System',LANES:LL_LANES,MODS:LL_MODS,PRODS:LL_PRODS,STAGES:LL_STAGES,FLOWS:LL_FLOWS,extra:()=>llExtra(),
@@ -5665,7 +5670,7 @@ const CW=250,NW=214,RH=112,PAD=10,HH=40;
 function layout(f){
   const n=f.S.length,col=Array(n).fill(0);
   for(let i=0;i<n;i++)for(const e of f.E)if(e.a===i&&!e.bk)col[e.b]=Math.max(col[e.b],col[i]+1);
-  const lanes=LORD.filter(l=>f.S.some(s=>s.ln===l));
+  const lanes=[...new Set(f.S.map(s=>s.ln))];
   const sub=Array(n).fill(0),cnt={};
   f.S.forEach((s,i)=>{const k=s.ln+':'+col[i];sub[i]=cnt[k]||0;cnt[k]=sub[i]+1});
   const rows={};f.S.forEach((s,i)=>{rows[s.ln]=Math.max(rows[s.ln]||1,sub[i]+1)});
@@ -6198,23 +6203,36 @@ function renderPlatUK(){renderPlat(UKP)}
 function ecoPanel(f){if(PLATS[REG]){const P=PLATS[REG];const i=P.smap[SM[f.st].n];if(i==null)return '';return `<details class="eco"><summary>${ic('layers',16)}Which core platforms cover this step in ${({ll:'the Lloyd’s market',us:'the US',uk:'the UK',me:'the GCC',anz:'ANZ'})[P.reg]} <span class="mut">· ${esc(P.steps[i][0])}</span></summary><div class="ecob"><table><thead><tr><th>Platform</th><th>Coverage</th><th>What the vendor offers</th></tr></thead><tbody>${P.pf.map(([k,n])=>{const c=P.mm[k][i];return `<tr><td><b>${esc(n)}</b></td><td><span class="emk ${c[0]}">${EML[c[0]]}</span></td><td>${esc(c[1])}</td></tr>`}).join('')}</tbody></table><p class="note">Market rails for this step: ${esc(P.rails[i])}. Marks are analyst judgement from vendor material [likely]. <a href="#plat-${P.reg}">Open the full platform comparison</a></p></div></details>`}
  if(REG!=='in')return '';const i=EMAP[SM[f.st].n];if(i==null)return '';
  return `<details class="eco"><summary>${ic('layers',16)}Which core platforms cover this step in India <span class="mut">· ${esc(ESN[i])}</span></summary><div class="ecob"><table><thead><tr><th>Platform</th><th>Coverage</th><th>What the vendor offers</th></tr></thead><tbody>${EPF.map(([k,n])=>{const c=EMM[k][i];return `<tr><td><b>${esc(n)}</b></td><td><span class="emk ${c[0]}">${EML[c[0]]}</span></td><td>${esc(c[1])}</td></tr>`}).join('')}</tbody></table><p class="note">Marks are analyst judgement from vendor material [likely]: a vendor module does not prove Indian rules are covered. <a href="${ECO}#to=tools-m-${i}" target="_blank" rel="noopener">Compare all platforms for this step ↗</a> · <a href="${ECO}#to=deep-glance" target="_blank" rel="noopener">Deep SWOTs ↗</a> · <a href="${ECO}#to=calc" target="_blank" rel="noopener">Scoring calculator ↗</a></p></div></details>`}
+function glance(f){
+  const who=new Set(f.S.map(n=>n.ln)).size,dec=f.S.filter(n=>n.ty==='d').length,ho=f.E.filter(e=>f.S[e.a].ln!==f.S[e.b].ln).length;
+  const it=(v,l)=>`<div><b>${v}</b><span>${l}</span></div>`;
+  return `<div class="gl1" aria-label="At a glance">${it(f.S.length,'steps')}${it(who,who===1?'team or role':'teams and roles')}${it(dec,dec===1?'decision':'decisions')}${it(ho,ho===1?'hand-off between teams':'hand-offs between teams')}<p>Each hand-off is a point where work can wait or information can get lost.</p></div>`;
+}
+function stepList(f){
+  return f.S.map(n=>{const L=LANES[n.ln],outs=f.E.filter(e=>e.a===n.i);
+    return `<li style="--h:${L[2]}"><details><summary><span class="bdg">${n.i+1}</span><span><b>${esc(n.t)}</b><small>${esc(L[0])}${n.ty==='d'?' · Decision':n.ty==='x'?' · Stop':''}</small></span></summary><p>${esc(n.d)}</p>${n.c?`<p><b>Control or timing:</b> ${esc(n.c)}</p>`:''}<p class="sx">${outs.length?outs.map(e=>`${esc(e.lab||'Next')}: step ${e.b+1}, ${esc(f.S[e.b].t)}`).join('<br>'):'End of flow'}</p></details></li>`}).join('');
+}
 function renderFlow(f){
   cur=f;sel=0;
   const S=SM[f.st];
   main.innerHTML=`<div class="chips"><span class="chip stg">${ic(S.ic,15)}Stage ${S.n} · ${esc(S.name)}</span>${f.P.length===PRODS.length?`<span class="chip">All ${PRODS.length} ${REGS[REG].pl==='product'?'products':'lines'}</span>`:f.P.map(p=>{const x=PRODS.find(y=>y[0]===p);return `<span class="chip">${ic(x[2],15)}${p} ${esc(x[1])}</span>`}).join('')}${f.ref?`<span class="chip">${ic('clip',15)}${esc(f.ref)}</span>`:''}</div>
 <h1>${esc(f.t)}</h1><p class="lede">${esc(f.d)}</p>
-<div class="facts"><div class="fact"><b>Trigger</b>${esc(f.tr)}</div><div class="fact"><b>Outcome</b>${esc(f.out)}</div><div class="fact"><b>${REGS[REG].ml}</b>${esc(f.M.map(m=>MODS[m]).join(', '))}</div>${e2eOf(f.id).length?`<div class="fact"><b>End-to-end</b>${e2eOf(f.id).map(c=>`<a href="#e2e-${REG}-${c.id}">${esc(c.t)}</a>`).join(', ')}</div>`:''}</div>
+<div class="facts"><div class="fact"><b>Starts when</b>${esc(f.tr)}</div><div class="fact"><b>Ends with</b>${esc(f.out)}</div><div class="fact"><b>${REGS[REG].ml}</b>${esc(f.M.map(m=>MODS[m]).join(', '))}</div>${e2eOf(f.id).length?`<div class="fact"><b>End-to-end</b>${e2eOf(f.id).map(c=>`<a href="#e2e-${REG}-${c.id}">${esc(c.t)}</a>`).join(', ')}</div>`:''}</div>
+${glance(f)}
 ${ecoPanel(f)}
-<div class="work"><div class="board">
-<div class="bt"><span class="ctr" id="ctr"></span>
+<div class="work"><div class="board" id="board">
+<div class="bt"><span class="vt" role="group" aria-label="View"><button data-v="d">${ic('grid')}Diagram</button><button data-v="l">${ic('check')}Step list</button></span><span class="ctr" id="ctr"></span>
 <button class="btn" id="bp" aria-label="Previous step">${ic('prev')}Previous</button><button class="btn pri" id="bn" aria-label="Next step">Next${ic('next')}</button>
 <button class="btn ic" id="zo" aria-label="Zoom out">${ic('minus')}</button><button class="btn ic" id="zr" aria-label="Reset zoom">${ic('fit')}</button><button class="btn ic" id="zi" aria-label="Zoom in">${ic('plus')}</button>
 <button class="btn" id="cp" aria-label="Copy steps as text">${ic('copy')}Copy</button></div>
 <div class="bw" id="bw"></div>
-<div class="lg"><span><i></i>Step</span><span><i class="e"></i>Start or end</span><span><i class="d"></i>Decision</span><span><i class="x"></i>Stop</span><span><i class="b"></i>Loop back</span><span class="spl">↳ Opens a sub-process</span><span>Click any step for detail · arrow keys walk through</span></div>
+<ol class="sl" id="sl">${stepList(f)}</ol>
+<div class="lg"><span><i></i>Step</span><span><i class="e"></i>Start or end</span><span><i class="d"></i>Decision</span><span><i class="x"></i>Stop</span><span><i class="b"></i>Goes back</span><span class="spl">↳ Opens a sub-process</span><span>Click any step for detail · arrow keys walk through</span></div>
 </div><aside class="dp" id="dp" aria-live="polite"></aside></div>
 <div class="tabs" role="tablist"><button class="on" data-t="steps">All steps</button><button data-t="x">Exceptions</button><button data-t="op">Opportunities for CXOs</button><button data-t="rules">Rules and controls</button><button data-t="tp">Tested practice and sources</button></div>
 <div class="tp" id="tabp"></div>`;
+  const view=v=>{document.getElementById('board').dataset.v=v;main.querySelectorAll('.vt button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v))};
+  main.querySelectorAll('.vt button').forEach(b=>b.onclick=()=>view(b.dataset.v));view(innerWidth<700?'l':'d');
   drawBoard();showTab(wantTab||'steps');wantTab=null;select(0,false,true);
   main.scrollTop=0;
   document.getElementById('bp').onclick=()=>select(Math.max(0,sel-1),true);
@@ -6248,14 +6266,14 @@ function swRoute(f,N,loop){
 function drawBoard(){
   const f=cur,G=layout(f);f.G=G;
   const bw=document.getElementById('bw');
-  const lanesH=`<div class="ll"><div class="hd">Actor</div>${G.L.map(o=>{const L=LANES[o.l];const c=f.S.filter(s=>s.ln===o.l).length;return `<div class="ln" style="--h:${L[2]};height:${o.h}px">${ic(L[3],20)}<div><b>${esc(L[0])}</b><small>${c} step${c===1?'':'s'}</small></div></div>`}).join('')}</div>`;
+  const lanesH=`<div class="ll"><div class="hd">Who</div>${G.L.map(o=>{const L=LANES[o.l];const c=f.S.filter(s=>s.ln===o.l).length;return `<div class="ln" style="--h:${L[2]};height:${o.h}px">${ic(L[3],20)}<div><b>${esc(L[0])}</b><small>${c} step${c===1?'':'s'}</small></div></div>`}).join('')}</div>`;
   let s=`<svg class="sw" id="sw" width="${G.W}" height="${G.H}" viewBox="0 0 ${G.W} ${G.H}" role="img" aria-label="${esc(f.t)} swimlane flowchart"><defs>
 <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ah" d="M0 0L10 5L0 10z"/></marker>
 <marker id="ahb" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="ahb" d="M0 0L10 5L0 10z"/></marker>
 <marker id="aht" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="aht" d="M0 0L10 5L0 10z"/></marker></defs>`;
   G.L.forEach(o=>{s+=`<rect class="band" style="--h:${LANES[o.l][2]}" x="0" y="${o.y}" width="${G.W}" height="${o.h}"/><line class="sep" x1="0" x2="${G.W}" y1="${o.y+o.h}" y2="${o.y+o.h}"/>`});
   s+=`<line class="sep" x1="0" x2="${G.W}" y1="${HH}" y2="${HH}"/>`;
-  for(let c=0;c<G.nc;c++){const x=24+c*CW;s+=`<text class="sh" x="${x+CW/2}" y="25" text-anchor="middle">Stage ${c+1}</text>`;if(c)s+=`<line class="gl" x1="${x}" x2="${x}" y1="${HH}" y2="${G.H}"/>`}
+  for(let c=0;c<G.nc;c++){const x=24+c*CW;s+=`<text class="sh" x="${x+CW/2}" y="25" text-anchor="middle">Order ${c+1}</text>`;if(c)s+=`<line class="gl" x1="${x}" x2="${x}" y1="${HH}" y2="${G.H}"/>`}
   const N=G.N;let eh='',lh='';
   const R=swRoute(f,N,44);
   f.E.forEach((e,k)=>{
@@ -6267,11 +6285,11 @@ function drawBoard(){
   N.forEach(n=>{
     const L=LANES[n.ln];const lines=wrap(n.t,27,2);
     const outs=f.E.filter(e=>e.a===n.i);
-    let sum='';if(n.ty==='d'){sum=outs.map(e=>`${e.lab||'next'} → ${e.b+1}`).join(' · ');if(sum.length>34)sum=sum.slice(0,33)+'…'}
+    let sum='';if(n.ty==='d'){sum=outs.map(e=>`${e.lab||'Next'}: step ${e.b+1}`).join(' · ');if(sum.length>34)sum=sum.slice(0,33)+'…'}
     s+=`<g class="nd ${n.ty}" data-i="${n.i}" style="--h:${L[2]}" tabindex="0" role="button" aria-label="Step ${n.i+1}: ${esc(n.t)}"><title>${esc(n.t)}: ${esc(n.d)}</title>
 <rect class="c" x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10"/>
 <circle class="bc" cx="${n.x+24}" cy="${n.y+20}" r="11"/><text class="bn" x="${n.x+24}" y="${n.y+24}" text-anchor="middle">${n.i+1}</text>
-<text class="k" x="${n.x+42}" y="${n.y+24}">${T[n.ty]}</text>${n.m?`<text class="m" x="${n.x+n.w-12}" y="${n.y+24}" text-anchor="end">${esc(n.m)}</text>`:''}
+<text class="k" x="${n.x+42}" y="${n.y+24}">${T[n.ty]}</text>
 ${lines.map((l,j)=>`<text class="t" x="${n.x+14}" y="${n.y+46+j*16}">${esc(l)}</text>`).join('')}
 ${sum?`<line class="sep" x1="${n.x+12}" x2="${n.x+n.w-12}" y1="${n.y+72}" y2="${n.y+72}"/><text class="sm" x="${n.x+14}" y="${n.y+86}">${esc(sum)}</text>`:''}
 ${n.ty==='d'?`<path d="M${n.x+108} ${n.y+20}l6-6 6 6-6 6z" fill="var(--teal)"/>`:''}${n.sp&&!sum?`<text class="spm" x="${n.x+14}" y="${n.y+86}">↳ ${esc(wrap(FM[n.sp].t,26,1)[0])}</text>`:''}</g>`;
@@ -6294,13 +6312,13 @@ function select(i,scroll,auto){
   const outs=f.E.filter(e=>e.a===i),ins=f.E.filter(e=>e.b===i);
   document.getElementById('dp').innerHTML=`<div class="top2" style="--h:${L[2]}"><span class="bdg">${i+1}</span><span class="chip">${T[n.ty]}</span></div>
 <h3>${esc(n.t)}</h3>
-<div class="row">${ic(L[3])}<span><b>Actor:</b> ${esc(L[0])}</span></div>
+<div class="row">${ic(L[3])}<span><b>Who does it:</b> ${esc(L[0])}</span></div>
 ${n.m?`<div class="row">${ic('cpu')}<span><b>${REGS[REG].m1}:</b> ${esc(MODS[n.m]||n.m)}</span></div>`:''}
 <p>${esc(n.d)}</p>
 ${n.o?`<div class="row">${ic('users')}<span><b>Who else:</b> ${esc(n.o)}</span></div>`:''}${n.doc?`<div class="row">${ic('file')}<span><b>Documents and data:</b> ${esc(n.doc)}</span></div>`:''}${n.c?`<div class="row">${ic('shield')}<span><b>Key control or timing:</b> ${esc(n.c)}</span></div>`:''}${n.rf?`<div class="row">${ic('clip')}<span><b>Source:</b> ${esc(n.rf)}</span></div>`:''}
 ${n.sp&&FM[n.sp]?`<a class="spl2" href="#${n.sp}">${ic('next',16)}<span><b>Sub-process:</b> ${esc(FM[n.sp].t)}</span></a>`:''}
-${outs.length?`<h4>Leads to</h4>${outs.map(e=>`<button class="go" data-j="${e.b}">${ic('next',16)}<span>${e.lab?`<em>${esc(e.lab)}:</em> `:''}${e.b+1}. ${esc(f.S[e.b].t)}</span></button>`).join('')}`:'<h4>End of flow</h4>'}
-${ins.length?`<h4>Comes from</h4>${ins.map(e=>`<button class="go" data-j="${e.a}">${ic('prev',16)}<span>${e.a+1}. ${esc(f.S[e.a].t)}${e.lab?` <em>(${esc(e.lab)})</em>`:''}</span></button>`).join('')}`:''}`;
+${outs.length?`<h4>Next</h4>${outs.map(e=>`<button class="go" data-j="${e.b}">${ic('next',16)}<span>${e.lab?`<em>${esc(e.lab)}:</em> `:''}${e.b+1}. ${esc(f.S[e.b].t)}</span></button>`).join('')}`:'<h4>End of flow</h4>'}
+${ins.length?`<h4>Before this</h4>${ins.map(e=>`<button class="go" data-j="${e.a}">${ic('prev',16)}<span>${e.a+1}. ${esc(f.S[e.a].t)}${e.lab?` <em>(${esc(e.lab)})</em>`:''}</span></button>`).join('')}`:''}`;
   document.querySelectorAll('#dp .go').forEach(b=>b.onclick=()=>select(+b.dataset.j,true));
   document.querySelectorAll('#tabp tr.clk').forEach(r=>r.classList.toggle('on',+r.dataset.i===i));
   if(scroll){const cv=document.getElementById('cv'),bw=document.getElementById('bw');cv.scrollTo({left:Math.max(0,n.x-cv.clientWidth/2+n.w/2),behavior:'smooth'});bw.scrollTo({top:Math.max(0,(n.y-bw.clientHeight/2/zoom+n.h/2)*zoom),behavior:'smooth'})}
@@ -6312,7 +6330,7 @@ function showTab(t){
   const f=cur;const S=SM[f.st];
   main.querySelectorAll('.tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   const p=document.getElementById('tabp');
-  if(t==='steps'){p.innerHTML=`<table class="stack"><thead><tr><th>#</th><th>Actor</th><th>Step</th><th>What happens</th><th>${REGS[REG].m1}</th><th>Next</th></tr></thead><tbody>${f.S.map(n=>{const L=LANES[n.ln];const outs=f.E.filter(e=>e.a===n.i).map(e=>(e.lab?e.lab+' → ':'')+(e.b+1)).join('; ');return `<tr class="clk" data-i="${n.i}"><td><span class="bdg" style="--h:${L[2]}">${n.i+1}</span></td><td>${esc(L[1])}</td><td><b>${esc(n.t)}</b></td><td>${esc(n.d)}${n.o||n.doc||n.c?`<div class="sx">${[n.o?'Who else: '+n.o:'',n.doc?'Documents: '+n.doc:'',n.c?'Control: '+n.c:'',n.rf?'Source: '+n.rf:''].filter(Boolean).map(esc).join(' · ')}</div>`:''}${n.sp&&FM[n.sp]?`<div class="sx">Sub-process: <a href="#${n.sp}">${esc(FM[n.sp].t)}</a></div>`:''}</td><td>${esc(MODS[n.m]||'')}</td><td>${esc(outs||'End')}</td></tr>`}).join('')}</tbody></table>`;
+  if(t==='steps'){p.innerHTML=`<table class="stack"><thead><tr><th>#</th><th>Who</th><th>Step</th><th>What happens</th><th>${REGS[REG].m1}</th><th>Next</th></tr></thead><tbody>${f.S.map(n=>{const L=LANES[n.ln];const outs=f.E.filter(e=>e.a===n.i).map(e=>(e.lab?e.lab+' → ':'')+(e.b+1)).join('; ');return `<tr class="clk" data-i="${n.i}"><td><span class="bdg" style="--h:${L[2]}">${n.i+1}</span></td><td>${esc(L[1])}</td><td><b>${esc(n.t)}</b></td><td>${esc(n.d)}${n.o||n.doc||n.c?`<div class="sx">${[n.o?'Who else: '+n.o:'',n.doc?'Documents: '+n.doc:'',n.c?'Control: '+n.c:'',n.rf?'Source: '+n.rf:''].filter(Boolean).map(esc).join(' · ')}</div>`:''}${n.sp&&FM[n.sp]?`<div class="sx">Sub-process: <a href="#${n.sp}">${esc(FM[n.sp].t)}</a></div>`:''}</td><td>${esc(MODS[n.m]||'')}</td><td>${esc(outs||'End')}</td></tr>`}).join('')}</tbody></table>`;
     p.querySelectorAll('tr.clk').forEach(r=>r.onclick=()=>{select(+r.dataset.i,true);document.getElementById('bw').scrollIntoView({behavior:'smooth',block:'nearest'})});}
   else if(t==='x'){p.innerHTML=excHtml(f,false)}
   else if(t==='rules'){p.innerHTML=(f.r&&f.r.length?`<ul class="rl">${f.r.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p class="empty">No extra rules recorded for this flow.</p>')+`<p class="note">${REG==='in'?'Regulatory clocks and gates are system timers and hard validations in the PAS, not manual checks.':'Deadlines, authority limits and agreement-party rules belong in the systems as timers and hard checks, not as manual reminders.'}</p>`}
@@ -6674,7 +6692,7 @@ function pkLink(k){const s=SRC[k];if(!s)return 'No public source';const u=s[1]&&
 
 function pkLayout(f){const RH2=96,PD=6,n=f.S.length,col=Array(n).fill(0);
  for(let i=0;i<n;i++)for(const e of f.E)if(e.a===i&&!e.bk)col[e.b]=Math.max(col[e.b],col[i]+1);
- const lanes=LORD.filter(l=>f.S.some(s=>s.ln===l));const sub=Array(n).fill(0),cnt={};
+ const lanes=[...new Set(f.S.map(s=>s.ln))];const sub=Array(n).fill(0),cnt={};
  f.S.forEach((s,i)=>{const k=s.ln+':'+col[i];sub[i]=cnt[k]||0;cnt[k]=sub[i]+1});
  const rows={};f.S.forEach((s,i)=>{rows[s.ln]=Math.max(rows[s.ln]||1,sub[i]+1)});
  let y=HH;const L=lanes.map(l=>{const h=Math.max(rows[l]*RH2+PD*2,104);const o={l,y,h};y+=h;return o});const LY=Object.fromEntries(L.map(o=>[o.l,o]));
@@ -6690,18 +6708,18 @@ function pkDia(f){
  let s=`<defs><marker id="pa-${f.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${C.mut}"/></marker><marker id="pb-${f.id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${C.back}"/></marker></defs>`;
  G.L.forEach(o=>{s+=`<rect x="0" y="${o.y}" width="${G.W}" height="${o.h}" fill="${hs(LANES[o.l][2],98)}"/><line x1="0" x2="${G.W}" y1="${o.y+o.h}" y2="${o.y+o.h}" stroke="${C.rule}"/>`});
  s+=`<line x1="0" x2="${G.W}" y1="${HH}" y2="${HH}" stroke="${C.rule}"/>`;
- for(let c=0;c<nc;c++){const x=24+c*CW;s+=`<text x="${x+CW/2}" y="25" text-anchor="middle" font-family="${FF}" font-size="13" font-weight="600" fill="${C.mut}">Column ${c+1}</text>`;if(c)s+=`<line x1="${x}" x2="${x}" y1="${HH}" y2="${H}" stroke="${C.rule}" stroke-dasharray="2 4"/>`}
+ for(let c=0;c<nc;c++){const x=24+c*CW;s+=`<text x="${x+CW/2}" y="25" text-anchor="middle" font-family="${FF}" font-size="13" font-weight="600" fill="${C.mut}">Order ${c+1}</text>`;if(c)s+=`<line x1="${x}" x2="${x}" y1="${HH}" y2="${H}" stroke="${C.rule}" stroke-dasharray="2 4"/>`}
  const N=G.N,LB=[],R=swRoute(f,N,40);
  f.E.forEach((e,k)=>{const{d,mx,my,side}=R[k];
   s+=`<path d="${d}" fill="none" stroke="${e.bk?C.back:C.mut}" stroke-width="1.5"${e.bk?' stroke-dasharray="6 4"':''} marker-end="url(#${e.bk?'pb':'pa'}-${f.id})"/>`;
   if(e.lab){const w=e.lab.length*6.6+16;LB.push([side?mx+8+w/2:mx,my,w,e.lab])}});
  N.forEach(n=>{const h=LANES[n.ln][2],lines=wrap(n.t,27,2),outs=f.E.filter(e=>e.a===n.i);
-  let sum='';if(n.ty==='d'){sum=outs.map(e=>`${e.lab||'next'} → ${e.b+1}`).join(' · ');if(sum.length>34)sum=sum.slice(0,33)+'…'}
+  let sum='';if(n.ty==='d'){sum=outs.map(e=>`${e.lab||'Next'}: step ${e.b+1}`).join(' · ');if(sum.length>34)sum=sum.slice(0,33)+'…'}
   const st=n.ty==='d'?`fill="${C.tbg}" stroke="${C.teal}" stroke-width="1.6" stroke-dasharray="6 3"`:n.ty==='x'?`fill="#fff" stroke="${C.stop}" stroke-width="1.5" stroke-dasharray="5 3"`:/[se]/.test(n.ty)?`fill="#fff" stroke="${C.ink}" stroke-width="2"`:`fill="#fff" stroke="${C.rule}" stroke-width="1.2"`;
-  s+=`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" ${st}/><circle cx="${n.x+24}" cy="${n.y+20}" r="11" fill="${hs(h,40)}"/><text x="${n.x+24}" y="${n.y+24}" text-anchor="middle" font-family="${FF}" font-size="12" font-weight="700" fill="#fff">${n.i+1}</text><text x="${n.x+42}" y="${n.y+24}" font-family="${FF}" font-size="12" font-weight="600" fill="${hs(h,34)}">${T[n.ty]}</text>${n.m?`<text x="${n.x+n.w-12}" y="${n.y+24}" text-anchor="end" font-family="${FF}" font-size="12" font-weight="600" fill="${C.mut}">${esc(n.m)}</text>`:''}${lines.map((l,j)=>`<text x="${n.x+14}" y="${n.y+46+j*16}" font-family="${FF}" font-size="13" font-weight="500" fill="${C.ink}">${esc(l)}</text>`).join('')}${sum?`<line x1="${n.x+12}" x2="${n.x+n.w-12}" y1="${n.y+72}" y2="${n.y+72}" stroke="${C.rule}"/><text x="${n.x+14}" y="${n.y+86}" font-family="${FF}" font-size="12" fill="${C.mut}">${esc(sum)}</text>`:''}`});
- let ln=`<rect x="0" y="0" width="${LW}" height="${HH}" fill="#fff"/><text x="12" y="25" font-family="${FF}" font-size="13" font-weight="600" fill="${C.mut}">Actor</text><line x1="0" x2="${LW}" y1="${HH}" y2="${HH}" stroke="${C.rule}"/>`;
+  s+=`<rect x="${n.x}" y="${n.y}" width="${n.w}" height="${n.h}" rx="10" ${st}/><circle cx="${n.x+24}" cy="${n.y+20}" r="11" fill="${hs(h,40)}"/><text x="${n.x+24}" y="${n.y+24}" text-anchor="middle" font-family="${FF}" font-size="12" font-weight="700" fill="#fff">${n.i+1}</text><text x="${n.x+42}" y="${n.y+24}" font-family="${FF}" font-size="12" font-weight="600" fill="${hs(h,34)}">${T[n.ty]}</text>${lines.map((l,j)=>`<text x="${n.x+14}" y="${n.y+46+j*16}" font-family="${FF}" font-size="13" font-weight="500" fill="${C.ink}">${esc(l)}</text>`).join('')}${sum?`<line x1="${n.x+12}" x2="${n.x+n.w-12}" y1="${n.y+72}" y2="${n.y+72}" stroke="${C.rule}"/><text x="${n.x+14}" y="${n.y+86}" font-family="${FF}" font-size="12" fill="${C.mut}">${esc(sum)}</text>`:''}`});
+ let ln=`<rect x="0" y="0" width="${LW}" height="${HH}" fill="#fff"/><text x="12" y="25" font-family="${FF}" font-size="13" font-weight="600" fill="${C.mut}">Who</text><line x1="0" x2="${LW}" y1="${HH}" y2="${HH}" stroke="${C.rule}"/>`;
  G.L.forEach(o=>{const L=LANES[o.l],h=L[2],c=f.S.filter(x=>x.ln===o.l).length,w=wrap(L[0],19,3);ln+=`<rect x="0" y="${o.y}" width="${LW}" height="${o.h}" fill="${hs(h,95)}"/><rect x="0" y="${o.y}" width="4" height="${o.h}" fill="${hs(h,42)}"/><line x1="0" x2="${LW}" y1="${o.y+o.h}" y2="${o.y+o.h}" stroke="${C.rule}"/>${w.map((t,j)=>`<text x="14" y="${o.y+24+j*16}" font-family="${FF}" font-size="13" font-weight="700" fill="${C.ink}">${esc(t)}</text>`).join('')}<text x="14" y="${o.y+28+w.length*16}" font-family="${FF}" font-size="12" fill="${C.mut}">${c} step${c===1?'':'s'}</text>`});
- const lg=`<p class="lgd"><span class="k1"></span>Step <span class="k2"></span>Start or end <span class="k3"></span>Decision <span class="k4"></span>Stop <span class="k5"></span>Loop back</p>`;
+ const lg=`<p class="lgd"><span class="k1"></span>Step <span class="k2"></span>Start or end <span class="k3"></span>Decision <span class="k4"></span>Stop <span class="k5"></span>Goes back</p>`;
  let c0=0;return sz.map((n,i)=>{const c1=c0+n,x0=c0===0?0:24+(c0-1)*CW,x1=c1===nc?G.W:24+c1*CW,a=c0;c0=c1;
   const fade=i?`<rect x="${x0}" y="0" width="${CW+24}" height="${H}" fill="#fff" opacity=".62"/><rect x="${x0}" y="1" width="${CW+24}" height="${HH-2}" fill="#fff"/><text x="${x0+(CW+24)/2}" y="25" text-anchor="middle" font-family="${FF}" font-size="12" font-style="italic" fill="${C.mut}">From the previous part</text>`:'';
   const lab=LB.filter(l=>l[0]>=x0&&(c1===nc||l[0]<x1-l[2]/2-2)).map(([mx,my,w,t])=>{const cx=mx;return `<rect x="${cx-w/2}" y="${my-11}" width="${w}" height="22" rx="11" fill="#fff" stroke="${C.rule}"/><text x="${cx}" y="${my+4}" text-anchor="middle" font-family="${FF}" font-size="12" font-weight="600" fill="${C.ink}">${esc(t)}</text>`}).join('');
@@ -6743,7 +6761,7 @@ ${pkOn('op')&&f.w&&f.w.length?`<h3>Where value leaks in this flow</h3>${ul(f.w)}
 ${pkOn('op')&&first&&(S.op||[]).length?`<h3>Opportunities for stage ${S.n}: ${esc(S.name)}</h3><table><thead><tr><th>Opportunity</th><th>Lever</th><th>KPI to prove it</th><th>Question to ask</th><th>CXO owner</th><th>Sized</th></tr></thead><tbody>${S.op.map(x=>{const v=VC.find(i=>i.reg===REG&&i.n===S.n&&i.o===x[0]);return `<tr><td><b>${esc(x[0])}</b></td><td>${esc(x[1])}</td><td>${esc(x[2])}</td><td>${esc(x[3])}</td><td>${esc(x[4])}</td><td>${v?`${fmtV(v.risk,v.c)}<div class="sx">risk-adjusted</div>`:'Not yet'}</td></tr>`}).join('')}</tbody></table>`:''}
 ${pkOn('steps')&&f.r&&f.r.length?`<h3>Rules and controls</h3>${ul(f.r)}`:''}
 ${pkOn('dia')?pkDia(f):''}
-${pkOn('steps')?`<div class="brk"><p class="cap"><b>${esc(f.t)}</b> · steps</p><table><thead><tr><th>#</th><th>Actor</th><th>Step</th><th>What happens</th><th>${esc(R.m1)}</th><th>Next</th></tr></thead><tbody>${f.S.map(n=>{const outs=f.E.filter(e=>e.a===n.i).map(e=>(e.lab?e.lab+' → ':'')+(e.b+1)).join('; ');return `<tr><td>${n.i+1}</td><td>${esc(LANES[n.ln][1])}</td><td><b>${esc(n.t)}</b><div class="sx">${T[n.ty]}</div></td><td>${esc(n.d)}${n.o||n.doc||n.c?`<div class="sx">${[n.o?'Who else: '+n.o:'',n.doc?'Documents: '+n.doc:'',n.c?'Control: '+n.c:''].filter(Boolean).map(esc).join(' · ')}</div>`:''}</td><td>${esc(MODS[n.m]||'')}</td><td>${esc(outs||'End')}</td></tr>`}).join('')}</tbody></table></div>`:''}
+${pkOn('steps')?`<div class="brk"><p class="cap"><b>${esc(f.t)}</b> · steps</p><table><thead><tr><th>#</th><th>Who</th><th>Step</th><th>What happens</th><th>${esc(R.m1)}</th><th>Next</th></tr></thead><tbody>${f.S.map(n=>{const outs=f.E.filter(e=>e.a===n.i).map(e=>(e.lab?e.lab+' → ':'')+(e.b+1)).join('; ');return `<tr><td>${n.i+1}</td><td>${esc(LANES[n.ln][1])}</td><td><b>${esc(n.t)}</b><div class="sx">${T[n.ty]}</div></td><td>${esc(n.d)}${n.o||n.doc||n.c?`<div class="sx">${[n.o?'Who else: '+n.o:'',n.doc?'Documents: '+n.doc:'',n.c?'Control: '+n.c:''].filter(Boolean).map(esc).join(' · ')}</div>`:''}</td><td>${esc(MODS[n.m]||'')}</td><td>${esc(outs||'End')}</td></tr>`}).join('')}</tbody></table></div>`:''}
 ${pkOn('steps')?`<div class="brk"><p class="cap"><b>${esc(f.t)}</b> · exceptions</p>${excHtml(f,true)}</div>`:''}</section>`});
  if(pkOn('val')&&vc.length){
   h+=`<section class="pg">${hdr('Value case')}<h2>Value case: ${vc.length} sized item${vc.length===1?'':'s'}</h2><p>Sized live in the meeting. Replace any placeholder number with ${esc(M.cl)}’s own data before a decision is taken. Do not add items that count the same benefit twice.</p>
