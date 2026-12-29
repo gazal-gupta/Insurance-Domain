@@ -13,23 +13,39 @@
 -- data rather than by whoever remembers to caveat it.
 
 alter table fraud_gold_test_cases
-  add column source text not null default 'synthetic';
+  add column if not exists source text not null default 'synthetic';
 
-alter table fraud_gold_test_cases
-  add constraint fraud_gold_source_chk check (source in ('synthetic', 'historical'));
+do $guard$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'fraud_gold_source_chk') then
+    alter table fraud_gold_test_cases
+      add constraint fraud_gold_source_chk check (source in ('synthetic', 'historical'));
+  end if;
+end
+$guard$;
 
 alter table fraud_backtest_runs
-  add column synthetic_case_count integer not null default 0,
-  add column historical_case_count integer not null default 0,
-  add column metrics_basis text not null default 'synthetic';
+  add column if not exists synthetic_case_count integer not null default 0,
+  add column if not exists historical_case_count integer not null default 0,
+  add column if not exists metrics_basis text not null default 'synthetic';
 
-alter table fraud_backtest_runs
-  add constraint fraud_backtest_basis_chk check (metrics_basis in ('synthetic', 'historical', 'mixed', 'empty'));
+-- Guarded so the file can be re-applied: the constraint's absence is what
+-- marks a first application, and the backfill must only run then. Re-running
+-- it later would relabel measured runs as synthetic, which is the exact
+-- misreporting this migration exists to prevent.
+do $guard$
+begin
+  if not exists (select 1 from pg_constraint where conname = 'fraud_backtest_basis_chk') then
+    -- Everything recorded so far was measured against the seeded synthetic set.
+    update fraud_backtest_runs set metrics_basis = 'synthetic';
+    alter table fraud_backtest_runs
+      add constraint fraud_backtest_basis_chk check (metrics_basis in ('synthetic', 'historical', 'mixed', 'empty'));
+  end if;
+end
+$guard$;
 
 comment on column fraud_gold_test_cases.source is
   'synthetic = authored to exercise the pipeline; historical = a real settled claim with a known outcome. Only historical cases support a field-accuracy claim.';
 comment on column fraud_backtest_runs.metrics_basis is
   'What these metrics were measured against. synthetic runs measure internal consistency, not field accuracy, and their bias results cannot serve as a pre-deployment fairness gate.';
 
--- Everything recorded so far was measured against the seeded synthetic set.
-update fraud_backtest_runs set metrics_basis = 'synthetic';

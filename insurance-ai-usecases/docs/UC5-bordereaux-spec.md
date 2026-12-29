@@ -578,6 +578,95 @@ None of that is a failure of the design — it is the design working at the bott
 range. But the judge and Agent 9 should run on a capable model before their output is treated
 as signal.
 
+## 8i. Performance at the stated scale
+
+The spec says 5,000–50,000 rows and every fixture is 12, so nothing here had been run at the
+size it claims to handle. `npm run bench:uc5` builds a realistic 20-column file at 1k, 10k and
+50k rows and times each deterministic stage separately.
+
+**What the measurement showed, before any change** (50,000 rows, 1M cells):
+
+| Stage | Share of time |
+|---|---|
+| Reading the workbook (SheetJS parse + grid) | ~80% |
+| Normalising rows | ~9% |
+| Validation, compliance, accumulation, screening, citations | ~11% together |
+
+Cost per 1,000 rows was flat from 10k to 50k: the pipeline was already linear. The agents
+people worry about — row validation, breach detection — are a rounding error next to opening
+the file.
+
+**Changes, each measured against a clean checkout of the previous commit, alternating runs:**
+
+| Change | Before | After |
+|---|---|---|
+| Full pipeline when Agent 3 resolves a column (the workbook was parsed twice) | 13.0–19.4s | 5.5–7.9s |
+| Workbook parse, isolated process, 6 runs (SheetJS `dense` mode) | 5.4–5.6s | 4.1–4.4s |
+| Workbook retained while parsing | 186MB | 134MB |
+| Row and finding inserts | one request, 34MB of JSON at 50k rows | batches of 1,000 |
+
+The first row is the real win and it was a plain defect, not a tuning opportunity: the recompute
+after Agent 3 re-read and re-parsed the file the first pass had already parsed.
+
+**What made no measurable difference, and is recorded so nobody repeats it:** replacing
+`cells.find(...)` with positional indexing. It was the leading suspect before measuring.
+Normalisation took 460–740ms before and after; a linear scan over 20 cells is too cheap to
+matter. The change is kept because it is simpler, not because it is faster.
+
+**Functionality is unchanged, and that is asserted rather than assumed:** the ingestion gate
+opens the same file in dense and sparse mode and compares the grids cell for cell; a full
+pipeline run through the recompute path produces a byte-identical result hash before and after;
+the gold set still finds 11 findings on the ugly file and none on the clean one.
+
+**Not verified.** The batched inserts are covered by unit checks on the batching itself, but
+have not been run against a database — the Supabase project was unreachable when this was done.
+`npm run verify:uc5-api` exercises that path and should be run once it is back.
+
+### Second pass — memory, truncated reads, and the findings list
+
+**Peak memory, corrected.** The first pass quoted ~300MB of heap at 50k rows. Peak *process*
+memory is the figure that decides whether a function survives, and it is higher: 683MB at 50k,
+1.03GB at 100k, 1.74GB at 200k. Time stays linear to 200k (21s).
+
+Peak RSS turned out to be the wrong test for a memory change, because Node collects garbage only
+under pressure — RSS measures what was not yet collected, not what was needed. The honest capacity
+test is the smallest heap limit the run survives:
+
+| 100,000 rows | Smallest `--max-old-space-size` that completes |
+|---|---|
+| Before | between 500MB and 600MB |
+| After releasing each workbook row as it is copied into the grid | between 400MB and 500MB |
+
+SheetJS options (`cellHTML`, `cellNF`, `cellFormula`) were tested and made no difference
+(732–759MB peak, within noise), so they are unchanged. The parse itself is the floor; going below
+it needs a streaming reader, which would lose SheetJS's formatted cell text — and that text is
+what every citation quotes. Not attempted.
+
+**Findings reads are complete.** A Supabase select is capped server-side (1,000 rows by default)
+and returns the first page with no error and no marker. The findings route now reads in explicit
+pages until a short page returns, and treats hitting its row ceiling as an error rather than
+returning a silently capped list. Verified against a fake source behaving like PostgREST —
+including an exact multiple of the page size and a failure part-way through — but **not against
+the real database**, which was unreachable.
+
+**The findings list is windowed.** Rendering 5,000 findings, measured server-side:
+
+| | Render time | Markup |
+|---|---|---|
+| Before (every finding drawn) | 637ms | 5.3MB |
+| After (50 at a time, "Show more" / "Show all") | 11ms | 54KB |
+
+The counts above the list always describe the whole set — nothing is hidden, only not yet drawn —
+and the reader is told how many remain.
+
+**Behaviour unchanged, asserted:** the same inputs run through the previous commit and this one
+produce identical output hashes on the ugly file, the clean file, a 50,000-row file, and the full
+pipeline through the recompute path.
+
+**Still open:** the findings route still sends every finding in one response; past a few thousand
+that payload, not the rendering, becomes the cost, and the answer is server-side paging through to
+the UI.
+
 ## 9. Traps specific to this use case
 
 Beyond the shared catalogue in `skills/insurance-ai-workbench/reference/pitfalls.md`:

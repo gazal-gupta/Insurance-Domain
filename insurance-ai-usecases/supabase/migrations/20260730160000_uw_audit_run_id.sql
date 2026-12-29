@@ -7,6 +7,6 @@
 -- rows carrying that run_id are backfilled with its id.
 
 alter table uw_audit_log
-  add column run_id uuid;
+  add column if not exists run_id uuid;
 
-create index idx_uw_audit_log_run_id on uw_audit_log (run_id);
+create index if not exists idx_uw_audit_log_run_id on uw_audit_log (run_id);

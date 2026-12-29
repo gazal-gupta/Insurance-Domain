@@ -6,7 +6,7 @@
 -- which means the "human override rate" the design calls for cannot be
 -- measured and the pipeline can never be calibrated against real judgement.
 
-create table uw_decision_feedback (
+create table if not exists uw_decision_feedback (
   id bigserial primary key,
   created_at timestamptz default now(),
   submission_id bigint not null references uw_submissions(id),
@@ -33,7 +33,7 @@ create table uw_decision_feedback (
   outcome text                          -- bound | not_taken_up | lost_to_market | withdrawn
 );
 
-create index idx_uw_feedback_submission on uw_decision_feedback (submission_id);
-create index idx_uw_feedback_line on uw_decision_feedback (product_line);
-create index idx_uw_feedback_agreed on uw_decision_feedback (agreed);
-create index idx_uw_feedback_created_at on uw_decision_feedback (created_at desc);
+create index if not exists idx_uw_feedback_submission on uw_decision_feedback (submission_id);
+create index if not exists idx_uw_feedback_line on uw_decision_feedback (product_line);
+create index if not exists idx_uw_feedback_agreed on uw_decision_feedback (agreed);
+create index if not exists idx_uw_feedback_created_at on uw_decision_feedback (created_at desc);

@@ -11,7 +11,8 @@ import {
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { AppHeader } from "@/components/underwriting-workbench/panels/app-header";
+import { WorkbenchShell, UNDERWRITING_SUBNAV } from "@/components/workbench/shell";
+import { useRequestSignal, isAbortError } from "@/components/underwriting-workbench/use-request-signal";
 
 interface LineMeta {
   id: string;
@@ -49,25 +50,27 @@ interface Summary {
 
 const STALE_AFTER_DAYS = 5;
 
+// Role tokens, not Tailwind's palette: "good" and "alert" mean the same thing
+// on every screen here, and emerald-300 means it on this one only.
 const DECISION_STYLE: Record<string, string> = {
-  Accept: "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300",
-  Refer: "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300",
-  Decline: "border-red-300 bg-red-50 text-red-700 dark:border-red-900 dark:bg-red-950 dark:text-red-300",
+  Accept: "border-wb-good bg-wb-good-surface text-wb-good",
+  Refer: "border-wb-warn bg-wb-warn-surface text-wb-warn",
+  Decline: "border-wb-alert bg-wb-alert-surface text-wb-alert",
 };
 
 const PRIORITY_STYLE: Record<string, string> = {
-  Urgent: "border-red-400 bg-red-100 text-red-800 dark:border-red-800 dark:bg-red-950 dark:text-red-300",
-  High: "border-amber-400 bg-amber-100 text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-300",
-  Normal: "border-slate-300 bg-slate-100 text-slate-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-300",
-  Low: "border-slate-200 bg-slate-50 text-slate-500 dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400",
+  Urgent: "border-wb-alert bg-wb-alert-surface text-wb-alert",
+  High: "border-wb-warn bg-wb-warn-surface text-wb-warn",
+  Normal: "border-wb-line bg-wb-canvas text-wb-ink-muted",
+  Low: "border-wb-line bg-wb-canvas text-wb-ink-muted",
 };
 
 function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
   return (
-    <div className="rounded-xl border bg-card p-3">
-      <p className="text-[11px] uppercase tracking-wide text-muted-foreground">{label}</p>
+    <div className="rounded-xl border bg-wb-surface p-3">
+      <p className="text-[11px] uppercase tracking-wide text-wb-ink-muted">{label}</p>
       <p className="text-xl font-bold">{value}</p>
-      {hint && <p className="text-[11px] text-muted-foreground">{hint}</p>}
+      {hint && <p className="text-[11px] text-wb-ink-muted">{hint}</p>}
     </div>
   );
 }
@@ -77,7 +80,7 @@ function Row({ row }: { row: RankedRow }) {
   const stale = row.ageDays > STALE_AFTER_DAYS && !row.actioned;
 
   return (
-    <li className={cn("rounded-xl border bg-card p-3", stale && "border-amber-300 dark:border-amber-900")}>
+    <li className={cn("rounded-xl border bg-wb-surface p-3", stale && "border-wb-line bg-wb-canvas text-wb-ink-muted")}>
       <div className="flex flex-wrap items-start gap-3">
         <span className="flex size-7 shrink-0 items-center justify-center rounded-full border text-xs font-semibold tabular-nums">
           {row.rank}
@@ -95,18 +98,18 @@ function Row({ row }: { row: RankedRow }) {
               </span>
             )}
             {row.stq_eligible && (
-              <span className="rounded-full border border-emerald-300 bg-emerald-50 px-2 py-0.5 text-[10px] font-semibold text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300">
+              <span className="rounded-full border border-wb-line bg-wb-canvas px-2 py-0.5 text-[10px] font-semibold text-wb-ink-muted">
                 auto-quotable
               </span>
             )}
             {stale && (
-              <span className="inline-flex items-center gap-1 rounded-full border border-amber-400 bg-amber-100 px-2 py-0.5 text-[10px] font-semibold text-amber-900 dark:border-amber-800 dark:bg-amber-950 dark:text-amber-300">
+              <span className="inline-flex items-center gap-1 rounded-full border border-wb-line bg-wb-canvas px-2 py-0.5 text-[10px] font-semibold text-wb-ink-muted">
                 <Clock className="size-3" aria-hidden />
                 waiting {row.ageDays}d
               </span>
             )}
           </div>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+          <p className="mt-0.5 text-xs text-wb-ink-muted">
             {row.industry ?? "industry not stated"} · {row.product_line} · composite{" "}
             {row.composite_score ?? "—"}/100
             {row.routing_target ? ` · routed to ${row.routing_target}` : ""}
@@ -116,16 +119,16 @@ function Row({ row }: { row: RankedRow }) {
             type="button"
             onClick={() => setOpen((o) => !o)}
             aria-expanded={open}
-            className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-muted-foreground hover:text-foreground"
+            className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-wb-ink-muted hover:text-wb-ink"
           >
             <ChevronRight className={cn("size-3 transition-transform", open && "rotate-90")} aria-hidden />
             Why it ranks here
           </button>
           {open && (
-            <ol className="mt-1 space-y-0.5 rounded-md border bg-muted p-2 text-[11px] text-muted-foreground">
+            <ol className="mt-1 space-y-0.5 rounded-md border bg-wb-canvas p-2 text-[11px] text-wb-ink-muted">
               {row.rankReasons.map((r, i) => (
                 <li key={i}>
-                  <span className="mr-1.5 font-mono text-[10px] text-foreground">{i + 1}.</span>
+                  <span className="mr-1.5 font-mono text-[10px] text-wb-ink">{i + 1}.</span>
                   {r}
                 </li>
               ))}
@@ -139,7 +142,7 @@ function Row({ row }: { row: RankedRow }) {
               ? row.suggested_premium_expected.toLocaleString("en-GB", { maximumFractionDigits: 0 })
               : "—"}
           </p>
-          <p className="text-[10px] uppercase tracking-wide text-muted-foreground">indicative</p>
+          <p className="text-[10px] uppercase tracking-wide text-wb-ink-muted">indicative</p>
           <Button asChild size="sm" variant="outline" className="mt-1.5">
             <Link href={`/underwriting/audit/${row.id}`}>
               Open
@@ -158,6 +161,7 @@ export default function WorklistPage() {
   const [rows, setRows] = useState<RankedRow[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
   const [includeActioned, setIncludeActioned] = useState(false);
+  const [openTruncated, setOpenTruncated] = useState(false);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -167,33 +171,50 @@ export default function WorklistPage() {
       .catch(() => setLines([]));
   }, []);
 
+  const nextSignal = useRequestSignal();
+
   const load = useCallback(() => {
+    // Supersedes any request still in flight, so switching filters quickly
+    // cannot leave an older, slower response on screen.
+    const signal = nextSignal();
     setLoading(true);
     const params = new URLSearchParams();
     if (lineId) params.set("line", lineId);
     if (includeActioned) params.set("includeActioned", "true");
-    fetch(`/api/underwriting-workbench/worklist?${params}`)
+    fetch(`/api/underwriting-workbench/worklist?${params}`, { signal })
       .then((r) => r.json())
       .then((d) => {
         setRows(d.worklist ?? []);
         setSummary(d.summary ?? null);
+        setOpenTruncated(Boolean(d.openTruncated));
       })
-      .catch(() => setRows([]))
-      .finally(() => setLoading(false));
-  }, [lineId, includeActioned]);
+      .catch((e) => {
+        if (!isAbortError(e)) setRows([]);
+      })
+      // A superseded request must not clear the spinner its replacement set.
+      .finally(() => {
+        if (!signal.aborted) setLoading(false);
+      });
+  }, [lineId, includeActioned, nextSignal]);
 
   useEffect(load, [load]);
 
   return (
-    <>
-      <AppHeader active="worklist" />
-      <main className="mx-auto max-w-5xl px-4 py-8">
+    <WorkbenchShell
+      active="underwriting"
+      breadcrumb={["Operations", "Worklist"]}
+      subnav={UNDERWRITING_SUBNAV}
+      subnavActive="worklist"
+      workspace={{ name: "Underwriting", scope: "Commercial Property · Cyber" }}
+      user={{ name: "Gazal Gupta", role: "Underwriter · signed in locally" }}
+    >
+      <div className="mx-auto max-w-5xl">
         <div className="mb-4">
-          <h1 className="flex items-center gap-2 text-xl font-bold">
-            <ListOrdered className="size-5 text-[#0891B2]" aria-hidden />
+          <h1 className="flex items-center gap-2 text-[26px] font-semibold tracking-tight">
+            <ListOrdered className="size-6 text-wb-ink-muted" aria-hidden />
             Worklist
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-wb-ink-muted">
             Processed submissions ranked by what needs an underwriter next, rather than by arrival date. The
             ordering is computed in code from the pipeline&apos;s own outputs — routing priority, appetite
             decision, auto-quote eligibility, indicative premium and age — so every position has a stated reason.
@@ -207,7 +228,7 @@ export default function WorklistPage() {
               onClick={() => setLineId(null)}
               className={cn(
                 "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
-                lineId === null ? "bg-foreground text-background" : "hover:bg-muted"
+                lineId === null ? "bg-foreground text-background" : "hover:bg-wb-canvas"
               )}
             >
               All lines
@@ -219,15 +240,16 @@ export default function WorklistPage() {
                 onClick={() => setLineId(l.id)}
                 className={cn(
                   "rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
-                  lineId === l.id ? "text-white" : "hover:bg-muted"
+                  lineId === l.id
+                  ? "border-wb-accent bg-wb-accent text-wb-accent-ink"
+                  : "border-wb-line hover:bg-wb-canvas"
                 )}
-                style={lineId === l.id ? { backgroundColor: l.accentColor, borderColor: l.accentColor } : undefined}
               >
                 {l.shortLabel}
               </button>
             ))}
           </div>
-          <label className="flex items-center gap-1.5 text-xs text-muted-foreground">
+          <label className="flex items-center gap-1.5 text-xs text-wb-ink-muted">
             <input
               type="checkbox"
               checked={includeActioned}
@@ -252,13 +274,26 @@ export default function WorklistPage() {
           </div>
         )}
 
-        {loading && <p className="text-sm text-muted-foreground">Loading…</p>}
+        {/* The queue is capped, and says so. The longest-waiting work is what
+            is kept, so a truncated queue never hides the items most at risk
+            of being forgotten. */}
+        {openTruncated && (
+          <p className="mb-3 flex items-start gap-1.5 rounded-xl border border-wb-warn bg-wb-warn-surface p-3 text-xs text-wb-warn">
+            <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
+            <span>
+              More open submissions exist than are ranked here. The longest-waiting are included; the newest
+              arrivals are not shown yet. Filter by product line to narrow the queue.
+            </span>
+          </p>
+        )}
+
+        {loading && <p className="text-sm text-wb-ink-muted">Loading…</p>}
 
         {!loading && rows.length === 0 && (
-          <div className="flex h-48 flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-4 text-center text-sm text-muted-foreground">
+          <div className="flex h-48 flex-col items-center justify-center gap-2 rounded-xl border border-dashed p-4 text-center text-sm text-wb-ink-muted">
             <p>Nothing in the queue{lineId ? " for this line" : ""}.</p>
             <p className="text-xs">
-              Process a submission from the Workbench and it will appear here, ranked against everything else
+              Run a submission and it will appear here, ranked against everything else
               waiting.
             </p>
           </div>
@@ -272,7 +307,7 @@ export default function WorklistPage() {
               ))}
             </ul>
 
-            <p className="mt-4 flex items-start gap-1.5 rounded-xl border border-dashed p-3 text-xs text-muted-foreground">
+            <p className="mt-4 flex items-start gap-1.5 rounded-xl border border-dashed p-3 text-xs text-wb-ink-muted">
               <AlertTriangle className="mt-0.5 size-3.5 shrink-0" aria-hidden />
               <span>
                 Ranking precedence, applied in this order: whether anything is required at all (decided work and
@@ -287,7 +322,7 @@ export default function WorklistPage() {
             </p>
           </>
         )}
-      </main>
-    </>
+      </div>
+    </WorkbenchShell>
   );
 }

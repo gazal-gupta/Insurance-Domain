@@ -5,7 +5,7 @@ rebuild and can be shared.
 
 | Skill | What it is |
 |---|---|
-| [`insurance-ai-workbench/`](insurance-ai-workbench/SKILL.md) | The reusable method for building an agentic insurance workbench, distilled from UC1 Claims/FNOL, UC2 Policy Q&A, UC3 Fraud and UC4 Underwriting — build order, the code-vs-LLM split, explainability patterns, and the bug catalogue. |
+| [`insurance-ai-workbench/`](insurance-ai-workbench/SKILL.md) | The reusable method for building an agentic insurance workbench, distilled from UC1-UC5 — build order, the code-vs-LLM split, human-in-the-loop gates, explainability patterns and the bug catalogue — plus a playbook per domain in `domains/`: underwriting, claims, delegated authority, fraud and policy Q&A. |
 
 ## Installing
 

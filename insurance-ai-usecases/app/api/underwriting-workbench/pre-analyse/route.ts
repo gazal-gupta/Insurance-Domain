@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { runPreAnalysis } from "@/lib/underwriting-workbench/agents/pre-analysis";
 import { getLine } from "@/lib/underwriting-workbench/lines/registry";
-import { LLM_PROVIDER } from "@/lib/underwriting-workbench/llm";
+import { providerChainLabel } from "@/lib/underwriting-workbench/llm";
 
 export const maxDuration = 300;
 
@@ -29,7 +29,7 @@ export async function POST(req: NextRequest) {
     const result = await runPreAnalysis(line, submission_text);
     return NextResponse.json({
       line: line.id,
-      provider: LLM_PROVIDER,
+      provider: providerChainLabel(),
       summary: result.summary,
       extraction: result.extraction,
       // What our own book already knows about this applicant, shown at the

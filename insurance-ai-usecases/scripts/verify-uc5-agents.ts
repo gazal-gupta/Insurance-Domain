@@ -259,6 +259,110 @@ async function main() {
     console.log(`  [${f.severity}] ${f.rule_id} @ ${at} — ${f.message.slice(0, 110)}`);
   }
 
+  // -- Batched persistence ---------------------------------------------------
+
+  const { inBatches, INSERT_BATCH_SIZE } = await import("../lib/bordereaux-workbench/agents/persist");
+  const items = Array.from({ length: 2501 }, (_, i) => i);
+  const batches = inBatches(items, 1000);
+  record(
+    "batching loses nothing, duplicates nothing and keeps order",
+    batches.length === 3 && batches.flat().every((v, i) => v === i) && batches.flat().length === 2501,
+    batches.map((b) => b.length).join(" + ")
+  );
+  record("an empty list yields no batches, so no empty insert is sent", inBatches([], 1000).length === 0);
+  record("no batch exceeds the insert batch size", inBatches(items, INSERT_BATCH_SIZE).every((b) => b.length <= INSERT_BATCH_SIZE));
+
+  // -- Complete reads ---------------------------------------------------------
+  //
+  // A fake source that behaves like PostgREST: it serves whatever range it is
+  // asked for and never more than its own cap, with no error and no marker.
+
+  const { fetchAllPages } = await import("../lib/bordereaux-workbench/utils/paging");
+  const source = Array.from({ length: 2501 }, (_, i) => ({ id: i }));
+  let calls = 0;
+  const serve = (rows: { id: number }[]) => async (from: number, to: number) => {
+    calls += 1;
+    return { data: rows.slice(from, Math.min(to + 1, from + 1000)), error: null };
+  };
+
+  const all = await fetchAllPages(serve(source));
+  record(
+    "a result longer than the server cap is read completely",
+    all.error === null && all.data.length === 2501 && all.data.every((r, i) => r.id === i),
+    `${all.data.length} rows in ${calls} requests`
+  );
+
+  calls = 0;
+  const exact = await fetchAllPages(serve(source.slice(0, 2000)));
+  record(
+    "a result that is an exact multiple of the page size is not cut short or duplicated",
+    exact.data.length === 2000 && calls === 3,
+    `${exact.data.length} rows in ${calls} requests`
+  );
+
+  const failing = await fetchAllPages(async (from: number) =>
+    from === 0 ? { data: source.slice(0, 1000), error: null } : { data: null, error: { message: "connection reset" } }
+  );
+  record(
+    "a failure part-way through is reported, not returned as a short list",
+    failing.error?.message === "connection reset",
+    failing.error?.message ?? "no error surfaced"
+  );
+
+  const capped = await fetchAllPages(serve(source), { maxRows: 2000 });
+  record(
+    "hitting the row ceiling is an error, never a silently capped list",
+    capped.error !== null && /truncated/.test(capped.error.message),
+    capped.error?.message ?? "no error"
+  );
+
+  // -- The findings list at scale ---------------------------------------------
+  //
+  // Rendered for real, server-side, with 5,000 findings. The list must draw one
+  // window of them while its counts still describe all 5,000.
+
+  const React = await import("react");
+  // Next compiles JSX with the automatic runtime; this script runner uses the
+  // classic one, which expects React in scope.
+  (globalThis as { React?: unknown }).React = React;
+  const { renderToString } = await import("react-dom/server");
+  const { FindingsTable, FINDINGS_PAGE } = await import("../components/bordereaux-workbench/panels/findings-panels");
+  const many = Array.from({ length: 5000 }, (_, i) => ({
+    id: i + 1,
+    type: i % 2 ? "data_quality" : "binder_breach",
+    severity: i % 5 === 0 ? "critical" : "major",
+    scope: "cell",
+    message: `Finding ${i + 1}`,
+    rule_id: "DQ-TEST",
+    sheet: "Risk BDX",
+    source_row: i + 2,
+    source_column: "L",
+    raw_value: "1",
+    support: "verified",
+    support_reason: null,
+    dab_binder_terms: null,
+    dab_rows: null,
+  }));
+  const t0 = performance.now();
+  const html = renderToString(React.createElement(FindingsTable, { findings: many }));
+  const renderMs = performance.now() - t0;
+  const drawn = (html.match(/<li /g) ?? []).length;
+  record(
+    "5,000 findings draw one window, not 5,000 list items",
+    drawn === FINDINGS_PAGE,
+    `${drawn} items drawn in ${renderMs.toFixed(0)}ms`
+  );
+  record(
+    "the counts still describe every finding, not just the drawn window",
+    html.includes("All <!-- -->5000") && html.includes("critical<!-- --> <!-- -->1000"),
+    html.includes("All <!-- -->5000") ? "All 5000 · critical 1000" : html.slice(html.indexOf("All"), html.indexOf("All") + 60)
+  );
+  record(
+    "the reader is told how many are not yet drawn",
+    html.includes("Showing <!-- -->50<!-- --> of <!-- -->5000"),
+    "Showing 50 of 5000"
+  );
+
   const failed = checks.filter((c) => !c.ok);
   console.log(`\n${checks.length - failed.length}/${checks.length} checks passed`);
   if (failed.length) {

@@ -87,6 +87,28 @@ async function portfolioSummary(
   claimType: string | null,
   severityBand: string
 ): Promise<string> {
+  const none =
+    "PORTFOLIO COMPARABLES: none available (no previously processed claims of this type and severity band).";
+  const describe = (n: number, avg: number, min: number, max: number) =>
+    `PORTFOLIO COMPARABLES (${n} claims, type=${claimType ?? "any"}, band=${severityBand}): average recommended reserve £${avg.toFixed(0)}, range £${min} to £${max}.`;
+
+  // One aggregate row from the database rather than every comparable reserve.
+  const { data: agg, error: aggError } = await supabaseAdmin
+    .rpc("fnol_reserve_comparables", {
+      p_claim_id: claimId,
+      p_severity_band: severityBand,
+      p_claim_type: claimType,
+    })
+    .maybeSingle<{ n: number; avg_reserve: number | null; min_reserve: number | null; max_reserve: number | null }>();
+  if (!aggError && agg) {
+    const n = Number(agg.n);
+    if (n === 0) return none;
+    return describe(n, Number(agg.avg_reserve), Number(agg.min_reserve), Number(agg.max_reserve));
+  }
+
+  // Fallback when the aggregate function is not deployed: the original
+  // row-by-row computation, folded in a loop (spreading a large array into
+  // Math.min/Math.max overflows the call stack).
   let query = supabaseAdmin
     .from("fnol_claims")
     .select("reserve_recommended")
@@ -95,12 +117,18 @@ async function portfolioSummary(
     .not("reserve_recommended", "is", null);
   if (claimType) query = query.eq("claim_type", claimType);
   const { data } = await query;
-  const reserves = (data ?? []).map((r) => Number(r.reserve_recommended));
-  if (reserves.length === 0) {
-    return "PORTFOLIO COMPARABLES: none available (no previously processed claims of this type and severity band).";
+  const rows = data ?? [];
+  if (rows.length === 0) return none;
+  let sum = 0;
+  let min = Infinity;
+  let max = -Infinity;
+  for (const r of rows) {
+    const v = Number(r.reserve_recommended);
+    sum += v;
+    if (v < min) min = v;
+    if (v > max) max = v;
   }
-  const avg = reserves.reduce((a, b) => a + b, 0) / reserves.length;
-  return `PORTFOLIO COMPARABLES (${reserves.length} claims, type=${claimType ?? "any"}, band=${severityBand}): average recommended reserve £${avg.toFixed(0)}, range £${Math.min(...reserves)} to £${Math.max(...reserves)}.`;
+  return describe(rows.length, sum / rows.length, min, max);
 }
 
 // Runs the full Agent 1-9 pipeline for one claim, respecting the dependency
@@ -132,34 +160,42 @@ export async function runFullPipeline(
   );
   const extractionJson = JSON.stringify(extraction, null, 2);
 
-  // Agent 1b — damage vision assessment (only when photos are provided)
-  let vision: Agent1bOutput | null = null;
-  if (photoUrls.length > 0) {
-    const images = await Promise.all(photoUrls.map(fetchImage));
-    vision = track(
-      "agent1b_vision",
-      await runAgent({
-        agentName: "agent1b_vision",
-        systemPrompt: AGENT1B_SYSTEM_PROMPT,
-        input: `Assess the damage visible in the attached photo(s). Claim context:\n${extractionJson}`,
-        images,
-        schema: agent1bOutputSchema,
-        claimId,
-      })
-    );
-  }
-  const visionJson = vision
-    ? JSON.stringify(vision, null, 2)
-    : "none provided";
-
   const [coverageRules, triageRules, fraudScenarios] = await Promise.all([
     loadRuleFile("coverage_rules.txt"),
     loadRuleFile("triage_rules.txt"),
     loadRuleFile("fraud_scenarios.txt"),
   ]);
 
-  // Agents 2, 3, 4 — depend only on agents 1/1b, so they run in parallel
-  const [r2, r3, r4] = await Promise.all([
+  // Agent 1b (vision, only when photos are provided) feeds Agent 3 alone, so
+  // the 1b → 3 chain runs alongside Agents 2 and 4 instead of making them
+  // wait for a photo assessment neither of them reads.
+  const severityChain = (async () => {
+    let visionResult: Awaited<ReturnType<typeof runAgent<Agent1bOutput>>> | null = null;
+    if (photoUrls.length > 0) {
+      const images = await Promise.all(photoUrls.map(fetchImage));
+      visionResult = await runAgent({
+        agentName: "agent1b_vision",
+        systemPrompt: AGENT1B_SYSTEM_PROMPT,
+        input: `Assess the damage visible in the attached photo(s). Claim context:\n${extractionJson}`,
+        images,
+        schema: agent1bOutputSchema,
+        claimId,
+      });
+    }
+    const visionJson = visionResult
+      ? JSON.stringify(visionResult.output, null, 2)
+      : "none provided";
+    const severityResult = await runAgent({
+      agentName: "agent3_severity",
+      systemPrompt: AGENT3_SYSTEM_PROMPT,
+      input: `EXTRACTED FNOL FACTS:\n${extractionJson}\n\nPHOTO DAMAGE ASSESSMENT:\n${visionJson}\n\nTRIAGE RULES DOCUMENT:\n${triageRules}`,
+      schema: agent3OutputSchema,
+      claimId,
+    });
+    return { visionResult, severityResult };
+  })();
+
+  const [r2, { visionResult, severityResult: r3 }, r4] = await Promise.all([
     runAgent({
       agentName: "agent2_coverage",
       systemPrompt: AGENT2_SYSTEM_PROMPT,
@@ -167,13 +203,7 @@ export async function runFullPipeline(
       schema: agent2OutputSchema,
       claimId,
     }),
-    runAgent({
-      agentName: "agent3_severity",
-      systemPrompt: AGENT3_SYSTEM_PROMPT,
-      input: `EXTRACTED FNOL FACTS:\n${extractionJson}\n\nPHOTO DAMAGE ASSESSMENT:\n${visionJson}\n\nTRIAGE RULES DOCUMENT:\n${triageRules}`,
-      schema: agent3OutputSchema,
-      claimId,
-    }),
+    severityChain,
     runAgent({
       agentName: "agent4_fraud",
       systemPrompt: AGENT4_SYSTEM_PROMPT,
@@ -182,6 +212,10 @@ export async function runFullPipeline(
       claimId,
     }),
   ]);
+  // Metrics stay in the same order as before (1b, 2, 3, 4).
+  const vision: Agent1bOutput | null = visionResult
+    ? track("agent1b_vision", visionResult)
+    : null;
   const coverage = track("agent2_coverage", r2);
   const severity = track("agent3_severity", r3);
   const fraud = track("agent4_fraud", r4);

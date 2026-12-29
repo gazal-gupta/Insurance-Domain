@@ -507,8 +507,8 @@ If this section's method is right — attributed, holdout-backed, touching the l
 | [Section 04 — Evaluation](./04-ai-evaluation-quality-assurance.md) | The proof mechanism this section spends |
 | [Section 05 — Process Intelligence](./05-process-decision-intelligence.md) | Where the baseline comes from |
 | [Framework 5 — AI Business Case Calculator](../insurance-ai-product-strategy-program/frameworks.md#framework-5--ai-business-case-calculator) | The runnable instrument |
-| [Module 26 — Business Case & Value Engineering](../ai-genai-insurance-roadmap/module-26-business-case-value-engineering.md) | The 3-year NPV model, worked |
-| [Module 35 — Causal AI](../ai-genai-insurance-roadmap/module-35-causal-ai-advanced-analytics.md) | Diff-in-diff, RDD, IV, uplift modelling |
+| [Module 26 — Business Case & Value Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-26-business-case-value-engineering.md) | The 3-year NPV model, worked |
+| [Module 35 — Causal AI](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-35-causal-ai-advanced-analytics.md) | Diff-in-diff, RDD, IV, uplift modelling |
 
 ---
 

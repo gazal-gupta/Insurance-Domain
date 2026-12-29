@@ -1,4 +1,5 @@
 import { LineConfig, ExtractionOutput, MatchedEvidence } from "@/lib/underwriting-workbench/lines/types";
+import { lossHistoryAnchor } from "@/lib/underwriting-workbench/agents/anchored-scores";
 import { loadTextFile, loadJsonFile } from "@/lib/underwriting-workbench/rules";
 import { tokenize, jaccard, anyTokenOverlap } from "@/lib/underwriting-workbench/utils/text-match";
 
@@ -101,6 +102,8 @@ export const cyberLine: LineConfig = {
   },
   loadAppetiteGuidelines: () => loadTextFile("cyber/appetite_guidelines.txt"),
   sanitizeAdRules,
+  // Claims history is the one cyber dimension a loss run answers directly.
+  scoreAnchors: { claims_history: lossHistoryAnchor },
 
   classifyIndustry,
   stqAuthorityLimit: 40000,

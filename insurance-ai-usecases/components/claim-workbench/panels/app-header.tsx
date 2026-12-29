@@ -10,12 +10,14 @@ export function AppHeader({
   active,
   right,
 }: {
-  active: "workbench" | "portfolio" | "audit";
+  active: "workbench" | "portfolio" | "audit" | "nts" | "nts-portfolio";
   right?: React.ReactNode;
 }) {
   const tabs: { key: typeof active; label: string; href: string }[] = [
     { key: "workbench", label: "Workbench", href: "/" },
     { key: "portfolio", label: "Portfolio", href: "/portfolio" },
+    { key: "nts", label: "Notification to Settlement", href: "/notification-to-settlement" },
+    { key: "nts-portfolio", label: "NTS Portfolio", href: "/notification-to-settlement/portfolio" },
   ];
 
   return (

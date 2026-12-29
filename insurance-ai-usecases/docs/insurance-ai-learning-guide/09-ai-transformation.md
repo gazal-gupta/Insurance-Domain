@@ -417,8 +417,8 @@ Portfolio and program governance for AI · **stage gates appropriate to probabil
 | [Program Phase 4](../insurance-ai-product-strategy-program/phase-4-transformation-operating-model.md) | Maturity, operating model, roadmap, business case as working weeks |
 | [Section 03 — Trust & the Fear Barrier](./03-trust-adoption-fear-barrier.md) | The accountability architecture decision rights feed |
 | [Section 06 — AI Product Management](./06-ai-product-management.md) | Day 2, and why funding model decides who owns it |
-| [Module 15 — Transformation & the Consulting Playbook](../ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | The delivery craft |
-| [Module 22 — Program Lifecycle & Value Realization](../ai-genai-insurance-roadmap/module-22-program-lifecycle-value-realization.md) | Gated lifecycle and benefits realisation |
+| [Module 15 — Transformation & the Consulting Playbook](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | The delivery craft |
+| [Module 22 — Program Lifecycle & Value Realization](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-22-program-lifecycle-value-realization.md) | Gated lifecycle and benefits realisation |
 
 ---
 

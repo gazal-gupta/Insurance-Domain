@@ -469,8 +469,8 @@ Failure injection and chaos testing for AI components · provider-outage drills 
 | [Section 04 — Evaluation](./04-ai-evaluation-quality-assurance.md) | The same discipline before the event |
 | [Section 03 — Trust & the Fear Barrier](./03-trust-adoption-fear-barrier.md) | Safe-to-fail design; blameless review |
 | [Section 10 §10.2](./10-ai-economics-value-realisation.md#102-the-cost-side-in-full) | Fallback capacity as a funded cost line |
-| [Appendix G — Failure Case Library](../ai-genai-insurance-roadmap/appendix-g-failure-case-library.md) | Real AI disasters, root causes, controls |
-| [Module 27 — Risk, Compliance & Deployment Governance](../ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md) | Pre-deployment hard gates |
+| [Appendix G — Failure Case Library](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-g-failure-case-library.md) | Real AI disasters, root causes, controls |
+| [Module 27 — Risk, Compliance & Deployment Governance](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md) | Pre-deployment hard gates |
 
 ---
 

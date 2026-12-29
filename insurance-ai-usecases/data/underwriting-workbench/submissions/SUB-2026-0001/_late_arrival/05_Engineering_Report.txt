@@ -1,0 +1,49 @@
+RISK ENGINEERING SURVEY REPORT (synthetic sample)
+
+Property: Slough Manufacturing Works (LOC001)
+Address: Ajax Works, Bath Road, Slough SL1 4DX, United Kingdom
+Inspection Date: 14 August 2026
+Surveyor: Sample Risk Engineering Services (CFPA-E registered)
+Occupancy: Industrial Manufacturing
+Construction: Steel frame with brick elevations, built 1998
+
+Protection:
+- Automatic sprinkler protection throughout the production hall, installed to
+  LPC rules; LPS 1048 certification not produced at the visit
+- Fire alarm to BS 5839, ARC monitored
+- Fire and Rescue Service attendance time: 7 minutes (Royal Berkshire FRS)
+- Hydrant coverage adequate
+
+Flood: Environment Agency Flood Zone 2 (medium probability). The site has not
+flooded; the perimeter of the yard is within the zone.
+Subsidence: No evidence of movement.
+
+Findings:
+The site is well managed and housekeeping standards are good. The February 2024
+fire originated in the main production hall electrical distribution equipment,
+which has been partially replaced. Replacement of the remaining ageing
+switchgear in Building B was recommended at the previous survey and remains
+outstanding.
+
+Recommendations:
+1. OUTSTANDING - Replace ageing electrical distribution equipment in Building B.
+   Priority: High. Originally raised August 2025.
+2. COMPLETED - Improve separation of combustible materials in the finishing area.
+3. OUTSTANDING - Review emergency power maintenance schedule.
+   Priority: Medium.
+
+Boiler and machinery: Two steam boilers serving the heat-treatment plant,
+last statutory inspection March 2026, no defects reported. Forging presses
+and CNC machining centres on a documented planned-maintenance schedule.
+
+Business continuity: Group business continuity plan in place, last
+reviewed March 2026. No formal contingent business interruption survey of
+key raw-material suppliers has been carried out.
+
+Overall engineering risk grade: Moderate
+
+(Driven principally by the outstanding Building B electrical recommendation
+and the site's flood zone position rather than by housekeeping or
+maintenance standards, both of which the surveyor assessed as good.)
+
+--- SYNTHETIC DEMONSTRATION DATA. Not a real engineering survey. ---

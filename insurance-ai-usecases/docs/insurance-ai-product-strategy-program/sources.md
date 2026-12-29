@@ -185,7 +185,7 @@ Per the register's own §4.16.4, built systems and the evaluation assets from th
 
 1. **Never cite a paper you have not opened.** The two frontier papers were checked precisely because they are load-bearing for the most differentiated part of the program.
 2. **Regulatory claims decay.** Anything in the table above needs re-checking before it enters a client deliverable.
-3. **Label illustrative numbers as illustrative.** Carried over from the [39-module library's](../ai-genai-insurance-roadmap/README.md) convention — the honesty is the credibility, particularly in front of a Chief Actuary.
+3. **Label illustrative numbers as illustrative.** Carried over from the [39-module library's](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/README.md) convention — the honesty is the credibility, particularly in front of a Chief Actuary.
 4. **Log market intelligence weekly.** The [cadence](./README.md#4-weekly-cadence) allocates 1.5 hrs to it. Add what you find here.
 5. **AI-assisted citations require verification.** Both source plans arrived with citations appended by an assistant. Most were sound; that is a reason to check, not a reason to trust.
 

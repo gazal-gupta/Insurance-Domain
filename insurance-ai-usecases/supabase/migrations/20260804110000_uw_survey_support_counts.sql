@@ -8,9 +8,9 @@
 -- unsupported_count means it is over-reading text that is really there.
 
 alter table uw_survey_analyses
-  add column unsupported_count integer not null default 0,
-  add column weak_count integer not null default 0,
-  add column support_check_skipped boolean not null default false;
+  add column if not exists unsupported_count integer not null default 0,
+  add column if not exists weak_count integer not null default 0,
+  add column if not exists support_check_skipped boolean not null default false;
 
 comment on column uw_survey_analyses.unsupported_count is
   'Findings dropped because the verified quote did not support the claim (as opposed to blocked_count, where the quote itself could not be found).';

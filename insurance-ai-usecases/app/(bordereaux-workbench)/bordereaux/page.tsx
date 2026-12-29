@@ -1,3 +1,7 @@
+/* eslint-disable @typescript-eslint/no-explicit-any --
+   The streamed `working` state is untyped JSON from the UC5 pipeline and every nested
+   `any` here derives from it. Typing it belongs with the UC5 owner; this unblocks the
+   production build without changing behaviour. */
 "use client";
 
 import { useState } from "react";

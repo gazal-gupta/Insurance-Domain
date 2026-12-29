@@ -345,8 +345,8 @@ Proposal and RFP construction · scoping and estimating AI work · **pricing an 
 | [Job readiness](../insurance-ai-product-strategy-program/job-readiness.md) | The questions, rubric and answer skeletons |
 | [Section 02 — AI Product Strategy](./02-ai-product-strategy.md) | The kill list, which is the commercial asset here |
 | [Section 03 — Trust & the Fear Barrier](./03-trust-adoption-fear-barrier.md) | Why ① and ⑥ sell |
-| [Module 15 — Transformation & the Consulting Playbook](../ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | The full engagement lifecycle |
-| [Appendix A — Consulting Toolkit](../ai-genai-insurance-roadmap/appendix-a-consulting-toolkit.md) | MECE, issue trees, Pyramid Principle, 2×2s |
+| [Module 15 — Transformation & the Consulting Playbook](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md) | The full engagement lifecycle |
+| [Appendix A — Consulting Toolkit](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-a-consulting-toolkit.md) | MECE, issue trees, Pyramid Principle, 2×2s |
 
 ---
 

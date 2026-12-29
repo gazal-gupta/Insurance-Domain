@@ -27,8 +27,22 @@ export function computePricing(
   const industryClass = line.classifyIndustry(extraction.industry);
   const table = line.baseRateTable[industryClass] ?? line.baseRateTable["general"];
   const bandIdx = revenueBandIndex(extraction.annual_revenue);
-  const base_rate = table[bandIdx];
+  return computePricingFromBaseRate(line, table[bandIdx], dimensionScores);
+}
 
+/**
+ * The multiplier half of the rating, over a base rate already looked up.
+ *
+ * Split out so a what-if re-prices through **this** function rather than a
+ * second copy of the arithmetic. Two implementations of a rate calculation
+ * drift the first time one of them is corrected, and the one that would carry
+ * on quoting the old number is the one an underwriter is looking at.
+ */
+export function computePricingFromBaseRate(
+  line: LineConfig,
+  base_rate: number,
+  dimensionScores: Record<string, DimensionScore>
+): PricingOutput {
   const dimension_multipliers: Record<string, number> = {};
   const loadings: { label: string; multiplier: number; driven_by: string[] }[] = [];
 

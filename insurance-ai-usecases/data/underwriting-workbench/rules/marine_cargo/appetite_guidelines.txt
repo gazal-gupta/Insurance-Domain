@@ -1,0 +1,75 @@
+MARINE CARGO UNDERWRITING APPETITE GUIDELINES
+Effective: 2026 book year. Internal reference for automated triage and human underwriters.
+POC example rules for a UK and European cargo and stock-throughput book, not any insurer's policy.
+Every automated score, decision, or referral must cite the specific rule ID below (e.g. "MC-2", "AD-1").
+
+=== SECTION A: MANDATORY CONTROLS (MC) ===
+A submission failing any MC rule scores 0 on the relevant sub-dimension and must be cited by rule ID.
+
+MC-1  Theft-attractive goods (electronics, mobile phones, pharmaceuticals, alcohol, tobacco,
+      designer clothing) moved by road must use tracked vehicles with an approved alarm and
+      immobiliser, and must not be parked unattended overnight outside a secure park.
+MC-2  Any stock location holding more than GBP 5m at one time must have an ARC-monitored
+      intruder alarm to BS EN 50131 Grade 3 or higher.
+MC-3  Every transit lane must state a maximum value in any one conveyance. A lane without one
+      cannot be tested against our limits.
+MC-4  Fragile or high-value goods by sea must be containerised or crated; loose or unpacked
+      goods are exposed to handling and water damage.
+MC-5  Temperature-controlled cargo must carry continuous temperature monitoring with alarm.
+
+=== SECTION B: AUTO-DECLINE TRIGGERS (AD) ===
+Any single AD trigger routes to auto-decline. It must always show the triggered rule(s) and offer
+a "Refer to CUO for exception" path — never a silent reject.
+
+AD-1  Any transit lane whose origin, destination or routing passes through a sanctioned or
+      restricted territory (see the line's restricted-territory list).
+AD-2  Two or more theft losses exceeding GBP 100,000 in the last three years with no security
+      improvement evidenced between them.
+AD-3  Theft-attractive goods moved loose or unpacked by road.
+
+=== SECTION C: COMMODITY RISK (CM) ===
+CM-1  Theft-attractive goods: elevated Commodity Risk weighting; MC-1 is mandatory.
+CM-2  Perishable and temperature-controlled goods: elevated weighting; MC-5 is mandatory.
+CM-3  Fragile goods (glass, ceramics, precision instruments): elevated weighting for handling damage.
+CM-4  General merchandise, furniture, textiles and machinery in standard packing: baseline weighting.
+
+=== SECTION D: TRANSIT EXPOSURE (TX) ===
+TX-1  Air freight carries high values in one conveyance; test every lane against the air limit.
+TX-2  Road transits across mainland Europe carry theft exposure at unsecured stops.
+TX-3  Sea transits in containers carry general average and total-loss-of-vessel exposure; the
+      per-conveyance limit is the control.
+TX-4  Rail transits between China and Europe route through territories that may be restricted;
+      the stated routing decides, not the origin and destination alone.
+
+=== SECTION E: STOCK ACCUMULATION (SA) ===
+SA-1  Stock at one location above the line's location limit is an accumulation the line has not
+      agreed to carry.
+SA-2  Stock locations in Environment Agency flood zone 3 carry flood accumulation; refer above GBP 5m.
+
+=== SECTION F: LOSS HISTORY (LH) ===
+LH-1  No cargo losses in 5 years: no adjustment.
+LH-2  Small damage or shortage losses, fully settled: minor adjustment only.
+LH-3  Theft losses: moderate negative adjustment each; two or more see AD-2.
+LH-4  A single loss above GBP 250,000, or any open theft claim: significant negative adjustment.
+
+=== SECTION G: REFERRAL CRITERIA (RF) ===
+RF-1  One or two MC failures with otherwise acceptable transit and commodity profile.
+RF-2  A lane over its conveyance limit, or a location over the stock limit (SA-1).
+RF-3  Composite score in the 40-79 band (see Section H).
+
+=== SECTION H: DIMENSION WEIGHTS & COMPOSITE SCORING ===
+Commodity Risk: 25%
+Transit Exposure: 25%
+Stock Accumulation: 20%
+Warehouse Protection: 10%
+Loss History: 20%
+
+Composite score bands (0-100 scale, higher = better risk):
+  80-100: Accept
+  40-79 : Refer (unless an AD trigger forces auto-decline regardless of composite)
+  0-39  : Decline
+
+=== SECTION I: PRICING GUARDRAILS (PR) ===
+PR-1  Base rate is set by commodity class and annual turnover band; never invented by the model.
+PR-2  Every dimension multiplier must trace back to its dimension score and cite the driving rule.
+PR-3  All pricing output must be labelled "Indicative only — not a bound quote" wherever displayed.

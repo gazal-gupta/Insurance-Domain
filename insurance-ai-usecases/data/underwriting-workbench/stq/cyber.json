@@ -1,0 +1,138 @@
+{
+  "lineId": "cyber",
+  "_note": "Submission-to-Quote configuration for Cyber. Wired as a second line to prove the pattern transfers: no schedule of values exists for a cyber risk, so the exposure section reports as unavailable by design rather than being faked. POC example settings, not underwriting policy.",
+  "requiredDocuments": [
+    {
+      "kind": "acord_form",
+      "label": "completed cyber application or proposal form",
+      "critical": true,
+      "why": "Security controls, revenue and record counts are declared on the proposal form and are the primary rating inputs for a cyber risk."
+    },
+    {
+      "kind": "loss_run",
+      "label": "claims or incident history",
+      "critical": false,
+      "why": "Prior incidents materially change both appetite and pricing, and cannot be verified from narrative alone."
+    }
+  ],
+  "requiredFields": [
+    {
+      "field": "applicant_name",
+      "label": "insured name"
+    },
+    {
+      "field": "industry",
+      "label": "industry sector"
+    },
+    {
+      "field": "annual_revenue",
+      "label": "annual revenue"
+    },
+    {
+      "field": "employee_count",
+      "label": "employee count"
+    }
+  ],
+  "validation": {
+    "totalTolerancePct": 0.5,
+    "revenueTolerancePct": 0.5,
+    "maxLossRunAgeYears": 5,
+    "maxSurveyAgeMonths": 24
+  },
+  "triage": {
+    "weights": {
+      "exposure": 0.15,
+      "geography": 0.05,
+      "loss": 0.2,
+      "coverage": 0.2,
+      "data_quality": 0.2,
+      "appetite": 0.2
+    },
+    "bands": {
+      "green": 20,
+      "amber": 60
+    },
+    "tivComplexityCeiling": 100000000,
+    "locationComplexityCeiling": 10
+  },
+  "baselineMinutes": [
+    {
+      "step": "intake",
+      "label": "Log submission, save attachments, create file",
+      "manualMinutes": 12,
+      "source": "assumption"
+    },
+    {
+      "step": "extraction",
+      "label": "Read the proposal form and key in controls data",
+      "manualMinutes": 50,
+      "source": "assumption"
+    },
+    {
+      "step": "validation",
+      "label": "Check completeness and chase gaps",
+      "manualMinutes": 30,
+      "source": "assumption"
+    },
+    {
+      "step": "triage",
+      "label": "Assess complexity and prioritise",
+      "manualMinutes": 10,
+      "source": "assumption"
+    },
+    {
+      "step": "enrichment",
+      "label": "Check our own book for prior submissions and gather external context",
+      "manualMinutes": 15,
+      "source": "assumption"
+    },
+    {
+      "step": "compliance",
+      "label": "Sanctions screening, territory, authority and disclosure checks",
+      "manualMinutes": 25,
+      "source": "assumption"
+    },
+    {
+      "step": "exposure_analysis",
+      "label": "Assess data and dependency exposure",
+      "manualMinutes": 30,
+      "source": "assumption"
+    },
+    {
+      "step": "loss_analysis",
+      "label": "Review incident history",
+      "manualMinutes": 20,
+      "source": "assumption"
+    },
+    {
+      "step": "appetite",
+      "label": "Check the risk against appetite guidelines",
+      "manualMinutes": 25,
+      "source": "assumption"
+    },
+    {
+      "step": "pricing",
+      "label": "Prepare rating inputs and an indicative premium",
+      "manualMinutes": 30,
+      "source": "assumption"
+    },
+    {
+      "step": "dossier",
+      "label": "Write the underwriting file memo",
+      "manualMinutes": 35,
+      "source": "assumption"
+    }
+  ],
+  "compliance": {
+    "_note": "POC example controls. The restricted-territory list and authority limits are illustrative, NOT any insurer's licensing position or delegation. Sanctions screening uses the real OFSI UK consolidated list.",
+    "restrictedCountries": [
+      "Iran",
+      "North Korea",
+      "Syria",
+      "Cuba",
+      "Crimea"
+    ],
+    "premiumAuthorityLimit": 150000,
+    "tivAuthorityLimit": 100000000
+  }
+}

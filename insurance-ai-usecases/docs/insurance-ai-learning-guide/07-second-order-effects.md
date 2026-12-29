@@ -321,7 +321,7 @@ That is thirty seconds, it is actionable, and it is the kind of remark that gets
 | [Framework 8 — AI Risk & Insurability](../insurance-ai-product-strategy-program/frameworks.md#framework-8--ai-risk--insurability-framework) | The instrument for deciding which AI risk is writable |
 | [Section 01 §1.5](./01-insurance-economics.md#15-reinsurance--the-vocabulary-that-makes-the-ai-risk-argument-credible) | The reinsurance vocabulary the accumulation argument needs |
 | [Section 02 §2.5.9](./02-ai-product-strategy.md#259-second-order-consequences) | The habit, applied inside strategy work |
-| [Module 12 — The Frontier & Future of AI](../ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md) | Reading the technical frontier soberly |
+| [Module 12 — The Frontier & Future of AI](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md) | Reading the technical frontier soberly |
 
 ---
 

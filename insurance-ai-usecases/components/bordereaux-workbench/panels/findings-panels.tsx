@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { ChevronDown, FileText, Grid3x3, Scale } from "lucide-react";
 import { cn } from "@/lib/utils";
 
@@ -59,33 +59,66 @@ const TYPE_LABEL: Record<string, string> = {
   outcome: "Outcome",
 };
 
+/**
+ * How many findings are put on the page at a time.
+ *
+ * Every finding was previously rendered at once. A badly broken 50,000-row file
+ * can produce thousands, and each one is a dozen DOM nodes plus an expander —
+ * enough to make the page unresponsive at exactly the moment someone needs to
+ * read it. The list is windowed instead; the counts above it always describe
+ * the whole set, so nothing is hidden, only not yet drawn.
+ */
+export const FINDINGS_PAGE = 50;
+
 export function FindingsTable({ findings }: { findings: FindingRow[] }) {
   const [severity, setSeverity] = useState<string | null>(null);
   const [type, setType] = useState<string | null>(null);
+  const [visible, setVisible] = useState(FINDINGS_PAGE);
 
-  const shown = findings.filter(
-    (f) => (!severity || f.severity === severity) && (!type || f.type === type)
+  // One pass over the findings, recomputed only when they change — not a
+  // separate filter per chip on every render.
+  const { severityCounts, types } = useMemo(() => {
+    const severityCounts: Record<string, number> = {};
+    const types = new Set<string>();
+    for (const f of findings) {
+      severityCounts[f.severity] = (severityCounts[f.severity] ?? 0) + 1;
+      types.add(f.type);
+    }
+    return { severityCounts, types: Array.from(types) };
+  }, [findings]);
+
+  const shown = useMemo(
+    () => findings.filter((f) => (!severity || f.severity === severity) && (!type || f.type === type)),
+    [findings, severity, type]
   );
 
-  const severities = ["critical", "major", "minor", "info"].filter((s) =>
-    findings.some((f) => f.severity === s)
-  );
-  const types = Array.from(new Set(findings.map((f) => f.type)));
+  const severities = ["critical", "major", "minor", "info"].filter((s) => severityCounts[s]);
+
+  // Changing the filter starts the window again from the top; carrying a deep
+  // scroll position into a different list would show an arbitrary slice of it.
+  const pickSeverity = (s: string | null) => {
+    setSeverity(s);
+    setVisible(FINDINGS_PAGE);
+  };
+  const pickType = (t: string | null) => {
+    setType(t);
+    setVisible(FINDINGS_PAGE);
+  };
 
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center gap-1.5">
-        <Chip active={severity === null && type === null} onClick={() => { setSeverity(null); setType(null); }}>
+        <Chip active={severity === null && type === null} onClick={() => { pickSeverity(null); pickType(null); }}>
           All {findings.length}
         </Chip>
         {severities.map((s) => (
-          <Chip key={s} active={severity === s} onClick={() => setSeverity(severity === s ? null : s)}>
-            {s} {findings.filter((f) => f.severity === s).length}
+          <Chip key={s} active={severity === s} onClick={() => pickSeverity(severity === s ? null : s)}>
+            {s} {severityCounts[s]}
           </Chip>
         ))}
         <span className="mx-1 h-4 w-px bg-slate-200" aria-hidden />
         {types.map((t) => (
-          <Chip key={t} active={type === t} onClick={() => setType(type === t ? null : t)}>
+          <Chip key={t} active={type === t} onClick={() => pickType(type === t ? null : t)}>
             {TYPE_LABEL[t] ?? t}
           </Chip>
         ))}
@@ -96,11 +129,36 @@ export function FindingsTable({ findings }: { findings: FindingRow[] }) {
           No findings match this filter.
         </p>
       ) : (
-        <ul className="space-y-2">
-          {shown.map((f) => (
-            <FindingItem key={f.id} finding={f} />
-          ))}
-        </ul>
+        <>
+          <ul className="space-y-2">
+            {shown.slice(0, visible).map((f) => (
+              <FindingItem key={f.id} finding={f} />
+            ))}
+          </ul>
+          {shown.length > visible && (
+            <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border bg-white p-3">
+              <p className="text-xs text-slate-600">
+                Showing {visible} of {shown.length}. The counts above cover all of them.
+              </p>
+              <div className="flex gap-2">
+                <button
+                  type="button"
+                  onClick={() => setVisible((v) => v + FINDINGS_PAGE)}
+                  className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  Show {Math.min(FINDINGS_PAGE, shown.length - visible)} more
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisible(shown.length)}
+                  className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-medium text-slate-700 hover:bg-slate-50"
+                >
+                  Show all {shown.length}
+                </button>
+              </div>
+            </div>
+          )}
+        </>
       )}
     </div>
   );

@@ -9,6 +9,18 @@ import { z } from "zod";
 export const keyFactSchema = z.object({
   label: z.string(),
   value: z.string(),
+  /**
+   * Where the fact was read from, and how sure we are.
+   *
+   * Optional because the model is not always able to give it, and a fact
+   * without a source is still worth having — it is a fact with an unknown
+   * source, which is different from no fact at all. What must never happen is
+   * an *invented* source, so anything a model supplies here is verified against
+   * the submission text before it is kept (see verifyKeyFactSources).
+   */
+  source_document: z.string().nullish(),
+  source_quote: z.string().nullish(),
+  confidence: z.number().min(0).max(100).nullish(),
 });
 
 export const priorLossSchema = z.object({
@@ -50,7 +62,7 @@ export interface DimensionConfig {
 
 export interface MatchedEvidence {
   id: string; // e.g. CVE ID, hazard zone code — must come from the reference corpus, never invented
-  label: string; // short heading, e.g. "CVE-2023-46805" or "FEMA Flood Zone AE"
+  label: string; // short heading, e.g. "CVE-2023-46805" or "Flood Zone 3 (high)"
   detail: string; // e.g. vulnerability name, or hazard description
   severity_flag: boolean; // e.g. known_ransomware_use, or "high severity zone"
   matched_key_fact: string;
@@ -111,6 +123,15 @@ export interface LineConfig {
   // Optional per-line correction for auto-decline rules a small local model
   // is prone to misapply (e.g. Cyber's AD-5 partial-vs-total MFA gap).
   sanitizeAdRules?: (extraction: ExtractionOutput, triggeredAdRules: string[]) => string[];
+
+  /**
+   * Dimensions whose score is arithmetic over parsed figures rather than a
+   * model's judgement, keyed by dimension. The model still writes the
+   * rationale; code sets the number. See agents/anchored-scores.ts for why —
+   * in short, the score feeds the price, and a price must not move between
+   * two runs on the same documents.
+   */
+  scoreAnchors?: Record<string, import("@/lib/underwriting-workbench/agents/anchored-scores").AnchorFormula>;
 
   // Agent 4 (Pricing) — deterministic, never an LLM call (guidelines PR-1:
   // base rate must never be model-invented).

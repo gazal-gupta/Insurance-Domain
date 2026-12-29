@@ -566,7 +566,7 @@ Once the agent is settling claims, **its outputs become the operation's history.
 | [Section 25 §25.3](./25-the-ml-layer-under-the-product.md#253-data-leakage--the-defect-that-looks-like-success) | Leakage in its general form; §27.5.2 is its claims-shaped version |
 | [Section 10 §10.5](./10-ai-economics-value-realisation.md#105-value-realisation--proving-the-ai-caused-it) | Why the holdout is the only instrument that proves attribution |
 | [Section 14 §14.10](./14-ai-failure-exit-recovery.md#1410-framework-11--the-ai-failure--recovery-plan) | Framework 11, drafted at Stage 3 for this product |
-| [Module 13 — Line of Business Deep Dives](../ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md) | Motor claims mechanics in more operational detail |
+| [Module 13 — Line of Business Deep Dives](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-13-line-of-business-deep-dives.md) | Motor claims mechanics in more operational detail |
 
 ---
 

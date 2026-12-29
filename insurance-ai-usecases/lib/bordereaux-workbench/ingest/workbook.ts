@@ -55,7 +55,13 @@ export interface HeaderDetection {
 export function readWorkbook(data: Uint8Array): XLSX.WorkBook {
   // cellNF + cellText keep the number format and the displayed string. raw:false
   // asks SheetJS to populate `w` for every cell it can.
-  return XLSX.read(data, { cellNF: true, cellText: true, cellStyles: true, raw: false });
+  //
+  // dense: SheetJS stores cells as row arrays instead of one object property
+  // per "A1"-style address. Measured on a 50,000-row × 20-column bordereau
+  // (scripts/bench-uc5.ts): parse time 5.5s -> 4.3s and retained heap
+  // 186MB -> 134MB. Parsing is ~80% of the deterministic pipeline, so this is
+  // the single setting that matters most at scale.
+  return XLSX.read(data, { cellNF: true, cellText: true, cellStyles: true, raw: false, dense: true });
 }
 
 export function sheetNames(wb: XLSX.WorkBook): string[] {
@@ -87,7 +93,18 @@ export function pickDataSheet(wb: XLSX.WorkBook): string {
   return best;
 }
 
-export function readSheet(wb: XLSX.WorkBook, sheetName: string): SheetGrid {
+export function readSheet(
+  wb: XLSX.WorkBook,
+  sheetName: string,
+  /**
+   * consume: release each workbook row as soon as it has been copied into the
+   * grid. The workbook is unusable for that sheet afterwards, so this is only
+   * for a caller that is finished with it — the profiler is. Without it the
+   * parsed workbook and the grid are both fully in memory at the same moment,
+   * which is the pipeline's peak.
+   */
+  opts: { consume?: boolean } = {}
+): SheetGrid {
   const ws = wb.Sheets[sheetName];
   if (!ws || !ws["!ref"]) throw new Error(`Sheet "${sheetName}" is empty or missing`);
 
@@ -95,23 +112,36 @@ export function readSheet(wb: XLSX.WorkBook, sheetName: string): SheetGrid {
   const columns: string[] = [];
   for (let c = range.s.c; c <= range.e.c; c++) columns.push(XLSX.utils.encode_col(c));
 
+  // Dense sheets keep cells in ws["!data"][row][col]; a workbook opened without
+  // the dense option keeps them as ws["A1"]. Both are read, so a caller that
+  // built a workbook another way still works.
+  const dense = (ws as { "!data"?: (XLSX.CellObject | undefined)[][] })["!data"];
+  const width = columns.length;
+
   const rows: SheetGrid["rows"] = [];
   for (let r = range.s.r; r <= range.e.r; r++) {
-    const cells: Cell[] = [];
-    for (let c = range.s.c; c <= range.e.c; c++) {
-      const addr = XLSX.utils.encode_cell({ r, c });
-      const cell = ws[addr] as XLSX.CellObject | undefined;
-      cells.push({
-        column: XLSX.utils.encode_col(c),
+    const denseRow = dense?.[r];
+    const cells: Cell[] = new Array(width);
+    for (let i = 0; i < width; i++) {
+      // Column letters are computed once above, not once per cell: at a million
+      // cells the per-cell encode_cell/encode_col calls were a third of this
+      // function's time.
+      const cell = dense
+        ? denseRow?.[range.s.c + i]
+        : (ws[columns[i] + (r + 1)] as XLSX.CellObject | undefined);
+      cells[i] = {
+        column: columns[i],
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any -- SheetJS cell values are untyped
         value: (cell?.v as any) ?? null,
         // `w` is the displayed string. When SheetJS cannot format a cell it is
         // absent, so fall back to the raw value's own string form rather than
         // inventing a format.
         text: cell?.w ?? (cell?.v != null ? String(cell.v) : ""),
         type: cell?.t ?? null,
-      });
+      };
     }
     rows.push({ rowNumber: r + 1, cells });
+    if (opts.consume && dense) dense[r] = undefined as never;
   }
 
   const merges = (ws["!merges"] ?? []).map((m) => ({
@@ -126,6 +156,19 @@ export function readSheet(wb: XLSX.WorkBook, sheetName: string): SheetGrid {
   });
 
   return { sheetName, rows, columns, merges, hiddenColumns };
+}
+
+/**
+ * Column letter -> position in every row's `cells` array.
+ *
+ * Rows are positional — cells[i] is always grid.columns[i] — so a cell is an
+ * index away. Looking it up with `cells.find(c => c.column === x)` instead is a
+ * linear scan per cell per row, which is what the row-level passes used to do.
+ */
+export function columnPositions(grid: SheetGrid): Map<string, number> {
+  const out = new Map<string, number>();
+  grid.columns.forEach((c, i) => out.set(c, i));
+  return out;
 }
 
 // ---------------------------------------------------------------------------

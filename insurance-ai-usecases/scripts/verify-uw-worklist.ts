@@ -19,7 +19,7 @@ import {
   STALE_AFTER_DAYS,
 } from "../lib/underwriting-workbench/agents/worklist";
 import { normaliseApplicant, loadInternalHistory } from "../lib/underwriting-workbench/agents/internal-history";
-import { supabaseAdmin } from "../lib/supabase/server";
+import { supabaseAdmin, isSupabaseConfigured } from "../lib/supabase/server";
 
 let failures = 0;
 function check(name: string, ok: boolean, detail = "") {
@@ -178,6 +178,17 @@ function testApplicantMatching() {
 async function testAgainstDatabase() {
   console.log("\n=== Against the real database ===");
 
+  // Return before building a query: constructing one touches the client, and
+  // without credentials that throws. Reported as SKIP rather than PASS — a
+  // check that did not run is not a pass, and this one carries the only
+  // assertions about real rows.
+  if (!isSupabaseConfigured()) {
+    console.log("SKIP  no database configured — ranking and name matching above still ran");
+    console.log("      to run these too: set NEXT_PUBLIC_SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY, then npm run db:bundle");
+    skipped += 1;
+    return;
+  }
+
   const { data, error } = await supabaseAdmin
     .from("uw_submissions")
     .select(
@@ -228,11 +239,14 @@ async function testAgainstDatabase() {
   check("an unknown applicant returns empty history", unknown.priorCount === 0);
 }
 
+let skipped = 0;
+
 async function main() {
   testRanking();
   testApplicantMatching();
   await testAgainstDatabase();
-  console.log(`\n${failures === 0 ? "All checks passed." : `${failures} check(s) FAILED.`}`);
+  const tail = skipped > 0 ? ` (${skipped} section skipped — no database)` : "";
+  console.log(`\n${failures === 0 ? `All checks passed.${tail}` : `${failures} check(s) FAILED.`}`);
   process.exit(failures > 0 ? 1 : 0);
 }
 

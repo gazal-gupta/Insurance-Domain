@@ -6,7 +6,7 @@
 -- evidence was used and which analysis it came from.
 
 alter table uw_submissions
-  add column survey_analysis_id bigint references uw_survey_analyses(id),
-  add column survey_findings jsonb;
+  add column if not exists survey_analysis_id bigint references uw_survey_analyses(id),
+  add column if not exists survey_findings jsonb;
 
-create index idx_uw_submissions_survey_analysis on uw_submissions (survey_analysis_id);
+create index if not exists idx_uw_submissions_survey_analysis on uw_submissions (survey_analysis_id);

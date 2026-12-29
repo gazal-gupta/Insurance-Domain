@@ -96,5 +96,21 @@ export async function POST(req: NextRequest) {
     .single();
 
   if (error) return NextResponse.json({ error: error.message }, { status: 500 });
+
+  // Stamp the submission as decided so the worklist can find open work with an
+  // indexed predicate instead of joining against this table. Only a real
+  // decision counts — seeded rows must never mark work as handled.
+  //
+  // Not fatal if it fails: the decision itself is recorded above, and the
+  // worklist reconciles any open row that turns out to have a real decision.
+  if (data?.source === "underwriter") {
+    const { error: stampError } = await supabaseAdmin
+      .from("uw_submissions")
+      .update({ decided_at: new Date().toISOString() })
+      .eq("id", submissionId)
+      .is("decided_at", null);
+    if (stampError) console.warn("[uc4] could not stamp decided_at:", stampError.message);
+  }
+
   return NextResponse.json({ feedback: data, agreed });
 }

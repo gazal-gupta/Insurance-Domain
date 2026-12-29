@@ -133,6 +133,12 @@ flowchart LR
 
 ### As-is — L2 map
 
+**At a glance.** Who does each step, where it waits, and where it can stop. The highlighted box is the key decision.
+
+![Personal lines quote to bind, at a glance](diagrams/quote-to-bind.svg)
+
+**The detailed map:**
+
 ```mermaid
 flowchart LR
     subgraph CUS["Customer or price-comparison site"]
@@ -219,6 +225,12 @@ flowchart LR
 | Broker, insured, surveyors, data vendors, the market (leaders, followers) | Submission email and pack, schedule of values, loss runs, survey, prior terms | Receive → clear → triage → assess → price → refer → quote → negotiate → bind → issue | Quote, bound line, policy documents, bordereau entry | Broker, insured, finance, reinsurance |
 
 ### As-is — L2 map
+
+**At a glance.** Who does each step, where it waits, and where it can stop. The highlighted box is the key decision.
+
+![Broker submission to bind, at a glance](diagrams/broker-submission-to-bind.svg)
+
+**The detailed map:**
 
 ```mermaid
 flowchart LR

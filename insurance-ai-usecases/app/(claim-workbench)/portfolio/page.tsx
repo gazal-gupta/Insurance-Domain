@@ -38,6 +38,22 @@ interface ClaimRow {
 
 type SortKey = keyof ClaimRow;
 
+// Aggregates computed in the database over the whole filtered set
+// (fnol_portfolio_summary), independent of which page is on screen.
+interface PortfolioSummary {
+  total: number;
+  stp_count: number;
+  avg_severity: number | null;
+  avg_processing_ms: number | null;
+  fraud_flag_count: number;
+  open_reserve: number;
+  per_day: { day: string; count: number }[];
+  options: { status: string[]; severity_band: string[]; fraud_risk: string[] };
+}
+
+const PAGE_SIZE = 50;
+const EMPTY_PER_DAY: { day: string; count: number }[] = [];
+
 const gbp = (n: number) =>
   new Intl.NumberFormat("en-GB", { style: "currency", currency: "GBP", maximumFractionDigits: 0 }).format(n);
 
@@ -100,85 +116,78 @@ function PortfolioContent() {
     return ids.length > 0 ? new Set(ids) : null;
   }, [searchParams]);
 
+  const idsParam = useMemo(() => (batchIds ? Array.from(batchIds).join(",") : ""), [batchIds]);
+
   const [claims, setClaims] = useState<ClaimRow[] | null>(null);
+  const [summary, setSummary] = useState<PortfolioSummary | null>(null);
+  const [total, setTotal] = useState(0);
+  const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [statusFilter, setStatusFilter] = useState("all");
-  const [severityFilter, setSeverityFilter] = useState("all");
-  const [fraudFilter, setFraudFilter] = useState("all");
+  const [statusFilter, setStatusFilterRaw] = useState("all");
+  const [severityFilter, setSeverityFilterRaw] = useState("all");
+  const [fraudFilter, setFraudFilterRaw] = useState("all");
   const [sortKey, setSortKey] = useState<SortKey>(
     (searchParams.get("sort") as SortKey) ?? "created_at"
   );
   const [sortAsc, setSortAsc] = useState(searchParams.get("dir") === "asc");
+  const [page, setPage] = useState(1);
 
+  // Any change to what is being listed goes back to the first page.
+  const setStatusFilter = (v: string) => { setStatusFilterRaw(v); setPage(1); };
+  const setSeverityFilter = (v: string) => { setSeverityFilterRaw(v); setPage(1); };
+  const setFraudFilter = (v: string) => { setFraudFilterRaw(v); setPage(1); };
+
+  // Filtering, sorting, paging and the KPI aggregates all run in the
+  // database; the browser only ever holds one page of rows. A superseded
+  // request is aborted so a slow response can never overwrite a newer one.
   useEffect(() => {
-    fetch("/api/claim-workbench/claims")
+    const controller = new AbortController();
+    const qs = new URLSearchParams({
+      sort: sortKey,
+      dir: sortAsc ? "asc" : "desc",
+      page: String(page),
+      pageSize: String(PAGE_SIZE),
+    });
+    if (statusFilter !== "all") qs.set("status", statusFilter);
+    if (severityFilter !== "all") qs.set("severity", severityFilter);
+    if (fraudFilter !== "all") qs.set("fraud", fraudFilter);
+    if (idsParam) qs.set("ids", idsParam);
+
+    setLoading(true);
+    fetch(`/api/claim-workbench/claims?${qs}`, { signal: controller.signal })
       .then(async (r) => {
         const j = await r.json();
         if (!r.ok) throw new Error(j.error);
         setClaims(j.claims);
+        setSummary(j.summary);
+        setTotal(j.total);
+        setError(null);
+        setLoading(false);
       })
-      .catch((e) => setError(String(e)));
-  }, []);
-
-  const filtered = useMemo(() => {
-    if (!claims) return [];
-    return claims.filter(
-      (c) =>
-        (!batchIds || batchIds.has(c.id)) &&
-        (statusFilter === "all" || c.status === statusFilter) &&
-        (severityFilter === "all" || c.severity_band === severityFilter) &&
-        (fraudFilter === "all" || c.fraud_risk === fraudFilter)
-    );
-  }, [claims, batchIds, statusFilter, severityFilter, fraudFilter]);
-
-  const sorted = useMemo(() => {
-    const arr = [...filtered];
-    arr.sort((a, b) => {
-      const av = a[sortKey];
-      const bv = b[sortKey];
-      if (av == null && bv == null) return 0;
-      if (av == null) return 1;
-      if (bv == null) return -1;
-      const cmp =
-        typeof av === "number" && typeof bv === "number"
-          ? av - bv
-          : String(av).localeCompare(String(bv));
-      return sortAsc ? cmp : -cmp;
-    });
-    return arr;
-  }, [filtered, sortKey, sortAsc]);
+      .catch((e) => {
+        if (controller.signal.aborted) return;
+        setError(String(e));
+        setLoading(false);
+      });
+    return () => controller.abort();
+  }, [statusFilter, severityFilter, fraudFilter, sortKey, sortAsc, page, idsParam]);
 
   const kpis = useMemo(() => {
-    const rows = filtered;
-    const n = rows.length || 1;
-    const stpRate = (rows.filter((c) => c.stp_eligible).length / n) * 100;
-    const sevScores = rows.filter((c) => c.severity_score != null);
-    const avgSeverity =
-      sevScores.reduce((a, c) => a + Number(c.severity_score), 0) / (sevScores.length || 1);
-    const times = rows.filter((c) => c.processing_time_ms != null);
-    const avgTime =
-      times.reduce((a, c) => a + Number(c.processing_time_ms), 0) / (times.length || 1);
-    const fraudRate =
-      (rows.filter((c) => c.fraud_risk === "MEDIUM" || c.fraud_risk === "HIGH").length / n) * 100;
-    const openReserve = rows
-      .filter((c) => c.status !== "Closed" && c.reserve_recommended != null)
-      .reduce((a, c) => a + Number(c.reserve_recommended), 0);
-    return { stpRate, avgSeverity, avgTime, fraudRate, openReserve };
-  }, [filtered]);
+    const n = summary?.total || 1;
+    return {
+      stpRate: ((summary?.stp_count ?? 0) / n) * 100,
+      avgSeverity: Number(summary?.avg_severity ?? 0),
+      avgTime: Number(summary?.avg_processing_ms ?? 0),
+      fraudRate: ((summary?.fraud_flag_count ?? 0) / n) * 100,
+      openReserve: Number(summary?.open_reserve ?? 0),
+    };
+  }, [summary]);
 
-  const perDay = useMemo(() => {
-    const counts = new Map<string, number>();
-    for (const c of filtered) {
-      const day = c.created_at.slice(0, 10);
-      counts.set(day, (counts.get(day) ?? 0) + 1);
-    }
-    return Array.from(counts.entries())
-      .sort(([a], [b]) => a.localeCompare(b))
-      .map(([day, count]) => ({ day, count }));
-  }, [filtered]);
+  const perDay = summary?.per_day ?? EMPTY_PER_DAY;
+  const filteredCount = summary?.total ?? 0;
+  const pageCount = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
-  const options = (key: "status" | "severity_band" | "fraud_risk") =>
-    Array.from(new Set((claims ?? []).map((c) => c[key]).filter(Boolean))) as string[];
+  const options = (key: "status" | "severity_band" | "fraud_risk") => summary?.options[key] ?? [];
 
   function toggleSort(key: SortKey) {
     if (key === sortKey) setSortAsc((a) => !a);
@@ -186,6 +195,7 @@ function PortfolioContent() {
       setSortKey(key);
       setSortAsc(true);
     }
+    setPage(1);
   }
 
   return (
@@ -232,7 +242,7 @@ function PortfolioContent() {
         <>
           {/* KPI tiles */}
           <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-5">
-            <Tile label="STP rate" value={`${kpis.stpRate.toFixed(0)}%`} hint={`${filtered.length} claims`} />
+            <Tile label="STP rate" value={`${kpis.stpRate.toFixed(0)}%`} hint={`${filteredCount} claims`} />
             <Tile label="Avg severity" value={kpis.avgSeverity.toFixed(1)} hint="score / 10" />
             <Tile label="Avg processing" value={`${(kpis.avgTime / 1000).toFixed(0)}s`} hint="full pipeline" />
             <Tile label="Fraud flag rate" value={`${kpis.fraudRate.toFixed(0)}%`} hint="MEDIUM or HIGH" />
@@ -316,14 +326,14 @@ function PortfolioContent() {
                 </tr>
               </thead>
               <tbody>
-                {sorted.length === 0 && (
+                {claims.length === 0 && (
                   <tr>
                     <td colSpan={COLUMNS.length} className="px-3 py-6 text-center text-muted-foreground">
                       No claims match the current filters.
                     </td>
                   </tr>
                 )}
-                {sorted.map((c) => (
+                {claims.map((c) => (
                   <tr key={c.id} className="border-b last:border-0 hover:bg-muted/40">
                     <td className="whitespace-nowrap px-3 py-2 font-mono text-xs">
                       <Link href={`/audit/${c.id}`} className="underline-offset-4 hover:underline">
@@ -352,6 +362,38 @@ function PortfolioContent() {
                 ))}
               </tbody>
             </table>
+          </div>
+
+          <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted-foreground">
+            <span className="flex items-center gap-2">
+              {total === 0
+                ? "0 claims"
+                : `${(page - 1) * PAGE_SIZE + 1}–${Math.min(page * PAGE_SIZE, total)} of ${total} claims`}
+              {loading && <Loader2 className="size-3.5 animate-spin" aria-hidden />}
+            </span>
+            {pageCount > 1 && (
+              <span className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.max(1, p - 1))}
+                  disabled={page <= 1}
+                  className="rounded-md border px-2 py-1 font-medium text-foreground hover:bg-muted disabled:opacity-50"
+                >
+                  Previous
+                </button>
+                <span className="tabular-nums">
+                  Page {page} of {pageCount}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setPage((p) => Math.min(pageCount, p + 1))}
+                  disabled={page >= pageCount}
+                  className="rounded-md border px-2 py-1 font-medium text-foreground hover:bg-muted disabled:opacity-50"
+                >
+                  Next
+                </button>
+              </span>
+            )}
           </div>
         </>
       )}

@@ -4,7 +4,7 @@
 -- collide with UC1's existing tables in this schema (chat_messages,
 -- audit_log both already exist with claim_id FKs to fnol_claims).
 
-create table cyber_submissions (
+create table if not exists cyber_submissions (
   id bigserial primary key, created_at timestamptz default now(),
   company_name text, industry text, employee_count integer,
   annual_revenue text, tech_stack jsonb, controls_present jsonb,
@@ -22,7 +22,7 @@ create table cyber_submissions (
   prior_submission_id bigint references cyber_submissions(id) -- for renewals
 );
 
-create table cyber_audit_log (
+create table if not exists cyber_audit_log (
   id bigserial primary key, submission_id bigint references cyber_submissions(id),
   agent_name text, input_summary text, prompt_sent text,
   model_output jsonb, provider text, guardrail_triggered boolean,
@@ -30,13 +30,13 @@ create table cyber_audit_log (
   created_at timestamptz default now()
 );
 
-create table cyber_chat_messages (
+create table if not exists cyber_chat_messages (
   id bigserial primary key, submission_id bigint references cyber_submissions(id),
   role text, content text, created_at timestamptz default now()
 );
 
-create index idx_cyber_submissions_company on cyber_submissions (company_name);
-create index idx_cyber_submissions_created_at on cyber_submissions (created_at desc);
-create index idx_cyber_submissions_prior on cyber_submissions (prior_submission_id);
-create index idx_cyber_audit_log_submission_id on cyber_audit_log (submission_id);
-create index idx_cyber_chat_messages_submission_id on cyber_chat_messages (submission_id, created_at);
+create index if not exists idx_cyber_submissions_company on cyber_submissions (company_name);
+create index if not exists idx_cyber_submissions_created_at on cyber_submissions (created_at desc);
+create index if not exists idx_cyber_submissions_prior on cyber_submissions (prior_submission_id);
+create index if not exists idx_cyber_audit_log_submission_id on cyber_audit_log (submission_id);
+create index if not exists idx_cyber_chat_messages_submission_id on cyber_chat_messages (submission_id, created_at);

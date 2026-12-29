@@ -1,0 +1,339 @@
+{
+ "lineId": "property",
+ "_note": "Notification-to-Settlement configuration for Commercial Property claims. Thresholds, tolerances, weights and baseline minutes are editable here so a claims manager can retune the flow without a code change. These are POC example settings, not any insurer's claims authority or handling standard.",
+ "requiredDocuments": [
+  {
+   "kind": "fnol",
+   "label": "first notification of loss",
+   "critical": true,
+   "why": "The notification fixes the date of loss, the date the insurer was told and what is being claimed; nothing else can be tested without it."
+  },
+  {
+   "kind": "loss_estimate",
+   "label": "itemised loss estimate",
+   "critical": true,
+   "why": "A reserve cannot be set against a single round figure; each head of claim has to be measured against the value declared for it."
+  },
+  {
+   "kind": "adjuster_report",
+   "label": "loss adjuster's preliminary report",
+   "critical": false,
+   "why": "Cause, origin, value at risk and policy-condition compliance are the adjuster's findings and cannot be taken from the insured's own account."
+  },
+  {
+   "kind": "incident_report",
+   "label": "fire service incident report",
+   "critical": false,
+   "why": "An independent record of the date, cause and how the fire protection behaved, against which the insured's account is checked.",
+   "requiredForCauses": [
+    "fire",
+    "explosion"
+   ]
+  }
+ ],
+ "requiredFields": [
+  {
+   "field": "insured_name",
+   "label": "insured name"
+  },
+  {
+   "field": "policy_number",
+   "label": "policy number"
+  },
+  {
+   "field": "date_of_loss",
+   "label": "date of loss"
+  },
+  {
+   "field": "loss_location",
+   "label": "loss location"
+  },
+  {
+   "field": "cause_of_loss",
+   "label": "cause of loss"
+  }
+ ],
+ "validation": {
+  "totalTolerancePct": 0.5,
+  "notifiedEstimateTolerancePct": 10
+ },
+ "causeKeywords": {
+  "fire": [
+   "fire",
+   "smoke",
+   "burn"
+  ],
+  "explosion": [
+   "explosion"
+  ],
+  "storm": [
+   "storm",
+   "wind",
+   "hail",
+   "hurricane"
+  ],
+  "flood": [
+   "flood"
+  ],
+  "escape_of_water": [
+   "escape of water",
+   "burst pipe",
+   "water leak"
+  ],
+  "impact": [
+   "impact",
+   "collision"
+  ],
+  "theft": [
+   "theft",
+   "burglary",
+   "stolen"
+  ],
+  "machinery_breakdown": [
+   "machinery breakdown",
+   "equipment failure",
+   "mechanical failure"
+  ]
+ },
+ "causePerils": {
+  "fire": [
+   "fire"
+  ],
+  "explosion": [
+   "explosion"
+  ],
+  "storm": [
+   "storm"
+  ],
+  "flood": [
+   "flood"
+  ],
+  "escape_of_water": [
+   "escape of water"
+  ],
+  "impact": [
+   "impact"
+  ],
+  "theft": [
+   "theft"
+  ],
+  "machinery_breakdown": [
+   "machinery breakdown"
+  ]
+ },
+ "sectionSynonyms": {
+  "buildings": [
+   "buildings",
+   "building",
+   "property damage - buildings",
+   "structure"
+  ],
+  "contents": [
+   "contents",
+   "plant and machinery",
+   "plant & machinery",
+   "machinery",
+   "stock",
+   "equipment"
+  ],
+  "business_interruption": [
+   "business interruption",
+   "bi",
+   "loss of gross profit",
+   "increased cost of working"
+  ],
+  "debris_removal": [
+   "debris removal",
+   "debris",
+   "site clearance"
+  ]
+ },
+ "quantum": {
+  "valueAtRiskLabels": {
+   "buildings": [
+    "buildings value at risk",
+    "building value at risk"
+   ],
+   "contents": [
+    "contents value at risk"
+   ],
+   "business_interruption": [
+    "business interruption value at risk",
+    "bi value at risk"
+   ]
+  },
+  "adjusterReserveLabels": [
+   "adjuster's reserve recommendation",
+   "reserve recommendation",
+   "recommended reserve"
+  ],
+  "adjusterReserveTolerancePct": 10
+ },
+ "triggers": {
+  "protectionLabels": {
+   "sprinkler": [
+    "sprinkler system",
+    "sprinklers"
+   ],
+   "alarm": [
+    "fire alarm",
+    "alarm system"
+   ]
+  },
+  "protectionOperatedValues": [
+   "operated",
+   "activated",
+   "functioned"
+  ],
+  "protectionFailedValues": [
+   "did not operate",
+   "failed",
+   "not installed",
+   "none",
+   "isolated",
+   "impaired",
+   "not activated"
+  ],
+  "recommendationMinOverlap": 3,
+  "largeLossThreshold": 250000,
+  "lossHistoryYears": 5,
+  "representationChecks": [
+   {
+    "id": "REP-1",
+    "title": "Annual electrical inspection programme",
+    "applicationPhrase": "annual electrical inspection",
+    "claimLabels": [
+     "last electrical inspection"
+    ],
+    "maxAgeMonths": 12,
+    "uwRules": [
+     "MC-4"
+    ]
+   }
+  ]
+ },
+ "controls": {
+  "authorityLimits": [
+   {
+    "level": "Claims handler",
+    "upTo": 100000
+   },
+   {
+    "level": "Senior adjuster",
+    "upTo": 1000000
+   },
+   {
+    "level": "Head of Property Claims",
+    "upTo": 5000000
+   },
+   {
+    "level": "Large Loss Committee",
+    "upTo": null
+   }
+  ],
+  "reinsuranceNotificationThreshold": 5000000,
+  "earlyLossDays": 60,
+  "thirdPartyLabels": [
+   "third party involved",
+   "contractor",
+   "third party"
+  ]
+ },
+ "handling": {
+  "acknowledgeWorkingDays": 2,
+  "coveragePositionWorkingDays": 15,
+  "interimPaymentMaxPct": 50
+ },
+ "triage": {
+  "weights": {
+   "quantum": 0.25,
+   "coverage": 0.25,
+   "underwriting_triggers": 0.2,
+   "data_quality": 0.15,
+   "controls": 0.15
+  },
+  "bands": {
+   "green": 20,
+   "amber": 55
+  },
+  "reserveComplexityCeiling": 15000000
+ },
+ "fraud": {
+  "_note": "Indicator weights sum to 100. An indicator is a reason to look, not a finding of dishonesty.",
+  "weights": {
+   "FI-1": 15,
+   "FI-2": 10,
+   "FI-3": 15,
+   "FI-4": 10,
+   "FI-5": 5,
+   "FI-6": 10,
+   "FI-7": 20,
+   "FI-8": 15
+  },
+  "referralThreshold": 50,
+  "deadlineProximityDays": 30,
+  "pressurePhrases": [
+   "as soon as possible",
+   "urgent",
+   "urgently",
+   "immediately",
+   "without delay"
+  ]
+ },
+ "baselineMinutes": [
+  {
+   "step": "intake",
+   "label": "Log the notification, save attachments, open the claim file",
+   "manualMinutes": 20,
+   "source": "assumption"
+  },
+  {
+   "step": "extraction",
+   "label": "Read the pack and key the claim details",
+   "manualMinutes": 45,
+   "source": "assumption"
+  },
+  {
+   "step": "validation",
+   "label": "Reconcile the estimate, check documents against each other",
+   "manualMinutes": 60,
+   "source": "assumption"
+  },
+  {
+   "step": "coverage",
+   "label": "Pull the policy and underwriting file, verify cover and conditions",
+   "manualMinutes": 90,
+   "source": "assumption"
+  },
+  {
+   "step": "quantum",
+   "label": "Measure each head of claim, apply limits and average, set the reserve",
+   "manualMinutes": 75,
+   "source": "assumption"
+  },
+  {
+   "step": "underwriting_triggers",
+   "label": "Compare the loss against the survey, loss run and application",
+   "manualMinutes": 60,
+   "source": "assumption"
+  },
+  {
+   "step": "controls",
+   "label": "Sanctions screen, authority and reinsurance checks",
+   "manualMinutes": 25,
+   "source": "assumption"
+  },
+  {
+   "step": "triage",
+   "label": "Decide the handling track",
+   "manualMinutes": 10,
+   "source": "assumption"
+  },
+  {
+   "step": "assessment",
+   "label": "Write up issues, recovery prospects and the file note",
+   "manualMinutes": 60,
+   "source": "assumption"
+  }
+ ]
+}

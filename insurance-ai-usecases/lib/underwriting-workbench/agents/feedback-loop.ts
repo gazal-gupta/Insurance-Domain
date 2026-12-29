@@ -193,7 +193,8 @@ export const calibrationSchema = z.object({
 
 export type CalibrationOutput = z.infer<typeof calibrationSchema>;
 
-function buildPrompt(line: LineConfig, stats: FeedbackStats): string {
+// The statistics travel in the user message, not the system prompt, so they are not a parameter here.
+function buildPrompt(line: LineConfig): string {
   return `You are the Underwriting Feedback Loop analyst for the ${line.label} book.
 
 Underwriters review each workbench recommendation and either agree with it or override it. You are given the aggregated statistics of those decisions, already computed. Your job is to say what they imply about how the workbench is calibrated.
@@ -218,7 +219,7 @@ export async function runCalibrationAnalysis(
   sampleOverrides: { ai_decision: string; underwriter_decision: string; override_reason: string | null; override_category: string | null; disputed_rules: string[] | null }[]
 ): Promise<{ analysis: CalibrationOutput; tokens: number }> {
   const { text, totalTokens } = await callLlmWithRetry(
-    buildPrompt(line, stats),
+    buildPrompt(line),
     JSON.stringify({ statistics: stats, sample_override_reasons: sampleOverrides.slice(0, 25) }),
     calibrationSchema
   );

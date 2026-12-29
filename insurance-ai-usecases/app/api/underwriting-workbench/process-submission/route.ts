@@ -1,8 +1,9 @@
 import { NextRequest } from "next/server";
 import { runSubmissionPipeline } from "@/lib/underwriting-workbench/agents/pipeline";
 import { getLine } from "@/lib/underwriting-workbench/lines/registry";
-import { LLM_PROVIDER } from "@/lib/underwriting-workbench/llm";
+import { providerChainLabel } from "@/lib/underwriting-workbench/llm";
 import { SurveyFinding } from "@/lib/underwriting-workbench/survey/types";
+import { SubmissionIntake } from "@/lib/underwriting-workbench/intake/types";
 import { extractionSchema, ExtractionOutput } from "@/lib/underwriting-workbench/lines/types";
 import { supabaseAdmin } from "@/lib/supabase/server";
 
@@ -26,6 +27,7 @@ export async function POST(req: NextRequest) {
     submission_text,
     prior_submission_id,
     survey_analysis_id,
+    intake_id,
     extraction: reviewedExtraction,
   } = await req.json();
 
@@ -85,6 +87,46 @@ export async function POST(req: NextRequest) {
           });
         }
 
+        // A parsed intake supplies loss-run and schedule totals computed in
+        // code. Loaded from the stored record rather than re-sent by the
+        // client, for the same reason as the survey: the figures scored are
+        // exactly the figures the parser produced and the underwriter saw.
+        let intake: SubmissionIntake | undefined;
+        const intakeId = Number(intake_id);
+        if (Number.isInteger(intakeId) && intakeId > 0) {
+          const { data: intakeRow, error: intakeError } = await supabaseAdmin
+            .from("uw_submission_intakes")
+            .select("loss_runs,schedules,acord_forms,documents,survey_reports,financials")
+            .eq("id", intakeId)
+            .single();
+          if (intakeError || !intakeRow) throw new Error(`Submission intake ${intakeId} not found`);
+          intake = {
+            documents: (intakeRow.documents ?? []) as SubmissionIntake["documents"],
+            lossRuns: (intakeRow.loss_runs ?? []) as SubmissionIntake["lossRuns"],
+            schedules: (intakeRow.schedules ?? []) as SubmissionIntake["schedules"],
+            acordForms: (intakeRow.acord_forms ?? []) as SubmissionIntake["acordForms"],
+            // Defaulted rather than required: intakes stored before these were
+            // parsed simply carry none, which is true rather than an error.
+            surveyReports: (intakeRow.survey_reports ?? []) as SubmissionIntake["surveyReports"],
+            financials: (intakeRow.financials ?? []) as SubmissionIntake["financials"],
+            // Stored intakes do not keep slips; a slip is re-read when the pack is run again.
+            slips: [],
+            cargoDeclarations: [],
+            narrativeText: "",
+            needsReview: [],
+            // A stored intake predates the scanned-document check, so it
+            // carries none: true, rather than an error.
+            unreadable: [],
+          };
+          send({
+            type: "intake_attached",
+            intake_id: intakeId,
+            lossRunCount: intake.lossRuns.length,
+            scheduleCount: intake.schedules.length,
+            message: `Parsed attachments attached — ${intake.lossRuns.length} loss run(s) and ${intake.schedules.length} schedule(s). Their totals were computed in code and will be used as given.`,
+          });
+        }
+
         // Validate rather than trust: the extraction comes back from the
         // client after pre-analysis review, so it is re-parsed against the
         // schema and dropped if malformed (the pipeline then re-extracts).
@@ -101,7 +143,8 @@ export async function POST(req: NextRequest) {
           null,
           send,
           surveyFindings,
-          approvedExtraction
+          approvedExtraction,
+          intake
         );
 
         const { data, error } = await supabaseAdmin
@@ -171,7 +214,7 @@ export async function POST(req: NextRequest) {
           if (linkError) console.error("survey back-link failed:", linkError);
         }
 
-        send({ type: "complete", data: { submission_id: data.id, line: line.id, provider: LLM_PROVIDER, ...result } });
+        send({ type: "complete", data: { submission_id: data.id, line: line.id, provider: providerChainLabel(), ...result } });
       } catch (err) {
         console.error("process-submission failed:", err);
         send({ type: "error", message: errorDetail(err) });

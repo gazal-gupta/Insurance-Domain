@@ -1,5 +1,6 @@
 import { NextRequest } from "next/server";
 import { supabaseAdmin } from "@/lib/supabase/server";
+import { fetchAllPages } from "@/lib/bordereaux-workbench/utils/paging";
 
 // GET /api/bordereaux-workbench/files/[id]/findings
 //
@@ -33,20 +34,26 @@ export async function GET(req: NextRequest, { params }: { params: { id: string }
   if (fileErr) return Response.json({ error: fileErr.message }, { status: 500 });
   if (!file) return Response.json({ error: `no file ${fileId}` }, { status: 404 });
 
-  let query = supabaseAdmin
-    .from("dab_findings")
-    .select(
-      `id, type, severity, scope, message, rule_id, sheet, source_row, source_column, raw_value,
+  // Read in pages. A single select is capped server-side (1,000 rows by default)
+  // and returns the first page as though it were everything, so a file with
+  // more findings than that would be shown truncated with nothing to say so.
+  const { data: findings, error } = await fetchAllPages((from, to) => {
+    let query = supabaseAdmin
+      .from("dab_findings")
+      .select(
+        `id, type, severity, scope, message, rule_id, sheet, source_row, source_column, raw_value,
        support, support_reason,
        dab_binder_terms ( id, kind, clause_ref, clause_quote, page, verified ),
        dab_rows ( source_row, risk_reference, claim_reference, insured_name )`
-    )
-    .eq("file_id", fileId);
+      )
+      .eq("file_id", fileId);
 
-  if (severity) query = query.eq("severity", severity);
-  if (type) query = query.eq("type", type);
+    if (severity) query = query.eq("severity", severity);
+    if (type) query = query.eq("type", type);
 
-  const { data: findings, error } = await query.order("severity").order("id");
+    // `id` makes the order total, which paging needs: severity alone ties.
+    return query.order("severity").order("id").range(from, to);
+  });
   if (error) return Response.json({ error: error.message }, { status: 500 });
 
   const bySeverity = (findings ?? []).reduce<Record<string, number>>((acc, f) => {

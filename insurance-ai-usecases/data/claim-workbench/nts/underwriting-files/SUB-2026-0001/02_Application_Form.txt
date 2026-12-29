@@ -1,0 +1,35 @@
+ACORD 125 - COMMERCIAL INSURANCE APPLICATION (synthetic sample)
+
+Insured: ABC Manufacturing Ltd
+Industry: Industrial Manufacturing
+Head Office: Chicago, Illinois, USA
+Years in business: 34
+Annual Revenue: USD 610M
+Employees: 3450
+Requested Limit: USD 100,000,000
+Deductible: USD 500,000
+Effective Date: 2026-12-01
+Policy Period: 01-Dec-2026 to 30-Nov-2027
+Broker: Sample Broker
+
+Primary operations:
+Industrial components manufacturing across 20 owned and leased sites in the
+continental United States.
+
+Risk controls:
+- Central fire monitoring at all major locations
+- Automatic sprinkler systems at major locations
+- Business continuity plan reviewed annually
+- Annual electrical inspection programme
+
+Known concerns disclosed by the applicant:
+- Major fire loss in February 2024 at the Houston facility
+- Concentration of values in the Gulf Coast region
+- Three distribution sites remain unsprinklered
+
+Coverage requested:
+- Property damage
+- Business interruption, 12 month indemnity period
+- Machinery breakdown
+
+--- SYNTHETIC DEMONSTRATION DATA. Not a real application. ---

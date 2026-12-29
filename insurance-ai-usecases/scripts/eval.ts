@@ -14,6 +14,7 @@
  * Exits non-zero on any failure or regression, so it can gate a merge.
  */
 
+import "./fixed-today";
 import fs from "node:fs";
 import path from "node:path";
 

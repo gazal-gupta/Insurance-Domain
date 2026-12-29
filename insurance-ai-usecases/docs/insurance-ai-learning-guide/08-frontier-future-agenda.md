@@ -369,8 +369,8 @@ That changes the pitch entirely. Before: *"AI will make your submission handling
 | [Framework 10 — AI-Native Insurance 2030](../insurance-ai-product-strategy-program/frameworks.md#framework-10--ai-native-insurance-2030) | The POV instrument |
 | [Program Phase 6](../insurance-ai-product-strategy-program/phase-6-frontier-agentic-ai-risk.md) | The frontier as five working weeks |
 | [Section 07 — Second-Order Effects](./07-second-order-effects.md) | The prevention paradox and concentration argument |
-| [Module 12 — The Frontier & Future of AI](../ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md) | Reading the technical frontier soberly |
-| [Module 14 — Emerging Technology Convergence](../ai-genai-insurance-roadmap/module-14-emerging-tech-convergence.md) | IoT, geospatial, digital twins, deepfake defence |
+| [Module 12 — The Frontier & Future of AI](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-12-frontier-future-of-ai.md) | Reading the technical frontier soberly |
+| [Module 14 — Emerging Technology Convergence](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-14-emerging-tech-convergence.md) | IoT, geospatial, digital twins, deepfake defence |
 
 ---
 

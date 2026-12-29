@@ -21,7 +21,7 @@ flowchart LR
 
 **Objective.** Build [Framework 3](./frameworks.md#framework-3--ai-maturity-model) — and make it something better than the commodity version.
 
-**Pull from library.** [M15 Transformation & Consulting Playbook](../ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md), [M11 Scaling AI & LLMOps](../ai-genai-insurance-roadmap/module-11-scaling-ai-platforms-llmops.md).
+**Pull from library.** [M15 Transformation & Consulting Playbook](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md), [M11 Scaling AI & LLMOps](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-11-scaling-ai-platforms-llmops.md).
 
 **The structure both plans propose.** Eight dimensions — strategy · data · technology · people · process · governance · operating model · culture — across five levels: **1 Experimenting → 2 Piloting → 3 Scaling → 4 AI-enabled → 5 AI-native**.
 
@@ -54,7 +54,7 @@ Notice how many of these ask for evidence of *stopping* something. Firms find la
 
 **Objective.** Be able to design the org that delivers AI repeatedly, and to recommend one of four archetypes for a specific insurer with reasons.
 
-**Pull from library.** [M15](../ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md), [M11](../ai-genai-insurance-roadmap/module-11-scaling-ai-platforms-llmops.md), [M36 AI for the Insurer's Enterprise](../ai-genai-insurance-roadmap/module-36-ai-for-the-insurer-enterprise.md).
+**Pull from library.** [M15](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md), [M11](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-11-scaling-ai-platforms-llmops.md), [M36 AI for the Insurer's Enterprise](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-36-ai-for-the-insurer-enterprise.md).
 
 **The four archetypes.**
 
@@ -85,7 +85,7 @@ The sharpest available articulation of the target state comes from McKinsey's Ju
 
 **Objective.** Build [Framework 4](./frameworks.md#framework-4--ai-transformation-roadmap) — the multi-horizon roadmap that is the classic consulting output.
 
-**Pull from library.** [M15](../ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md), [M22 Program Lifecycle](../ai-genai-insurance-roadmap/module-22-program-lifecycle-value-realization.md), [Appendix I](../ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md).
+**Pull from library.** [M15](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md), [M22 Program Lifecycle](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-22-program-lifecycle-value-realization.md), [Appendix I](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md).
 
 **The four horizons.**
 
@@ -98,7 +98,7 @@ The sharpest available articulation of the target state comes from McKinsey's Ju
 
 **The discipline that separates a real roadmap from a Gantt chart.** Each horizon must carry four things: the **capability** built, the **value** realised (a number from the Week 6 metric tree), the **precondition** cleared for the next horizon, and the **decision point** at which the plan would legitimately change. Roadmaps without decision points are predictions, and predictions age badly in front of the client who commissioned them.
 
-**The failure mode to design against, explicitly.** Most insurer AI programmes stall between horizon 1 and 2 — the "pilot purgatory" pattern in [Appendix G](../ai-genai-insurance-roadmap/appendix-g-failure-case-library.md). The cause is almost never model quality. It is usually one of: no owner for the second use case, no platform reuse (each pilot rebuilt its own stack), no governance path to production, or no measured value from the first, so nobody will fund the second. **Your roadmap should name which of these four it is designed to prevent.**
+**The failure mode to design against, explicitly.** Most insurer AI programmes stall between horizon 1 and 2 — the "pilot purgatory" pattern in [Appendix G](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-g-failure-case-library.md). The cause is almost never model quality. It is usually one of: no owner for the second use case, no platform reuse (each pilot rebuilt its own stack), no governance path to production, or no measured value from the first, so nobody will fund the second. **Your roadmap should name which of these four it is designed to prevent.**
 
 **Consulting artifact.** Framework 4 + a worked 3-year roadmap for a notional £5bn UK P&C insurer — the spine of [Portfolio 5](./portfolio.md#portfolio-5--insurance-ai-transformation-strategy).
 
@@ -112,7 +112,7 @@ The sharpest available articulation of the target state comes from McKinsey's Ju
 
 **Objective.** Build [Framework 5](./frameworks.md#framework-5--ai-business-case-calculator). Domain 7, and the place where most AI consultants are weakest — which makes it an efficient place to be strong.
 
-**Pull from library.** [M26 Business Case & Value Engineering](../ai-genai-insurance-roadmap/module-26-business-case-value-engineering.md), [M7 GenAI Economics](../ai-genai-insurance-roadmap/module-7-genai-economics-roi.md), [M22](../ai-genai-insurance-roadmap/module-22-program-lifecycle-value-realization.md), [Appendix H](../ai-genai-insurance-roadmap/appendix-h-numbers-every-expert-knows.md).
+**Pull from library.** [M26 Business Case & Value Engineering](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-26-business-case-value-engineering.md), [M7 GenAI Economics](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-7-genai-economics-roi.md), [M22](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-22-program-lifecycle-value-realization.md), [Appendix H](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-h-numbers-every-expert-knows.md).
 
 **The worked example both plans use, and what is wrong with it.**
 

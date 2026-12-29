@@ -12,7 +12,7 @@
 
 **Objective.** Produce the single case study that demonstrates the entire arc. If a prospective client or employer reads one thing, this is it.
 
-**Pull from library.** [M15](../ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md), [Appendix J](../ai-genai-insurance-roadmap/appendix-j-end-to-end-case-studies.md), [Appendix I](../ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md).
+**Pull from library.** [M15](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md), [Appendix J](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-j-end-to-end-case-studies.md), [Appendix I](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-i-deliverable-template-library.md).
 
 **The subject.** A notional **£5bn GWP UK P&C insurer** with a specialty book and a delegated-authority portfolio — chosen because it exercises every asset you have built.
 
@@ -48,7 +48,7 @@ That last row is what makes this different from every transformation strategy in
 
 **Objective.** Convert capability into things people can buy and read.
 
-**Pull from library.** [M15 Week 99 — Building Your Practice](../ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md), [M8 Synthesis & First Publication](../ai-genai-insurance-roadmap/module-8-synthesis-first-publication.md), [M38 AI Contracting & Commercials](../ai-genai-insurance-roadmap/module-38-ai-contracting-procurement-commercial.md).
+**Pull from library.** [M15 Week 99 — Building Your Practice](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-15-transformation-and-consulting-playbook.md), [M8 Synthesis & First Publication](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-8-synthesis-first-publication.md), [M38 AI Contracting & Commercials](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-38-ai-contracting-procurement-commercial.md).
 
 ### The offer ladder
 
@@ -75,7 +75,7 @@ Added from the [addendum](./addendum-future-domains.md#the-five-in-place-extensi
 
 Evaluate hyperscalers, foundation models, AI platforms, insurance platforms and InsurTechs against: capability · **data rights** · security · integration · cost · model flexibility · regulatory posture · scalability · **lock-in** · insurance-specific IP. Then the build vs. buy vs. partner call.
 
-The question that shows you have done this before: *"when this vendor's model is replaced in eighteen months, what of ours has to change?"* — which is the [model gateway](./phase-5-architecture-data-governance.md#week-16--reference-architecture) argument arriving as a procurement criterion. Pull [M19](../ai-genai-insurance-roadmap/module-19-insurtech-vendor-ecosystem.md) and [M38](../ai-genai-insurance-roadmap/module-38-ai-contracting-procurement-commercial.md).
+The question that shows you have done this before: *"when this vendor's model is replaced in eighteen months, what of ours has to change?"* — which is the [model gateway](./phase-5-architecture-data-governance.md#week-16--reference-architecture) argument arriving as a procurement criterion. Pull [M19](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-19-insurtech-vendor-ecosystem.md) and [M38](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-38-ai-contracting-procurement-commercial.md).
 
 ### The publication plan
 
@@ -103,7 +103,7 @@ Then sustain on five themes: AI in P&C · agentic insurance · AI product manage
 
 **Objective.** Test honestly, then decide what the next six months look like.
 
-**Pull from library.** [Appendix D — Defense Drills & Assessment](../ai-genai-insurance-roadmap/appendix-d-defense-drills-and-assessment.md).
+**Pull from library.** [Appendix D — Defense Drills & Assessment](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/appendix-d-defense-drills-and-assessment.md).
 
 **The test.** Answer all ten questions in [job-readiness.md](./job-readiness.md) cold — no notes, recorded, three ranked options with trade-offs each. Score against the rubric there.
 

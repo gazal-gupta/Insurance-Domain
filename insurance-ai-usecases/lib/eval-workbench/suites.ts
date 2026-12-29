@@ -1,4 +1,6 @@
+import { getStqProfile } from "@/lib/underwriting-workbench/stq/profiles/registry";
 import fs from "node:fs";
+import { providerChainLabel } from "@/lib/underwriting-workbench/llm";
 import path from "node:path";
 import { supabaseAdmin } from "@/lib/supabase/server";
 import type { EvalCase, EvalOutcome, EvalSuite } from "./types";
@@ -109,7 +111,9 @@ export const uc4UnderwritingSuite: EvalSuite = {
   useCase: "UC4",
   basis: "authored",
   cost: "model",
-  provider: () => process.env.UC4_LLM_PROVIDER ?? "ollama",
+  // The chain, not the raw setting: with nothing set the setting reads
+  // "auto" and an eval record naming "auto" says nothing about what ran.
+  provider: () => providerChainLabel(),
   whatFailureMeans:
     "A submission reached a different appetite decision than its scenario expects. The decision itself is code, so a failure points at extraction or scoring — the two agents that are models — or at a rule change.",
 
@@ -377,11 +381,148 @@ export const uc2PolicyQaSuite: EvalSuite = {
   },
 };
 
+// ---------------------------------------------------------------------------
+// UC4 — Submission-to-Quote. Free: validation, exposure, loss, triage and the
+// deterministic extraction involve no model at all, which is the whole reason
+// they can be evaluated as a regression set rather than sampled.
+// ---------------------------------------------------------------------------
+
+interface StqGoldCase {
+  id: string;
+  label: string;
+  packRef: string;
+  lineId: string;
+  includeLateArrival: boolean;
+  expectedVerdict: string;
+  expectedFailedRules: string[];
+  mustNotFail: string[];
+  expectedTriageBand: string;
+  expectedTotalTiv: number;
+  expectedClaimCount: number;
+  expectedTotalIncurred: number;
+  minTopFiveConcentrationPct: number;
+  /**
+   * How much of the schedule must sit in regions the line's profile treats as
+   * catastrophe-exposed.
+   *
+   * Keyed on the profile rather than on a region's name: the case previously
+   * named "Gulf Coast", so re-cutting the pack as UK risks made it assert
+   * against a region that no longer exists — and a threshold checked against
+   * an absent region reads 0% and fails for the wrong reason.
+   */
+  minCatRegionSharePct: number;
+}
+
+const UC4_STQ_GOLD = path.join(
+  process.cwd(),
+  "data",
+  "underwriting-workbench",
+  "gold",
+  "stq_sample_pack.json"
+);
+
+function stqGold(): { cases: StqGoldCase[] } {
+  return JSON.parse(fs.readFileSync(UC4_STQ_GOLD, "utf8"));
+}
+
+export const uc4StqSuite: EvalSuite = {
+  id: "uc4_stq_deterministic",
+  label: "UC4 Submission-to-Quote — deterministic layers",
+  useCase: "UC4",
+  basis: "authored",
+  cost: "free",
+  provider: () => "none (deterministic)",
+  whatFailureMeans:
+    "A seeded defect stopped being found, a figure read from the pack changed, or a rule that should stay silent fired. No model is involved, so the cause is a code change — not model variance.",
+
+  async listCases(): Promise<EvalCase[]> {
+    return stqGold().cases.map((c) => ({
+      id: c.id,
+      label: c.label,
+      expected: `${c.expectedVerdict} · ${c.expectedFailedRules.length} failing rule(s) · ${c.expectedTriageBand}`,
+      basis: "authored",
+    }));
+  },
+
+  async runCase(c: EvalCase): Promise<EvalOutcome> {
+    const started = Date.now();
+    const spec = stqGold().cases.find((g) => g.id === c.id)!;
+
+    const { buildSampleContext } = await import("@/lib/underwriting-workbench/stq/sample-run");
+    const { runValidation } = await import("@/lib/underwriting-workbench/stq/validation");
+    const { runTriage } = await import("@/lib/underwriting-workbench/stq/triage");
+    const { runExposureAnalysis } = await import("@/lib/underwriting-workbench/stq/exposure");
+    const { runLossAnalysis } = await import("@/lib/underwriting-workbench/stq/loss");
+
+    const ctx = await buildSampleContext({
+      packRef: spec.packRef,
+      lineId: spec.lineId,
+      includeLateArrival: spec.includeLateArrival,
+    });
+
+    const validation = runValidation(ctx);
+    const triage = runTriage(ctx, validation);
+    const exposure = runExposureAnalysis(ctx);
+    const loss = runLossAnalysis(ctx);
+
+    const failed = new Set(validation.findings.filter((f) => f.status === "fail").map((f) => f.rule_id));
+    const problems: string[] = [];
+
+    if (validation.verdict !== spec.expectedVerdict) {
+      problems.push(`verdict "${validation.verdict}" ≠ "${spec.expectedVerdict}"`);
+    }
+    for (const rule of spec.expectedFailedRules) {
+      if (!failed.has(rule)) problems.push(`${rule} no longer fires`);
+    }
+    // The false-positive control: a validator that flags everything scores
+    // perfectly on recall, so the rules that must stay silent are asserted too.
+    for (const rule of spec.mustNotFail) {
+      if (failed.has(rule)) problems.push(`${rule} fired but must not`);
+    }
+    if (triage.band !== spec.expectedTriageBand) {
+      problems.push(`band ${triage.band} ≠ ${spec.expectedTriageBand}`);
+    }
+    if (exposure.totalTiv !== spec.expectedTotalTiv) {
+      problems.push(`TIV ${exposure.totalTiv} ≠ ${spec.expectedTotalTiv}`);
+    }
+    if (loss.claimCount !== spec.expectedClaimCount) {
+      problems.push(`claims ${loss.claimCount} ≠ ${spec.expectedClaimCount}`);
+    }
+    if (loss.totalIncurred !== spec.expectedTotalIncurred) {
+      problems.push(`incurred ${loss.totalIncurred} ≠ ${spec.expectedTotalIncurred}`);
+    }
+    if ((exposure.topFiveConcentrationPct ?? 0) < spec.minTopFiveConcentrationPct) {
+      problems.push(`top-five concentration ${exposure.topFiveConcentrationPct}% below ${spec.minTopFiveConcentrationPct}%`);
+    }
+    const catRegions = new Set(getStqProfile("property").catRegions);
+    const catShare = exposure.byRegion
+      .filter((r) => catRegions.has(r.region))
+      .reduce((t, r) => t + r.sharePct, 0);
+    if (catShare < spec.minCatRegionSharePct) {
+      problems.push(
+        `catastrophe-region share ${Math.round(catShare)}% below ${spec.minCatRegionSharePct}% (${Array.from(catRegions).join(", ")})`
+      );
+    }
+    // Every material finding must still carry its source.
+    const unsourced = [...exposure.insights, ...loss.insights].filter((i) => i.evidence.length === 0);
+    if (unsourced.length > 0) problems.push(`${unsourced.length} insight(s) lost their evidence`);
+
+    return {
+      actual: `${validation.verdict} · ${failed.size} failing · ${triage.band}`,
+      passed: problems.length === 0,
+      detail: problems.join("; ") || undefined,
+      durationMs: Date.now() - started,
+      guardrailTriggered: false,
+    };
+  },
+};
+
 export const SUITES: EvalSuite[] = [
   uc1ClaimsSuite,
   uc2PolicyQaSuite,
   uc3FraudSuite,
   uc4UnderwritingSuite,
+  uc4StqSuite,
   uc5BordereauxSuite,
 ];
 

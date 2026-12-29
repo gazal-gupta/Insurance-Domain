@@ -349,8 +349,8 @@ Insurance problems rarely resolve to one family. [§27's](./27-end-to-end-agenti
 | [Section 01 §1.4](./01-insurance-economics.md#14-reserving--and-the-trap-that-catches-ai-programmes) | The reserving trap §35.5 revisits |
 | [Section 16 §16.5](./16-reference-sections.md#165-fairness--bias-in-an-insurance-context--full-treatment) | Proxy discrimination, and why inspectable factors matter |
 | [Section 33](./33-document-and-multimodal-ai.md) · [Section 24](./24-rag-retrieval-product-design.md) | The GenAI row of §35.1, in full |
-| [Module 16 — Actuarial Science × AI](../ai-genai-insurance-roadmap/module-16-actuarial-science-and-ai.md) | GLM→GBM pricing and ML reserving in depth |
-| [Module 35 — Causal AI & Advanced Analytics](../ai-genai-insurance-roadmap/module-35-causal-ai-advanced-analytics.md) | Causal inference and uplift, technically |
+| [Module 16 — Actuarial Science × AI](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-16-actuarial-science-and-ai.md) | GLM→GBM pricing and ML reserving in depth |
+| [Module 35 — Causal AI & Advanced Analytics](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-35-causal-ai-advanced-analytics.md) | Causal inference and uplift, technically |
 
 ---
 

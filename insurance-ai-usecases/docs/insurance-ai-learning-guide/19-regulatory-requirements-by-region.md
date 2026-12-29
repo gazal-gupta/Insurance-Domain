@@ -652,7 +652,7 @@ The instinct is to take the union of all requirements and build to it. **That is
 - [Section 16 §16.5](./16-reference-sections.md#165-fairness--bias-in-an-insurance-context--full-treatment) — the fairness mechanics behind the US testing obligations
 - [Section 13 §13.5.1](./13-core-modernisation-platform-strategy.md#1351-two-constraints-that-have-hardened-into-strategy) — sovereign inference, which residency makes concrete
 - [Section 15 §15.1.2](./15-lead-strategist-craft.md#1512-regulatory-consultations--the-cheapest-market-shaping-available) — consultations as the cheapest market shaping
-- [Module 17](../ai-genai-insurance-roadmap/module-17-global-ai-regulatory-landscape.md) · [Module 6](../ai-genai-insurance-roadmap/module-6-ai-risk-ethics-eu-ai-act.md) · [Module 27](../ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md)
+- [Module 17](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-17-global-ai-regulatory-landscape.md) · [Module 6](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-6-ai-risk-ethics-eu-ai-act.md) · [Module 27](https://github.com/gazal-gupta/AI_Product_Manager_Guide/blob/main/ai-genai-insurance-roadmap/module-27-risk-compliance-deployment-governance.md)
 
 ---
 

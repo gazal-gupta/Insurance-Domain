@@ -63,7 +63,7 @@ export function reconcile(
   let claimsMatched = 0;
   let claimsOrphaned = 0;
   let totalIncurred = 0;
-  let incurredComputable = claimsBasis === "incremental";
+  const incurredComputable = claimsBasis === "incremental";
 
   for (const row of claims.rows) {
     const claimRef = textOf(row, "CR0104");

@@ -1,0 +1,80 @@
+COMMERCIAL PROPERTY PROPOSAL FORM (synthetic sample)
+
+Proposer: Harrowgate Precision Engineering Ltd
+Trade: Industrial components manufacturing — precision-machined fasteners,
+forged and cast components, and sheet-metal fabrications for the automotive,
+rail and off-highway plant sectors.
+ABI Trade Code: 2599 — Manufacture of other fabricated metal products
+Registered Office: Ajax Works, Bath Road, Slough SL1 4DX, United Kingdom
+Company Registration Number: 02233914 (synthetic)
+Years trading: 34
+Annual Turnover: GBP 610M
+Employees: 3450
+Requested Limit: GBP 100,000,000
+Excess: GBP 500,000
+Basis of Settlement: Reinstatement, Day One (uplift 15%)
+BI Indemnity Period: 12 months
+Inception Date: 2026-12-01
+Period of Insurance: 01-Dec-2026 to 30-Nov-2027
+Broker: Calderwood Commercial Insurance Brokers
+
+Primary operations:
+Industrial components manufacturing across 20 owned and leased sites in the
+United Kingdom, comprising four primary production works (Slough, Gloucester,
+Hull and Rotherham), a network of regional distribution and finishing sites,
+and a head-office function co-located with the Slough works. Production runs
+a three-shift pattern at the four primary works and a single-shift pattern
+elsewhere. Raw steel, aluminium billet and forgings are received at Hull and
+Rotherham and machined components are moved between sites by the group's own
+haulage fleet and third-party carriers.
+
+Risk improvement history:
+- 2023: racking sprinkler coverage extended at the Rotherham warehouse
+- 2024: partial replacement of electrical distribution equipment in the
+  Slough main production hall following the February 2024 fire (see Known
+  concerns, below); Building B distribution board replacement not yet
+  completed — see attached risk survey report
+- 2025: fixed electrical installations at all four primary works brought
+  onto a rolling five-year BS 7671 inspection programme
+- 2026: hot-work permit system extended to all sites carrying welding or
+  cutting operations
+
+Risk controls:
+- ARC-monitored fire alarms at all major sites, to BS 5839
+- Automatic sprinkler protection at major sites, installed to LPC rules;
+  certification status varies by site — see schedule of values
+- Business continuity plan reviewed annually, last reviewed March 2026
+- Fixed electrical installation inspected to BS 7671 on a rolling programme
+- Permit-to-work system for hot work, confined space and contractor access
+- Forklift and mobile plant segregated from pedestrian routes at all
+  production sites
+
+Known concerns disclosed by the proposer:
+- Major fire loss in February 2024 at the Slough works, originating in the
+  main production hall electrical distribution equipment; a recommendation
+  to replace the remaining ageing switchgear in Building B remains
+  outstanding from the previous engineering survey
+- Concentration of sums insured in the Thames corridor and Severn catchment
+- Four distribution sites remain unsprinklered (Grimsby, Salford, Newport,
+  Doncaster)
+- Composite panel (EPS core) construction present at Stoke-on-Trent and
+  Bridgwater; replacement programme not yet scheduled
+- Windstorm damage to cladding and roof at the Gloucester works, August 2024
+- Windstorm damage to warehouse doors at the Rotherham site, November 2025
+
+Claims experience narrative:
+Six losses over the five-year experience period, dominated by the February
+2024 Slough fire. Two claims remain open: the Slough fire (reserve retained
+pending reinstatement of Building B) and the November 2025 Rotherham storm
+claim (awaiting a loss adjuster's final report on the warehouse door
+replacement). No claim relates to escape of water from sprinkler
+installations other than the September 2023 Slough incident, which followed
+a valve failure rather than a design or maintenance defect and has since
+been remediated.
+
+Coverage requested:
+- Material damage
+- Business interruption, 12 month indemnity period
+- Engineering / machinery breakdown
+
+--- SYNTHETIC DEMONSTRATION DATA. Not a real application. ---

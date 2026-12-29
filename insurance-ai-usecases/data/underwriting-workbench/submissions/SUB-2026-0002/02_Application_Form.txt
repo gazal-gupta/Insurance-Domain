@@ -1,0 +1,48 @@
+COMMERCIAL PROPERTY PROPOSAL FORM (synthetic sample)
+
+Proposer / Named Insured: Brackenfield Distribution Ltd
+Registered Office: Bermuda House, St Davids Way, Nuneaton CV10 7SD, United Kingdom
+Company Registration Number: 09412877 (synthetic)
+Trade / Nature of Business: Regional distribution and warehousing of packaged consumer goods
+ABI Trade Code: 6312 — Storage and warehousing (non-hazardous)
+Years Trading: 11
+Annual Turnover: GBP 8.4M
+Number of Employees: 64
+Total Sum Insured: GBP 7,200,000
+Basis of Settlement: Reinstatement, Day One (uplift 15%)
+BI Indemnity Period: 24 months
+Excess: GBP 25,000
+Period of Insurance: 01-Jan-2027 to 31-Dec-2027
+Currency: GBP
+
+Primary Operations:
+Receipt, storage and onward distribution of packaged consumer goods (no
+hazardous materials, no cold storage, no food processing). Goods are
+received by curtain-sided HGV, palletised and racked to a maximum of four
+tiers, and picked for onward distribution by the company's own delivery
+fleet and a contracted regional haulier. Head office and a small ancillary
+office function are co-located with the Nuneaton warehouse.
+
+Trading history and improvements:
+- 2024: racking layout re-certificated (SEMA inspection) at all three sites
+- 2025: LED lighting retrofit completed at Rugby and Northampton, reducing
+  the number of fixed heat sources in the racking aisles
+- 2026: NSI Gold intruder alarm contract renewed across the group; no gaps
+  in monitoring during the transition
+
+Risk Controls:
+- Automatic sprinkler protection at all three sites, installed to LPC rules
+  and LPS 1048 certificated, inspected quarterly
+- Fire and intruder alarms at all sites, ARC monitored, NSI Gold installer
+- No composite panel (EPS or PIR core) construction at any site
+- Business continuity plan reviewed annually, last review March 2026
+- Fixed electrical installation inspected to BS 7671, last EICR May 2026
+- No storage of flammable liquids or hazardous materials
+
+Flood: No site has flooded. All three within Environment Agency Flood Zone 1.
+Subsidence: No history of subsidence, heave or landslip at any site.
+Escape of water: Sprinkler and wet systems inspected quarterly; no incidents.
+
+Prior Losses (last 5 years): None
+
+Known Concerns Disclosed: None

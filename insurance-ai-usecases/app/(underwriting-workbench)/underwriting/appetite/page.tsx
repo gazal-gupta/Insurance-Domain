@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { BookOpen } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { AppHeader } from "@/components/underwriting-workbench/panels/app-header";
+import { WorkbenchShell, UNDERWRITING_SUBNAV } from "@/components/workbench/shell";
 import { AppetiteCopilot } from "@/components/underwriting-workbench/panels/appetite-copilot";
 
 interface LineMeta {
@@ -28,15 +28,21 @@ export default function AppetitePage() {
   const selectedLine = lines.find((l) => l.id === lineId);
 
   return (
-    <>
-      <AppHeader active="appetite" />
-      <main className="mx-auto max-w-3xl px-4 py-8">
+    <WorkbenchShell
+      active="underwriting"
+      breadcrumb={["Operations", "Appetite lookup"]}
+      subnav={UNDERWRITING_SUBNAV}
+      subnavActive="appetite"
+      workspace={{ name: "Underwriting", scope: "Commercial Property · Cyber" }}
+      user={{ name: "Gazal Gupta", role: "Underwriter · signed in locally" }}
+    >
+      <div className="mx-auto max-w-3xl">
         <div className="mb-4">
-          <h1 className="flex items-center gap-2 text-xl font-bold">
-            <BookOpen className="size-5 text-[#0891B2]" aria-hidden />
-            Appetite Copilot
+          <h1 className="flex items-center gap-2 text-[26px] font-semibold tracking-tight">
+            <BookOpen className="size-5 text-wb-accent" aria-hidden />
+            Appetite lookup
           </h1>
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-wb-ink-muted">
             Check appetite before committing to a risk — ask in plain language instead of searching the guideline
             documents. Every answer cites the rule it relies on, and anything the guidelines don&apos;t cover is sent to
             the underwriting manager rather than guessed at.
@@ -51,9 +57,10 @@ export default function AppetitePage() {
               onClick={() => setLineId(l.id)}
               className={cn(
                 "flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sm font-medium transition-colors",
-                lineId === l.id ? "text-white" : "hover:bg-muted"
+                lineId === l.id
+                  ? "border-wb-accent bg-wb-accent text-wb-accent-ink"
+                  : "border-wb-line hover:bg-wb-canvas"
               )}
-              style={lineId === l.id ? { backgroundColor: l.accentColor, borderColor: l.accentColor } : undefined}
             >
               {l.shortLabel}
               {!l.isFullyWired && (
@@ -66,14 +73,14 @@ export default function AppetitePage() {
         </div>
 
         {selectedLine && !selectedLine.isFullyWired && (
-          <p className="mb-3 rounded-md border border-amber-200 bg-amber-50 p-2 text-xs text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-300">
+          <p className="mb-3 rounded-md border border-wb-warn bg-wb-warn-surface p-2 text-xs text-wb-warn">
             This line is a config stub — its guidelines are illustrative placeholders, so answers here are not calibrated
             underwriting judgment.
           </p>
         )}
 
         <AppetiteCopilot lineId={lineId} lineLabel={selectedLine?.label ?? "…"} variant="inline" />
-      </main>
-    </>
+      </div>
+    </WorkbenchShell>
   );
 }
