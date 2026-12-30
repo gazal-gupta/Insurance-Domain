@@ -80,7 +80,7 @@ Savings that never reach the P&L because the people freed up are not redeployed.
 | **Questions** | Which projects were paused waiting for the centre? What are rekeying touchpoints per risk? CDR readiness? Dependencies on Velonetic? |
 | **Hypotheses** | H1: most of the value was never dependent on the central platform. H2: internal data quality is the real blocker |
 | **Analysis** | List paused projects. Tag each one "needs centre" or "independent". Usually most are independent [guessing] |
-| **Recommendation** | Do not freeze. Re-point the budget to: CDR v3.3 at bind; EBOT and ECOT; API workbenches; resilience testing; AI on clean data (see Deep Dive 3.5) |
+| **Recommendation** | Do not freeze. Re-point the budget to: CDR v3.3 at bind; EBOT and ECOT where supported; API workbenches; resilience testing; AI on clean data (see Deep Dive 3.5) |
 | **Defence** | "Why invest before the market is ready?" Because the data standards are live now, and the savings are internal |
 | **Risk** | Repeating big-bang internally. Deliver in quarterly releases with measured value |
 

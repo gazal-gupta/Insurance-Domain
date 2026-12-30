@@ -638,7 +638,7 @@ sequenceDiagram
 ### [LM2 8.12.02] London Premium Advice Notes
 
 - **Exam point:** the **LPAN** is the broker's form that tells **Velonetic** the details of a premium transaction for bureau processing: UMR, insurers and signed lines, premium, taxes, deductions and settlement details [certain].
-- **Modern practice:** many brokers now submit premium electronically using **ACORD messages** (for example EBOT), with documents loaded to the Insurers' Market Repository [likely].
+- **Modern practice:** some brokers and reinsurers exchange **ACORD messages** (for example EBOT) directly, while central London processing still mainly uses the LPAN [likely], with documents loaded to the Insurers' Market Repository [likely].
 
 ### [LM2 8.12.03] How Velonetic works
 

@@ -55,7 +55,7 @@ lanes: Client and retail broker | Placing broker | Lead underwriter | Following 
 *3 | Assess and quote | Price, terms and line | The lead checks appetite, technical price and exposure, then quotes price, terms and its line.
 1 | Give a firm order | Instruction to bind | The client instructs the brokers in writing to bind on the quoted terms.
 4 | Write their lines | On the lead's terms | Followers write lines on PPL or Whitespace, at the box, or by automated smart follow.
-*2 | Bind and sign down | Lines total 100% | If lines exceed 100%, lines marked to stand are kept and the others are reduced equally.
+*2 | Bind and sign down | Lines total 100% | If lines exceed 100%, lines marked to stand are kept and the others are reduced in equal proportions.
 2 | Issue documents | Then send premium | The broker issues the contract and evidence of cover, then submits the premium to Velonetic.
 ```
 
@@ -157,7 +157,7 @@ sequenceDiagram
 
 | Sub-step | Detail |
 |---|---|
-| **Signing down** | If lines total over 100%, apply the signing provisions: "to stand" lines are kept, the others are reduced equally (see Deep Dive 1.3) [certain] |
+| **Signing down** | If lines total over 100%, apply the signing provisions: "to stand" lines are kept, the others are reduced in equal proportions (see Deep Dive 1.3) [certain] |
 | **Contract certainty** | All terms are agreed before inception, and the contract document is issued promptly [certain] |
 | **Documents** | Final MRC, and the policy or evidence of cover issued to the client |
 | **Hand-off** | Premium submission to Velonetic (see Deep Dive 2.2) and booking in each carrier's PAS |
@@ -178,7 +178,7 @@ sequenceDiagram
 | −20 to −5 | Followers write lines totalling 130%. Two lines (10% and 5%) marked to stand | Followers | PPL, smart follow API for 6 small lines |
 | −3 | Signing down: factor (100 − 15) ÷ (130 − 15) = 0.739. Lead A's 15% becomes 11.09% | Broker | Placing system |
 | 0 | Inception. Contract certainty achieved | All | |
-| +10 | Premium advice submitted to Velonetic | Broker | EBOT or LPAN |
+| +10 | Premium advice submitted to Velonetic | Broker | LPAN |
 | +45 | Survey received, subjectivity cleared | Lead A | Workbench |
 
 **Expert reading**: the lead priced 5% below technical price ($4.0m against $4.2m) in a falling market. The 130% over-placement shows strong demand, which is a sign the price could have held. A consultant would raise both points in a rate adequacy review.

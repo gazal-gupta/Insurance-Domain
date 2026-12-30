@@ -77,6 +77,8 @@ flowchart LR
 **Question**: "Lloyd's sunset Blueprint Two. Should we freeze our modernisation budget?"
 
 **I disagree with freezing because** the sunset changed the central platform plan, not the need. The CDR and messaging standards are still the market's direction. Here's what I'd do instead:
+Note: central EBOT and ECOT processing was planned under Blueprint Two and is not generally available. Use messages where your counterparty and the service support them [likely].
+
 1. Move budget from "waiting for the central platform" to **your own data readiness**: CDR v3.3 at bind, and EBOT and ECOT.
 2. Build **API-ready** underwriting and claims workbenches.
 3. Add **operational resilience**: map your dependencies on Velonetic and the platforms, and test workarounds.

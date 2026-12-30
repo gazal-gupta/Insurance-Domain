@@ -46,12 +46,12 @@ About 40% of Lloyd's premium is written this way. Published estimates range from
 ```swimlane
 title: A binder, from coverholder approval to renewal
 lanes: Coverholder | Sponsoring broker | Lloyd's (ATLAS) | Managing agent
-1 | Seek capacity | Wants Lloyd's backing | A coverholder asks a broker to sponsor it.
-2 | Apply for approval | On ATLAS | The broker submits the application on ATLAS, Lloyd's approval system. Each branch needs its own approval.
-3 | Approve coverholder | Fitness and controls | Lloyd's checks fitness, finance, systems and compliance. A binder must be registered within 12 months.
-2 | Propose the binder | To a managing agent | The broker proposes the binder to a managing agent.
-*4 | Do due diligence | People, data, finance | The delegated authority team checks people, controls, data and finance. Underwriting sets appetite, rates and limits.
-4 | Agree and register | Terms in DCOM | Binder terms are agreed and registered in DCOM, Lloyd's registration system, before inception.
+1 | Seek capacity | Wants Lloyd's backing | A coverholder asks a broker, or a managing agent that deals direct, to sponsor it.
+2 | Sponsor and apply | Start on ATLAS | The sponsoring broker starts the application on ATLAS, Lloyd's approval system. A direct-dealing managing agent starts it where there is no broker.
+*4 | Do due diligence | Before approval | The managing agent checks people, controls, data and finance, then submits its decision paper to Lloyd's.
+3 | Approve coverholder | Each branch | Lloyd's approves and the coverholder signs the Coverholder Undertaking. A binder must be registered within 12 months.
+4 | Agree binder terms | Classes and limits | The managing agent and broker agree classes, territories, limits, rates and reporting.
+4 | Register the binder | DCOM, before start | The binder is registered in the Delegated Contract and Oversight Manager (DCOM) before it starts.
 1 | Bind risks | Within the guidelines | The coverholder binds risks and issues documents within the agreed limits.
 *1 | Report every month | Bordereaux and premium | Risk, premium and claims bordereaux (data schedules) go through the broker to the managing agent.
 4 | Check, audit, renew | Or terminate | The managing agent loads data to DDM, checks it against the binder, audits, then renews or ends it.
@@ -59,8 +59,8 @@ lanes: Coverholder | Sponsoring broker | Lloyd's (ATLAS) | Managing agent
 
 | Phase | Key steps | Key controls | Where it breaks |
 |---|---|---|---|
-| **1. Approval** | Application on ATLAS with a sponsoring broker or Direct Deal Managing Agent. A separate approval for each branch. If no contract of delegation is registered within 12 months of approval, the coverholder is deregistered [certain] | Fitness, finance, systems, compliance | Out-of-date ATLAS records block new binders [certain] |
-| **2. Due diligence** | The managing agent reviews people, underwriting skill, claims set-up, systems, finance, sanctions and Consumer Duty where relevant | Due diligence checklist | Rushed reviews in a hard market |
+| **1. Due diligence** | The managing agent reviews people, underwriting skill, claims set-up, systems, finance, sanctions and Consumer Duty where relevant | Due diligence checklist | Rushed reviews in a hard market |
+| **2. Approval** | Application on ATLAS with a sponsoring broker or Direct Deal Managing Agent. A separate approval for each branch. If no contract of delegation is registered within 12 months of approval, the coverholder is deregistered [certain] | Fitness, finance, systems, compliance | Out-of-date ATLAS records block new binders [certain] |
 | **3. Contract** | Binding authority agreement on standard market wordings, with a schedule: classes, territories, limits, rates, aggregate caps, referral rules, claims authority, reporting [likely] | Lloyd's registration before inception, in DCOM [likely] | Unclear referral rules |
 | **4. Binding** | The coverholder binds within the guidelines and issues documents | The coverholder's own controls | Writing outside class or territory |
 | **5. Reporting** | Monthly risk, premium and claims bordereaux to the **Lloyd's v5.2** standard [certain] | Data validation | Late, incomplete, inconsistent formats |

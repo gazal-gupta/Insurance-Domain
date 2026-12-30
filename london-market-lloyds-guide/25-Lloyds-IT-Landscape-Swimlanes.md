@@ -188,11 +188,11 @@ lanes: Coverholder | Lloyd's broker | MA DA team | Lloyd's (ATLAS) | Platform an
 2 | Introduce coverholder | Prospective partner | The broker introduces the coverholder to the delegated authority (DA) team.
 3 | Request due diligence | DA platform | The DA team asks for financials, systems, staff and compliance information.
 1 | Send the evidence | Own systems | The coverholder returns the information.
-3 | Apply for approval | On ATLAS | The DA team submits the coverholder application. Some applications are referred for extra review.
-1 | Sign the undertaking | Coverholder Undertaking | The coverholder gives its undertaking to Lloyd's.
-*4 | Approve coverholder | Each location | Lloyd's approves each location. A coverholder with no binder within 12 months is deregistered.
+2 | Start the application | On ATLAS | The sponsoring broker starts the application. A direct-dealing managing agent starts it where there is no broker.
+3 | Submit decision paper | After due diligence | The managing agent completes its checks and submits its decision to Lloyd's.
+*4 | Approve coverholder | Each location | Lloyd's approves and the coverholder signs the undertaking. It is deregistered if no binder follows within 12 months.
 5 | Place the binder | MRC format, lines | The broker puts the binding authority on the platform, and the lead and followers write lines.
-*3 | Register the binder | Before inception | The DA team registers the binder on ATLAS before it starts.
+*3 | Register the binder | In DCOM, pre-start | The binder is registered in the Delegated Contract and Oversight Manager (DCOM) before it starts.
 3 | Load the terms | Contract register | The DA team loads the binder terms as structured data.
 ```
 
@@ -201,10 +201,11 @@ lanes: Coverholder | Lloyd's broker | MA DA team | Lloyd's (ATLAS) | Platform an
 | Coverholder | Own systems | Provide due diligence data; sign undertaking | Requests | Evidence, undertaking |
 | Lloyd's broker | Placing system | Introduce; place binder | Proposal | Binder MRC |
 | MA DA team | DA platform | Due diligence; contract register | Evidence, BAA | Structured binder terms |
-| Lloyd's | ATLAS | Applications, approvals, records | Applications | Approval, permissions |
+| Lloyd's | ATLAS | Coverholder applications, approvals, records | Applications | Approval, permissions |
+| Lloyd's | DCOM | Binder registration | Binder terms | Registered contract |
 | Platform / lead UW | PPL / Whitespace; workbench | Agree binder terms and lines | Binder MRC | Bound binder |
 
-**Watch points:** binder terms left in PDF; registration after inception; ATLAS records not maintained.
+**Watch points:** binder terms left in PDF; registration after inception; ATLAS or DCOM records not maintained.
 
 ---
 
@@ -214,13 +215,13 @@ lanes: Coverholder | Lloyd's broker | MA DA team | Lloyd's (ATLAS) | Platform an
 title: Stage 7: Delegated binding, bordereaux and oversight
 lanes: Coverholder | Lloyd's broker | MA DA team | MA exposure and TA | Auditor
 1 | Rate and bind | Rating and policy system | The insured asks for cover through a retail agent. The coverholder rates, binds within authority and issues a certificate.
-1 | Send bordereaux | Monthly risk and premium | The coverholder sends monthly risk and premium data schedules.
+1 | Send bordereaux | Monthly risk and premium | The coverholder sends monthly risk and premium data schedules, usually through the broker.
 *3 | Validate the data | Against binder terms | The DA team maps the data to a standard model, checks it and sends queries back to the coverholder.
 4 | Load exposure | Cat models and premium | Checked locations and values go to exposure models. Premium rows go to technical accounting (TA) by binder.
 1 | Remit net premium | To the broker | The coverholder sends net premium to the Lloyd's broker.
 2 | Settle via bureau | Broker accounting | The broker settles with the syndicate through the bureau.
 4 | Match rows to cash | Technical accounting | Technical accounting matches premium rows to cash received.
-5 | Audit coverholder | Risk-based audit | The auditor audits the coverholder and gives findings and a rating to the DA team.
+5 | Audit coverholder | Risk-based audit | The auditor audits the coverholder and reports findings. Audits shared between Lloyd's leads are planned in Delegated Audit Manager.
 *3 | Oversee performance | Management information | The DA team tracks timeliness, data quality, gross premium income (GPI) used against the limit, loss ratio and breaches.
 ```
 
@@ -269,11 +270,11 @@ lanes: Insured and broker | Velonetic claims | Lead handler | Second lead, exper
 ```swimlane
 title: Stage 9: Delegated and catastrophe claims
 lanes: Insured | DCA or TPA | MA DA and claims | Exposure and RI | Lloyd's
-1 | Report the claim | To the claims firm | The insured reports the claim to the delegated claims administrator (DCA or TPA).
+1 | Report the claim | To the claims firm | The insured reports the claim to a delegated claims administrator (DCA or TPA) that Lloyd's has approved.
 2 | Handle within authority | Paid from loss fund | The DCA handles and pays claims within its authority.
 2 | Refer and report | Monthly bordereau | The DCA refers large or complex claims to the managing agent and sends a monthly claims schedule.
 3 | Validate the rows | With event code | The DA platform checks claim rows, adds the catastrophe event code and passes them to the claims system.
-*4 | Estimate event loss | Cat models | When a catastrophe happens, an event code is assigned and the exposure team sends a modelled loss estimate to claims.
+*4 | Estimate event loss | Cat models | When a catastrophe happens, Lloyd's issues an event code and the exposure team sends a modelled loss estimate to claims.
 *5 | Receive estimates | Major loss reporting | The claims team reports initial loss estimates to Lloyd's.
 4 | Recover from RI | RI system | Claims coded to the event go to the reinsurance (RI) system for recoveries.
 ```
@@ -323,11 +324,11 @@ lanes: MA claims and actuarial | Signing actuary | MA finance and data | Lloyd's
 1 | Estimate reserves | Claims and reserving | Claims gives paid and outstanding amounts by year of account and class. Actuarial estimates claims not yet reported (IBNR) and final totals.
 *2 | Give actuarial opinion | Reserve analysis | The signing actuary reviews the analysis and sends the Statement of Actuarial Opinion to Lloyd's.
 3 | Book the reserves | IFRS 17 and UK GAAP | Finance receives the booked reserves from Actuarial.
-*3 | Close the year | RITC at 36 months | Finance closes the year of account by reinsurance to close (RITC).
+*3 | Close the year | RITC at 36 months | Finance normally closes the year of account at 36 months by reinsurance to close (RITC). A year can stay open.
 5 | Receive results | Distribution or cash call | Members receive profit distributions or are asked for more cash.
 3 | Prepare returns | Data platform | The data team supplies reporting data to Finance.
 4 | Receive returns | CMR, MDC, SecureShare | Finance files quarterly and annual returns with Lloyd's.
-5 | Receive filings | BEEDS and RegData | Finance files solvency and regulatory returns with the regulators.
+5 | Receive filings | Company returns only | The managing agent files its own company returns with the regulators. Syndicate solvency data goes to Lloyd's, which reports to the PRA.
 ```
 
 | Lane | System | How it is used | Data in | Data out |

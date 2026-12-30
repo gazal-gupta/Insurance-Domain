@@ -52,7 +52,7 @@ lanes: Client and retail broker | Placing broker | Slip leader | Other markets |
 2 | Raise the endorsement | With any premium change | The broker raises it on the placing platform with any additional premium (AP) or return premium (RP).
 *3 | Review and agree | Leader decides | The slip leader reviews and agrees. Email agreement that is never recorded on the platform causes problems later.
 4 | Agreement parties | Only for Part 2 changes | Part 2 changes also need the named agreement parties.
-4 | Followers | Only for Part 3 changes | Part 3 changes need every follower. For Part 1 and 2 changes, followers are only notified.
+4 | Followers | Only for Part 3 changes | Part 3 changes need every follower. For Part 1 and 2 changes, followers are told only where the agreement schedule requires it.
 *2 | Submit AP or RP | For processing | The broker submits the premium change to Velonetic. Additional premium must be collected and return premium paid.
 5 | Send messages | All carriers updated | Velonetic sends updated signing messages. Each carrier must update its own policy system.
 2 | Issue to client | Endorsement document | The broker issues the endorsement to the client.

@@ -218,7 +218,7 @@ flowchart TD
 
 ```mermaid
 flowchart LR
- A[Contract bound, CDR fields complete] --> B[Broker submits premium advice: LPAN or ACORD EBOT]
+ A[Contract bound, CDR fields complete] --> B[Broker submits premium advice: LPAN]
  B --> C[Velonetic validates tax and regulatory data]
  C --> D[Signing number and date assigned]
  D --> E[USM to carriers and BSM to broker]
@@ -227,7 +227,7 @@ flowchart LR
 
 | Term | Meaning | Note |
 |---|---|---|
-| **LPAN** | London Premium Advice Note: the paper-era premium advice to the bureau [certain] | Still in use, but messaging (EBOT) is the target |
+| **LPAN** | London Premium Advice Note: the paper-era premium advice to the bureau [certain] | Still the normal route. Electronic messaging is the longer-term target |
 | **EBOT / ECOT** | ACORD Electronic Back Office Transactions (premium) and Electronic Claims Office Transactions (claims) [certain] | The building blocks of non-paper processing |
 | **BSND** | Bureau Signing Number and Date: the reference given when the bureau signs a premium [likely] | Links premium, tax and later claims |
 | **USM / BSM** | Underwriter Signing Message and Broker Signing Message: confirmations of what was signed [likely] | Carriers reconcile their books against the USM |
@@ -409,7 +409,7 @@ The third link is **mutual**. It protects policyholders if a member cannot pay i
 **What survived and matters now**:
 1. **CDR v3.3 (May 2026)**, now covering treaty reinsurance [certain]. The LMG published a full-lifecycle CDR update in October 2026 [certain].
 2. **Structured MRC v3 data**, so that contract data flows to the CDR without rekeying [certain].
-3. **ACORD EBOT and ECOT messaging**, plus direct broker-to-carrier APIs [likely].
+3. **ACORD EBOT and ECOT messaging where supported**, plus direct broker-to-carrier APIs [likely].
 4. **Operational resilience of central services** while legacy systems run, to at least 2030 [likely].
 
 For the full story and lessons, see Module 32.
@@ -494,7 +494,7 @@ Each scenario follows the same method: **situation → hypothesis → data reque
 
 **Recommendation**: move the budget from "waiting for the central platform" to four items:
 1. CDR v3.3 compliance in your own data.
-2. ACORD EBOT and ECOT messaging.
+2. ACORD EBOT and ECOT messaging, where supported.
 3. An API-ready underwriting workbench.
 4. Operational resilience, including exit plans for third parties and Velonetic dependency mapping.
 

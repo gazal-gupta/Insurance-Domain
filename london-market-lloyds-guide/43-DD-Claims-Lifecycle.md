@@ -140,10 +140,10 @@ lanes: Insured and claims broker | Lloyd's lead | Second lead and company | Loss
 1 | Notify the loss | FNOL via CLASS and ECF | The insured tells the claims broker, who sends the first notification of loss (FNOL) with the UMR.
 *2 | Check cover | Complex under CLA? | The Lloyd's lead checks coverage and whether the claim is complex under the Claims Lead Arrangements (CLA).
 3 | Join as second lead | Complex claims only | The second Lloyd's lead receives the complex claim from the lead and reviews it with them.
-4 | Investigate | Preliminary report | The lead appoints the adjuster, agreed with the second lead. The adjuster reports and advises a reserve.
+4 | Investigate | Preliminary report | The lead tells the second lead who it plans to appoint. The second lead may object on reasonable grounds. The adjuster reports and advises a reserve.
 2 | Inform the market | Followers and reinsurers | The lead shares findings with the company market lead. The reinsurance team is told of the large loss.
 4 | Report the amount | Final report | The adjuster sends the final report with the value of the loss.
-*3 | Agree settlement | Both Lloyd's leads | The two Lloyd's leads agree the amount. This binds the Lloyd's followers.
+*3 | Agree settlement | Both Lloyd's leads | The two Lloyd's leads agree the amount. This binds the Lloyd's followers. Company insurers agree their own shares.
 1 | Pay the insured | Through the broker | The broker is told the settlement is agreed and the claim is paid to the insured.
 5 | Collect recoveries | Cash calls | The reinsurance team claims the reinsured share and makes cash calls.
 ```

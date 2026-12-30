@@ -97,9 +97,9 @@ lanes: Cedant | Reinsurance broker | Broker analytics | Lead reinsurer | Followi
 2 | Submit to the lead | Losses and structure | The broker sends the modelled losses and a proposed layer structure to a lead reinsurer at Lloyd's.
 *4 | Model and quote | Price for each layer | The lead runs its own model, checks capacity and quotes each layer: expected loss, capital load and margin.
 2 | Recommend | Structure and price | The broker recommends a structure and price to the cedant.
-*1 | Give a firm order | Accept the terms | The cedant instructs the broker to place on the agreed terms.
+*1 | Set firm order terms | Accept the terms | The cedant instructs the broker to place on the agreed firm order terms.
 5 | Fill each layer | Written lines | Followers write lines layer by layer. Each layer is a separate subscription, and signing down applies to each.
-2 | Confirm and sign | Contract and data | The broker confirms the final placement and security to the cedant, then completes wording, signing and treaty data.
+2 | Confirm and sign | Contract and data | The cedant approves the signed lines and security. The broker then completes wording, signing and treaty data.
 ```
 
 | Step | Expert detail |

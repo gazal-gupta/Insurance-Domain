@@ -263,7 +263,7 @@ flowchart TD
 | **Line** | UMR + syndicate number + insurer reference | Platform | PAS | Bureau signing; finance |
 | **Premium transaction** | **SND** (and **OSND** link) | Bureau | Accounting | Ledger; credit control |
 | **Exposure** | Location ID (geocode), IMO number, aircraft serial | Submission / bordereaux | Exposure data store | Cat models; RDS; capital |
-| **Binder** | Binder UMR; coverholder ID | Broker / ATLAS | DA contract register | Bordereaux validation |
+| **Binder** | Binder UMR; coverholder ID | Broker / DCOM | DA contract register | Bordereaux validation |
 | **Certificate** | Coverholder certificate number | Coverholder system | DA data store | Exposure, finance, claims |
 | **Claim** | **UCR**; transaction reference **TR** | Bureau / claims system | Claims system | Reserving; RI; finance |
 | **Event** | Catastrophe event code | Market / MA | Claims system | RI recoveries; reporting |

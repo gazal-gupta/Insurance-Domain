@@ -51,7 +51,7 @@ For Lloyd's and most subscription company business, Velonetic does this centrall
 ```swimlane
 title: Premium from bind to syndicate cash
 lanes: Broker accounts | Velonetic and Lloyd's | Central settlement | Managing agent
-1 | Send premium advice | LPAN or ACORD EBOT | The broker sends the London Premium Advice Note with documents, or an ACORD EBOT message.
+1 | Send premium advice | LPAN and documents | The broker sends the London Premium Advice Note (LPAN) with documents. Electronic EBOT messages were planned for central processing but are not the standard route.
 2 | Apply tax and coding | Lloyd's rules | Tax, regulatory and risk coding rules are applied to the transaction.
 *2 | Check against contract | Query if wrong | Wrong or missing data goes back to the broker as a query. The broker corrects and resubmits. Queries drive most cost.
 2 | Sign the premium | Signing number and date | The signed transaction gets a signing number and date.
@@ -60,9 +60,11 @@ lanes: Broker accounts | Velonetic and Lloyd's | Central settlement | Managing a
 4 | Reconcile and chase | Credit control | The managing agent matches each USM to its own booking and chases unpaid items.
 ```
 
+**The business problem:** the Lloyd's Market Association reported in April 2026 that only 43% of premium payments were made on time [likely].
+
 | Step | Actor | What happens | Output | Where it breaks |
 |---|---|---|---|---|
-| 1 | Broker | Submits the premium advice. **LPAN** is the London Premium Advice Note, the older form. **EBOT** is the ACORD electronic message [certain] | Submission | Data missing or different from the MRC |
+| 1 | Broker | Submits the premium advice. **LPAN** is the London Premium Advice Note, the route used today [likely]. **EBOT** is the ACORD electronic message. Velonetic planned it for a later Blueprint Two phase [certain] | Submission | Data missing or different from the MRC |
 | 2 | Velonetic and Lloyd's | Apply tax, regulatory and coding rules | Coded transaction | Wrong risk codes or tax treatment |
 | 3 | Velonetic | Checks data against the contract | Pass or query | **Queries are the main cost driver**: each one adds days and manual work [likely] |
 | 4 | Velonetic | Signs the transaction and gives it a **signing number and date** [likely] | Signed transaction | |
@@ -175,7 +177,7 @@ This is why CFOs care about bind-to-cash time.
 
 **AI and data levers**:
 - CDR-complete data at bind.
-- EBOT messaging.
+- EBOT messaging, where the counterparty and service support it.
 - Automatic USM matching.
 - An agent that predicts and prevents queries by checking a submission against the MRC before it is sent.
 
@@ -191,7 +193,7 @@ This is why CFOs care about bind-to-cash time.
 
 **Answers**
 
-1. An LPAN is the London Premium Advice Note, the older form. An EBOT is the ACORD electronic premium message.
+1. An LPAN is the London Premium Advice Note, used for central processing today. An EBOT is the ACORD electronic premium message, used by some firms directly and planned for central processing.
 2. USM is the Underwriter Signing Message, sent to carriers. BSM is the Broker Signing Message, sent to the broker.
 3. £5m from the broker to the market.
 4. Control and speed for its own book; possibly lower central charges.
