@@ -32788,6 +32788,136 @@ flowchart TD
 </tbody>
 </table></div>
 <p><strong>Do not pitch:</strong> a plan that depends on a new central platform by a set date.</p>
+<h2 id="m62-7-technology-roadmap-after-blueprint-two">7. Technology roadmap after Blueprint Two</h2>
+<p><strong>The key fact: Velonetic has not published dated releases for moving the market to the new platform.</strong> In September 2026 its stated priority was to continue developing the incremental delivery roadmap. <span class="tag tag-certain">certain</span> Why the original programme failed is in <a href="#m32">Module 32</a>.</p>
+<h3 id="m62-7-1-what-was-kept">7.1 What was kept</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Built or agreed under Blueprint Two</th>
+<th>Position now</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core build of 12 cloud applications, completed May 2025, plus a billing component added later</td>
+<td>Kept, to be brought live in stages <span class="tag tag-certain">certain</span></td>
+</tr>
+<tr>
+<td>London Market Core Platform (cloud platform for premiums, claims and settlement)</td>
+<td>Kept; more than 100 old applications still need rework or replacement <span class="tag tag-certain">certain</span></td>
+</tr>
+<tr>
+<td>Testing</td>
+<td>Most Velonetic test cycles done by end 2025, with about three-quarters of core functions exposed; comparison testing of old against new is still needed <span class="tag tag-certain">certain</span></td>
+</tr>
+<tr>
+<td>Core Data Record</td>
+<td>Kept and extended <span class="tag tag-certain">certain</span></td>
+</tr>
+<tr>
+<td>One single switch-over</td>
+<td>Dropped <span class="tag tag-certain">certain</span></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="m62-7-2-the-new-approach">7.2 The new approach</h3>
+<div class="diagram" data-kind="flow-numbered"><div class="dbar"><span class="dleg"><i class="sw s-start"></i>Start <i class="sw s-step"></i>Step <i class="sw s-dec"></i>Decision <i class="sw s-end"></i>End · numbers show the step sequence</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  A["1. Keep old systems stable"] --&gt; B["2. Build a link layer between old and new"]
+  B --&gt; C["3. Run both and compare results"]
+  C --&gt; D["4. Move one component at a time"]
+  D --&gt; E["5. Full digital messaging for risk, premium and claims"]
+  classDef startc fill:#14243A,stroke:#14243A,color:#FFFFFF,stroke-width:1.5px
+  classDef stepc fill:#FFFFFF,stroke:#5A6577,color:#14243A,stroke-width:1px
+  classDef decc fill:#F4E9CC,stroke:#85610F,color:#14243A,stroke-width:2px
+  classDef endc fill:#DDE3EB,stroke:#14243A,color:#14243A,stroke-width:2px
+  class A startc
+  class B,C,D stepc
+  class E endc
+</pre></div></div>
+<p>This is the order implied by Velonetic's principles. Only the first step has dated work. Existing EDI messages stay until the market is confident in the replacement. <span class="tag tag-certain">certain</span> Treat the order as <span class="tag tag-likely">likely</span>.</p>
+<h3 id="m62-7-3-dated-items">7.3 Dated items</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>When</th>
+<th>Item</th>
+<th>Confidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H2 2026</td>
+<td>Cut outstanding security weaknesses by a further 40%; consolidate data centre platforms from five to four; replace two critical mainframe applications</td>
+<td><span class="tag tag-certain">certain</span> that it was planned; completion not confirmed</td>
+</tr>
+<tr>
+<td>By Q4 2026</td>
+<td>Upgrade the Insurers' Market Repository to the latest vendor versions</td>
+<td><span class="tag tag-certain">certain</span> that it was planned; completion not confirmed</td>
+</tr>
+<tr>
+<td>Not before Q4 2026</td>
+<td>Earliest expected market testing, with eight weeks' notice</td>
+<td><span class="tag tag-certain">certain</span> as stated in March 2026</td>
+</tr>
+<tr>
+<td>January 2027</td>
+<td>New central services contract (CPSA) issued for signature</td>
+<td><span class="tag tag-likely">likely</span></td>
+</tr>
+<tr>
+<td>1 April 2027</td>
+<td>CPSA in force</td>
+<td><span class="tag tag-likely">likely</span></td>
+</tr>
+<tr>
+<td>2027 onwards</td>
+<td>Component releases</td>
+<td>No published dates</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lloyd's strategy (section 1) sets the wider direction: open technology, common data standards and each firm choosing its own pace. <span class="tag tag-certain">certain</span> Velonetic also says it will develop an AI strategy. <span class="tag tag-certain">certain</span></p>
+<h3 id="m62-7-4-what-a-firm-should-do-in-2027">7.4 What a firm should do in 2027</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Priority</th>
+<th>Action</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Keep current EDI and Write Back connections healthy</td>
+<td>They will carry the business for some time</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Map policy, claim and delegated authority data to the Core Data Record</td>
+<td>Useful under any roadmap</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Put an integration layer between own systems and market services</td>
+<td>A change by Velonetic then does not force a rebuild</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Plan budget and people for running old and new together</td>
+<td>Comparison testing takes staff time</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Review the CPSA, including change and testing obligations</td>
+<td>It governs how future change reaches the firm</td>
+</tr>
+</tbody>
+</table></div>
+<p>These actions are my recommendation. <span class="tag tag-likely">likely</span></p>
 <h2 id="m62-sources">Sources</h2>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://skadden.com/-/media/files/publications/2026/04/lloyds-of-london-new-five-year-strategy/lloydsstrategybrochure.pdf">Lloyd's strategy 2026 (copy hosted by Skadden)</a></li>
@@ -32802,6 +32932,7 @@ flowchart TD
 <li><a target="_blank" rel="noopener" href="https://sonr.global/lloyds-lab">Lloyd's Lab Cohort 18</a></li>
 <li><a target="_blank" rel="noopener" href="https://datamatters.sidley.com/2026/04/16/uk-operational-incident-and-third-party-reporting-rules-what-firms-should-do-now">Operational incident reporting (Sidley)</a></li>
 <li><a target="_blank" rel="noopener" href="https://bankofengland.co.uk/news/2026/july/pra-and-fca-propose-new-captive-insurance-regime-to-drive-uk-growth-and-competitiveness">Captive regime (Bank of England)</a></li>
+<li><a target="_blank" rel="noopener" href="https://velonetic.co.uk/sites/default/files/2026-03/Velonetic%20Market%20Update%20%26%202025%20Annual%20Processing%20Stats%203.pdf">Velonetic market update, 2025 results (March 2026)</a></li>
 </ul></div><div class="notes"><label for="note-62">My notes for module 62</label><textarea id="note-62" class="persist" rows="4" placeholder="Key points, client questions, things to verify…"></textarea></div></section><section class="module" id="m20" data-mid="20"><header class="modhead"><span class="modnum">Module 20</span><h1>Market Landscape, Strategic Trends and Outlook 2027–2030</h1><label class="complete"><input type="checkbox" class="persist modcheck" id="done-20" data-mid="20"> Mark as complete</label></header><div class="prose"><div class="table-wrap"><table>
 <thead>
 <tr>

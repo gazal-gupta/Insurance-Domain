@@ -71,6 +71,57 @@ These are my judgements, not market announcements. [likely]
 
 **Do not pitch:** a plan that depends on a new central platform by a set date.
 
+## 7. Technology roadmap after Blueprint Two
+
+**The key fact: Velonetic has not published dated releases for moving the market to the new platform.** In September 2026 its stated priority was to continue developing the incremental delivery roadmap. [certain] Why the original programme failed is in [Module 32](32-Lloyds-Digital-Transformation-Failures-and-Lessons.md).
+
+### 7.1 What was kept
+
+| Built or agreed under Blueprint Two | Position now |
+|---|---|
+| Core build of 12 cloud applications, completed May 2025, plus a billing component added later | Kept, to be brought live in stages [certain] |
+| London Market Core Platform (cloud platform for premiums, claims and settlement) | Kept; more than 100 old applications still need rework or replacement [certain] |
+| Testing | Most Velonetic test cycles done by end 2025, with about three-quarters of core functions exposed; comparison testing of old against new is still needed [certain] |
+| Core Data Record | Kept and extended [certain] |
+| One single switch-over | Dropped [certain] |
+
+### 7.2 The new approach
+
+```mermaid
+flowchart TD
+  A[Keep old systems stable] --> B[Build a link layer between old and new]
+  B --> C[Run both and compare results]
+  C --> D[Move one component at a time]
+  D --> E[Full digital messaging for risk, premium and claims]
+```
+
+This is the order implied by Velonetic's principles. Only the first step has dated work. Existing EDI messages stay until the market is confident in the replacement. [certain] Treat the order as [likely].
+
+### 7.3 Dated items
+
+| When | Item | Confidence |
+|---|---|---|
+| H2 2026 | Cut outstanding security weaknesses by a further 40%; consolidate data centre platforms from five to four; replace two critical mainframe applications | [certain] that it was planned; completion not confirmed |
+| By Q4 2026 | Upgrade the Insurers' Market Repository to the latest vendor versions | [certain] that it was planned; completion not confirmed |
+| Not before Q4 2026 | Earliest expected market testing, with eight weeks' notice | [certain] as stated in March 2026 |
+| January 2027 | New central services contract (CPSA) issued for signature | [likely] |
+| 1 April 2027 | CPSA in force | [likely] |
+| 2027 onwards | Component releases | No published dates |
+
+Lloyd's strategy (section 1) sets the wider direction: open technology, common data standards and each firm choosing its own pace. [certain] Velonetic also says it will develop an AI strategy. [certain]
+
+### 7.4 What a firm should do in 2027
+
+| Priority | Action | Why |
+|---|---|---|
+| 1 | Keep current EDI and Write Back connections healthy | They will carry the business for some time |
+| 2 | Map policy, claim and delegated authority data to the Core Data Record | Useful under any roadmap |
+| 3 | Put an integration layer between own systems and market services | A change by Velonetic then does not force a rebuild |
+| 4 | Plan budget and people for running old and new together | Comparison testing takes staff time |
+| 5 | Review the CPSA, including change and testing obligations | It governs how future change reaches the firm |
+
+These actions are my recommendation. [likely]
+
 ## Sources
 
 - [Lloyd's strategy 2026 (copy hosted by Skadden)](https://skadden.com/-/media/files/publications/2026/04/lloyds-of-london-new-five-year-strategy/lloydsstrategybrochure.pdf)
@@ -85,3 +136,4 @@ These are my judgements, not market announcements. [likely]
 - [Lloyd's Lab Cohort 18](https://sonr.global/lloyds-lab)
 - [Operational incident reporting (Sidley)](https://datamatters.sidley.com/2026/04/16/uk-operational-incident-and-third-party-reporting-rules-what-firms-should-do-now)
 - [Captive regime (Bank of England)](https://bankofengland.co.uk/news/2026/july/pra-and-fca-propose-new-captive-insurance-regime-to-drive-uk-growth-and-competitiveness)
+- [Velonetic market update, 2025 results (March 2026)](https://velonetic.co.uk/sites/default/files/2026-03/Velonetic%20Market%20Update%20%26%202025%20Annual%20Processing%20Stats%203.pdf)
