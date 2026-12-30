@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" class="pd" viewBox="0 0 480 752" width="480" height="752" role="img" aria-labelledby="quote-to-bind-title quote-to-bind-desc">
 <title id="quote-to-bind-title">Personal lines: quote to bind</title>
-<desc id="quote-to-bind-desc">Asks for a quote. Adds data, checks identity. Does a referral rule apply?. Prices the policy. Decides whether to buy. Takes payment, sends documents. Policy is live.</desc>
+<desc id="quote-to-bind-desc">Asks for a quote. Checks claims, ID, sanctions. Does a referral rule apply?. Prices the policy. Decides whether to buy. Discloses terms, takes payment. Live: cooling-off starts.</desc>
 <style>.pd{--i:var(--ink,#191F2B);--m:var(--muted,#5c6675);--p:var(--panel,#fff);--a:var(--accent,#0f7b83);display:block;width:100%;max-width:480px;height:auto;margin:16px auto;font-family:system-ui,sans-serif}
 @media (prefers-color-scheme:dark){.pd{--i:var(--ink,#E9EBEF);--m:var(--muted,#98A2B3);--p:var(--panel,#171b23);--a:var(--accent,#3fb4bd)}}
 .pd rect{fill:var(--p);stroke:var(--m)}.pd .focal{stroke:var(--a);stroke-width:2}.pd .side{stroke-dasharray:4 3}
@@ -13,7 +13,7 @@
 <path class="ln" d="M156 72V120" marker-end="url(#quote-to-bind-a)"/>
 <rect x="24" y="120" width="264" height="64" rx="8"/>
 <text class="tag" x="156" y="144">CODE</text>
-<text class="t" x="156" y="168">Adds data, checks identity</text>
+<text class="t" x="156" y="168">Checks claims, ID, sanctions</text>
 <path class="ln" d="M156 184V232" marker-end="url(#quote-to-bind-a)"/>
 <rect class="focal" x="24" y="232" width="264" height="64" rx="8"/>
 <text class="tag" x="156" y="256">CODE</text>
@@ -41,8 +41,8 @@
 <text class="tag l" x="168" y="548">YES</text>
 <rect x="24" y="568" width="264" height="64" rx="8"/>
 <text class="tag" x="156" y="592">CODE</text>
-<text class="t" x="156" y="616">Takes payment, sends documents</text>
+<text class="t" x="156" y="616">Discloses terms, takes payment</text>
 <path class="ln" d="M156 632V680" marker-end="url(#quote-to-bind-a)"/>
 <rect x="24" y="680" width="264" height="64" rx="32"/>
-<text class="t" x="156" y="718">Policy is live</text>
+<text class="t" x="156" y="718">Live: cooling-off starts</text>
 </svg>

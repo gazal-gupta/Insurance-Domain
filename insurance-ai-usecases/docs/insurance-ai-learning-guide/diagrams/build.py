@@ -8,12 +8,12 @@ from html import escape as e
 FLOWS = {
  "quote-to-bind": ("Personal lines: quote to bind", [
    dict(who="CUSTOMER", title="Asks for a quote"),
-   dict(who="CODE", title="Adds data, checks identity"),
+   dict(who="CODE", title="Checks claims, ID, sanctions"),
    dict(who="CODE", title="Does a referral rule apply?", focal=True, loop=("YES", "Underwriter:", "hours to days")),
    dict(who="CODE", title="Prices the policy", wait="NO"),
    dict(who="CUSTOMER", title="Decides whether to buy", exit=("NO", "Sale lost", "")),
-   dict(who="CODE", title="Takes payment, sends documents", wait="YES"),
-   dict(who="", title="Policy is live")]),
+   dict(who="CODE", title="Discloses terms, takes payment", wait="YES"),
+   dict(who="", title="Live: cooling-off starts")]),
  "broker-submission-to-bind": ("Commercial and specialty: submission to bind", [
    dict(who="BROKER", title="Emails a submission"),
    dict(who="OPERATIONS", title="Logs it: already quoting?", wait="QUEUE 1-3 DAYS", exit=("YES", "Decline the", "second broker")),
@@ -21,7 +21,8 @@ FLOWS = {
    dict(who="UNDERWRITER", title="Assesses the risk", wait="CHASING 2-10 DAYS"),
    dict(who="UNDERWRITER", title="Prices: within authority?", loop=("NO", "Refer to senior", "1-5 days")),
    dict(who="BROKER AND CLIENT", title="Quote, negotiate, firm order", wait="YES"),
-   dict(who="UNDERWRITING", title="Binds and issues documents")]),
+   dict(who="CODE", title="Screens for sanctions"),
+   dict(who="UNDERWRITING", title="Binds, tracks subjectivities")]),
  "claim-to-settlement": ("Claims: first notice to payment", [
    dict(who="CUSTOMER", title="Reports a loss"),
    dict(who="CLAIMS INTAKE", title="Takes details, finds policy"),
@@ -29,7 +30,8 @@ FLOWS = {
    dict(who="HANDLER", title="Collects documents, assesses", wait="YES, THEN 3-14 DAYS"),
    dict(who="HANDLER", title="Fraud or complexity?", exit=("YES", "Fraud team", "(see 56.2)")),
    dict(who="HANDLER", title="Reserve within authority?", wait="NO", loop=("NO", "Team leader", "queue")),
-   dict(who="CODE", title="Pays the customer", wait="YES")]),
+   dict(who="CODE", title="Screens for sanctions", wait="YES"),
+   dict(who="CODE", title="Pays the customer")]),
 }
 STYLE = """.pd{--i:var(--ink,#191F2B);--m:var(--muted,#5c6675);--p:var(--panel,#fff);--a:var(--accent,#0f7b83);display:block;width:100%;max-width:480px;height:auto;margin:16px auto;font-family:system-ui,sans-serif}
 @media (prefers-color-scheme:dark){.pd{--i:var(--ink,#E9EBEF);--m:var(--muted,#98A2B3);--p:var(--panel,#171b23);--a:var(--accent,#3fb4bd)}}

@@ -146,11 +146,13 @@ flowchart LR
         Q9["Review price"] --> Q10{"Buy?<br/>customer"}
     end
     subgraph SYS["Rating and policy system"]
-        Q3["Enrich from<br/>data vendors"] --> Q4["Validate and<br/>screen identity"]
+        Q3["Enrich: data vendors,<br/>claims history (CUE)"] --> Q4["Check identity<br/>and sanctions"]
         Q4 --> Q5{"Referral rule<br/>triggered?<br/>code"}
         Q5 -->|no| Q6["Rate"]
-        Q6 --> Q9
-        Q11["Take payment,<br/>issue documents"] --> Q12(["Policy live"])
+        Q6 --> Q13["Show product information,<br/>demands and needs"]
+        Q13 --> Q9
+        Q11["Take payment,<br/>issue documents"] --> Q14["Motor: update the<br/>Motor Insurance Database"]
+        Q14 --> Q12(["Policy live,<br/>cooling-off starts"])
     end
     subgraph OPS["Referral desk"]
         Q7["Review referral"] --> Q8{"Accept, load<br/>or decline?<br/>underwriter"}
@@ -163,7 +165,7 @@ flowchart LR
 
     classDef code fill:#14532d,color:#fff
     classDef human fill:#1e3a5f,color:#fff
-    class Q3,Q4,Q5,Q6,Q11 code
+    class Q3,Q4,Q5,Q6,Q11,Q13,Q14 code
     class Q8,Q10 human
 ```
 
@@ -247,9 +249,11 @@ flowchart LR
         N6 --> N7["Price"]
         N7 --> N8{"Within<br/>authority?"}
         N8 -->|no| N9["Refer to senior"]
-        N9 --> N10["Quote"]
+        N9 --> N10["Quote, with<br/>subjectivities"]
         N8 -->|yes| N10
-        N14["Bind"] --> N15["Issue documents,<br/>book premium"]
+        N16["Sanctions check"] --> N14["Bind: record<br/>subjectivities"]
+        N14 --> N15["Issue documents<br/>(London: MRC),<br/>book premium"]
+        N15 --> N17["Track subjectivities<br/>to completion"]
     end
     N1 -.->|"queue<br/>1-3 days"| N2
     N3 -->|clear| N4
@@ -258,7 +262,7 @@ flowchart LR
     N6 -.->|"chase broker<br/>2-10 days"| N6
     N9 -.->|"referral queue<br/>1-5 days"| N10
     N10 --> N12
-    N13 -->|yes| N14
+    N13 -->|yes| N16
 
     classDef human fill:#1e3a5f,color:#fff
     class N3,N5,N8,N13 human
@@ -568,6 +572,7 @@ flowchart LR
 | 5 | Clearance and market practice on competing broker submissions | **B** — standard commercial practice | Varies by market; check the firm's own rules |
 | 6 | The four-level ladder (assist, augment, automate within a guard, orchestrate) | **⚠️ D — argued construction** | Aligned to the reversibility ladder of §22.5 |
 | 7 | The benefit ranges in §55.9 | **⚠️ D — illustrative** | Derived from the constructed tables |
+| 8 | UK controls on the maps: claims-history (CUE) and sanctions checks, product information and cooling-off, Motor Insurance Database, subjectivities and contract certainty | **B** | [Insurer privacy notice](https://www.hastingsdirect.com/legal/privacy-notice/); [FCA ICOBS 6](https://handbook.fca.org.uk/handbook/icobs6); [Lloyd's contract certainty](https://www.lloyds.com/market-resources/requirements-and-standards/lloyds-requirements-of-the-council/operating-at-lloyds/performance-management/mr-contracts-certainty). Where screening sits varies by insurer |
 
 ---
 
