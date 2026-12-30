@@ -258,8 +258,10 @@ Useful because it shows the market is converging on the loss-ratio argument — 
 | Firm | Position | Grade |
 |---|---|---|
 | **Bain** (Global Insurance Report 2026) | **"Lowering the cost of risk is the new basis of competition."** Four levers: claims, distribution, operating expenses, capital. The value chain is fragmenting; integrated carriers can no longer assume they keep the best profit pools | B |
-| **McKinsey** (insurance blog, 8 June 2026) | Agentic AI moves commercial and specialty from manual case-by-case underwriting to a **"machine-first, human-governed"** model. Quoting times from >1 month to days; some P&C models quoting in 1–2 hours vs 2–3 days | B |
-| **BCG** (Executive Perspectives, P&C, March 2026) | Agentic AI adopters can improve **combined ratios by 1–2.5 points**, per a survey of P&C commercial executives. AI spend as a share of revenue set to triple in 2026 | B/C |
+| **McKinsey** (insurance blog, 8 June 2026) | Agentic AI moves commercial and specialty from manual case-by-case underwriting to a **"machine-first, human-governed"** model. | B |
+| **McKinsey** ([AI in insurance: implications for investors](https://www.mckinsey.com/industries/financial-services/our-insights/ai-in-insurance-understanding-the-implications-for-investors), 4 February 2026) | Written about managing general agents: risk-engineering tools cut quoting times from over a month to days; some commercial and specialty P&C models with predictive win rates quote in 1–2 hours instead of 2–3 days | B |
+| **BCG** ([Always-on portfolio management](https://www.bcg.com/publications/2026/agentic-ai-pc-insurance-portfolio-management), 30 June 2026) | **An estimate, not an outcome:** agentic AI adopters stand to improve **combined ratios by 1%–2.5%** (GPW growth 1%–3%), from a survey of executives, **for portfolio management only** | C |
+| **BCG** (Executive Perspectives, P&C, March 2026) | AI spend as a share of revenue set to triple in 2026 | B/C |
 | **Capgemini** (World P&C Insurance Report 2026) | "Intelligence trailblazers" show up to **21% higher revenue growth and 51% greater share-price gains** over three years. 61% of underwriters struggle to improve quote-to-bind; 64% of adjusters miss turnaround targets | B |
 | **Deloitte** (Future of Insurance 2035) | Value moves **beyond risk transfer toward prevention, resilience and long-term financial security**, across five shifts: distribution, products, engagement, operations, ecosystems | B |
 | *Attributed to Deloitte and BCG by trade press* | A carrier starting now can recover **3–5 points of combined ratio within 36 months** | **C — do not use in a client room without opening the source** |
@@ -267,7 +269,7 @@ Useful because it shows the market is converging on the loss-ratio argument — 
 **How to read this table as a strategist, not a reader.** Two observations worth more than the figures:
 
 1. **Bain's framing is the loss-ratio argument in commercial language.** "The cost of risk" *is* the loss ratio. When the market's framing and your arithmetic agree, lead with the arithmetic — it is more defensible and it is yours.
-2. **BCG's 1–2.5 combined-ratio points is a _combined_ claim, and combined ratios hide which lever moved.** Ask the question the report does not: *how much of that is expense and how much is loss?* On this book, 1–2.5 points is £5–12.5m — which is Initiative-B-scale, and therefore implies loss-ratio movement, not just productivity. **That inference is the kind of thing a strategist says out loud and a reader does not.**
+2. **BCG's 1–2.5% combined-ratio estimate (portfolio management only) is a _combined_ claim, and combined ratios hide which lever moved.** Ask the question the report does not: *how much of that is expense and how much is loss?* On this book, 1–2.5 points is £5–12.5m — which is Initiative-B-scale, and therefore implies loss-ratio movement, not just productivity. **That inference is the kind of thing a strategist says out loud and a reader does not.**
 
 ---
 
@@ -682,9 +684,9 @@ Confidence grades per the [guide's source discipline](./README.md#source-discipl
 | 1 | US P&C combined ratio 99% Q1 2025; premium growth 5.5%/4%; ROE ~10% | B | Swiss Re Institute, US P&C outlook (July 2025) |
 | 2 | Swiss Re P&C Re combined ratio 79.4% FY2025, 76.7% H1 2026 | B | Swiss Re results / reinsurance trade press |
 | 3 | Global real premium growth ~2.6% avg 2025–26 vs 4.6% 2024; competitive phase of the cycle ahead | B | Swiss Re *sigma* 03/2025 and 5/2024 |
-| 4 | McKinsey: "machine-first, human-governed" commercial & specialty underwriting; quoting >1 month → days; 1–2 hrs vs 2–3 days | B | McKinsey insurance blog, 8 June 2026 |
+| 4 | McKinsey: "machine-first, human-governed" commercial & specialty underwriting (8 June); quoting >1 month → days and 1–2 hrs vs 2–3 days (4 February, about MGAs) | B | McKinsey insurance blog, 8 June 2026; McKinsey investor article, 4 February 2026 |
 | 5 | Bain: "lowering the cost of risk is the new basis of competition"; four levers; profit-pool fragmentation | B | Bain Global Insurance Report 2026 |
-| 6 | BCG: agentic AI adopters improve combined ratio 1–2.5 points; AI spend share of revenue triples in 2026 | B/C | BCG Executive Perspectives, P&C, March 2026 |
+| 6 | BCG: agentic portfolio management estimated to improve combined ratio 1%–2.5%; AI spend share of revenue triples in 2026 | C (estimate) / B/C (spend) | BCG article, 30 June 2026; BCG Executive Perspectives, P&C, March 2026 |
 | 7 | Capgemini: "intelligence trailblazers" +21% revenue growth, +51% share-price gains over 3 yrs; 61% of underwriters / 64% of adjusters pain figures | B | Capgemini World P&C Insurance Report 2026 (19th edition) |
 | 8 | Deloitte: value moves beyond risk transfer to prevention, resilience, financial security; five shifts | B | Deloitte *Future of Insurance 2035* |
 | 9 | **"3–5 points of combined ratio within 36 months," attributed to Deloitte and BCG** | **C — searched again, still unlocatable** | A second targeted search returned only the same vendor-blog phrasing; **no BCG or Deloitte source carries it.** It propagates as *"reports from Deloitte and BCG suggest…"* with neither firm's source attached — the exact pattern the standing rules warn about. Use it in [Drill 3](#113-defense-drills) *as a benchmark to interrogate*, **never as an assertion** |
