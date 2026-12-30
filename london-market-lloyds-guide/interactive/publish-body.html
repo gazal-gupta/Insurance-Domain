@@ -32461,6 +32461,94 @@ flowchart TD
 <li>Which connection would stop the business if it failed for a week?</li>
 </ol>
 <p><strong>Start here with a client:</strong> draw their real version of section 1, and mark each line as portal, file, message or API. The portals and files with high volume are your first improvement cases. <span class="tag tag-likely">likely</span></p>
+<h2 id="m61-10-managing-agent-view">10. Managing agent view</h2>
+<p>The same connections, seen from one managing agent. Each arrow shows how data travels: portal, file, message or API. Methods follow section 2. Owners and failure effects are typical patterns, so confirm them with the client. <span class="tag tag-likely">likely</span></p>
+<h3 id="m61-10-1-what-comes-in">10.1 What comes in</h3>
+<div class="diagram" data-kind="flow-numbered"><div class="dbar"><span class="dleg"><i class="sw s-start"></i>Start <i class="sw s-step"></i>Step <i class="sw s-dec"></i>Decision <i class="sw s-end"></i>End · numbers show the step sequence</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  PP["1. Placing platforms"] --&gt;|API or export| MA["6. Managing agent"]
+  BR["2. Broker"] --&gt;|Email and files| MA
+  VE["3. Velonetic"] --&gt;|Messages and files| MA
+  CH["4. Coverholders and claims firms"] --&gt;|Bordereaux files| MA
+  RB["5. Reinsurance broker"] --&gt;|Messages or email| MA
+  classDef startc fill:#14243A,stroke:#14243A,color:#FFFFFF,stroke-width:1.5px
+  classDef stepc fill:#FFFFFF,stroke:#5A6577,color:#14243A,stroke-width:1px
+  classDef decc fill:#F4E9CC,stroke:#85610F,color:#14243A,stroke-width:2px
+  classDef endc fill:#DDE3EB,stroke:#14243A,color:#14243A,stroke-width:2px
+  class PP,BR,VE,CH,RB startc
+  class MA endc
+</pre></div></div>
+<h3 id="m61-10-2-what-goes-out">10.2 What goes out</h3>
+<div class="diagram" data-kind="flow"><div class="dbar"><span class="dleg">Map view · use Enlarge to zoom</span><button type="button" class="btn small enlarge">Enlarge</button></div><div class="dwrap"><pre class="mermaid">%%{init: {"theme": "base", "themeVariables": {"fontFamily": "Arial, Helvetica, sans-serif", "fontSize": "16px", "primaryColor": "#FFFFFF", "primaryTextColor": "#14243A", "primaryBorderColor": "#5A6577", "secondaryColor": "#EDF0F4", "tertiaryColor": "#F3F5F8", "lineColor": "#4E5A6B", "edgeLabelBackground": "#FFFFFF", "clusterBkg": "#F6F8FB", "clusterBorder": "#9AA5B4", "actorBkg": "#14243A", "actorTextColor": "#FFFFFF", "actorBorder": "#14243A", "actorLineColor": "#9AA5B4", "signalColor": "#4E5A6B", "signalTextColor": "#14243A", "labelBoxBkgColor": "#EDF0F4", "noteBkgColor": "#F3F5F8", "noteTextColor": "#14243A", "noteBorderColor": "#9AA5B4", "sequenceNumberColor": "#FFFFFF"}, "flowchart": {"nodeSpacing": 45, "rankSpacing": 55, "padding": 14, "useMaxWidth": false}, "sequence": {"wrap": true, "width": 140, "actorMargin": 24, "actorFontSize": 15, "messageFontSize": 15, "noteFontSize": 14, "useMaxWidth": false, "mirrorActors": true}}}%%
+flowchart TD
+  MA[Managing agent] --&gt;|Platform or API| PP[Placing platforms]
+  MA --&gt;|Claim messages| VE[Velonetic]
+  MA --&gt;|Web returns| LL[Lloyd's Corporation]
+  MA --&gt;|Web returns| RG[PRA and FCA]
+  MA --&gt;|Files| RB[Reinsurance broker]
+</pre></div></div>
+<h3 id="m61-10-3-link-by-link">10.3 Link by link</h3>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Link</th>
+<th>System inside the managing agent</th>
+<th>Usual owner</th>
+<th>If it fails for one week</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Placing platforms</td>
+<td>Underwriting workbench, policy administration</td>
+<td>Underwriting operations</td>
+<td><strong>High</strong>: quotes slow down and contracts are keyed by hand</td>
+</tr>
+<tr>
+<td>Broker submissions</td>
+<td>Intake and email</td>
+<td>Underwriting operations</td>
+<td><strong>High</strong>: new business is delayed</td>
+</tr>
+<tr>
+<td>Velonetic premium messages</td>
+<td>Technical accounting</td>
+<td>Finance operations</td>
+<td><strong>Medium</strong>: reconciliation builds up; cash is checked by hand</td>
+</tr>
+<tr>
+<td>Velonetic claim alerts and Write Back</td>
+<td>Claims system</td>
+<td>Claims operations</td>
+<td><strong>High</strong>: claim agreements are delayed and customers wait longer</td>
+</tr>
+<tr>
+<td>Coverholder and claims firm bordereaux</td>
+<td>Delegated authority data platform</td>
+<td>Delegated authority team</td>
+<td><strong>Medium</strong>: data is late, so exposure and reserves are out of date</td>
+</tr>
+<tr>
+<td>Reinsurance</td>
+<td>Outwards reinsurance system</td>
+<td>Reinsurance team</td>
+<td><strong>Medium</strong>, <strong>High</strong> after a large event because recoveries are delayed</td>
+</tr>
+<tr>
+<td>Lloyd's and regulator returns</td>
+<td>Data platform, finance</td>
+<td>Finance and actuarial</td>
+<td><strong>Low</strong>, <strong>High</strong> in a week when a return is due</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="m61-10-4-how-to-use-this-in-a-client-meeting">10.4 How to use this in a client meeting</h3>
+<ol>
+<li>Mark each link with the client's real method and monthly volume.</li>
+<li>For every <strong>High</strong> link, ask for the manual fallback and the date it was last tested.</li>
+<li>Start improvements where volume is high and data is typed twice. Broker submissions and bordereaux are the usual first candidates. <span class="tag tag-likely">likely</span></li>
+<li>Treat Velonetic and the placing platforms as important third parties in the operational resilience plan. <span class="tag tag-likely">likely</span></li>
+</ol>
 <h2 id="m61-sources">Sources</h2>
 <ul>
 <li><a target="_blank" rel="noopener" href="https://velonetic.co.uk/blueprint-two/resources/write-back">Velonetic: Write Back</a></li>

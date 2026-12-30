@@ -134,6 +134,51 @@ lanes: Insurer (cedant) | Reinsurance broker | Message route | Reinsurer
 
 **Start here with a client:** draw their real version of section 1, and mark each line as portal, file, message or API. The portals and files with high volume are your first improvement cases. [likely]
 
+## 10. Managing agent view
+
+The same connections, seen from one managing agent. Each arrow shows how data travels: portal, file, message or API. Methods follow section 2. Owners and failure effects are typical patterns, so confirm them with the client. [likely]
+
+### 10.1 What comes in
+
+```mermaid
+flowchart LR
+  PP[Placing platforms] -->|API or export| MA[Managing agent]
+  BR[Broker] -->|Email and files| MA
+  VE[Velonetic] -->|Messages and files| MA
+  CH[Coverholders and claims firms] -->|Bordereaux files| MA
+  RB[Reinsurance broker] -->|Messages or email| MA
+```
+
+### 10.2 What goes out
+
+```mermaid
+flowchart LR
+  MA[Managing agent] -->|Platform or API| PP[Placing platforms]
+  MA -->|Claim messages| VE[Velonetic]
+  MA -->|Web returns| LL[Lloyd's Corporation]
+  MA -->|Web returns| RG[PRA and FCA]
+  MA -->|Files| RB[Reinsurance broker]
+```
+
+### 10.3 Link by link
+
+| Link | System inside the managing agent | Usual owner | If it fails for one week |
+|---|---|---|---|
+| Placing platforms | Underwriting workbench, policy administration | Underwriting operations | **High**: quotes slow down and contracts are keyed by hand |
+| Broker submissions | Intake and email | Underwriting operations | **High**: new business is delayed |
+| Velonetic premium messages | Technical accounting | Finance operations | **Medium**: reconciliation builds up; cash is checked by hand |
+| Velonetic claim alerts and Write Back | Claims system | Claims operations | **High**: claim agreements are delayed and customers wait longer |
+| Coverholder and claims firm bordereaux | Delegated authority data platform | Delegated authority team | **Medium**: data is late, so exposure and reserves are out of date |
+| Reinsurance | Outwards reinsurance system | Reinsurance team | **Medium**, **High** after a large event because recoveries are delayed |
+| Lloyd's and regulator returns | Data platform, finance | Finance and actuarial | **Low**, **High** in a week when a return is due |
+
+### 10.4 How to use this in a client meeting
+
+1. Mark each link with the client's real method and monthly volume.
+2. For every **High** link, ask for the manual fallback and the date it was last tested.
+3. Start improvements where volume is high and data is typed twice. Broker submissions and bordereaux are the usual first candidates. [likely]
+4. Treat Velonetic and the placing platforms as important third parties in the operational resilience plan. [likely]
+
 ## Sources
 
 - [Velonetic: Write Back](https://velonetic.co.uk/blueprint-two/resources/write-back)
