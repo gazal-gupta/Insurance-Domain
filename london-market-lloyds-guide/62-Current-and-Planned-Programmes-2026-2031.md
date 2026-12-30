@@ -87,12 +87,18 @@ These are my judgements, not market announcements. [likely]
 
 ### 7.2 The new approach
 
-```mermaid
-flowchart TD
-  A[Keep old systems stable] --> B[Build a link layer between old and new]
-  B --> C[Run both and compare results]
-  C --> D[Move one component at a time]
-  D --> E[Full digital messaging for risk, premium and claims]
+```swimlane
+title: Roadmap after Blueprint Two: supplier and firm
+lanes: Velonetic | Your firm (managing agent)
+1 | Keep old systems stable | 2026: security and upgrades | Security fixes, data centre consolidation and upgrades to old systems.
+2 | Map links and data | 2027: know what you use | List every connection to central services and map data to the Core Data Record.
+1 | Link old and new | No published date | A link layer lets old and new systems work together.
+2 | Add your own link layer | 2027 budget | Separate your systems from central services so a change there needs less change here.
+1 | Run both and compare | Earliest test: late 2026 | Market testing gets eight weeks' notice.
+*2 | Test with your own data | Fund dual running | Check premium and claim results from old and new match.
+*1 | Move one part at a time | No single switch-over | Components go live in stages. No release dates are published.
+2 | Adopt each component | With a fallback plan | Train staff and keep a manual route until results are proven.
+1 | Full digital messaging | Target state | Risk, premium and claim data pass between firms as messages.
 ```
 
 This is the order implied by Velonetic's principles. Only the first step has dated work. Existing EDI messages stay until the market is confident in the replacement. [certain] Treat the order as [likely].
