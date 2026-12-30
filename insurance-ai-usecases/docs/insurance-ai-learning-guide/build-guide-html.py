@@ -181,6 +181,8 @@ META = {
            "Protection, annuities and pension risk transfer, group risk and health drawn as process flows: which profit source each moves, when the result shows, and the approval-only rule for health authorisation."),
     "64": ("Requirements Gathering, Phase by Phase", "product",
            "Who to interview, what to ask and which fields to capture at every stage from intake to retirement; ten requirement types; one traceability matrix from source to test to Day-2 monitor; and a 36-template pack to copy."),
+    "65": ("Field Lessons from AI Product Practitioners", "product",
+           "Twelve lessons from public LinkedIn posts by people who shipped AI products, graded as self-reports, each with an action for insurance."),
 }
 
 GROUPS = [

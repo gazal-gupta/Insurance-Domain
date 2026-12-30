@@ -141,7 +141,7 @@ Two later Travelers deployments extend the picture, each graded **B** (insurer-r
 | **Architecture** *(partly reported)* | Built by Hiscox AI Laboratories with Google Cloud; proof of concept **December 2023, live August 2024** |
 | **Human role** | **The email is "ready for underwriter review".** The underwriter signs off |
 | **Scope** | **Renewals of existing risks in the US and Canada only, excluding the New York and Chicago metro areas**; available to all brokers; first risk written with WTW |
-| **Reported outcome** | Lead open-market quotes **from three days to three minutes** |
+| **Reported outcome** | At go-live, quotes **"in a matter of minutes"**. "Three days to three minutes" was the December 2023 **proof-of-concept projection** ("could reduce"), not a measured result. Hiscox reports extending the approach to major property in 2025 |
 | **What the figure does not tell you** | It is for **one line, one renewal type, in one geography, with the hardest metros excluded** — the easiest slice of the easiest line, sensibly chosen. **That is the lesson, not the weakness** |
 | **What it teaches** | *My reading:* an eight-month path from proof of concept to live, **bounded on three axes at once** (line, renewal-only, geography), with the human review kept. A model for how a Lloyd's-market insurer proves a thing before widening it |
 
@@ -417,7 +417,7 @@ On **27 July 2026** IAG announced a partnership with OpenAI to develop **agentic
 
 | Rank | Response | What it trades |
 |---|---|---|
-| **1** | **"For a slice, yes — and the slice is the lesson."** *"Hiscox did it on renewals of existing risks on one line, in the US and Canada, leaving out New York and Chicago, with an underwriter reviewing the email. If we choose our equivalent slice well, minutes is plausible; for the whole book it isn't."* Offer to find the slice from your last year of submissions | Takes the claim seriously and turns it into a scoping exercise |
+| **1** | **"For a slice, yes — and the slice is the lesson."** *"The three-days figure was their proof-of-concept projection; at go-live they said minutes. Hiscox started with renewals of existing risks on one line, in the US and Canada, leaving out New York and Chicago, with an underwriter reviewing the email. If we choose our equivalent slice well, minutes is plausible; for the whole book it isn't."* Offer to find the slice from your last year of submissions | Takes the claim seriously and turns it into a scoping exercise |
 | 2 | *"Three minutes is for quoting; underwriting takes longer."* | Defensible, and loses the opportunity |
 | 3 | *"That's an outlier."* | ⚠️ Dismissive, and the CUO knows the market |
 
@@ -453,7 +453,7 @@ On **27 July 2026** IAG announced a partnership with OpenAI to develop **agentic
 | 4 | AIG Assist built with Anthropic and Palantir technology | **C** | A single aggregator |
 | 5 | Travelers: registration ~2 hours → ~2 minutes; AWS; Bond & Specialty; Gartner award | **B** | Travelers' award post and trade outlets |
 | 6 | Travelers AI Claim Assistant, 18 Feb 2026, OpenAI, auto damage calls, digital handoff | **B** | Press release and several outlets |
-| 7 | Hiscox: Gemini on Google Cloud; PoC Dec 2023, live Aug 2024; sabotage and terrorism renewals US/Canada ex-NY/Chicago; 3 days → 3 minutes; underwriter review | **B** | Hiscox release and several outlets |
+| 7 | Hiscox: Gemini on Google Cloud; PoC Dec 2023, live Aug 2024; sabotage and terrorism renewals US/Canada ex-NY/Chicago; 3 days → 3 minutes projected at PoC; "minutes" at go-live; major property added 2025; underwriter review | **B** | Hiscox release and several outlets |
 | 8 | Aviva: GP-report summaries; 90+ pages; 18 months of testing; ~1,000 test cases; 28 Nov 2025; extended to CI and IP | **B** | Aviva release and several outlets |
 | 9 | Zurich: agentic principles; 218 prototypes, 1,000+ participants, 40+ countries, ten sponsored; Cytora collaboration | **B** | Zurich material and trade coverage |
 | 10 | Allianz Nemo: seven agents; < AUD 500; July 2025; < 100 days; ~80%; human final payment | **B** | Several outlets; Evident |

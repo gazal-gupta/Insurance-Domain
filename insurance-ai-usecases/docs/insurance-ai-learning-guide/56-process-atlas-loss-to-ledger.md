@@ -90,21 +90,22 @@ flowchart LR
         F9 -->|no| F10["Refer to<br/>team leader"]
     end
     subgraph PY["Payments"]
-        F11["Pay"]
+        F13{"Sanctions<br/>match?<br/>code"} -->|no| F11["Pay"]
+        F13 -->|yes| FH(["Hold and escalate"])
     end
     F1 --> F2
     F4 -->|yes| F5
     F4 -->|no| FD(["Decline letter"])
     F5 -.->|"chase<br/>3-14 days"| F6
     F7 -->|yes| FS(["SIU referral, see 56.2"])
-    F9 -->|yes| F11
-    F10 -.->|"queue"| F11
+    F9 -->|yes| F13
+    F10 -.->|"queue"| F13
     F11 --> F12
 
     classDef human fill:#1e3a5f,color:#fff
     classDef code fill:#14532d,color:#fff
     class F4,F7,F9 human
-    class F11 code
+    class F11,F13 code
 ```
 
 ### The notification, as a sequence — where an AI agent sits in the conversation
@@ -510,6 +511,7 @@ flowchart LR
 
 | # | Claim | Grade | Basis |
 |---|---|:-:|---|
+| 0 | Sanctions screening before a claim payment | **B** — standard UK financial-sanctions practice | Where it sits varies by insurer; check the firm's own procedure |
 | 1 | The claim states and transitions | **⚠️ D — argued construction** | A teaching model; claims systems differ in their states |
 | 2 | The value-stream figures (27,000 claims, 18 minutes, 14–21 days, 60% waiting, 35% first-contact resolution) | **⚠️ D — illustrative** | Every input chosen |
 | 3 | SIU capacity arithmetic (8 investigators, ~12 a month, 4% referral rate) | **⚠️ D — illustrative** | The method is the lesson |

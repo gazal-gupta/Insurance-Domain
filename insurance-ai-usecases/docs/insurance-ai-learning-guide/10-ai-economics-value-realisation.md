@@ -487,7 +487,7 @@ If this section's method is right — attributed, holdout-backed, touching the l
 | 2 | Inference cost falling steeply and repeatedly | B — general market observation | Directionally robust; **do not quote a specific curve without a primary source** |
 | 3 | Model routing as a cost-control pattern | Practice | Widely used; the *thresholds* are always use-case specific |
 | 4 | Capacity atrophy and funded fallback | **Position** — the register's | Argued, not measured. The strongest line in the section and the least evidenced |
-| 5 | BCG: agentic AI adopters improve combined ratio 1–2.5 points | B/C | Useful as a benchmark to interrogate, per [Section 01](./01-insurance-economics.md#113-defense-drills) |
+| 5 | BCG estimate (30 June 2026, portfolio management only): agentic AI could improve combined ratio 1%–2.5% | C | Useful as a benchmark to interrogate, per [Section 01](./01-insurance-economics.md#113-defense-drills) |
 | 6 | Epoch AI: price to reach a fixed capability falls 9×–900×/yr, median ~50×, ~200× for post-2024 models | **B–C** ⚠️ | `epoch.ai/data-insights/llm-inference-price-trends` — **blocked**; reported consistently across several 2026 summaries. **Model a range; do not assert the median** |
 | 7 | A 2026 study: benchmark-level price fell 5–10×/yr while the cost of running the frontier rose 3–18× | **C** | arXiv 2603.28576 — **abstract-level, not read** |
 | 8 | The £0.60 → £0.35 reopening arithmetic (2.8 / 4.0 / 9.3 months) | **D — constructed** | The arithmetic is exact (12·ln(1.714)/ln k); the inputs are chosen |

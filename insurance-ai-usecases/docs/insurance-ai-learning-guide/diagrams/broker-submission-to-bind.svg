@@ -1,6 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" class="pd" viewBox="0 0 480 752" width="480" height="752" role="img" aria-labelledby="broker-submission-to-bind-title broker-submission-to-bind-desc">
+<svg xmlns="http://www.w3.org/2000/svg" class="pd" viewBox="0 0 480 864" width="480" height="864" role="img" aria-labelledby="broker-submission-to-bind-title broker-submission-to-bind-desc">
 <title id="broker-submission-to-bind-title">Commercial and specialty: submission to bind</title>
-<desc id="broker-submission-to-bind-desc">Emails a submission. Logs it: already quoting?. Is it in appetite?. Assesses the risk. Prices: within authority?. Quote, negotiate, firm order. Binds and issues documents.</desc>
+<desc id="broker-submission-to-bind-desc">Emails a submission. Logs it: already quoting?. Is it in appetite?. Assesses the risk. Prices: within authority?. Quote, negotiate, firm order. Screens for sanctions. Binds, tracks subjectivities.</desc>
 <style>.pd{--i:var(--ink,#191F2B);--m:var(--muted,#5c6675);--p:var(--panel,#fff);--a:var(--accent,#0f7b83);display:block;width:100%;max-width:480px;height:auto;margin:16px auto;font-family:system-ui,sans-serif}
 @media (prefers-color-scheme:dark){.pd{--i:var(--ink,#E9EBEF);--m:var(--muted,#98A2B3);--p:var(--panel,#171b23);--a:var(--accent,#3fb4bd)}}
 .pd rect{fill:var(--p);stroke:var(--m)}.pd .focal{stroke:var(--a);stroke-width:2}.pd .side{stroke-dasharray:4 3}
@@ -50,7 +50,11 @@
 <text class="tag" x="156" y="592">BROKER AND CLIENT</text>
 <text class="t" x="156" y="616">Quote, negotiate, firm order</text>
 <path class="ln" d="M156 632V680" marker-end="url(#broker-submission-to-bind-a)"/>
-<rect x="24" y="680" width="264" height="64" rx="32"/>
-<text class="tag" x="156" y="704">UNDERWRITING</text>
-<text class="t" x="156" y="728">Binds and issues documents</text>
+<rect x="24" y="680" width="264" height="64" rx="8"/>
+<text class="tag" x="156" y="704">CODE</text>
+<text class="t" x="156" y="728">Screens for sanctions</text>
+<path class="ln" d="M156 744V792" marker-end="url(#broker-submission-to-bind-a)"/>
+<rect x="24" y="792" width="264" height="64" rx="32"/>
+<text class="tag" x="156" y="816">UNDERWRITING</text>
+<text class="t" x="156" y="840">Binds, tracks subjectivities</text>
 </svg>
