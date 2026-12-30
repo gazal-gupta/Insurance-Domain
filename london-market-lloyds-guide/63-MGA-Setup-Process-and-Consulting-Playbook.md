@@ -2,7 +2,7 @@
 
 Position as at 30 December 2026. UK and Lloyd's focus. Confirm legal points with a regulatory lawyer before advising a client.
 
-## 0. MGA opening roadmap on one page
+## MGA opening roadmap on one page
 
 ```swimlane
 title: Opening an MGA from idea to first year

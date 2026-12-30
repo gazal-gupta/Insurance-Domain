@@ -220,7 +220,7 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); text-wrap: balance;
 .dbar .enlarge { background: #14243A; color: #FFFFFF; border-color: #14243A; }
 .diagram[data-part][data-kind="flow"] svg { width: auto !important; min-width: 0; margin: 0 auto; }
 @media (min-width: 761px) { .diagram[data-part][data-kind="flow"] svg { max-width: 100% !important; height: auto !important; } }
-.diagram[data-kind="swim"] svg { width: 100% !important; max-width: 1000px !important; min-width: 720px; }
+.diagram[data-kind="swim"] svg { display: block; margin: 0 auto; width: 100% !important; max-width: var(--w) !important; min-width: min(var(--w), 720px); }
 .swim-notes { margin: 0; padding: 12px 16px 12px 36px; border-top: 1px solid #D8DEE6; font-size: 14px; color: var(--diagram-ink); }
 .swim-notes li { margin: 0 0 6px; }
 .dlegend { font-size: 12.5px; color: #3B4656; }
@@ -243,6 +243,7 @@ h1, h2, h3 { font-family: var(--display); color: var(--ink); text-wrap: balance;
 .lbbar b { flex: 1; min-width: 0; font-family: var(--display); font-size: 16px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .lbbar .btn { background: #FFFFFF; color: #14243A; border-color: #C9D1DC; }
 .lbbar .zoomval { font-family: var(--mono); font-size: 12.5px; min-width: 48px; text-align: center; }
+@media (max-width: 600px) { .lbbar { flex-wrap: wrap; } .lbbar b { flex-basis: 100%; } }
 .lbbody { flex: 1; overflow: auto; background: #FFFFFF; border-radius: 0 0 10px 10px; padding: 20px; }
 .lbbody svg { display: block; margin: 0 auto; max-width: none !important; height: auto; }
 .notes { margin: 28px 0 0; background: var(--teal-soft); border-radius: var(--radius); padding: 12px 14px; display: grid; gap: 6px; }
@@ -300,8 +301,8 @@ footer.foot { margin-top: 64px; font-size: 13px; color: var(--muted); border-top
 
       <section class="block hero" aria-labelledby="heroTitle">
         <div>
-          <h1 id="heroTitle">From first principles to the partner's chair</h1>
-          <p class="lead">A complete learning guide to how the London market and Lloyd's work – placement, underwriting, delegated authority, bordereaux, claims, reinsurance, capital, regulation, AI and strategy – written for consultants who must hold their ground with executives.</p>
+          <h1 id="heroTitle">Learn the London market, from basics to advising executives</h1>
+          <p class="lead">A complete learning guide to how the London market and Lloyd's work – placement, underwriting, delegated authority, bordereaux, claims, reinsurance, capital, regulation, AI and strategy – written for consultants who advise senior executives.</p>
           <div class="stats">
             <div><b>{{NMOD}}</b><span>modules</span></div>
             <div><b id="diagCount">50+</b><span>process diagrams</span></div>
@@ -566,7 +567,8 @@ footer.foot { margin-top: 64px; font-size: 13px; color: var(--muted); border-top
     var n = el; while (n) { var p = n.previousElementSibling; while (p) { if (/^H[1-4]$/.test(p.tagName)) return p.textContent; p = p.previousElementSibling; } n = n.parentElement; if (n && n.classList && n.classList.contains("module")) { var h = n.querySelector("h1"); return h ? h.textContent : "Diagram"; } } return "Diagram";
   }
   function applyZoom() { var svg = lbBody.querySelector("svg"); if (!svg || !natW) return; svg.style.width = Math.round(natW * zoom) + "px"; $("zVal").textContent = Math.round(zoom * 100) + "%"; }
-  function fit() { var svg = lbBody.querySelector("svg"); if (!svg || !natW) return; zoom = Math.max(0.3, Math.min(4, (lbBody.clientWidth - 40) / natW)); applyZoom(); }
+  function fit() { var svg = lbBody.querySelector("svg"); if (!svg || !natW) return; var vb = svg.viewBox.baseVal, tall = vb && vb.height ? natW * vb.height / vb.width : 0;
+    zoom = Math.max(0.3, Math.min(4, (lbBody.clientWidth - 40) / natW, tall ? (lbBody.clientHeight - 40) / tall : 4)); applyZoom(); }
   function openLb(d, btn) {
     var svg = d.querySelector("svg");
     if (!svg) { var b = d.querySelector(".enlarge"); if (b) { b.textContent = "Loading…"; setTimeout(function () { b.textContent = "Enlarge"; }, 1200); } return; }

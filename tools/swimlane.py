@@ -47,7 +47,7 @@ def render(block, uid):
     title, lanes, steps = parse(block)
     w, h = LANE * len(lanes), HEAD + ROW * len(steps) + 8
     at = [(lane * LANE + LANE // 2, HEAD + 16 + i * ROW) for i, (lane, *_) in enumerate(steps)]
-    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" role="img" aria-labelledby="{uid}-t">',
+    out = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" style="--w:{w}px" role="img" aria-labelledby="{uid}-t">',
            f'<title id="{uid}-t">{html.escape(title, quote=False)}</title>',
            f'<defs><marker id="{uid}-a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">'
            f'<path d="M0 0L8 4L0 8Z" fill="{MUTED}"/></marker></defs>',
@@ -57,12 +57,6 @@ def render(block, uid):
         out.append(text(i * LANE + LANE // 2, 29, name, 13, INK, "600"))
         if i:
             out.append(f'<path d="M{i * LANE} 0V{h}" stroke="{RULE}"/>')
-    # faded lane names so the owner stays visible while scrolling a tall drawing
-    for y in range(HEAD + 400, h - 200, 400):
-        row = (y - HEAD) // ROW
-        for i, name in enumerate(lanes):
-            if i != steps[row][0]:
-                out.append(f'<g aria-hidden="true" opacity="0.3">{text(i * LANE + LANE // 2, at[row][1] + 32, name, 14, MUTED)}</g>')
     for (x1, y1), (x2, y2) in zip(at, at[1:]):
         out.append(f'<path d="{connector(x1, y1 + BOX_H, x2, y2)}" fill="none" stroke="{MUTED}" '
                    f'stroke-width="1.5" marker-end="url(#{uid}-a)"/>')

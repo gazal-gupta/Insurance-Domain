@@ -15,3 +15,7 @@ for bad in ("title: T\nlanes: A\n" + "1 | a | x | n\n" * 10, "title: T\nlanes: A
         continue
     raise SystemExit(f"accepted: {bad[:60]}")
 print("ok")
+
+# a drawing is never stretched beyond its natural size
+assert 'style="--w:600px"' in render("title: t\nlanes: a | b | c\n1 | x | y | z", "u")
+print("ok")
