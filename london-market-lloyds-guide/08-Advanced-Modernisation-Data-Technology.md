@@ -65,7 +65,7 @@ For the full failure analysis – root causes, what corrected each failure and a
 | 2024–2025 | Cutover pushed into 2025, then 2026 | [likely] |
 | March 2026 | Lloyd's Council approves retiring the name and original vision after a review; CEO says expected benefits were not delivered | [likely] |
 | 2026 | Lloyd's strategy refers to transitioning away from Blueprint Two, refocusing Velonetic on incremental modernisation, open architecture and common data standards | [likely] |
-| 2026 | CDR continues; extensions (e.g., treaty reinsurance, delegated authority) consulted on | [guessing] – confirm with ACORD/LMG |
+| 2026 | CDR extended to treaty reinsurance (May), then to claims first notification and delegated authority (1 October) | [certain] – London Market Group |
 | 2028+ | Bureau re-platforming not expected before 2028 | [likely] |
 
 ### 3.3 How to talk about it with clients

@@ -1,0 +1,87 @@
+# Module 62 – Current and Planned Programmes (2026–2031)
+
+**Position at 30 December 2026.** This is the list of what is running or announced in the Lloyd's and London market. It will go out of date quickly, so check the source before you quote it to a client.
+
+Confidence tags: **[certain]** matched to an official or primary source, **[likely]** taken from a law firm, broker or trade press summary, or from a search extract.
+
+## 1. Lloyd's strategy: "Advance and protect"
+
+Published in 2026. It replaces the single large change programme with step-by-step delivery. [certain]
+
+| Driver | Target | What Lloyd's says it will do |
+|---|---|---|
+| Leading underwriting performance | Market combined ratio below 95% (10-year average) | Clear positions on risk, easier entry for firms that meet the standards |
+| Efficient and flexible marketplace | Extra cost of operating at Lloyd's of 1% | Less reporting, risk-based oversight, open technology, common data standards |
+| Maximised capital advantage | Return on capital above 12% (10-year average) | Stronger central balance sheet, more flexible capital entry and exit |
+| A Lloyd's to be proud of | Corporation cost-to-income ratio below 80% | Service, culture, doubling early careers intake, data and AI strategy |
+
+| Time period | Focus |
+|---|---|
+| 2026–2027 | Use existing strengths better |
+| 2028–2029 | Build new advantages |
+| 2030 onwards | Lead from a position of strength |
+
+## 2. 2027 business plan and oversight
+
+| Item | Detail | Date | Confidence |
+|---|---|---|---|
+| 2027 plan | £74.1bn gross written premium, 92.4% net combined ratio; existing business down 1.5% like for like | Announced 26 November 2026 | [likely] |
+| Oversight restructure | One market-facing oversight team; managing agent contact points cut from 13 to 3 | From early January 2027 | [likely] |
+| Broker-originated reinsurance rules (Bulletin Y5493) | Brokers cannot own or fund the structure; at most 10% of a broker's treaty portfolio; managing agent's aligned member provides at least 19.99% of capital | Effective 1 January 2027 | [likely] |
+| AI exposure scenario | Market-wide extreme disaster scenario for AI-related liabilities | As at 1 January 2027 | [likely] |
+| Areas under challenge | Cycle management, delegated authority, US casualty, cyber terms | 2027 | [likely] |
+
+## 3. Technology and data
+
+| Programme | Who | Position | Next date |
+|---|---|---|---|
+| Blueprint Two | Lloyd's | Closed in March 2026 | None [certain] |
+| Incremental modernisation of central services, including the London Market Core Platform | Velonetic | Running; no single switch-over date | Delivery roadmap updates [certain] |
+| Central Processing Subscription Agreement (new contract for premium, claims and document services) | Velonetic and market firms | Replaces the existing processing and repository agreements [certain] | Issued for signature by January 2027; in force 1 April 2027 [likely] |
+| Core Data Record | London Market Group Data Council | On 1 October 2026 extended to claims first notification and delegated authority, so it now covers pre-bind to claims [certain] | Being built into the next Market Reform Contract version [certain] |
+
+## 4. Capital, new entrants and innovation
+
+| Item | Detail | Confidence |
+|---|---|---|
+| Cortina, Syndicate 1956 | Aon and Blackstone funds, QBE as managing agent; approval in principle October 2026; aims to write from 1 January 2027, subject to final approval | [likely] |
+| Allianz Commercial syndicate 1893 | Polo as managing agent; aims to write from 1 January 2027, subject to final approval | [likely] |
+| AXA reinsurance syndicate | Backed by Oaktree capital; announced December 2026, subject to approval | [likely] |
+| Lloyd's Lab Cohort 17 | 10 firms, announced 15 September 2026; themes include operating efficiency and AI-related risks | [likely] |
+| Lloyd's Lab Cohort 18 | Applications close 17 January 2027; pitch day 10 March 2027 | [likely] |
+
+## 5. Regulation
+
+| Change | Detail | Date | Confidence |
+|---|---|---|---|
+| Operational incident and third-party reporting (PRA PS7/26, FCA PS26/2) | Standard incident reports and a register of material suppliers | 18 March 2027 | [certain] |
+| UK captive insurance regime | Lighter rules for companies that insure their own group; consultation closed 14 October 2026 | Launch planned summer 2027 | [certain] |
+
+## 6. What this means for consulting work
+
+These are my judgements, not market announcements. [likely]
+
+| Likely client need | Why now |
+|---|---|
+| Operational resilience and supplier register | Fixed date of 18 March 2027 |
+| Review of the new central processing contract | It needs internal approval and signature in early 2027 |
+| Data mapping to the Core Data Record | Claims and delegated authority fields are new |
+| Cycle management and portfolio analytics | Softer rates, and Lloyd's says it will step in where evidence is weak |
+| AI exposure measurement | The new scenario requires firms to find AI-related exposure |
+
+**Do not pitch:** a plan that depends on a new central platform by a set date.
+
+## Sources
+
+- [Lloyd's strategy 2026 (copy hosted by Skadden)](https://skadden.com/-/media/files/publications/2026/04/lloyds-of-london-new-five-year-strategy/lloydsstrategybrochure.pdf)
+- [Lloyd's Q4 2026 market message (Hampden summary)](https://hampden.co.uk/article/lloyds-market-message-q4-2026)
+- [Bulletin Y5493 (Sidley summary)](https://sidley.com/en/insights/newsupdates/2026/10/lloyds-introduces-framework-for-brokeroriginated-reinsurance-structures)
+- [Velonetic market update, first half 2026](https://velonetic.co.uk/sites/default/files/2026-09/Velonetic%20London%20Market%20Update%20and%20H1%20Processing%20Statistics%202026%20.pdf)
+- [New central services agreement (Clyde & Co)](https://clydeco.com/en/insights/2026/09/new-velonetic-central-services-agreement)
+- [London Market Group: Core Data Record lifecycle release](https://lmg.london/news/core-data-record-now-spans-the-full-insurance-lifecycle-from-pre-bind-through-to-claims)
+- [Cortina and Allianz syndicates](https://linkedin.com/posts/hannahlturner_actuarial-generalinsurance-activity-7525500939454246912-YEzc)
+- [AXA reinsurance syndicate (Artemis)](https://artemis.bm/news/axa-launches-reinsurance-sidecar-syndicate-at-lloyds-with-oaktree-capital-backing)
+- [Lloyd's Lab Cohort 17](https://ffnews.com/news/lloyd-s-lab-unveils-cohort-17-following-pitch-day-in-london-ed9e6e12)
+- [Lloyd's Lab Cohort 18](https://sonr.global/lloyds-lab)
+- [Operational incident reporting (Sidley)](https://datamatters.sidley.com/2026/04/16/uk-operational-incident-and-third-party-reporting-rules-what-firms-should-do-now)
+- [Captive regime (Bank of England)](https://bankofengland.co.uk/news/2026/july/pra-and-fca-propose-new-captive-insurance-regime-to-drive-uk-growth-and-competitiveness)

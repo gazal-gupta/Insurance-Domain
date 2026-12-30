@@ -121,7 +121,7 @@ lanes: Insurer (cedant) | Reinsurance broker | Message route | Reinsurer
 ## 8. What is changing
 
 - Blueprint Two was closed in March 2026. Velonetic now changes the central systems in smaller steps. Do not plan on a new central platform by a set date. [certain]
-- The **Core Data Record** remains the agreed set of data fields. Version 3.3 (May 2026) added treaty reinsurance. [likely]
+- The **Core Data Record** remains the agreed set of data fields. Version 3.3 (May 2026) added treaty reinsurance, and a 1 October 2026 update added claims first notification and delegated authority. [certain]
 - ACORD is moving its reinsurance standards towards JSON and APIs while keeping XML. [likely]
 
 ## 9. Consultant's questions

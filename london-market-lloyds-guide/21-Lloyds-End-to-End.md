@@ -416,7 +416,7 @@ flowchart LR
 | Item | Position |
 |---|---|
 | Lloyd's reporting standards | Define fields for risk, premium and claims bordereaux; v5.2 cited **[likely]** |
-| Delegated authority CDR | Market consultation on a DA data standard in 2026 **[likely]** |
+| Delegated authority CDR | Consulted on in mid-2026 and added to the Core Data Record on 1 October 2026 **[certain]** |
 | LMA binder wording and data model | Revision of 400+ wordings; data model planned 2026 **[likely]** |
 | Typical timing | Monthly; due within an agreed number of days after month end (set in the BAA) |
 
