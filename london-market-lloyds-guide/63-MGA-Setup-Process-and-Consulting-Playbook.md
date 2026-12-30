@@ -2,6 +2,64 @@
 
 Position as at 30 December 2026. UK and Lloyd's focus. Confirm legal points with a regulatory lawyer before advising a client.
 
+## 0. MGA opening roadmap on one page
+
+```swimlane
+title: Opening an MGA from idea to first year
+lanes: MGA founders | Brokers | Capacity provider | FCA or principal | Lloyd's
+1 | Define and fund | Niche, team, money | Choose class and territory, prove the loss record and fund the start.
+2 | Confirm demand | Who will send risks | Brokers indicate premium and terms.
+*3 | Agree capacity | Outline terms | An insurer or lead syndicate states limits, commission and authority.
+4 | Get permission | AR or authorisation | Appoint a principal or apply to the FCA.
+5 | Get Lloyd's approval | Lloyd's capacity only | Managing agent sponsors; Lloyd's approves the coverholder. Skip for company market capacity.
+1 | Build operations | People, system, data | Processes, authority limits, bordereaux, bank accounts, claims.
+*3 | Sign binding authority | Permission to write | Contract signed and, at Lloyd's, registered.
+1 | Launch and report | One product first | Bind, collect money and send bordereaux.
+3 | Audit and renew | Year-one review | Check results and controls, then renew, widen or stop.
+```
+
+Steps 3 to 6 overlap in practice. No business can be written until permission and the binding authority are both in place.
+
+### Actors
+
+| Actor | Role | Needed |
+|---|---|---|
+| Founders and senior underwriter | Own the plan, the underwriting and the results | Always |
+| Capacity provider (insurer or syndicate) | Carries the risk and sets authority | Always |
+| Managing agent | Runs the syndicate, sponsors and oversees the coverholder | Lloyd's capacity |
+| Lloyd's | Approves coverholders and oversees the market | Lloyd's capacity |
+| FCA | Authorises and supervises the firm | Always (directly or through a principal) |
+| Principal firm | Takes regulatory responsibility for an appointed representative | AR route only |
+| Retail or wholesale brokers | Bring the business | Always, unless selling direct |
+| Lloyd's broker | Places and supports the binder | Optional |
+| Claims firm (TPA) | Handles claims within its authority | If the MGA does not handle claims |
+| Technology supplier | Policy, rating and reporting system | Always |
+| Bank | Separate accounts for insurer money | Always |
+| Lawyer, compliance adviser, accountant | Contracts, filings, forecasts and capital | Always |
+| Professional indemnity insurer | Covers the MGA's errors | Always |
+| Reinsurer | Supports the capacity provider | Depends on the deal |
+
+### What is required
+
+| Area | Must have before first policy |
+|---|---|
+| People | Senior underwriter, compliance owner, claims owner, finance owner |
+| Documents | Business plan, underwriting guide, claims procedure, financial crime, complaints and continuity policies, exit plan |
+| Money | Start-up funding, minimum capital, professional indemnity insurance, separate bank accounts |
+| Permissions | FCA permission or AR appointment; Lloyd's coverholder approval if relevant; local licences overseas |
+| Contracts | Binding authority, broker terms, TPA agreement, technology contract |
+| Systems | Rating, policy issue, accounting, bordereaux, audit trail |
+
+### Phases
+
+| Phase | Months [guessing] | Gate to pass |
+|---|---|---|
+| Proposition | 1 to 2 | Evidence of loss record and demand |
+| Capacity | 2 to 6 | Written outline terms |
+| Regulation and approval | 3 to 12 | Permission granted |
+| Build | 4 to 12 | Readiness review passed |
+| Launch and first year | 12 months of trading | Audit passed and renewal agreed |
+
 ## 1. Start here: the three tests
 
 A new managing general agent (MGA) succeeds or fails on three points before any process work starts. [likely]
