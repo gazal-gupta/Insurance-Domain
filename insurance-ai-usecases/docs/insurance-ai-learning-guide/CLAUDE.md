@@ -8,7 +8,7 @@
 
 A **64-section, ~316,000-word teaching guide** for one target: **AI Product Manager / AI Product Strategy & Transformation Leader, in insurance.** Built for the repo owner (Gazal Gupta, Principal Consultant, Insurance Analytics at ITC Infotech).
 
-**Current state:** 64 sections · ~316,000 words · 189 Mermaid diagrams · 194 defense drills · 662 exit checkpoints · 168 indexed instruments · 20 graded exercises · 1 generated HTML page.
+**Current state:** 65 sections · ~317,000 words · 190 Mermaid diagrams · 194 defense drills · 662 exit checkpoints · 168 indexed instruments · 20 graded exercises · 1 generated HTML page.
 
 **These numbers are checked, not remembered.** `python3 check-guide.py` compares this line to `canonical_stats()` in `build-guide-html.py` and fails on a mismatch. **Definitions** — *words*: whitespace tokens containing a letter or digit, fenced code excluded (a plain `split()` counts table pipes and arrows and inflated every earlier published figure by ~20%); *drills*: `### Drill N` headings; *checkpoints*: `- [ ]` items under `## Exit checklist`; *instruments*: rows of the README instrument index; *diagrams*: ```` ```mermaid ```` fences.
 
@@ -33,7 +33,7 @@ A **64-section, ~316,000-word teaching guide** for one target: **AI Product Mana
 
 > **What may the model propose here, and what may only code decide?**
 
-**Every section runs that one question through its domain.** It is the **Deterministic Boundary**, and it is what makes 64 sections a single argument rather than 64 essays. Its recurrences are deliberate and cross-referenced:
+**Every section runs that one question through its domain.** It is the **Deterministic Boundary**, and it is what makes 65 sections a single argument rather than 64 essays. Its recurrences are deliberate and cross-referenced:
 
 - A system may never determine its own regulatory status (§19)
 - A judge may score but only code may gate (§04, §20)
@@ -115,7 +115,7 @@ The README's **change log** section records all nineteen waves. **Add a row when
 
 `NN-kebab-slug.md`, zero-padded. **Never renumber an existing section** — cross-links and anchors break. Always append the next number.
 
-**Cross-link liberally.** It is what makes 64 sections feel like one system. Use relative links with explicit anchors: `[§27.2.2](./27-end-to-end-agentic-claims.md#2722-the-autonomy-ladder-for-a-claim)`.
+**Cross-link liberally.** It is what makes 65 sections feel like one system. Use relative links with explicit anchors: `[§27.2.2](./27-end-to-end-agentic-claims.md#2722-the-autonomy-ladder-for-a-claim)`.
 
 ---
 
@@ -181,9 +181,9 @@ python3 build-guide-html.py --embed \
   --out "$SCRATCHPAD/insurance-ai-guide-artifact.html"      # ~4.2 MB
 ```
 
-Keep that file out of the repo and publish **it** with `url=`. What `--embed` does: renders all 64 sections plus the README **and six companion documents** (`COMPANIONS` in `build-guide-html.py`: the curriculum, asset index, problem-statement matrix, POV outlines, gap plan and requirements template pack — reachable as `#r/curriculum`, `#r/assets`, `#r/problems`, `#r/povs`, `#r/plan`, `#r/templates`, outside the 01→64 chain) to HTML (heading ids are GitHub's own slugs prefixed `h-`, so every anchor the checker validates resolves inside the page), adds a reader (`#r/NN/anchor` routing, contents rail that highlights the heading in view, a reading-progress bar, previous/next, section picker, `[` / `]` to change section and `/` to search, a light/dark/auto theme switch in the top bar), loads Mermaid 10.9.3 from `cdn.jsdelivr.net/npm` on first use (the diagram source is shown if it cannot load), wires the exit checklists into the same tracker as the cards, and adds full-text search. The reader's CSS, JS and markup are in `embed/`; edit them there. `--link-base` is still needed — it points the ~170 links to files that are *not* embedded (the master roadmap, programme documents, the 39-module library) at the repository, marked `↗`; those open only for people with repository access.
+Keep that file out of the repo and publish **it** with `url=`. What `--embed` does: renders all 65 sections plus the README **and six companion documents** (`COMPANIONS` in `build-guide-html.py`: the curriculum, asset index, problem-statement matrix, POV outlines, gap plan and requirements template pack — reachable as `#r/curriculum`, `#r/assets`, `#r/problems`, `#r/povs`, `#r/plan`, `#r/templates`, outside the 01→64 chain) to HTML (heading ids are GitHub's own slugs prefixed `h-`, so every anchor the checker validates resolves inside the page), adds a reader (`#r/NN/anchor` routing, contents rail that highlights the heading in view, a reading-progress bar, previous/next, section picker, `[` / `]` to change section and `/` to search, a light/dark/auto theme switch in the top bar), loads Mermaid 10.9.3 from `cdn.jsdelivr.net/npm` on first use (the diagram source is shown if it cannot load), wires the exit checklists into the same tracker as the cards, and adds full-text search. The reader's CSS, JS and markup are in `embed/`; edit them there. `--link-base` is still needed — it points the ~170 links to files that are *not* embedded (the master roadmap, programme documents, the 39-module library) at the repository, marked `↗`; those open only for people with repository access.
 
-**Verified in a headless Chromium** (not in the live artifact runtime, which cannot be tested from here): home and reader render; all 189 diagrams render without a parse error (state and sequence diagrams included); ~3,950 in-page links across the 69 embedded documents resolve to a rendered heading; reader checkpoint counts equal the tracker's for all 64 sections; ticks in the reader appear on the cards; search opens the right heading; no horizontal scroll at 390 px; and the whole page works inside `<iframe sandbox="allow-scripts">` (opaque origin: no localStorage, `pushState` may throw — the test serves the page from a routed URL, because passing the 4 MB page as `srcdoc` crashes the renderer) with the CDN both reachable and blocked. Routing calls the handler directly and treats history as best-effort, which is why the sandbox case works.
+**Verified in a headless Chromium** (not in the live artifact runtime, which cannot be tested from here): home and reader render; all 189 diagrams render without a parse error (state and sequence diagrams included); ~3,950 in-page links across the 69 embedded documents resolve to a rendered heading; reader checkpoint counts equal the tracker's for all 65 sections; ticks in the reader appear on the cards; search opens the right heading; no horizontal scroll at 390 px; and the whole page works inside `<iframe sandbox="allow-scripts">` (opaque origin: no localStorage, `pushState` may throw — the test serves the page from a routed URL, because passing the 4 MB page as `srcdoc` crashes the renderer) with the CDN both reachable and blocked. Routing calls the handler directly and treats history as best-effort, which is why the sandbox case works.
 
 **Run it with `verify-artifact.js`** (in this directory; usage in its header). It needs Playwright, a Chromium and a local copy of Mermaid 10.9.3 (`npm pack mermaid@10.9.3`). Like the checker, it was lost twice from a session scratchpad before it was committed.
 

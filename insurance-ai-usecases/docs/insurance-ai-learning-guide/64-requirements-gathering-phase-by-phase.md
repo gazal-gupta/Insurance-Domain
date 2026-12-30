@@ -440,5 +440,5 @@ stateDiagram-v2
 
 ---
 
-→ Next: **[Section 01 — Insurance Business &amp; Economic Fundamentals](./01-insurance-economics.md)** — where the arithmetic starts again
+→ Next: **[Section 65 — Field Lessons from AI Product Practitioners](./65-practitioner-field-lessons.md)**
 ← Back to **[Learning Guide home](./README.md)**
