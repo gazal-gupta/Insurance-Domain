@@ -288,7 +288,72 @@ A score of 0 on capacity means "do not start the build", whatever the total.
 
 Related chapters: [Delegated authority](44-DD-Delegated-Authority.md) for the running binder and bordereaux process, and [Current programmes](62-Current-and-Planned-Programmes-2026-2031.md) for coming changes.
 
-## 12. Sources
+## 12. London market entry plan
+
+### 12.1 Who to approach, in order
+
+| Order | Target | Likely problem | Who signs |
+|---|---|---|---|
+| 1 | Managing agents with many coverholders | Oversight evidence, late or poor bordereaux, audit actions | Head of delegated authority, chief underwriting officer |
+| 2 | Established London MGAs | Renewal with capacity, second market, data quality, systems | Chief operating officer |
+| 3 | Lloyd's brokers with MGA businesses | Conflict controls and operating model | Managing director of the MGA unit |
+| 4 | New underwriting teams | Capacity pack and set-up plan | Founders or their investor |
+
+This order is a judgement, not researched demand. [guessing] Test it in your first five conversations.
+
+### 12.2 Reasons to buy now
+
+| Trigger | Question to ask the client |
+|---|---|
+| FCA findings on delegated authority oversight, planned for early 2027 [likely] | Could you show your oversight evidence today? |
+| Core Data Record extended to delegated authority on 1 October 2026 [certain] | Which of your bordereaux fields do not match it? |
+| Delegated authority is a Lloyd's oversight priority for 2027 [likely] | Which binders would you struggle to defend? |
+| Softer rates [likely] | Which coverholders have growing premium and falling rates? |
+
+### 12.3 One offer to lead with
+
+**Delegated authority health check, 3 weeks.** [guessing: length]
+
+| Week | Work | Output |
+|---|---|---|
+| 1 | Collect binder list, bordereaux samples, audit findings; interview five people | Fact base |
+| 2 | Test three coverholders: authority limits, data quality, timeliness, claims, money | Findings with evidence |
+| 3 | Rank actions by risk and effort | Ten-action plan and one dashboard design |
+
+Start narrow. Set-up and technology work follow when the client has seen the findings.
+
+**Measures to report** (take the starting value from the client; do not quote a market benchmark you cannot source)
+
+1. Share of bordereaux received on time.
+2. Share rejected or corrected by hand.
+3. Risks bound outside authority.
+4. Days from claim notice to reserve.
+5. Audit actions overdue.
+
+### 12.4 First meeting, 30 minutes
+
+| Minutes | Ask or show |
+|---|---|
+| 0 to 5 | "Which coverholder worries you most, and why?" |
+| 5 to 15 | How they learn of a breach, and how long it takes |
+| 15 to 25 | One sample dashboard with invented data |
+| 25 to 30 | Propose the health check on three coverholders |
+
+### 12.5 First message to a prospect
+
+> Hello [name]. I am studying how managing agents evidence coverholder oversight ahead of the FCA's delegated authority findings. Could I ask you three questions in 20 minutes? I will send you a summary of what I learn across all conversations, without naming any firm.
+
+Send it only if you intend to write that summary.
+
+### 12.6 What you need before approaching anyone
+
+| Gap | How to close it |
+|---|---|
+| No delegated authority delivery record to show | Partner with a former coverholder manager or auditor |
+| No sample deliverable | Build one dashboard and one findings page on invented data |
+| Regulatory depth | Name a compliance adviser for legal points |
+
+## 13. Sources
 
 - [Lloyd's: Code of practice, delegated underwriting](https://assets.lloyds.com/media/db0c59e8-453e-4553-a4c1-54571de9f4d3/pdf-code-of-practice-delegated-underwriting-v2.pdf)
 - [Lloyd's: coverholder application guidance notes, 2016](https://assets.lloyds.com/assets/pdf-new-coverholder-applications-application-form-guidance-notes/1/pdf-new-coverholder-applications-Application-Form-Guidance-Notes.pdf)
