@@ -50,6 +50,31 @@ lanes: Insurer programme | System integrator | Your team | Risk and audit
 - **Risk to you:** if you are also building the migration, you are not independent. Choose one role.
 - **Opening line:** "Who independently confirms that the moved policies and reserves are complete?"
 
+### If your background is programme management
+
+Sell **migration programme assurance**: an independent view of whether the move is safe to go live. Do not offer to reconcile data yourself. [likely]
+
+| You cover | A data specialist covers |
+|---|---|
+| Scope, plan and dependencies | Data profiling |
+| Pass rules agreed and signed off | Record and money reconciliation |
+| Trial results, defects and owners | Data mapping fixes |
+| Go or no-go evidence and fallback plan | Technical testing |
+
+In the drawing above, "Your team" means both of you. Steps 2, 5 and 9 need the data specialist.
+
+- **First sale:** a 3-week go-live readiness review. [guessing]
+- **Buyer:** the programme sponsor, usually the COO or integration director. [likely]
+- **Opening line:** "What evidence will you rely on to approve go-live, and who has challenged it?"
+- **Prepare:** a two-minute example of a go-live risk you spotted, what you did and what happened. Leave out client names.
+- **Gap to close:** find one data or testing specialist before you offer data checks.
+
+| Week | Work | You deliver |
+|---|---|---|
+| 1 | Read the plan, pass rules and risk log. Meet the owners | List of missing evidence |
+| 2 | Challenge trial results, open defects and the fallback plan | Risk list with owners |
+| 3 | Test the go or no-go decision process | Readiness view for the sponsor |
+
 ## 2. Controls for bought-in AI
 
 **Why now** [certain]
